@@ -83,8 +83,8 @@ exporter were written here.
   compares every file in `iat/` with the app's copy, looked for in the folder
   next to this one, and lists the ones that differ. The app's tests hold a
   copy of the cases, taken by hand.
-- **The IAT for Android is connected** (the branch `kotlin-rewrite` of
-  `iat-android`, a core without screens): it takes the description, the
+- **The IAT for Android is connected** (`iat-android`, a core without
+  screens): it takes the description, the
   definitions, the examples, the vectors, the cases, the saved sessions with
   their tables and the script at a recorded commit.
 

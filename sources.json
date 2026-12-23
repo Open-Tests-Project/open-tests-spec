@@ -110,7 +110,7 @@
   ],
   "connected": {
     "tmt-ios": "takes trail-making/ and scripts/shared_files.py at a recorded commit; see shared.json in that repository",
-    "iat-android": "takes the description, the definitions, the examples, the vectors, the cases and the saved sessions with their tables of iat/, and scripts/shared_files.py, at a recorded commit; see shared.json on its branch kotlin-rewrite",
+    "iat-android": "takes the description, the definitions, the examples, the vectors, the cases and the saved sessions with their tables of iat/, and scripts/shared_files.py, at a recorded commit; see shared.json in that repository",
     "iat-ios": "its tests hold a copy of iat/cases/definition-cases.json (IATCore/Tests/IATCoreTests/Resources/), taken by hand and not at a recorded commit; it does not take the saved sessions yet"
   }
 }
