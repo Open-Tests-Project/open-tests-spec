@@ -3638,6 +3638,45 @@
       }
     },
     {
+      "name": "A language that is removed and added again is no longer rewritten",
+      "start": {
+        "copyOf": "gender-career"
+      },
+      "steps": [
+        {
+          "writeResultTexts": "it",
+          "gives": true
+        },
+        {
+          "removeLanguage": "it",
+          "gives": true
+        },
+        {
+          "addLanguage": "it",
+          "gives": true
+        },
+        {
+          "setLabel": "Uomo",
+          "category": 1,
+          "language": "it"
+        }
+      ],
+      "id": "gender-career-iat-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/0/label": {
+          "en": "Male",
+          "it": "Uomo"
+        },
+        "/categories/0/id": "male",
+        "/texts/it/interpretation/0": "a strong automatic association of Male with Career and Female with Family.",
+        "/texts/it/interpretation/6": "a strong automatic association of Male with Family and Female with Career.",
+        "/texts/en/interpretation/0": "a strong automatic association of Male with Career and Female with Family.",
+        "/texts/it/start": "Start"
+      }
+    },
+    {
       "name": "A copy of a single-target test",
       "start": {
         "copyOf": "examples/coffee-single-target"

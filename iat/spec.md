@@ -206,7 +206,7 @@ does is the same in every app, so that the same work gives the same file:
 - **The file** has names, labels, words, the version and the licence
   without the spaces around them, and no description when it is empty.
 
-`cases/draft-cases.json` fixes all of this: 47 tests being written, each
+`cases/draft-cases.json` fixes all of this: 48 tests being written, each
 with where it starts, what is done to it, and what its id, its issues and
 its file must be afterwards; and a table of names with the id each gives.
 Not fixed: a name in another script than the Latin one, which the iOS app

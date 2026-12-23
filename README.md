@@ -104,10 +104,11 @@ Trail making has 42 cases, 33 to refuse and 9 to accept; the Swift core of
 the iOS app finds exactly the listed problems in every one of them. The IAT
 has 91, 71 to refuse and 20 to accept, for test files and study files; the
 Kotlin core finds exactly the listed problems in every one, in its own
-tests. So does the Swift core, which reports sentences and not codes: a
-table in its tests gives each sentence its code (all 91 since `c41343d`).
+tests. So does the Swift core in its own (all 91 since `c41343d`; since
+`c3a3c81` it names each problem by its code and its place, where before it
+gave a sentence and a table in its tests gave each sentence its code).
 
-The same script checks `iat/cases/draft-cases.json`: 47 tests being written
+The same script checks `iat/cases/draft-cases.json`: 48 tests being written
 in an editor, each with where it starts, the steps, and the id, the issues
 and the file it must have afterwards; 17 names with the id each gives; 6
 typed lists of words. What each case expects was taken from the Swift
@@ -115,7 +116,9 @@ editor core (`TestDraft` of `iat-ios` at `52766fc`), run from outside the
 app. The script holds the cases to their own description, has the schema
 accept every whole file they expect, and works the ids and the word lists
 out again from the rule in words, which agrees with the Swift core on all
-of them. No app runs these cases in its own tests yet.
+of them. The Kotlin core runs these cases in its own tests (`iat-android`
+`e4a10df`) and gives what every one of them says. The Swift core does not
+run them in its own tests yet.
 
     python3 scripts/check_export.py
 
@@ -190,12 +193,10 @@ Copied as they are, to be sorted out when an app is connected:
 
 ## Not here yet
 
-- For the IAT on iOS: codes for the problems in the core itself (it gives
-  sentences, and its tests map them to codes).
-- An editor on Android, and the editor cases run by each app in its own
-  tests. Names in other scripts than the Latin one: the iOS app turns them
-  into Latin letters with the system's rules, which another platform does
-  not have as they are.
+- The editor cases run by the iOS app in its own tests. Names in other
+  scripts than the Latin one: the iOS app turns them into Latin letters
+  with the system's rules, which another platform does not have as they
+  are; on Android such a name gives `new-test`.
 - What an app does with a saved session of a `formatVersion` it does not
   know, and which block `scoreError` names: the two apps agree, but no case
   file says so.
