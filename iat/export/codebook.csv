@@ -20,6 +20,7 @@ trials,first_latency_ms,number,"Milliseconds from the word's appearance to the f
 trials,latency_ms,number,"Milliseconds from the word's appearance to the correct response, including the time taken to correct a wrong one. The score uses this latency."
 trials,errors,integer,"Wrong responses. In the trials file: before the correct response of this trial. In the sessions file: in the whole session, all blocks."
 trials,time_point,text,"The researcher's label for when in the study the session took place (for example before, after, 2). Empty when none was set."
+trials,response_input,text,What the participant answered with: touch (the two buttons on the screen) or keyboard (two keys of a hardware keyboard).
 sessions,session_id,text,Identifier of the session (a UUID). The same in the trials file and in the sessions file.
 sessions,participant,text,The participant code the researcher typed. May be empty.
 sessions,test_id,text,Identifier of the test that was given.
@@ -47,6 +48,7 @@ sessions,app_version,text,Version of the app.
 sessions,app_build,text,Build number of the app.
 sessions,test_file_sha256,text,"SHA-256 of the file the test was loaded from, in lowercase hexadecimal. Empty for the tests that come with the app."
 sessions,time_point,text,"The researcher's label for when in the study the session took place (for example before, after, 2). Empty when none was set."
+sessions,response_input,text,What the participant answered with: touch (the two buttons on the screen) or keyboard (two keys of a hardware keyboard).
 sessions,error_rate,number,"Share of the trials of the scored blocks with at least one wrong response, from 0 to 1."
 sessions,slow_trials,integer,"Trials of the scored blocks slower than the upper limit of the scoring rules, which the score leaves out."
 sessions,mean_latency_ms,number,"Mean latency, in milliseconds, of the trials the score is computed from."

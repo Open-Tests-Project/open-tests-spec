@@ -4638,7 +4638,8 @@
             "systemVersion": "16",
             "displayHz": 90.0,
             "onsetClock": "Choreographer frame time of the first frame after the stimulus was set (resolution: one display frame)",
-            "responseClock": "MotionEvent.getEventTimeNanos at touch-down on the response button (same time base as the onset)"
+            "responseClock": "MotionEvent.getEventTimeNanos at touch-down on the response button (same time base as the onset)",
+            "responseInput": "touch"
         }
     },
     {
@@ -6954,7 +6955,8 @@
             "system": "Android",
             "systemVersion": "16",
             "onsetClock": "Choreographer frame time of the first frame after the stimulus was set (resolution: one display frame)",
-            "responseClock": "MotionEvent.getEventTimeNanos at touch-down on the response button (same time base as the onset)"
+            "responseClock": "MotionEvent.getEventTimeNanos at touch-down on the response button (same time base as the onset)",
+            "responseInput": "touch"
         }
     },
     {
@@ -9627,14 +9629,15 @@
         },
         "environment": {
             "app": "com.zsimolabs.iat",
-            "appVersion": "2.0",
-            "appBuild": "14",
-            "deviceModel": "iPhone17,3",
-            "system": "iOS",
+            "appVersion": "2.1",
+            "appBuild": "15",
+            "deviceModel": "iPad16,3",
+            "system": "iPadOS",
             "systemVersion": "26.2",
             "displayHz": 120.0,
             "onsetClock": "CADisplayLink.targetTimestamp of the first frame after the stimulus was set (resolution: one display frame)",
-            "responseClock": "UITouch.timestamp at touch-down on the response button (same time base as the onset)"
+            "responseClock": "UIPress.timestamp at key-down of the E or I key of a hardware keyboard (same time base as the onset; the keyboard's own delay is not measured)",
+            "responseInput": "keyboard"
         }
     },
     {
@@ -11461,14 +11464,15 @@
         "scoreError": "missingBlock(7)",
         "environment": {
             "app": "com.zsimolabs.iat",
-            "appVersion": "2.0",
-            "appBuild": "14",
+            "appVersion": "2.1",
+            "appBuild": "15",
             "deviceModel": "iPhone17,3",
             "system": "iOS",
             "systemVersion": "26.2",
             "displayHz": 120.0,
             "onsetClock": "CADisplayLink.targetTimestamp of the first frame after the stimulus was set (resolution: one display frame)",
-            "responseClock": "UITouch.timestamp at touch-down on the response button (same time base as the onset)"
+            "responseClock": "UITouch.timestamp at touch-down on the response button (same time base as the onset)",
+            "responseInput": "touch"
         }
     }
 ]

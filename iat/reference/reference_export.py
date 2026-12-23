@@ -38,7 +38,7 @@ TRIAL_COLUMNS = [
     "session_id", "participant", "test_id", "test_version", "language", "started_at",
     "reference_pairing_first", "block", "block_scored", "block_left", "block_right",
     "trial", "stimulus", "category", "role", "correct_side",
-    "onset_ms", "first_latency_ms", "latency_ms", "errors", "time_point",
+    "onset_ms", "first_latency_ms", "latency_ms", "errors", "time_point", "response_input",
 ]
 
 SESSION_COLUMNS = [
@@ -46,7 +46,7 @@ SESSION_COLUMNS = [
     "duration_s", "reference_pairing_first", "left_target", "left_attribute",
     "valid", "d_score", "raw_d", "band", "scored_trials", "fast_trials", "errors", "score_error",
     "device_model", "system", "system_version", "display_hz", "app_version", "app_build",
-    "test_file_sha256", "time_point",
+    "test_file_sha256", "time_point", "response_input",
     "error_rate", "slow_trials", "mean_latency_ms", "d_odd", "d_even",
 ]
 
@@ -63,6 +63,7 @@ IN_BOTH = {
     "reference_pairing_first": ("flag", "1 when the first scored block paired the reference target with the reference attribute, 0 when it showed the reversed pairing first."),
     "errors": ("integer", "Wrong responses. In the trials file: before the correct response of this trial. In the sessions file: in the whole session, all blocks."),
     "time_point": ("text", "The researcher's label for when in the study the session took place (for example before, after, 2). Empty when none was set."),
+    "response_input": ("text", "What the participant answered with: touch (the two buttons on the screen) or keyboard (two keys of a hardware keyboard)."),
 }
 
 IN_TRIALS = {
@@ -160,6 +161,11 @@ def csv(rows):
             return '"' + text.replace('"', '""') + '"'
         return text
     return "".join(",".join(field(value) for value in row) + "\n" for row in rows)
+
+
+def response_input(record):
+    """What the participant answered with. A session saved before there was a choice was answered by touch."""
+    return record["environment"].get("responseInput") or "touch"
 
 
 def oldest_first(records):
@@ -355,7 +361,7 @@ def trial_rows(records):
                 "+".join(block["left"]) if block else "", "+".join(block["right"]) if block else "",
                 str(trial["trial"]), trial["stimulus"], trial["categoryID"], trial["role"], trial["correctSide"],
                 number(trial["onsetMs"], 1), number(trial["firstLatencyMs"], 1), number(trial["latencyMs"], 1),
-                str(trial["errors"]), record.get("timePoint") or "",
+                str(trial["errors"]), record.get("timePoint") or "", response_input(record),
             ])
     return rows
 
@@ -378,7 +384,7 @@ def session_rows(records):
             str(sum(trial["errors"] for trial in record["trials"])), record.get("scoreError") or "",
             environment["deviceModel"], environment["system"], environment["systemVersion"],
             number(environment.get("displayHz"), 0), environment["appVersion"], environment["appBuild"],
-            test.get("fileSHA256") or "", record.get("timePoint") or "",
+            test.get("fileSHA256") or "", record.get("timePoint") or "", response_input(record),
             number(figures["errorRate"], 6), str(figures["slowTrials"]), number(figures["meanLatencyMs"], 1),
             number(figures["dOdd"], 6), number(figures["dEven"], 6),
         ]

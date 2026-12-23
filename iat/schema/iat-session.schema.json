@@ -350,6 +350,14 @@
         "responseClock": {
           "type": "string",
           "description": "How a response was timed, in words."
+        },
+        "responseInput": {
+          "enum": [
+            "touch",
+            "keyboard",
+            null
+          ],
+          "description": "What the participant answered with: the two buttons on the screen, or two keys of a hardware keyboard. Left out by sessions saved before there was a choice, which were all answered by touch; the tables say touch for them."
         }
       }
     }

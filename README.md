@@ -117,14 +117,17 @@ table of 892 rows, a sessions table and a codebook, which says what every
 column holds. The five are there for different things:
 
 1. an ordinary session of a study file on an iPhone, with a time point, a
-   few wrong and hasty answers and one answer slower than ten seconds;
+   few wrong and hasty answers and one answer slower than ten seconds; it
+   does not say what it was answered with, as sessions saved by version 2.0
+   do not, and the tables say touch for it;
 2. a session on Android with the reversed pairing first, a participant code
    that has a comma and quotes in it, and a length that ends on half a tenth
    of a second;
 3. a session with too many hasty answers, which is not valid and has no
    score, no participant code and no known refresh rate;
 4. a single-target session with the target on the right, one ratio for all
-   blocks and answers under 400 ms left out;
+   blocks and answers under 400 ms left out, answered on an iPad with a
+   hardware keyboard;
 5. a session stopped before the last block, which has no score and says why.
 
 The sessions were made by a script in the Kotlin core's tests
@@ -132,8 +135,17 @@ The sessions were made by a script in the Kotlin core's tests
 again. Three implementations write the same three tables from them, byte
 for byte: the Kotlin core in its own tests, the reference in Python, and
 the Swift core of the iOS app, which was checked from outside the app on 23
-December 2026 at `d9ac08f` and has no test of its own for them yet. Each
-also computes the saved scores again from the trials and gets the same.
+December 2026 and has no test of its own for them yet. Each also computes
+the saved scores again from the trials and gets the same.
+
+**What a session was answered with** was added to the format the same day,
+here first: `environment.responseInput` in a saved session (`touch` or
+`keyboard`, left out by older sessions) and the column `response_input` in
+both tables, which says `touch` for a session that leaves it out. The Swift
+core that writes it is the branch `keyboard-answers` of `iat-ios`, not
+merged yet: it writes the three tables byte for byte. The core at `d9ac08f`
+does not have the column, and `iat/spec.md`, taken from that commit, does
+not describe it yet.
 
 Two rules had to be found out for that, and are written at the top of
 [`iat/reference/reference_export.py`](iat/reference/reference_export.py):
