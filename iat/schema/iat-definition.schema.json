@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IAT test file (open-tests/iat-definition, version 1)",
+  "description": "The shape of a test file: which fields there are, of which kind, and the limits of single values. A file that this schema refuses is refused by every app. A file that it accepts can still be refused by an app, for what a schema cannot say: how many targets and attributes there are, a word in two categories, a language without labels or words, trials that cannot be split evenly, scoring pairs that do not reverse each other. Those are listed in ../cases/definition-cases.json. Fields this schema does not name are allowed and ignored. An optional field may also be null.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "id",
+    "version",
+    "name",
+    "license",
+    "sources",
+    "defaultLanguage",
+    "categories",
+    "reference",
+    "counterbalancing",
+    "interTrialIntervalMs",
+    "blocks",
+    "scoring",
+    "texts"
+  ],
+  "properties": {
+    "format": {
+      "const": "open-tests/iat-definition"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "1 to 64 lowercase letters, digits or hyphens, starting with a letter or digit. It becomes a file name and is saved with every session."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The version of this test's content, saved with every session."
+    },
+    "name": {
+      "type": "object",
+      "description": "The test's name, by language. The default language must have one.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "license": {
+      "type": "string",
+      "description": "The licence of the words and texts in this file."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Where the words, the texts and the procedure come from."
+    },
+    "defaultLanguage": {
+      "type": "string",
+      "description": "Used when none of the participant's languages has texts. It must have texts."
+    },
+    "categories": {
+      "type": "array",
+      "description": "Two targets, or one for a single-target test, and two attributes.",
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    },
+    "reference": {
+      "$ref": "#/$defs/reference"
+    },
+    "counterbalancing": {
+      "enum": [
+        "randomSides",
+        "randomPairingOrder",
+        "fixed"
+      ],
+      "description": "randomSides: each session shuffles, independently, which target and which attribute start on the left. randomPairingOrder: the attributes keep their sides and only the targets are shuffled. fixed: always the order of the file."
+    },
+    "interTrialIntervalMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "description": "Pause between a correct response and the next stimulus."
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    },
+    "scoring": {
+      "$ref": "#/$defs/scoring"
+    },
+    "texts": {
+      "type": "object",
+      "description": "What the participant reads, by language: two or three lowercase letters.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/texts"
+      }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "object",
+      "required": [
+        "id",
+        "role",
+        "label",
+        "stimuli"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "description": "What the data files show for this category."
+        },
+        "role": {
+          "enum": [
+            "target",
+            "attribute"
+          ]
+        },
+        "label": {
+          "type": "object",
+          "description": "The category's name on screen, by language.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "stimuli": {
+          "type": "object",
+          "description": "The words to sort, by language. A word may appear once, in one category.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "description": "The pairing a positive D refers to: this target sharing a side with this attribute.",
+      "required": [
+        "target",
+        "attribute"
+      ],
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "attribute": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "left",
+        "right",
+        "trials"
+      ],
+      "properties": {
+        "left": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "T1",
+              "T2",
+              "A1",
+              "A2"
+            ]
+          }
+        },
+        "right": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "T1",
+              "T2",
+              "A1",
+              "A2"
+            ]
+          }
+        },
+        "trials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400,
+          "description": "Must divide evenly over the categories shown, or fill whole mini-blocks when there are proportions."
+        },
+        "proportions": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/proportions"
+            }
+          ]
+        }
+      }
+    },
+    "proportions": {
+      "type": "object",
+      "description": "Single-target tests only: the make-up of one mini-block of a block that shows the target.",
+      "required": [
+        "target",
+        "pairedAttribute",
+        "otherAttribute"
+      ],
+      "properties": {
+        "target": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pairedAttribute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "otherAttribute": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "required": [
+        "method",
+        "pairs",
+        "dropAboveMs",
+        "fastBelowMs",
+        "maxFastProportion",
+        "standardDeviation",
+        "thresholds"
+      ],
+      "properties": {
+        "method": {
+          "const": "greenwald2003"
+        },
+        "pairs": {
+          "type": "array",
+          "minItems": 1,
+          "description": "1-based block numbers: each pair is (first pairing, reversed pairing).",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "dropAboveMs": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Trials slower than this are dropped."
+        },
+        "dropBelowMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Optional: trials faster than this are left out of the score."
+        },
+        "pooling": {
+          "enum": [
+            "perPair",
+            "pooled",
+            null
+          ],
+          "description": "Optional: perPair (the default) is the mean of one ratio per pair; pooled is one ratio over all first blocks against all second blocks."
+        },
+        "fastBelowMs": {
+          "type": "number",
+          "minimum": 0,
+          "description": "A response faster than this counts as too fast."
+        },
+        "maxFastProportion": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The share of too-fast responses above which a session is not valid."
+        },
+        "standardDeviation": {
+          "enum": [
+            "population",
+            "sample"
+          ]
+        },
+        "thresholds": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Band limits for |D|, positive and ascending.",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "texts": {
+      "type": "object",
+      "required": [
+        "title",
+        "testType",
+        "enterParticipantName",
+        "participantName",
+        "unknownParticipant",
+        "start",
+        "continue",
+        "left",
+        "right",
+        "or",
+        "yourScore",
+        "whichSuggests",
+        "notValid",
+        "moreInfo",
+        "instructions",
+        "interpretation"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "testType": {
+          "type": "string"
+        },
+        "enterParticipantName": {
+          "type": "string"
+        },
+        "participantName": {
+          "type": "string"
+        },
+        "unknownParticipant": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        },
+        "continue": {
+          "type": "string"
+        },
+        "left": {
+          "type": "string"
+        },
+        "right": {
+          "type": "string"
+        },
+        "or": {
+          "type": "string"
+        },
+        "yourScore": {
+          "type": "string"
+        },
+        "whichSuggests": {
+          "type": "string"
+        },
+        "notValid": {
+          "type": "string"
+        },
+        "moreInfo": {
+          "type": "string"
+        },
+        "about": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional: one or two sentences saying what the test measures."
+        },
+        "instructions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "One text per block, shown before it."
+        },
+        "interpretation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2 x thresholds + 1 texts, from strongest in the reference direction to strongest in the opposite direction."
+        }
+      }
+    }
+  }
+}

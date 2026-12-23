@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IAT study file (open-tests/iat-study, version 1)",
+  "description": "A test file together with the research settings of a study, so that every device of a lab can be set up the same way from one file. A missing setting, or one that is null, leaves the device's own setting as it is. Fields this schema does not name are allowed and ignored.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "definition"
+  ],
+  "properties": {
+    "format": {
+      "const": "open-tests/iat-study"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The study's name, for the researcher."
+    },
+    "showScoreToParticipant": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether the participant sees the score at the end."
+    },
+    "pairingOrder": {
+      "enum": [
+        "random",
+        "referenceFirst",
+        "referenceLast",
+        null
+      ],
+      "description": "Which pairing the first combined blocks show. random: as the test's counterbalancing decides."
+    },
+    "definition": {
+      "$ref": "iat-definition.schema.json"
+    }
+  }
+}

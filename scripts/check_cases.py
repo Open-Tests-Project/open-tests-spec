@@ -3,10 +3,14 @@
 
 For every test folder that has schema/ and cases/:
 
-- every file in definitions/ must be accepted by the schema;
+- every file in definitions/ and in examples/ must be accepted by the schema;
 - every case in cases/definition-cases.json must be accepted or refused by
   the schema as its "schema" field says;
 - the schema must not refuse a case that has no problems (a file apps accept).
+
+A folder may hold more than one schema, each for one "format" (a test file,
+a study file). A file is checked with the schema of its own "format", and
+with the first schema when it has none of them.
 
     python3 scripts/check_cases.py
 
@@ -20,6 +24,7 @@ from pathlib import Path
 
 try:
     from jsonschema import Draft202012Validator
+    from referencing import Registry, Resource
 except ImportError:
     print("This check needs the package jsonschema: pip install jsonschema")
     sys.exit(2)
@@ -36,8 +41,18 @@ def tokens(pointer):
     return [step.replace("~1", "/").replace("~0", "~") for step in pointer[1:].split("/")]
 
 
+def at(document, pointer):
+    """The value at a JSON Pointer."""
+    for step in tokens(pointer):
+        document = document[int(step)] if isinstance(document, list) else document[step]
+    return document
+
+
 def apply(document, change):
-    """One change of a case: {"set": pointer, "to": value} or {"remove": pointer}."""
+    """One change of a case: {"set": pointer, "to": value}, {"remove": pointer}
+    or {"copy": pointer, "to": pointer}."""
+    if "copy" in change:
+        change = {"set": change["to"], "to": copy.deepcopy(at(document, change["copy"]))}
     pointer = change["set"] if "set" in change else change["remove"]
     steps = tokens(pointer)
     parent = document
@@ -71,20 +86,45 @@ def build(case, definitions):
     return document, None
 
 
+def validators(folder):
+    """The folder's schemas: the first one, and each by the "format" it is for.
+    One schema may point to another by its file name."""
+    schemas = {path.name: json.loads(path.read_text(encoding="utf-8"))
+               for path in sorted((folder / "schema").glob("*.schema.json"))}
+    registry = Registry().with_resources(
+        (name, Resource.from_contents(schema)) for name, schema in schemas.items())
+    first, by_format = None, {}
+    for schema in schemas.values():
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema, registry=registry)
+        first = first or validator
+        by_format[schema.get("properties", {}).get("format", {}).get("const")] = validator
+    return first, by_format
+
+
 def check(folder):
-    schema = json.loads(next((folder / "schema").glob("*.schema.json")).read_text(encoding="utf-8"))
-    Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema)
+    first, by_format = validators(folder)
+
+    def errors_in(document):
+        wanted = document.get("format") if isinstance(document, dict) else None
+        validator = by_format.get(wanted, first) if isinstance(wanted, str) else first
+        return list(validator.iter_errors(document))
+
     wrong = 0
 
+    # What a case can start from: a definition, by its id, or an example,
+    # by its place ("examples/coffee-tea").
     definitions = {}
-    for path in sorted((folder / "definitions").glob("*.json")):
+    for path in sorted((folder / "definitions").glob("*.json")) + sorted((folder / "examples").glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
-        definitions[document["id"]] = document
-        errors = list(validator.iter_errors(document))
+        if path.parent.name == "definitions":
+            definitions[document["id"]] = document
+        else:
+            definitions[f"examples/{path.stem}"] = document
+        errors = errors_in(document)
         if errors:
             wrong += 1
-            print(f"{folder.name}: the schema refuses definitions/{path.name}: {errors[0].message}")
+            print(f"{folder.name}: the schema refuses {path.parent.name}/{path.name}: {errors[0].message}")
 
     cases = json.loads((folder / "cases" / "definition-cases.json").read_text(encoding="utf-8"))
     names = set()
@@ -101,7 +141,7 @@ def check(folder):
         if unreadable:
             verdict = unreadable
         else:
-            verdict = "refuses" if any(True for _ in validator.iter_errors(document)) else "accepts"
+            verdict = "refuses" if errors_in(document) else "accepts"
         if verdict != case["schema"]:
             wrong += 1
             print(f"{folder.name}: \"{case['name']}\": the schema {verdict}, the case says {case['schema']}")
@@ -110,7 +150,7 @@ def check(folder):
             print(f"{folder.name}: \"{case['name']}\" has no problems, and the schema does not accept it")
 
     refused = sum(1 for case in cases["cases"] if case["problems"])
-    print(f"{folder.name}: {len(definitions)} definitions, {len(cases['cases'])} cases "
+    print(f"{folder.name}: {len(definitions)} definitions and examples, {len(cases['cases'])} cases "
           f"({refused} to refuse, {len(cases['cases']) - refused} to accept), {wrong} wrong")
     return wrong
 

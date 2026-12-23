@@ -96,6 +96,13 @@ Feature: Writing a test in the app
     Then I have answered 14 trials
     And the result page shows the score scale from "Tè + Negativo" to "Tè + Positivo"
 
+  @stress
+  Scenario: A label typed just before the words keeps all its letters
+    Given the app runs short sessions in English
+    When I open the settings
+    And I start a new standard test
+    Then category 1 keeps its label when it is filled 12 times in a row
+
   # Each screen is audited as it opens. Scrolled part of the way, a form has
   # rows cut by the edge of the screen, which the audit reports as clipped.
   # On iPad the steps run without the audit (see the step's comment).

@@ -16,6 +16,8 @@ iat/                  the Implicit Association Test
   definitions/        the tests the apps ship with
   templates/          the files a researcher starts a new test from
   examples/           tests and a study written by hand, all valid
+  schema/             the JSON Schemas of the test file and of the study file
+  cases/              test and study files an app must refuse, with the reason, and files it must accept
   vectors/            trial data with the score each one must give
   features/           what the app does, as Gherkin scenarios
 trail-making/         the trail making test
@@ -63,8 +65,8 @@ first, then taken into each app with `update`, and the app's tests are run.
 ## State on 23 December 2026
 
 The files were copied from the two iOS apps: the IAT from `iat-ios` (commit
-`47e15b4`, on the `swift-rewrite` branch since the custom tests were merged
-into it), trail making from `tmt-ios` (commit `625edfa`).
+`3e38453` of the `swift-rewrite` branch), trail making from `tmt-ios`
+(commit `625edfa`). The IAT's schemas and cases were written here.
 
 - **Trail making for iOS is connected:** it takes `trail-making/` and the
   script at a recorded commit. `trail-making/spec.md` and the header of the
@@ -77,15 +79,25 @@ into it), trail making from `tmt-ios` (commit `625edfa`).
 
   compares every file in `iat/` with the app's copy, looked for in the folder
   next to this one, and lists the ones that differ.
+- **The IAT for Android is connected** (the branch `kotlin-rewrite` of
+  `iat-android`, a core without screens): it takes the description, the
+  definitions, the examples, the vectors, the cases and the script at a
+  recorded commit.
 
 Checked: `trail-making/reference/reference_layout.py vectors` reproduces
 `trail-making/vectors/layout-vectors.json` exactly from here.
 
     python3 scripts/check_cases.py     # needs: pip install jsonschema
 
-checks a test's schema against its definitions and its cases: 42 cases for
-trail making, 33 to refuse and 9 to accept. The Swift core of the iOS app
-finds exactly the listed problems in every one of them.
+checks a test's schemas against its definitions, its examples and its cases.
+Trail making has 42 cases, 33 to refuse and 9 to accept; the Swift core of
+the iOS app finds exactly the listed problems in every one of them. The IAT
+has 90, 70 to refuse and 20 to accept, for test files and study files; the
+Kotlin core finds exactly the listed problems in every one, in its own
+tests. So does the Swift core, which reports sentences and not codes: it
+was checked from outside the app on 23 December 2026, at `3e38453`, with
+each sentence given its code by hand. The iOS app has no test for the cases
+yet.
 
     python3 scripts/check_export.py
 
@@ -111,8 +123,8 @@ Copied as they are, to be sorted out when an app is connected:
 
 ## Not here yet
 
-- For the IAT: a JSON Schema and files that must be refused, each with the
-  reason. Trail making has them.
+- For the IAT on iOS: a test that runs the cases, and codes for the
+  problems (the Swift core gives sentences).
 - The words an app shows for each problem in a test file. The cases fix the
   codes; each app still has its own sentences.
 - For the IAT: the export, with a description of every column and saved

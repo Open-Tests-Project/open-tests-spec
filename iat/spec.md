@@ -290,13 +290,18 @@ let all = archive.loadAll()              // newest first
 SessionRecord.trialsCSV(all)             // one row per trial
 SessionRecord.sessionsCSV(all)           // one row per session
 try SessionRecord.jsonData(for: all)     // everything, as a JSON array
+SessionRecord.codebookCSV(for: all)      // what every column of the two CSV files holds
 ```
 
 IATCore writes files only where the app tells it to. It never sends anything.
 
 Pass `testFileSHA256:` to record which file the test came from. It is stored
-as `test.fileSHA256` in the JSON and as the last column, `test_file_sha256`,
-of the sessions CSV. Records written before this value existed do not have it.
+as `test.fileSHA256` in the JSON and as the column `test_file_sha256` of the
+sessions CSV. Records written before this value existed do not have it.
+
+Pass `timePoint:` to label when in a study the session took place ("before",
+"after", "2"). It is stored trimmed as `timePoint` in the JSON, left out when
+empty, and written to the column `time_point` of both CSV files.
 
 ### What is recorded for each trial
 
@@ -325,6 +330,40 @@ it leaves out trials under `dropBelowMs` when the test has that rule.
 
 Both files are UTF-8 with a header row and a dot as decimal separator. Dates
 are ISO 8601 in UTC with milliseconds. Flags are `1` or `0`.
+
+### Quality and reliability
+
+The sessions file ends with figures that follow from the trials (`record.quality`
+in Swift; they are not stored in the JSON file):
+
+| Column | Meaning |
+|---|---|
+| `error_rate` | Share of the trials of the scored blocks with at least one wrong response, 0 to 1 |
+| `slow_trials` | Trials of the scored blocks over `dropAboveMs`, which the score leaves out |
+| `mean_latency_ms` | Mean latency of the trials the score is computed from |
+| `d_odd`, `d_even` | D from the odd-numbered trials of each scored block (the first, the third, …) and from the even-numbered ones |
+| `d_pair_1`, `d_pair_2`, … | The ratio of each pair of blocks on its own, in the order of `scoring.pairs`. With per-pair scoring, `d_score` is their mean. One column for each pair of the test with the most pairs, and never fewer than two |
+
+The half scores and the pair ratios use the same rules as the score and point
+in the reference direction. They are empty when the session is not valid;
+whether it is valid is decided on all its trials, not on a half.
+
+For the split-half reliability of a sample, correlate `d_odd` with `d_even`
+over the sessions and step the correlation up to the full length of the test
+with the Spearman–Brown formula, 2r / (1 + r). `SplitHalfReliability(records)`
+does this for sessions of one test; it needs at least three sessions with
+both half scores and gives nothing when a half does not vary. The app shows
+the figure from ten scored sessions of a test on. Odd and even trials are one
+way to split a test; others give somewhat different figures, so say in a
+report which split was used.
+
+### Codebook
+
+`SessionRecord.codebookCSV(for:)` gives one row for every column of the trials
+file and of the sessions file: `file` (`trials` or `sessions`), `column`,
+`type` (`text`, `integer`, `number`, `flag`, `timestamp`) and `description`.
+The app exports it next to the data. A test checks that no column is without
+an entry.
 
 ### Timing
 

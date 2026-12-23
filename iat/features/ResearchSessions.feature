@@ -29,6 +29,27 @@ Feature: Collecting data in research mode
     And I export the saved sessions
     Then the share sheet offers the exported files
 
+  Scenario: The researcher labels the time point of the sessions
+    Given the app runs short sessions in English
+    When I open the settings
+    And I turn on research mode
+    And I close the settings
+    Then the start screen shows no time point
+    When I open the settings
+    And I set the time point to "before"
+    And I close the settings
+    Then the start screen shows the time point "before"
+    When I enter the participant name "P03"
+    And I start the test
+    And I complete every block, correcting my mistakes
+    Then the result page shows "Thank you!"
+    When I close the results
+    And I open the settings
+    And I open the saved sessions
+    And I open the saved session of "P03"
+    Then the session details show "Time point" as "before"
+    And I see the text "D of odd and even trials"
+
   Scenario: Another test in Italian, with the score shown to the participant
     Given the app runs short sessions in Italian
     When I choose the test "IAT Genere – Scienze"

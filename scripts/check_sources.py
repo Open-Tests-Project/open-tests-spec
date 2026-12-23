@@ -3,7 +3,9 @@
 
 Until an app reads its files from this repository, it keeps its own copy of
 each one. sources.json lists, for every shared file, the app and the path it
-was taken from. This script compares the two, byte for byte.
+was taken from. This script compares the two, byte for byte. A file that
+was written here and has no copy in such an app is listed under
+"writtenHere".
 
     python3 scripts/check_sources.py
     python3 scripts/check_sources.py --iat-ios ../iat-ios --tmt-ios ../tmt-ios
@@ -48,6 +50,12 @@ def main(argv):
         counts[state] += 1
 
     # A shared file that sources.json does not list has no copy to compare with.
+    written_here = set(sources.get("writtenHere", []))
+    for relative in sorted(written_here):
+        if not (ROOT / relative).is_file():
+            counts["missing"] += 1
+            print(f"missing  {relative}  (listed as written here)")
+    listed |= written_here
     unlisted = []
     for folder in sources["folders"]:
         for path in sorted((ROOT / folder).rglob("*")):
@@ -58,7 +66,7 @@ def main(argv):
         print(f"unlisted {relative}  (not in sources.json)")
 
     print(f"{counts['same']} the same, {counts['differs']} differ, "
-          f"{counts['missing']} missing, {len(unlisted)} not listed")
+          f"{counts['missing']} missing, {len(unlisted)} not listed, {len(written_here)} written here")
     return 0 if counts["differs"] == counts["missing"] == len(unlisted) == 0 else 1
 
 

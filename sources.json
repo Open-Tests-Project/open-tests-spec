@@ -4,7 +4,7 @@
     "iat-ios": {
       "folder": "../iat-ios",
       "branch": "swift-rewrite",
-      "commit": "47e15b4f9fcce22c888655638a5cc55b3208a163"
+      "commit": "3e38453d62bbcb5aeec018276272505d66d1ccd6"
     }
   },
   "folders": [
@@ -97,7 +97,13 @@
       "from": "iatUITests/Fixtures/test-with-mistakes.json"
     }
   ],
+  "writtenHere": [
+    "iat/cases/definition-cases.json",
+    "iat/schema/iat-definition.schema.json",
+    "iat/schema/iat-study.schema.json"
+  ],
   "connected": {
-    "tmt-ios": "takes trail-making/ and scripts/shared_files.py at a recorded commit; see shared.json in that repository"
+    "tmt-ios": "takes trail-making/ and scripts/shared_files.py at a recorded commit; see shared.json in that repository",
+    "iat-android": "takes the description, the definitions, the examples, the vectors and the cases of iat/ and scripts/shared_files.py at a recorded commit; see shared.json on its branch kotlin-rewrite"
   }
 }

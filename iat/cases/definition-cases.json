@@ -1,0 +1,1665 @@
+{
+  "format": "open-tests/iat-definition-cases",
+  "formatVersion": 1,
+  "description": [
+    "Test files and study files that an app must refuse, each with what is wrong with it, and files that it must accept.",
+    "A case is made from a file of this folder's neighbours, \"base\": a test of ../definitions by its id, or an example by its place (\"examples/coffee-tea\"). \"changes\" are applied in order: {\"set\": pointer, \"to\": value} puts a value at a JSON Pointer (RFC 6901), creating the member or replacing what is there; {\"remove\": pointer} takes a member away; {\"copy\": pointer, \"to\": pointer} puts a copy of one member at another place. A case with \"text\" is that text, as the whole file.",
+    "\"problems\" is everything the app has to find, in any order; none means the file is accepted. A problem has a \"code\" and the values that say where it is. What an app shows the researcher for each code is its own text.",
+    "\"reserved\" lists ids the app does not let a file take, as it does with the ids of the tests it comes with. Without it no id is reserved.",
+    "\"schema\" says what the schema of the file's format alone makes of it (../schema/iat-definition.schema.json, or iat-study.schema.json for a study file): \"accepts\", \"refuses\", or \"not JSON\". The schema never refuses a file that an app accepts.",
+    "For \"unreadable\" only the code counts: how the app words what it could not read is its own. A file that is unreadable, of another kind or of another version has that one problem and no other.",
+    "Not among the cases: an app refuses a file of more than 1 MB (1,048,576 bytes)."
+  ],
+  "codes": {
+    "unreadable": "Not JSON, not one JSON object, or a field is missing or holds the wrong kind of value.",
+    "notATest": "\"format\" is neither open-tests/iat-definition nor open-tests/iat-study. Value: format, when the file has one.",
+    "unsupportedVersion": "\"formatVersion\" is not 1. Values: format, version.",
+    "studyDefinitionFormat": "The test inside a study file is not open-tests/iat-definition, version 1.",
+    "reservedID": "The id is one the app does not let a file take, such as that of a test it comes with. Value: id.",
+    "invalidID": "\"id\" is not 1 to 64 lowercase letters, digits or hyphens, starting with a letter or digit.",
+    "missingVersion": "\"version\" is empty or only spaces.",
+    "wrongCategories": "There are not one or two targets and exactly two attributes.",
+    "repeatedCategory": "Two categories have the same id.",
+    "invalidCategoryID": "A category's id is not 1 to 64 lowercase letters, digits or hyphens. Value: category.",
+    "noTexts": "\"texts\" is empty.",
+    "defaultLanguageWithoutTexts": "\"defaultLanguage\" has no texts. Value: language.",
+    "missingName": "The test has no name in the default language. Value: language.",
+    "invalidLanguage": "A language of \"texts\" is not two or three lowercase letters. Value: language.",
+    "missingLabel": "A category has no label in a language that has texts. Values: category, language.",
+    "noStimuli": "A category has no words in a language that has texts. Values: category, language.",
+    "emptyStimulus": "A category has a word that is empty or only spaces. Values: category, language.",
+    "repeatedStimulus": "A word is twice in one category. Values: category, language, stimulus.",
+    "sharedStimulus": "A word is in two categories. Values: language, stimulus, categories (the two, in the order of the file).",
+    "wrongInstructionCount": "A language does not have one instruction text for each block. Value: language.",
+    "wrongInterpretationCount": "A language does not have 2 x thresholds + 1 result texts. Value: language.",
+    "missingTitleOrButtons": "The title, or the text of the start or of the continue button, is empty or only spaces. Value: language.",
+    "invalidReference": "\"reference\" does not name a target and an attribute of the test.",
+    "noBlocks": "\"blocks\" is empty.",
+    "invalidSides": "A block has an empty side, or the same slot twice. Value: block (counted from 1). Nothing else is reported for that block.",
+    "singleTargetSlots": "Single-target test: a block that shows the target does not have T1 on one side and T2 on the other. Value: block. Nothing else is reported for that block.",
+    "singleTargetNeedsAttributes": "Single-target test: a side of a block has no attribute. Value: block. Nothing else is reported for that block.",
+    "proportionsNotAllowed": "\"proportions\" in a block that does not show a single target with both attributes. Value: block.",
+    "invalidProportions": "A proportion is zero or less. Value: block.",
+    "unevenMiniBlocks": "The trials of a block with proportions do not fill whole mini-blocks. Value: block.",
+    "unevenTrials": "The trials of a block are zero or less, or cannot be split evenly over the categories it shows. Value: block.",
+    "tooManyTrials": "A block has more than 400 trials. Value: block.",
+    "unknownScoringMethod": "\"method\" is not greenwald2003.",
+    "invalidThresholds": "\"thresholds\" is empty, or not positive and ascending.",
+    "invalidLatencyLimits": "\"fastBelowMs\" is negative, or \"dropAboveMs\" is not above it.",
+    "invalidDropBelow": "\"dropBelowMs\" is negative, or not below \"dropAboveMs\".",
+    "invalidFastProportion": "\"maxFastProportion\" is not between 0 and 1.",
+    "invalidInterTrialInterval": "\"interTrialIntervalMs\" is not between 0 and 5000.",
+    "noScoringPairs": "\"pairs\" is empty.",
+    "invalidScoringPair": "A scoring pair is not two numbers of blocks the test has. Once for each such pair.",
+    "scoredBlockNotCombined": "A block of a scoring pair does not show a target and an attribute on each side. Once for each such pair.",
+    "pairingNotReversed": "The second block of a scoring pair shows the same pairing as the first. Value: pair.",
+    "mixedFirstPairings": "The first blocks of the scoring pairs do not all show the same pairing.",
+    "blockScoredTwice": "A block is in two scoring pairs."
+  },
+  "cases": [
+    {
+      "name": "Not JSON",
+      "text": "hello",
+      "schema": "not JSON",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A list, not an object",
+      "text": "[]",
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "No format",
+      "text": "{\"id\":\"my-test\"}",
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "notATest"
+        }
+      ]
+    },
+    {
+      "name": "A test file of another kind",
+      "text": "{\"format\":\"open-tests/trail-definition\",\"formatVersion\":1}",
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "notATest",
+          "format": "open-tests/trail-definition"
+        }
+      ]
+    },
+    {
+      "name": "A later version of the format",
+      "text": "{\"format\":\"open-tests/iat-definition\",\"formatVersion\":2}",
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unsupportedVersion",
+          "format": "open-tests/iat-definition",
+          "version": 2
+        }
+      ]
+    },
+    {
+      "name": "Nothing but the format and its version",
+      "text": "{\"format\":\"open-tests/iat-definition\",\"formatVersion\":1}",
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A later version of the study format",
+      "text": "{\"format\":\"open-tests/iat-study\",\"formatVersion\":3}",
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unsupportedVersion",
+          "format": "open-tests/iat-study",
+          "version": 3
+        }
+      ]
+    },
+    {
+      "name": "A study with nothing in it",
+      "text": "{\"format\":\"open-tests/iat-study\",\"formatVersion\":1}",
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "The test as it is",
+      "base": "gender-career",
+      "changes": [],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "An id with capitals and a space",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/id",
+          "to": "Gender Career"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidID"
+        }
+      ]
+    },
+    {
+      "name": "An id of 65 characters",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/id",
+          "to": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidID"
+        }
+      ]
+    },
+    {
+      "name": "An id of 64 characters",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/id",
+          "to": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A version made of spaces",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/version",
+          "to": " "
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "missingVersion"
+        }
+      ]
+    },
+    {
+      "name": "The id of a test the app comes with",
+      "base": "gender-career",
+      "changes": [],
+      "reserved": [
+        "gender-career"
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "reservedID",
+          "id": "gender-career"
+        }
+      ]
+    },
+    {
+      "name": "Another id, when the app's own are reserved",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/id",
+          "to": "my-gender-career"
+        }
+      ],
+      "reserved": [
+        "gender-career"
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "Three targets and one attribute",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/2/role",
+          "to": "target"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "wrongCategories"
+        },
+        {
+          "code": "invalidReference"
+        }
+      ]
+    },
+    {
+      "name": "Two categories with the same id",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/1/id",
+          "to": "male"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "repeatedCategory"
+        }
+      ]
+    },
+    {
+      "name": "A category id with a capital and a sign",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/id",
+          "to": "Male!"
+        },
+        {
+          "set": "/reference/target",
+          "to": "Male!"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidCategoryID",
+          "category": "Male!"
+        }
+      ]
+    },
+    {
+      "name": "A role that does not exist",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/role",
+          "to": "distractor"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A reference that names an attribute as the target",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/reference/target",
+          "to": "career"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidReference"
+        }
+      ]
+    },
+    {
+      "name": "A reference to a category that is not there",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/reference/attribute",
+          "to": "money"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidReference"
+        }
+      ]
+    },
+    {
+      "name": "A default language that has no texts",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/defaultLanguage",
+          "to": "fr"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "defaultLanguageWithoutTexts",
+          "language": "fr"
+        },
+        {
+          "code": "missingName",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "name": "No name in the default language",
+      "base": "gender-career",
+      "changes": [
+        {
+          "remove": "/name/en"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "missingName",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "name": "A language code with capitals",
+      "base": "gender-career",
+      "changes": [
+        {
+          "copy": "/texts/it",
+          "to": "/texts/IT"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidLanguage",
+          "language": "IT"
+        },
+        {
+          "code": "missingLabel",
+          "category": "male",
+          "language": "IT"
+        },
+        {
+          "code": "noStimuli",
+          "category": "male",
+          "language": "IT"
+        },
+        {
+          "code": "missingLabel",
+          "category": "female",
+          "language": "IT"
+        },
+        {
+          "code": "noStimuli",
+          "category": "female",
+          "language": "IT"
+        },
+        {
+          "code": "missingLabel",
+          "category": "career",
+          "language": "IT"
+        },
+        {
+          "code": "noStimuli",
+          "category": "career",
+          "language": "IT"
+        },
+        {
+          "code": "missingLabel",
+          "category": "family",
+          "language": "IT"
+        },
+        {
+          "code": "noStimuli",
+          "category": "family",
+          "language": "IT"
+        }
+      ]
+    },
+    {
+      "name": "A language with labels and words but no texts is not offered",
+      "base": "gender-career",
+      "changes": [
+        {
+          "remove": "/texts/it"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A category without a label in one language",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/label/it",
+          "to": ""
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "missingLabel",
+          "category": "male",
+          "language": "it"
+        }
+      ]
+    },
+    {
+      "name": "A category without words in one language",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/3/stimuli/it",
+          "to": []
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "noStimuli",
+          "category": "family",
+          "language": "it"
+        }
+      ]
+    },
+    {
+      "name": "A word made of spaces",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/en/2",
+          "to": " "
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "emptyStimulus",
+          "category": "male",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "name": "A word twice in one category",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/en/1",
+          "to": "John"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "repeatedStimulus",
+          "category": "male",
+          "language": "en",
+          "stimulus": "John"
+        }
+      ]
+    },
+    {
+      "name": "A word in two categories",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/1/stimuli/en/0",
+          "to": "John"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "sharedStimulus",
+          "language": "en",
+          "stimulus": "John",
+          "categories": [
+            "male",
+            "female"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The same word in two categories, in different languages",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/1/stimuli/it/0",
+          "to": "John"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A category with one word",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/en",
+          "to": [
+            "John"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A text that is missing",
+      "base": "gender-career",
+      "changes": [
+        {
+          "remove": "/texts/en/title"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "No text on the start button",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/texts/en/start",
+          "to": ""
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "missingTitleOrButtons",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "name": "One instruction text too few",
+      "base": "gender-career",
+      "changes": [
+        {
+          "remove": "/texts/it/instructions/6"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "wrongInstructionCount",
+          "language": "it"
+        }
+      ]
+    },
+    {
+      "name": "One result text too few",
+      "base": "gender-career",
+      "changes": [
+        {
+          "remove": "/texts/en/interpretation/0"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "wrongInterpretationCount",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "name": "No sentence about the test",
+      "base": "gender-career",
+      "changes": [
+        {
+          "remove": "/texts/en/about"
+        },
+        {
+          "set": "/texts/it/about",
+          "to": null
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "No blocks",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks",
+          "to": []
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "noBlocks"
+        },
+        {
+          "code": "wrongInstructionCount",
+          "language": "en"
+        },
+        {
+          "code": "wrongInstructionCount",
+          "language": "it"
+        },
+        {
+          "code": "invalidScoringPair"
+        },
+        {
+          "code": "invalidScoringPair"
+        }
+      ]
+    },
+    {
+      "name": "The same slot on both sides",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/0/right",
+          "to": [
+            "T1"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidSides",
+          "block": 1
+        }
+      ]
+    },
+    {
+      "name": "A side with nothing on it",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/0/left",
+          "to": []
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidSides",
+          "block": 1
+        }
+      ]
+    },
+    {
+      "name": "A slot that does not exist",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/0/left",
+          "to": [
+            "T3"
+          ]
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "Trials that cannot be split over the categories",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/2/trials",
+          "to": 22
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "unevenTrials",
+          "block": 3
+        }
+      ]
+    },
+    {
+      "name": "A block with no trials",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/0/trials",
+          "to": 0
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unevenTrials",
+          "block": 1
+        }
+      ]
+    },
+    {
+      "name": "A block of 800 trials",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/3/trials",
+          "to": 800
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "tooManyTrials",
+          "block": 4
+        }
+      ]
+    },
+    {
+      "name": "A block of 400 trials",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/3/trials",
+          "to": 400
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "Half a trial",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/0/trials",
+          "to": 20.5
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "Proportions in a test with two targets",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/blocks/2/proportions",
+          "to": {
+            "target": 7,
+            "pairedAttribute": 7,
+            "otherAttribute": 10
+          }
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "proportionsNotAllowed",
+          "block": 3
+        }
+      ]
+    },
+    {
+      "name": "A way of balancing the sides that does not exist",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/counterbalancing",
+          "to": "sometimes"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "Sides that are always those of the file",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/counterbalancing",
+          "to": "fixed"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A pause of six seconds between trials",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/interTrialIntervalMs",
+          "to": 6000
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidInterTrialInterval"
+        }
+      ]
+    },
+    {
+      "name": "No pause between trials",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/interTrialIntervalMs",
+          "to": 0
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A scoring method that does not exist",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/method",
+          "to": "d2"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unknownScoringMethod"
+        }
+      ]
+    },
+    {
+      "name": "Thresholds from the largest down",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/thresholds",
+          "to": [
+            0.65,
+            0.35,
+            0.15
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidThresholds"
+        }
+      ]
+    },
+    {
+      "name": "No thresholds",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/thresholds",
+          "to": []
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidThresholds"
+        },
+        {
+          "code": "wrongInterpretationCount",
+          "language": "en"
+        },
+        {
+          "code": "wrongInterpretationCount",
+          "language": "it"
+        }
+      ]
+    },
+    {
+      "name": "Two thresholds and seven result texts",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/thresholds",
+          "to": [
+            0.2,
+            0.5
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "wrongInterpretationCount",
+          "language": "en"
+        },
+        {
+          "code": "wrongInterpretationCount",
+          "language": "it"
+        }
+      ]
+    },
+    {
+      "name": "Two thresholds and five result texts",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/thresholds",
+          "to": [
+            0.2,
+            0.5
+          ]
+        },
+        {
+          "remove": "/texts/en/interpretation/6"
+        },
+        {
+          "remove": "/texts/en/interpretation/0"
+        },
+        {
+          "remove": "/texts/it/interpretation/6"
+        },
+        {
+          "remove": "/texts/it/interpretation/0"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A fast limit above the slow limit",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/fastBelowMs",
+          "to": 20000
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidLatencyLimits"
+        }
+      ]
+    },
+    {
+      "name": "A lower cut-off above the slow limit",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/dropBelowMs",
+          "to": 20000
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidDropBelow"
+        }
+      ]
+    },
+    {
+      "name": "A lower cut-off of 400 ms and one ratio over all blocks",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/dropBelowMs",
+          "to": 400
+        },
+        {
+          "set": "/scoring/pooling",
+          "to": "pooled"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "More fast responses allowed than there are responses",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/maxFastProportion",
+          "to": 1.5
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidFastProportion"
+        }
+      ]
+    },
+    {
+      "name": "The standard deviation divided by n",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/standardDeviation",
+          "to": "population"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "No scoring pairs",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/pairs",
+          "to": []
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "noScoringPairs"
+        }
+      ]
+    },
+    {
+      "name": "A scoring pair that names a block that is not there",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/pairs",
+          "to": [
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidScoringPair"
+        }
+      ]
+    },
+    {
+      "name": "A scoring pair of three blocks",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/pairs",
+          "to": [
+            [
+              3,
+              6,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidScoringPair"
+        }
+      ]
+    },
+    {
+      "name": "A scored block that shows only targets",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/pairs",
+          "to": [
+            [
+              1,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "scoredBlockNotCombined"
+        }
+      ]
+    },
+    {
+      "name": "Pairs whose second block does not reverse the first",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/pairs",
+          "to": [
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "pairingNotReversed",
+          "pair": [
+            3,
+            4
+          ]
+        },
+        {
+          "code": "pairingNotReversed",
+          "pair": [
+            6,
+            7
+          ]
+        },
+        {
+          "code": "mixedFirstPairings"
+        }
+      ]
+    },
+    {
+      "name": "Pairs that start from different pairings",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/pairs",
+          "to": [
+            [
+              3,
+              6
+            ],
+            [
+              7,
+              4
+            ]
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "mixedFirstPairings"
+        }
+      ]
+    },
+    {
+      "name": "A block in two pairs",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/pairs",
+          "to": [
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "blockScoredTwice"
+        }
+      ]
+    },
+    {
+      "name": "One scoring pair",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/scoring/pairs",
+          "to": [
+            [
+              3,
+              6
+            ]
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "Fields the format does not name are ignored",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/comment",
+          "to": "Written for a pilot study."
+        },
+        {
+          "set": "/blocks/0/note",
+          "to": "practice"
+        },
+        {
+          "set": "/scoring/author",
+          "to": "x"
+        },
+        {
+          "set": "/categories/0/colour",
+          "to": "blue"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "An optional field that is null",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/reference/note",
+          "to": null
+        },
+        {
+          "set": "/scoring/dropBelowMs",
+          "to": null
+        },
+        {
+          "set": "/blocks/0/proportions",
+          "to": null
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "The single-target example as it is",
+      "base": "examples/coffee-single-target",
+      "changes": [],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "Single target: a block that shows the target on one side only",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "set": "/blocks/1/right",
+          "to": [
+            "A2"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "singleTargetSlots",
+          "block": 2
+        },
+        {
+          "code": "scoredBlockNotCombined"
+        }
+      ]
+    },
+    {
+      "name": "Single target: both target slots on one side",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "set": "/blocks/1/left",
+          "to": [
+            "T1",
+            "T2",
+            "A1"
+          ]
+        },
+        {
+          "set": "/blocks/1/right",
+          "to": [
+            "A2"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "singleTargetSlots",
+          "block": 2
+        },
+        {
+          "code": "scoredBlockNotCombined"
+        }
+      ]
+    },
+    {
+      "name": "Single target: a side without an attribute",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "set": "/blocks/1/left",
+          "to": [
+            "T1",
+            "A1",
+            "A2"
+          ]
+        },
+        {
+          "set": "/blocks/1/right",
+          "to": [
+            "T2"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "singleTargetNeedsAttributes",
+          "block": 2
+        },
+        {
+          "code": "scoredBlockNotCombined"
+        }
+      ]
+    },
+    {
+      "name": "Single target: a proportion of zero",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "set": "/blocks/1/proportions/target",
+          "to": 0
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidProportions",
+          "block": 2
+        }
+      ]
+    },
+    {
+      "name": "Single target: trials that do not fill whole mini-blocks",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "set": "/blocks/1/trials",
+          "to": 50
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "unevenMiniBlocks",
+          "block": 2
+        }
+      ]
+    },
+    {
+      "name": "Single target: proportions in the block that shows only attributes",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "set": "/blocks/0/proportions",
+          "to": {
+            "target": 7,
+            "pairedAttribute": 7,
+            "otherAttribute": 10
+          }
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "proportionsNotAllowed",
+          "block": 1
+        }
+      ]
+    },
+    {
+      "name": "Single target: equal shares, without proportions",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "remove": "/blocks/1/proportions"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "Single target: without proportions, trials that cannot be split over three categories",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "remove": "/blocks/1/proportions"
+        },
+        {
+          "set": "/blocks/1/trials",
+          "to": 50
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "unevenTrials",
+          "block": 2
+        }
+      ]
+    },
+    {
+      "name": "Single target: 480 trials in whole mini-blocks",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "set": "/blocks/1/trials",
+          "to": 480
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "tooManyTrials",
+          "block": 2
+        }
+      ]
+    },
+    {
+      "name": "Single target: one of the two attributes made a target",
+      "base": "examples/coffee-single-target",
+      "changes": [
+        {
+          "set": "/categories/1/role",
+          "to": "target"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "wrongCategories"
+        },
+        {
+          "code": "proportionsNotAllowed",
+          "block": 2
+        },
+        {
+          "code": "proportionsNotAllowed",
+          "block": 3
+        },
+        {
+          "code": "proportionsNotAllowed",
+          "block": 4
+        },
+        {
+          "code": "proportionsNotAllowed",
+          "block": 5
+        }
+      ]
+    },
+    {
+      "name": "The example study as it is",
+      "base": "examples/coffee-tea-study",
+      "changes": [],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A study with no settings",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "remove": "/name"
+        },
+        {
+          "remove": "/showScoreToParticipant"
+        },
+        {
+          "set": "/pairingOrder",
+          "to": null
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A study with an order of pairings that does not exist",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "set": "/pairingOrder",
+          "to": "first"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A study without a test",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "remove": "/definition"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A study whose test is of another kind",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "set": "/definition/format",
+          "to": "open-tests/trail-definition"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "studyDefinitionFormat"
+        }
+      ]
+    },
+    {
+      "name": "A study whose test is of a later version",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "set": "/definition/formatVersion",
+          "to": 2
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "studyDefinitionFormat"
+        }
+      ]
+    },
+    {
+      "name": "A study whose test has a problem",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "set": "/definition/blocks/2/trials",
+          "to": 22
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "unevenTrials",
+          "block": 3
+        }
+      ]
+    },
+    {
+      "name": "A study that takes the id of a test the app comes with",
+      "base": "examples/coffee-tea-study",
+      "changes": [],
+      "reserved": [
+        "example-coffee-tea-study"
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "reservedID",
+          "id": "example-coffee-tea-study"
+        }
+      ]
+    }
+  ]
+}
