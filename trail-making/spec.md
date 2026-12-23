@@ -1,28 +1,17 @@
-# TMTCore
+# Trail making: the test file, the sheets, the touches, what is saved
 
 The trail-making test without any screen: what a sheet is, how it is made,
 what a touch means, and what is saved. An app shows the sheets and passes the
-touches; everything that decides a result is here, and tested.
+touches; everything that decides a result is described here, and every app
+has to do the same.
 
-```swift
-let definition = try TrailDefinition.bundled("trail-making")
-let plan = try TrailPlan(definition: definition, language: "en", seed: 2026)
-
-var run = TrailRun(sheet: plan.sheets[0], input: .draw)
-run.appeared(at: frameTime)                       // the sheet is on screen
-_ = run.strokeBegan(at: point, time: touch.timestamp, tool: .finger)
-for outcome in run.strokeMoved(to: point, time: touch.timestamp) { … }   // .reached, .mistake, .finished, .timeRanOut
-run.strokeEnded(at: touch.timestamp)
-
-let record = TrailSessionRecord(runs: runs, participant: "P01", …)
-TrailSessionRecord.sessionsCSV([record])          // one row per session
-TrailSessionRecord.targetsCSV([record])           // one row per circle
-```
+Paths are given from this folder, `trail-making/` in the shared repository.
+The app for iOS has all of this in Swift, in its package `TMTCore`.
 
 ## Test file (`open-tests/trail-definition`, version 1)
 
-One JSON file describes a test. Two come with the package, in English and
-Italian, in `Sources/TMTCore/Definitions/`:
+One JSON file describes a test. Two come with every app, in English and
+Italian, in `definitions/`:
 
 | File | Circles | Sheet | Made for |
 |---|---|---|---|
@@ -73,11 +62,11 @@ the sheet's width: `x` from 0 to 1, `y` from 0 at the top to 1 / aspect ratio.
 
 The same seed gives the same sheets, on every device and in every
 implementation: the method uses only additions, multiplications, divisions,
-square roots and comparisons of doubles, and a random generator (SplitMix64) defined in
-`OpenTestsKit`. `scripts/reference_layout.py` implements it a second time, in
-Python, and wrote `Tests/TMTCoreTests/Resources/layout-vectors.json`; the
-tests require the Swift generator to give exactly the same numbers. Another
-client (Android, web) should pass the same vectors.
+square roots and comparisons of doubles, and a random generator (SplitMix64)
+that `reference/reference_layout.py` writes out in full. That script is the
+method in Python, written apart from any app, and it wrote
+`vectors/layout-vectors.json`; the tests of every app (iOS, Android, web)
+require its own generator to give exactly the same numbers.
 
 Every saved sheet carries the method's name, the seed, the band and the
 position of every circle, so the data do not depend on the generator staying
@@ -105,7 +94,7 @@ middle sheet's length:
 
 Parts A and B of a session therefore have trails that differ by at most 5%,
 and usually by much less; the difference between the parts (B − A) is not
-made of a longer sheet. `python3 scripts/reference_layout.py survey 1500 25
+made of a longer sheet. `python3 reference/reference_layout.py survey 1500 25
 0.75 0.1` prints the figures a band is chosen from, for any number of circles,
 shape and size.
 

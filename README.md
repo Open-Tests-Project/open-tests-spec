@@ -24,8 +24,8 @@ trail-making/         the trail making test
   vectors/            seeds with the sheet each one must give
   reference/          the sheet generator in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
-sources.json          where each file was taken from
-scripts/              the check described below
+sources.json          where each file of an app that is not connected was taken from
+scripts/              what an app uses to take the files, and the check described below
 ```
 
 ## Rules
@@ -42,29 +42,49 @@ scripts/              the check described below
   The code behind each step is written once per platform, in the app. A
   scenario that only one platform can run stays in that app's repository.
 
+## How an app takes the files
+
+An app holds its own copy of each file it needs, because test files, vectors
+and scenarios are built into it. The copies come from one commit of this
+repository and are never edited in the app. `shared.json` in the app's top
+folder records the commit, where each file goes and its SHA-256, and
+[`scripts/shared_files.py`](scripts/shared_files.py), which the app also
+copies, does the work:
+
+    python3 scripts/shared_files.py check     # in the app: are the copies those of the recorded commit?
+    python3 scripts/shared_files.py update    # in the app: take the files of this repository's latest commit
+
+The app runs `check` with its tests. A change is made and committed here
+first, then taken into each app with `update`, and the app's tests are run.
+
 ## State on 23 December 2026
 
-The files were copied, unchanged, from the two iOS apps: the IAT from the
-`custom-tests` branch of `iat-ios` (commit `47e15b4`), trail making from
-`tmt-ios` (commit `625edfa`). **Neither app reads from this repository yet:**
-each still holds its own copy. Until that changes,
+The files were copied from the two iOS apps: the IAT from the `custom-tests`
+branch of `iat-ios` (commit `47e15b4`), trail making from `tmt-ios` (commit
+`625edfa`).
 
-    python3 scripts/check_sources.py
+- **Trail making for iOS is connected:** it takes `trail-making/` and the
+  script at a recorded commit. `trail-making/spec.md` and the header of the
+  reference script were rewritten here so that they no longer speak of the
+  Swift package's folders.
+- **The IAT for iOS is not connected:** it still holds the originals of the
+  files in `iat/`. Until that changes,
 
-compares every file here with the copy in the app, looked for in the folder
-next to this one, and lists the ones that differ.
+      python3 scripts/check_sources.py
 
-Also checked on that day: `trail-making/reference/reference_layout.py vectors`
-reproduces `trail-making/vectors/layout-vectors.json` exactly from here.
+  compares every file in `iat/` with the app's copy, looked for in the folder
+  next to this one, and lists the ones that differ.
+
+Checked: `trail-making/reference/reference_layout.py vectors` reproduces
+`trail-making/vectors/layout-vectors.json` exactly from here.
 
 ## Known to be tied to one platform
 
 Copied as they are, to be sorted out when an app is connected:
 
-- `iat/spec.md` and `trail-making/spec.md` are the READMEs of the Swift
-  packages `IATCore` and `TMTCore`. They describe the formats and the
-  procedure, and also how to call the Swift code; the latter belongs in the
-  apps.
+- `iat/spec.md` is the README of the Swift package `IATCore`. It describes
+  the formats and the procedure, and also how to call the Swift code; the
+  latter belongs in the app.
 - `iat/features/TestEditor.feature` ends with a scenario that runs the
   iPhone's accessibility audit. It belongs with the iOS app's own
   accessibility scenarios.
@@ -84,7 +104,7 @@ Copied as they are, to be sorted out when an app is connected:
   `OpenTestsKit`.
 - The apps' own texts ("Start", "Settings"). The texts a participant reads
   during a test are already in the test files.
-- Any app connected to this repository.
+- The IAT for iOS connected to this repository, and any Android app.
 
 ## Licence
 

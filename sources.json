@@ -5,16 +5,10 @@
       "folder": "../iat-ios-custom-tests",
       "branch": "custom-tests",
       "commit": "47e15b4f9fcce22c888655638a5cc55b3208a163"
-    },
-    "tmt-ios": {
-      "folder": "../tmt-ios",
-      "branch": "main",
-      "commit": "625edfa1f80c411a139e0bb6b138728179e53626"
     }
   },
   "folders": [
-    "iat",
-    "trail-making"
+    "iat"
   ],
   "files": [
     {
@@ -101,51 +95,9 @@
       "path": "iat/features/fixtures/test-with-mistakes.json",
       "app": "iat-ios",
       "from": "iatUITests/Fixtures/test-with-mistakes.json"
-    },
-    {
-      "path": "trail-making/spec.md",
-      "app": "tmt-ios",
-      "from": "TMTCore/README.md"
-    },
-    {
-      "path": "trail-making/definitions/trail-making-short.json",
-      "app": "tmt-ios",
-      "from": "TMTCore/Sources/TMTCore/Definitions/trail-making-short.json"
-    },
-    {
-      "path": "trail-making/definitions/trail-making.json",
-      "app": "tmt-ios",
-      "from": "TMTCore/Sources/TMTCore/Definitions/trail-making.json"
-    },
-    {
-      "path": "trail-making/vectors/layout-vectors.json",
-      "app": "tmt-ios",
-      "from": "TMTCore/Tests/TMTCoreTests/Resources/layout-vectors.json"
-    },
-    {
-      "path": "trail-making/reference/reference_layout.py",
-      "app": "tmt-ios",
-      "from": "scripts/reference_layout.py"
-    },
-    {
-      "path": "trail-making/features/Forms.feature",
-      "app": "tmt-ios",
-      "from": "Features/Forms.feature"
-    },
-    {
-      "path": "trail-making/features/Research.feature",
-      "app": "tmt-ios",
-      "from": "Features/Research.feature"
-    },
-    {
-      "path": "trail-making/features/Session.feature",
-      "app": "tmt-ios",
-      "from": "Features/Session.feature"
-    },
-    {
-      "path": "trail-making/features/StartAndInfo.feature",
-      "app": "tmt-ios",
-      "from": "Features/StartAndInfo.feature"
     }
-  ]
+  ],
+  "connected": {
+    "tmt-ios": "takes trail-making/ and scripts/shared_files.py at a recorded commit; see shared.json in that repository"
+  }
 }
