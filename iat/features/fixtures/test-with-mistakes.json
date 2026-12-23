@@ -1,0 +1,232 @@
+{
+  "format": "open-tests/iat-definition",
+  "formatVersion": 1,
+  "id": "Coffee Tea",
+  "version": "1.0.0",
+  "name": {
+    "en": "Coffee – Tea IAT (example)"
+  },
+  "license": "Apache-2.0",
+  "sources": [
+    "An example of a custom test for the Open-Tests-Project IAT app. Change the id, the names, the categories and the texts to make your own.",
+    "Good and bad words, instructions and feedback wording adapted from Project Implicit's Minno IAT task scripts (https://github.com/baranan/minno-tasks), Apache License 2.0."
+  ],
+  "defaultLanguage": "en",
+  "categories": [
+    {
+      "id": "coffee",
+      "role": "target",
+      "label": {
+        "en": "Coffee"
+      },
+      "stimuli": {
+        "en": [
+          "Espresso",
+          "Cappuccino",
+          "Latte",
+          "Mocha",
+          "Americano",
+          "Macchiato",
+          "Ristretto",
+          "Cortado"
+        ]
+      }
+    },
+    {
+      "id": "tea",
+      "role": "target",
+      "label": {
+        "en": "Tea"
+      },
+      "stimuli": {
+        "en": [
+          "Earl Grey",
+          "Chamomile",
+          "Oolong",
+          "Matcha",
+          "Darjeeling",
+          "Jasmine",
+          "Assam",
+          "Sencha"
+        ]
+      }
+    },
+    {
+      "id": "good",
+      "role": "attribute",
+      "label": {
+        "en": "Good"
+      },
+      "stimuli": {
+        "en": [
+          "Laughter",
+          "Happy",
+          "Glorious",
+          "Joy",
+          "Wonderful",
+          "Peace",
+          "Pleasure",
+          "Love"
+        ]
+      }
+    },
+    {
+      "id": "bad",
+      "role": "attribute",
+      "label": {
+        "en": "Bad"
+      },
+      "stimuli": {
+        "en": [
+          "Awful",
+          "Failure",
+          "Agony",
+          "Hurt",
+          "Horrible",
+          "Terrible",
+          "Nasty",
+          "Evil"
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "target": "coffee",
+    "attribute": "good",
+    "note": "A positive D means Coffee was paired more easily with Good (and Tea with Bad): an automatic preference for coffee."
+  },
+  "counterbalancing": "randomSides",
+  "interTrialIntervalMs": 250,
+  "blocks": [
+    {
+      "left": [
+        "T1"
+      ],
+      "right": [
+        "T2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "A1"
+      ],
+      "right": [
+        "A2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T1",
+        "A1"
+      ],
+      "right": [
+        "T2",
+        "A2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T1",
+        "A1"
+      ],
+      "right": [
+        "T2",
+        "A2"
+      ],
+      "trials": 42
+    },
+    {
+      "left": [
+        "T2"
+      ],
+      "right": [
+        "T1"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T2",
+        "A1"
+      ],
+      "right": [
+        "T1",
+        "A2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T2",
+        "A1"
+      ],
+      "right": [
+        "T1",
+        "A2"
+      ],
+      "trials": 40
+    }
+  ],
+  "scoring": {
+    "method": "greenwald2003",
+    "pairs": [
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "dropAboveMs": 10000,
+    "fastBelowMs": 300,
+    "maxFastProportion": 0.1,
+    "standardDeviation": "population",
+    "thresholds": [
+      0.15,
+      0.35,
+      0.65
+    ]
+  },
+  "texts": {
+    "en": {
+      "title": "Coffee - Tea IAT",
+      "about": "An example of a custom test: do you sort faster when coffee, or tea, shares a side with good words?",
+      "testType": "Implicit Association Test",
+      "enterParticipantName": "Enter the name of the participant:",
+      "participantName": "Participant's name:",
+      "unknownParticipant": "unknown",
+      "start": "Start",
+      "continue": "Continue",
+      "left": "left",
+      "right": "right",
+      "or": "or",
+      "yourScore": "Your IAT score (D-score) is:",
+      "whichSuggests": "which suggests ",
+      "notValid": "Test not valid: too many responses were faster than 300 ms to determine a result.",
+      "moreInfo": "This is an example test. It is not a validated measure.",
+      "instructions": [
+        "Words representing the categories at the top will appear one-by-one in the middle of the screen. When the item belongs to a category on the left, press the button on the left; when the item belongs to a category on the right, press the button on the right. Items belong to only one category. If you make an error, an X will appear - fix the error by hitting the other button.\n\nThis is a timed sorting task.\nGO AS FAST AS YOU CAN while making as few mistakes as possible. Going too slow or making too many errors will result in an uninterpretable score. This task will take about 5 minutes to complete.",
+        "See above, the categories have changed. The items for sorting have changed as well. The rules, however, are the same.\n\nWhen the item belongs to a category on the left, press the button on the left; when the item belongs to a category on the right, press the button on the right. Items belong to only one category. An X appears after an error - fix the error by hitting the other button. GO AS FAST AS YOU CAN.",
+        "See above, the four categories you saw separately now appear together.\nRemember, each item belongs to only one group. For example, if the categories coffee and good appeared on the separate sides above - kinds of coffee would go in the coffee category, not the good category.\n\nThe green and white labels and items may help to identify the appropriate category. Use the left button and the right button to categorize items into four groups left and right, and correct errors by hitting the other button.",
+        "Sort the same four categories again. Remember to go as fast as you can while making as few mistakes as possible.\n\nThe green and white labels and items may help to identify the appropriate category. Use the left button and right button to categorize items into the four groups left and right, and correct errors by hitting the other button.",
+        "Notice above, there are only two categories and they have switched positions. The concept that was previously on the left is now on the right, and the concept that was on the right is now on the left. Practice this new configuration.\n\nUse the left button and right button to categorize items left and right,and correct errors by hitting the other button.",
+        "See above, the four categories now appear together in a new configuration. Remember, each item belongs to only one group.\n\nThe green and white labels and items may help to identify the appropriate category. Use the left button and right button to categorize items into the four groups left and right, and correct errors by hitting the other button.",
+        "Sort the same four categories again. Remember to go as fast as you can while making as few mistakes as possible.\n\nThe green and white labels and items may help to identify the appropriate category. Use the left button and right button to categorize items into the four groups left and right, and correct errors by hitting the other button."
+      ],
+      "interpretation": [
+        "a strong automatic preference for Coffee over Tea.",
+        "a moderate automatic preference for Coffee over Tea.",
+        "a slight automatic preference for Coffee over Tea.",
+        "little to no automatic preference between Coffee and Tea.",
+        "a slight automatic preference for Tea over Coffee.",
+        "a moderate automatic preference for Tea over Coffee.",
+        "a strong automatic preference for Tea over Coffee."
+      ]
+    }
+  }
+}

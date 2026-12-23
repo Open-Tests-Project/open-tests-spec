@@ -1,0 +1,61 @@
+@research
+Feature: Collecting data in research mode
+  In research mode every finished session is kept on the device with its
+  trials and response times, the researcher decides whether the participant
+  sees the score, and the data can be exported. Outside research mode the
+  app keeps nothing.
+
+  @smoke
+  Scenario: A session is saved, the score stays hidden and the data can be exported
+    Given the app runs short sessions in English
+    When I open the settings
+    And I turn on research mode
+    And I close the settings
+    And I enter the participant name "P01"
+    And I start the test
+    And I complete every block, correcting my mistakes
+    Then I have answered 22 trials
+    And the result page shows "Thank you!"
+    And the result page does not show "D-score"
+    When I close the results
+    And I open the settings
+    And I open the saved sessions
+    Then there is 1 saved session
+    And the saved sessions list "P01" for "Gender – Career IAT" with a D-score
+    When I open the saved session of "P01"
+    Then I see the text "Scored trials"
+    And I see the text "First pairing"
+    When I go back
+    And I export the saved sessions
+    Then the share sheet offers the exported files
+
+  Scenario: Another test in Italian, with the score shown to the participant
+    Given the app runs short sessions in Italian
+    When I choose the test "IAT Genere – Scienze"
+    And I open the settings
+    And I turn on research mode
+    And I let the participant see the score
+    And I close the settings
+    And I enter the participant name "P02"
+    And I start the test
+    And I complete every block, correcting my mistakes
+    Then the result page shows "Il punteggio che hai ottenuto (D-score) è"
+    And the result page shows a D-score with 3 decimals
+    When I close the results
+    And I open the settings
+    And I open the saved sessions
+    Then the saved sessions list "P02" for "IAT Genere – Scienze" with a D-score
+    When I delete all saved sessions
+    Then I see the text "Nessuna sessione salvata"
+
+  Scenario: Outside research mode nothing is saved
+    Given the app runs short sessions in English
+    When I choose the test "Flowers – Insects IAT"
+    And I enter the participant name "Visitor"
+    And I start the test
+    And I complete every block, correcting my mistakes
+    Then the result page shows "Your IAT score (D-score) is"
+    And the result page shows a D-score with 3 decimals
+    When I close the results
+    And I open the settings
+    Then I do not see the text "Saved sessions"

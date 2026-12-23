@@ -1,0 +1,216 @@
+{
+  "format": "open-tests/iat-definition",
+  "formatVersion": 1,
+  "id": "example-coffee-single-target",
+  "version": "1.0.0",
+  "name": {
+    "en": "Coffee Single-Target IAT (example)"
+  },
+  "license": "Apache-2.0",
+  "sources": [
+    "An example of a custom Single-Target IAT for the Open-Tests-Project IAT app. Change the id, the names, the categories and the texts to make your own.",
+    "Procedure after the Single-Target IAT of Project Implicit's Minno task scripts (stiat6.js, https://github.com/baranan/minno-tasks, Apache License 2.0), which follows Bar-Anan, Y., & Nosek, B. A. (2014). A comparative investigation of seven indirect attitude measures. Behavior Research Methods, 46(3), 668-688: no response deadline, errors must be corrected, mini-blocks of 7 target, 7 paired-attribute and 10 other-attribute trials. It is a modification of the Single Category IAT of Karpinski, A., & Steinman, R. B. (2006), Journal of Personality and Social Psychology, 91(1), 16-32.",
+    "Good and bad words and feedback wording adapted from the same scripts. The instructions were written for Open-Tests-Project."
+  ],
+  "defaultLanguage": "en",
+  "categories": [
+    {
+      "id": "coffee",
+      "role": "target",
+      "label": {
+        "en": "Coffee"
+      },
+      "stimuli": {
+        "en": [
+          "Espresso",
+          "Cappuccino",
+          "Latte",
+          "Mocha",
+          "Americano",
+          "Macchiato",
+          "Ristretto",
+          "Cortado"
+        ]
+      }
+    },
+    {
+      "id": "bad",
+      "role": "attribute",
+      "label": {
+        "en": "Bad"
+      },
+      "stimuli": {
+        "en": [
+          "Awful",
+          "Failure",
+          "Agony",
+          "Hurt",
+          "Horrible",
+          "Terrible",
+          "Nasty",
+          "Evil"
+        ]
+      }
+    },
+    {
+      "id": "good",
+      "role": "attribute",
+      "label": {
+        "en": "Good"
+      },
+      "stimuli": {
+        "en": [
+          "Laughter",
+          "Happy",
+          "Glorious",
+          "Joy",
+          "Wonderful",
+          "Peace",
+          "Pleasure",
+          "Love"
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "target": "coffee",
+    "attribute": "good",
+    "note": "A positive D means Coffee was sorted more easily when it shared a side with Good than when it shared a side with Bad: a positive automatic attitude toward coffee."
+  },
+  "counterbalancing": "randomPairingOrder",
+  "interTrialIntervalMs": 250,
+  "blocks": [
+    {
+      "left": [
+        "A1"
+      ],
+      "right": [
+        "A2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T1",
+        "A1"
+      ],
+      "right": [
+        "T2",
+        "A2"
+      ],
+      "trials": 48,
+      "proportions": {
+        "target": 7,
+        "pairedAttribute": 7,
+        "otherAttribute": 10
+      }
+    },
+    {
+      "left": [
+        "T1",
+        "A1"
+      ],
+      "right": [
+        "T2",
+        "A2"
+      ],
+      "trials": 48,
+      "proportions": {
+        "target": 7,
+        "pairedAttribute": 7,
+        "otherAttribute": 10
+      }
+    },
+    {
+      "left": [
+        "T2",
+        "A1"
+      ],
+      "right": [
+        "T1",
+        "A2"
+      ],
+      "trials": 48,
+      "proportions": {
+        "target": 7,
+        "pairedAttribute": 7,
+        "otherAttribute": 10
+      }
+    },
+    {
+      "left": [
+        "T2",
+        "A1"
+      ],
+      "right": [
+        "T1",
+        "A2"
+      ],
+      "trials": 48,
+      "proportions": {
+        "target": 7,
+        "pairedAttribute": 7,
+        "otherAttribute": 10
+      }
+    }
+  ],
+  "scoring": {
+    "method": "greenwald2003",
+    "pairs": [
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "pooling": "pooled",
+    "dropAboveMs": 10000,
+    "dropBelowMs": 400,
+    "fastBelowMs": 150,
+    "maxFastProportion": 0.1,
+    "standardDeviation": "sample",
+    "thresholds": [
+      0.15,
+      0.35,
+      0.65
+    ]
+  },
+  "texts": {
+    "en": {
+      "title": "Coffee Single-Target IAT",
+      "about": "An example of a custom Single-Target IAT: one category, Coffee, sorted together with good words and then with bad words.",
+      "testType": "Single-Target Implicit Association Test",
+      "enterParticipantName": "Enter the name of the participant:",
+      "participantName": "Participant's name:",
+      "unknownParticipant": "unknown",
+      "start": "Start",
+      "continue": "Continue",
+      "left": "left",
+      "right": "right",
+      "or": "or",
+      "yourScore": "Your IAT score (D-score) is:",
+      "whichSuggests": "which suggests ",
+      "notValid": "Test not valid: too many responses were faster than 150 ms to determine a result.",
+      "moreInfo": "This is an example test. It is not a validated measure.",
+      "instructions": [
+        "Two categories are shown at the top. Words will appear one at a time in the middle of the screen. When a word belongs to the category on the left, press the left button; when it belongs to the category on the right, press the right button.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+        "See above: Coffee now shares a side with one of the two categories. Words of all three categories will appear one at a time. Press the button on the side where the word's category is shown.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+        "Sort the same three categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+        "See above: Coffee has moved to the other side. Press the button on the side where the word's category is shown.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+        "Sort the same three categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible."
+      ],
+      "interpretation": [
+        "a strong positive automatic attitude toward Coffee.",
+        "a moderate positive automatic attitude toward Coffee.",
+        "a weak positive automatic attitude toward Coffee.",
+        "a neutral automatic attitude toward Coffee.",
+        "a weak negative automatic attitude toward Coffee.",
+        "a moderate negative automatic attitude toward Coffee.",
+        "a strong negative automatic attitude toward Coffee."
+      ]
+    }
+  }
+}

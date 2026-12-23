@@ -1,0 +1,151 @@
+{
+  "takenOn": "2026-12-23",
+  "apps": {
+    "iat-ios": {
+      "folder": "../iat-ios-custom-tests",
+      "branch": "custom-tests",
+      "commit": "47e15b4f9fcce22c888655638a5cc55b3208a163"
+    },
+    "tmt-ios": {
+      "folder": "../tmt-ios",
+      "branch": "main",
+      "commit": "625edfa1f80c411a139e0bb6b138728179e53626"
+    }
+  },
+  "folders": [
+    "iat",
+    "trail-making"
+  ],
+  "files": [
+    {
+      "path": "iat/spec.md",
+      "app": "iat-ios",
+      "from": "IATCore/README.md"
+    },
+    {
+      "path": "iat/definitions/flowers-insects.json",
+      "app": "iat-ios",
+      "from": "IATCore/Sources/IATCore/Definitions/flowers-insects.json"
+    },
+    {
+      "path": "iat/definitions/gender-career.json",
+      "app": "iat-ios",
+      "from": "IATCore/Sources/IATCore/Definitions/gender-career.json"
+    },
+    {
+      "path": "iat/definitions/gender-science.json",
+      "app": "iat-ios",
+      "from": "IATCore/Sources/IATCore/Definitions/gender-science.json"
+    },
+    {
+      "path": "iat/templates/single-target.json",
+      "app": "iat-ios",
+      "from": "IATCore/Sources/IATCore/Templates/single-target.json"
+    },
+    {
+      "path": "iat/templates/standard.json",
+      "app": "iat-ios",
+      "from": "IATCore/Sources/IATCore/Templates/standard.json"
+    },
+    {
+      "path": "iat/examples/coffee-single-target.json",
+      "app": "iat-ios",
+      "from": "examples/coffee-single-target.json"
+    },
+    {
+      "path": "iat/examples/coffee-tea-study.json",
+      "app": "iat-ios",
+      "from": "examples/coffee-tea-study.json"
+    },
+    {
+      "path": "iat/examples/coffee-tea.json",
+      "app": "iat-ios",
+      "from": "examples/coffee-tea.json"
+    },
+    {
+      "path": "iat/vectors/dscore-vectors.json",
+      "app": "iat-ios",
+      "from": "IATCore/Tests/IATCoreTests/Resources/dscore-vectors.json"
+    },
+    {
+      "path": "iat/features/CustomTests.feature",
+      "app": "iat-ios",
+      "from": "iatUITests/Features/CustomTests.feature"
+    },
+    {
+      "path": "iat/features/Research.feature",
+      "app": "iat-ios",
+      "from": "iatUITests/Features/Research.feature"
+    },
+    {
+      "path": "iat/features/ResearchSessions.feature",
+      "app": "iat-ios",
+      "from": "iatUITests/Features/ResearchSessions.feature"
+    },
+    {
+      "path": "iat/features/Session.feature",
+      "app": "iat-ios",
+      "from": "iatUITests/Features/Session.feature"
+    },
+    {
+      "path": "iat/features/StartAndInfo.feature",
+      "app": "iat-ios",
+      "from": "iatUITests/Features/StartAndInfo.feature"
+    },
+    {
+      "path": "iat/features/TestEditor.feature",
+      "app": "iat-ios",
+      "from": "iatUITests/Features/TestEditor.feature"
+    },
+    {
+      "path": "iat/features/fixtures/test-with-mistakes.json",
+      "app": "iat-ios",
+      "from": "iatUITests/Fixtures/test-with-mistakes.json"
+    },
+    {
+      "path": "trail-making/spec.md",
+      "app": "tmt-ios",
+      "from": "TMTCore/README.md"
+    },
+    {
+      "path": "trail-making/definitions/trail-making-short.json",
+      "app": "tmt-ios",
+      "from": "TMTCore/Sources/TMTCore/Definitions/trail-making-short.json"
+    },
+    {
+      "path": "trail-making/definitions/trail-making.json",
+      "app": "tmt-ios",
+      "from": "TMTCore/Sources/TMTCore/Definitions/trail-making.json"
+    },
+    {
+      "path": "trail-making/vectors/layout-vectors.json",
+      "app": "tmt-ios",
+      "from": "TMTCore/Tests/TMTCoreTests/Resources/layout-vectors.json"
+    },
+    {
+      "path": "trail-making/reference/reference_layout.py",
+      "app": "tmt-ios",
+      "from": "scripts/reference_layout.py"
+    },
+    {
+      "path": "trail-making/features/Forms.feature",
+      "app": "tmt-ios",
+      "from": "Features/Forms.feature"
+    },
+    {
+      "path": "trail-making/features/Research.feature",
+      "app": "tmt-ios",
+      "from": "Features/Research.feature"
+    },
+    {
+      "path": "trail-making/features/Session.feature",
+      "app": "tmt-ios",
+      "from": "Features/Session.feature"
+    },
+    {
+      "path": "trail-making/features/StartAndInfo.feature",
+      "app": "tmt-ios",
+      "from": "Features/StartAndInfo.feature"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "definition": {
+    "format": "open-tests/iat-definition",
+    "formatVersion": 1,
+    "id": "new-test",
+    "version": "1.0.0",
+    "name": {
+      "en": "",
+      "it": ""
+    },
+    "license": "",
+    "sources": [],
+    "defaultLanguage": "en",
+    "categories": [
+      {
+        "id": "target-1",
+        "role": "target",
+        "label": {
+          "en": "",
+          "it": ""
+        },
+        "stimuli": {
+          "en": [],
+          "it": []
+        }
+      },
+      {
+        "id": "attribute-1",
+        "role": "attribute",
+        "label": {
+          "en": "",
+          "it": ""
+        },
+        "stimuli": {
+          "en": [],
+          "it": []
+        }
+      },
+      {
+        "id": "attribute-2",
+        "role": "attribute",
+        "label": {
+          "en": "",
+          "it": ""
+        },
+        "stimuli": {
+          "en": [],
+          "it": []
+        }
+      }
+    ],
+    "reference": {
+      "target": "target-1",
+      "attribute": "attribute-1"
+    },
+    "counterbalancing": "randomPairingOrder",
+    "interTrialIntervalMs": 250,
+    "blocks": [
+      {
+        "left": [
+          "A1"
+        ],
+        "right": [
+          "A2"
+        ],
+        "trials": 20
+      },
+      {
+        "left": [
+          "T1",
+          "A1"
+        ],
+        "right": [
+          "T2",
+          "A2"
+        ],
+        "trials": 48,
+        "proportions": {
+          "target": 7,
+          "pairedAttribute": 7,
+          "otherAttribute": 10
+        }
+      },
+      {
+        "left": [
+          "T1",
+          "A1"
+        ],
+        "right": [
+          "T2",
+          "A2"
+        ],
+        "trials": 48,
+        "proportions": {
+          "target": 7,
+          "pairedAttribute": 7,
+          "otherAttribute": 10
+        }
+      },
+      {
+        "left": [
+          "T2",
+          "A1"
+        ],
+        "right": [
+          "T1",
+          "A2"
+        ],
+        "trials": 48,
+        "proportions": {
+          "target": 7,
+          "pairedAttribute": 7,
+          "otherAttribute": 10
+        }
+      },
+      {
+        "left": [
+          "T2",
+          "A1"
+        ],
+        "right": [
+          "T1",
+          "A2"
+        ],
+        "trials": 48,
+        "proportions": {
+          "target": 7,
+          "pairedAttribute": 7,
+          "otherAttribute": 10
+        }
+      }
+    ],
+    "scoring": {
+      "method": "greenwald2003",
+      "pairs": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "pooling": "pooled",
+      "dropAboveMs": 10000,
+      "dropBelowMs": 400,
+      "fastBelowMs": 150,
+      "maxFastProportion": 0.1,
+      "standardDeviation": "sample",
+      "thresholds": [
+        0.15,
+        0.35,
+        0.65
+      ]
+    },
+    "texts": {
+      "en": {
+        "title": "",
+        "testType": "Single-Target Implicit Association Test",
+        "enterParticipantName": "Enter the name of the participant:",
+        "participantName": "Participant's name:",
+        "unknownParticipant": "unknown",
+        "start": "Start",
+        "left": "left",
+        "right": "right",
+        "yourScore": "Your IAT score (D-score) is:",
+        "whichSuggests": "which suggests ",
+        "notValid": "Test not valid: too many responses were faster than 150 ms to determine a result.",
+        "moreInfo": "",
+        "instructions": [
+          "Two categories are shown at the top. Words will appear one at a time in the middle of the screen. When a word belongs to the category on the left, press the left button; when it belongs to the category on the right, press the right button.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "See above: a third category now shares a side with one of the two. Words of all three categories will appear one at a time. Press the button on the side where the word's category is shown.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "Sort the same three categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "See above: the third category has moved to the other side. Press the button on the side where the word's category is shown.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "Sort the same three categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible."
+        ],
+        "interpretation": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "continue": "Continue",
+        "or": "or"
+      },
+      "it": {
+        "title": "",
+        "testType": "Single-Target Implicit Association Test",
+        "enterParticipantName": "Inserire il nome del partecipante:",
+        "participantName": "Nome del partecipante:",
+        "unknownParticipant": "sconosciuto",
+        "start": "Inizio",
+        "left": "sinistra",
+        "right": "destra",
+        "yourScore": "Il punteggio che hai ottenuto (D-score) è:",
+        "whichSuggests": "che suggerisce ",
+        "notValid": "Prova non valida: troppe risposte sono state più veloci di 150 ms per determinare un risultato.",
+        "moreInfo": "",
+        "instructions": [
+          "In alto sono indicate due categorie. Al centro dello schermo apparirà una parola alla volta. Quando la parola appartiene alla categoria a sinistra, premete il bottone a sinistra; quando appartiene alla categoria a destra, premete il bottone a destra.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Guardate in alto: una terza categoria ora condivide un lato con una delle due. Appariranno, una alla volta, parole di tutte e tre le categorie. Premete il bottone del lato in cui è indicata la categoria della parola.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Classificate di nuovo le stesse tre categorie, nelle stesse posizioni.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Guardate in alto: la terza categoria si è spostata sull'altro lato. Premete il bottone del lato in cui è indicata la categoria della parola.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Classificate di nuovo le stesse tre categorie, nelle stesse posizioni.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile."
+        ],
+        "interpretation": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "continue": "Continua",
+        "or": "o"
+      }
+    }
+  },
+  "resultTexts": {
+    "en": [
+      "a strong automatic association of {target} with {attribute}.",
+      "a moderate automatic association of {target} with {attribute}.",
+      "a slight automatic association of {target} with {attribute}.",
+      "little or no difference between the association of {target} with {attribute} and with {otherAttribute}.",
+      "a slight automatic association of {target} with {otherAttribute}.",
+      "a moderate automatic association of {target} with {otherAttribute}.",
+      "a strong automatic association of {target} with {otherAttribute}."
+    ],
+    "it": [
+      "una forte associazione automatica tra {target} e {attribute}.",
+      "una moderata associazione automatica tra {target} e {attribute}.",
+      "una leggera associazione automatica tra {target} e {attribute}.",
+      "poca o nessuna differenza tra l'associazione di {target} con {attribute} e con {otherAttribute}.",
+      "una leggera associazione automatica tra {target} e {otherAttribute}.",
+      "una moderata associazione automatica tra {target} e {otherAttribute}.",
+      "una forte associazione automatica tra {target} e {otherAttribute}."
+    ]
+  }
+}

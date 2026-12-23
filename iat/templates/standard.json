@@ -1,0 +1,256 @@
+{
+  "definition": {
+    "format": "open-tests/iat-definition",
+    "formatVersion": 1,
+    "id": "new-test",
+    "version": "1.0.0",
+    "name": {
+      "en": "",
+      "it": ""
+    },
+    "license": "",
+    "sources": [],
+    "defaultLanguage": "en",
+    "categories": [
+      {
+        "id": "target-1",
+        "role": "target",
+        "label": {
+          "en": "",
+          "it": ""
+        },
+        "stimuli": {
+          "en": [],
+          "it": []
+        }
+      },
+      {
+        "id": "target-2",
+        "role": "target",
+        "label": {
+          "en": "",
+          "it": ""
+        },
+        "stimuli": {
+          "en": [],
+          "it": []
+        }
+      },
+      {
+        "id": "attribute-1",
+        "role": "attribute",
+        "label": {
+          "en": "",
+          "it": ""
+        },
+        "stimuli": {
+          "en": [],
+          "it": []
+        }
+      },
+      {
+        "id": "attribute-2",
+        "role": "attribute",
+        "label": {
+          "en": "",
+          "it": ""
+        },
+        "stimuli": {
+          "en": [],
+          "it": []
+        }
+      }
+    ],
+    "reference": {
+      "target": "target-1",
+      "attribute": "attribute-1"
+    },
+    "counterbalancing": "randomSides",
+    "interTrialIntervalMs": 250,
+    "blocks": [
+      {
+        "left": [
+          "T1"
+        ],
+        "right": [
+          "T2"
+        ],
+        "trials": 20
+      },
+      {
+        "left": [
+          "A1"
+        ],
+        "right": [
+          "A2"
+        ],
+        "trials": 20
+      },
+      {
+        "left": [
+          "T1",
+          "A1"
+        ],
+        "right": [
+          "T2",
+          "A2"
+        ],
+        "trials": 20
+      },
+      {
+        "left": [
+          "T1",
+          "A1"
+        ],
+        "right": [
+          "T2",
+          "A2"
+        ],
+        "trials": 40
+      },
+      {
+        "left": [
+          "T2"
+        ],
+        "right": [
+          "T1"
+        ],
+        "trials": 20
+      },
+      {
+        "left": [
+          "T2",
+          "A1"
+        ],
+        "right": [
+          "T1",
+          "A2"
+        ],
+        "trials": 20
+      },
+      {
+        "left": [
+          "T2",
+          "A1"
+        ],
+        "right": [
+          "T1",
+          "A2"
+        ],
+        "trials": 40
+      }
+    ],
+    "scoring": {
+      "method": "greenwald2003",
+      "pairs": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "dropAboveMs": 10000,
+      "fastBelowMs": 300,
+      "maxFastProportion": 0.1,
+      "standardDeviation": "sample",
+      "thresholds": [
+        0.15,
+        0.35,
+        0.65
+      ]
+    },
+    "texts": {
+      "en": {
+        "title": "",
+        "testType": "Implicit Association Test",
+        "enterParticipantName": "Enter the name of the participant:",
+        "participantName": "Participant's name:",
+        "unknownParticipant": "unknown",
+        "start": "Start",
+        "left": "left",
+        "right": "right",
+        "yourScore": "Your IAT score (D-score) is:",
+        "whichSuggests": "which suggests ",
+        "notValid": "Test not valid: too many responses were faster than 300 ms to determine a result.",
+        "moreInfo": "",
+        "instructions": [
+          "Two categories are shown at the top. Words will appear one at a time in the middle of the screen. When a word belongs to the category on the left, press the left button; when it belongs to the category on the right, press the right button.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "See above: the categories have changed, and so have the words. The rules are the same.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "See above: the four categories you sorted separately now appear together. Each word still belongs to one category only. The colours of the labels and of the words help to tell the two kinds of category apart.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "Sort the same four categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "See above: there are two categories again, and they have changed sides. Practise the new positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "See above: the four categories appear together again, in a new arrangement.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+          "Sort the same four categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible."
+        ],
+        "interpretation": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "continue": "Continue",
+        "or": "or"
+      },
+      "it": {
+        "title": "",
+        "testType": "Implicit Association Test",
+        "enterParticipantName": "Inserire il nome del partecipante:",
+        "participantName": "Nome del partecipante:",
+        "unknownParticipant": "sconosciuto",
+        "start": "Inizio",
+        "left": "sinistra",
+        "right": "destra",
+        "yourScore": "Il punteggio che hai ottenuto (D-score) è:",
+        "whichSuggests": "che suggerisce ",
+        "notValid": "Prova non valida: troppe risposte sono state più veloci di 300 ms per determinare un risultato.",
+        "moreInfo": "",
+        "instructions": [
+          "In alto sono indicate due categorie. Al centro dello schermo apparirà una parola alla volta. Quando la parola appartiene alla categoria a sinistra, premete il bottone a sinistra; quando appartiene alla categoria a destra, premete il bottone a destra.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Guardate in alto: le categorie sono cambiate, e così le parole. Le regole sono le stesse.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Guardate in alto: le quattro categorie che avete visto separatamente ora appaiono insieme. Ogni parola appartiene sempre a una sola categoria. I colori delle etichette e delle parole aiutano a distinguere i due tipi di categoria.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Classificate di nuovo le stesse quattro categorie, nelle stesse posizioni.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Guardate in alto: ci sono di nuovo due categorie, che si sono scambiate di lato. Esercitatevi con le nuove posizioni.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Guardate in alto: le quattro categorie appaiono di nuovo insieme, disposte in modo diverso.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+          "Classificate di nuovo le stesse quattro categorie, nelle stesse posizioni.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile."
+        ],
+        "interpretation": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "continue": "Continua",
+        "or": "o"
+      }
+    }
+  },
+  "resultTexts": {
+    "en": [
+      "a strong automatic association of {target} with {attribute} and {otherTarget} with {otherAttribute}.",
+      "a moderate automatic association of {target} with {attribute} and {otherTarget} with {otherAttribute}.",
+      "a slight automatic association of {target} with {attribute} and {otherTarget} with {otherAttribute}.",
+      "little or no automatic association of {target} and {otherTarget} with {attribute} or {otherAttribute}.",
+      "a slight automatic association of {target} with {otherAttribute} and {otherTarget} with {attribute}.",
+      "a moderate automatic association of {target} with {otherAttribute} and {otherTarget} with {attribute}.",
+      "a strong automatic association of {target} with {otherAttribute} and {otherTarget} with {attribute}."
+    ],
+    "it": [
+      "una forte associazione automatica tra {target} e {attribute} e tra {otherTarget} e {otherAttribute}.",
+      "una moderata associazione automatica tra {target} e {attribute} e tra {otherTarget} e {otherAttribute}.",
+      "una leggera associazione automatica tra {target} e {attribute} e tra {otherTarget} e {otherAttribute}.",
+      "poca o nessuna associazione automatica di {target} e {otherTarget} con {attribute} o {otherAttribute}.",
+      "una leggera associazione automatica tra {target} e {otherAttribute} e tra {otherTarget} e {attribute}.",
+      "una moderata associazione automatica tra {target} e {otherAttribute} e tra {otherTarget} e {attribute}.",
+      "una forte associazione automatica tra {target} e {otherAttribute} e tra {otherTarget} e {attribute}."
+    ]
+  }
+}
