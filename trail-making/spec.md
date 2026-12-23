@@ -238,23 +238,73 @@ The result of a sheet:
 For a test with two parts the summary adds `differenceMs` (B − A) and `ratio`
 (B / A).
 
-Two CSV files, UTF-8 with a header row and a dot as decimal separator:
+### The two tables
 
-- **sessions**: one row per session. `tools` lists what touched the screen
-  ("finger", or "finger pencil" when both did); `hand_used` and
-  `writing_hand` are empty unless they were recorded. The columns `part_1…` and
-  `part_2…` hold the first two parts (A and B in the standard test), each with
-  `completed`, `timed_out`, `reached` of `targets`, its `time_limit_s`, its
-  time (empty when not completed), its mistakes and its sheet's `trail_length`
-  and `near_trail`; then the difference and the ratio, the settings with
-  `countdown_s` and `reach_margin`, the sheet's and the circle's size in
-  points and millimetres, and the device.
-- **targets**: one row per circle of every sheet. The sheet's `trail_length`
-  and `near_trail`; `reached_ms`; `segment_ms`,
-  the time since the circle before (for the first circle, since the sheet
-  appeared); `distance`, the straight line from the circle before;
-  `mistakes_before`, the mistakes made while this circle was due; `x`, `y`.
-  A circle that was not reached has empty times.
+An app exports the saved sessions as two CSV files, and every app writes the
+same two files, byte for byte, from the same sessions. `export/` holds four
+sessions as examples (`sessions.json`: a tapped session with a touch on no
+circle and a mistake; a drawn one with a lift, an Apple Pencil, a line into a
+wrong circle and a part that ran out of time; one stopped during a practice,
+on a screen of unknown density; one in another alphabet) with the two tables
+they give (`sessions.csv`, `targets.csv`). `reference/reference_export.py`
+writes the tables in Python, apart from any app.
+
+How the files are written:
+
+- UTF-8 without a byte-order mark; a header row; each row ends with a line
+  feed, the last one too. A field that holds a comma, a quote or a line break
+  is put in quotes, with the quotes inside it doubled (RFC 4180).
+- Sessions oldest first, by `startedAt`, whatever order they were saved in.
+- A number has a fixed count of decimals and a dot, rounded to the nearest.
+  A yes or no is `1` or `0`. What is not known or does not apply is empty.
+- Times of day as in the JSON file: `2027-01-15T08:00:00.000Z`.
+- `duration_s` is worked out in whole milliseconds, finished minus started,
+  and half a tenth rounds up: 265.650 s is `265.7`.
+
+**sessions**: one row per session.
+
+| Column | What it holds | Written as |
+|---|---|---|
+| `session_id`, `participant` | The record's `id` and the participant code | as saved |
+| `test_id`, `test_version`, `language` | Which test, and the language it was run in | as saved |
+| `started_at`, `finished_at`, `duration_s` | Wall-clock times, and the time between them | time of day; 1 decimal |
+| `input` | `tap` or `draw` | |
+| `tools` | What touched the screen in the session, in the order of first use: `finger`, or `finger pencil` when both did | separated by a space |
+| `hand_used`, `writing_hand` | Empty unless the researcher recorded them | |
+| `seed`, `seed_fixed` | The session's seed; whether the study fixed it | whole number; `1` or `0` |
+| `part_1`, `part_2` | The ids of the first two parts (A and B in the standard test). A session with one part has every `part_2` column empty; a test with more has them all in the JSON file and in the targets table | |
+| `part_N_completed`, `part_N_timed_out` | Whether the last circle was reached; whether the time limit came first | `1` or `0` |
+| `part_N_reached`, `part_N_targets` | Circles reached, of how many | whole numbers |
+| `part_N_time_limit_s` | The part's time limit, when it has one | 0 decimals |
+| `part_N_total_ms` | From the sheet's appearance to the last circle. Empty for a part that was not completed: never the time limit | 1 decimal |
+| `part_N_mistakes` | Count | whole number |
+| `part_N_trail_length`, `part_N_near_trail` | The sheet's trail length in sheet widths, and the count of circles near its trail | 4 decimals; whole number |
+| `difference_ms`, `ratio` | Second part minus first, and second divided by first; empty unless the session has exactly two parts, both completed | 1 decimal; 4 decimals |
+| `marks_reached`, `sound_on_mistake`, `sound_on_reached`, `vibration_on_mistake`, `result_shown` | The settings the session ran with | `1` or `0` |
+| `countdown_s` | Seconds counted down before each sheet; 0 for none | whole number |
+| `reach_margin` | The margin of the session's first sheet, in circle diameters | 3 decimals |
+| `sheet_width_pt`, `sheet_height_pt`, `circle_diameter_pt` | Sizes on the screen, in points | 1 decimal |
+| `sheet_width_mm`, `sheet_height_mm`, `circle_diameter_mm`, `density_basis` | The same in millimetres, and where the screen's density comes from; empty when it is not known | 1 decimal |
+| `device_model`, `system`, `system_version` | Where the session ran | as saved |
+| `display_hz` | The refresh rate the frames ran at, when known | 0 decimals |
+| `app_version`, `app_build` | | as saved |
+| `test_file_sha256` | SHA-256 of the test file, when the test was loaded from one | as saved |
+
+**targets**: one row per circle of every sheet, practice sheets included, in
+the order the sheets were shown and the circles are due.
+
+| Column | What it holds | Written as |
+|---|---|---|
+| `session_id`, `participant`, `test_id`, `test_version`, `language`, `started_at`, `input` | As in the sessions table | |
+| `part`, `practice`, `sheet` | The part's id; whether it is the practice sheet; the sheet's number in the session, from 0 | `1` or `0`; whole number |
+| `generator`, `seed` | The method that made the sheet and the session's seed | |
+| `trail_length`, `near_trail` | Of the sheet | 4 decimals; whole number |
+| `position`, `label` | The circle's place in the trail, from 1, and what is written in it | |
+| `x`, `y` | The circle's centre, in sheet widths | 4 decimals |
+| `distance` | The straight line from the circle before; empty for the first | 4 decimals |
+| `reached_ms` | When the circle was reached, since the sheet appeared; empty when it was not | 1 decimal |
+| `segment_ms` | The time since the circle before, or for the first circle since the sheet appeared; empty unless both were reached | 1 decimal |
+| `mistakes_before` | Mistakes made while this circle was the one due | whole number |
 
 The JSON file holds everything, including the drawn line.
 

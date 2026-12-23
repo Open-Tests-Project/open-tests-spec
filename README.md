@@ -24,7 +24,8 @@ trail-making/         the trail making test
   schema/             the test file's JSON Schema
   cases/              test files an app must refuse, with the reason, and files it must accept
   vectors/            seeds with the sheet each one must give
-  reference/          the sheet generator in Python, written apart from any app
+  export/             saved sessions, and the two tables every app must write from them
+  reference/          the sheet generator and the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
 sources.json          where each file of an app that is not connected was taken from
 scripts/              what an app uses to take the files, and the check described below
@@ -86,6 +87,13 @@ checks a test's schema against its definitions and its cases: 42 cases for
 trail making, 33 to refuse and 9 to accept. The Swift core of the iOS app
 finds exactly the listed problems in every one of them.
 
+    python3 scripts/check_export.py
+
+checks that a test's reference exporter writes its example tables. For trail
+making, four saved sessions give a sessions table and a targets table of 195
+rows; the Swift core writes the same two files byte for byte, and the
+touches scripted in its tests give exactly the four saved sessions.
+
 ## Known to be tied to one platform
 
 Copied as they are, to be sorted out when an app is connected:
@@ -107,8 +115,11 @@ Copied as they are, to be sorted out when an app is connected:
   reason. Trail making has them.
 - The words an app shows for each problem in a test file. The cases fix the
   codes; each app still has its own sentences.
-- The export: a description of every column, and saved sessions with the
-  exact files they must produce.
+- For the IAT: the export, with a description of every column and saved
+  sessions with the exact files they must produce. Trail making has them.
+- Touches to replay: the saved sessions hold every tap and every point of a
+  drawn line, so an app could be required to reach the same circles, mistakes
+  and lifts from them. Nothing asks for that yet.
 - What the tests have in common (participant code, saved sessions, archive,
   time stamps, the seeded generator), described apart from the Swift package
   `OpenTestsKit`.
