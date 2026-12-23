@@ -16,9 +16,11 @@ iat/                  the Implicit Association Test
   definitions/        the tests the apps ship with
   templates/          the files a researcher starts a new test from
   examples/           tests and a study written by hand, all valid
-  schema/             the JSON Schemas of the test file and of the study file
+  schema/             the JSON Schemas of the test file, of the study file and of a saved session
   cases/              test and study files an app must refuse, with the reason, and files it must accept
   vectors/            trial data with the score each one must give
+  export/             saved sessions, and the three tables every app must write from them
+  reference/          the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
 trail-making/         the trail making test
   spec.md             the test file, how a sheet is generated, what a touch means, what is saved
@@ -65,8 +67,9 @@ first, then taken into each app with `update`, and the app's tests are run.
 ## State on 23 December 2026
 
 The files were copied from the two iOS apps: the IAT from `iat-ios` (commit
-`3e38453` of the `swift-rewrite` branch), trail making from `tmt-ios`
-(commit `625edfa`). The IAT's schemas and cases were written here.
+`d9ac08f` of the `swift-rewrite` branch), trail making from `tmt-ios`
+(commit `625edfa`). The IAT's schemas, cases, saved sessions and reference
+exporter were written here.
 
 - **Trail making for iOS is connected:** it takes `trail-making/` and the
   script at a recorded commit. `trail-making/spec.md` and the header of the
@@ -78,11 +81,12 @@ The files were copied from the two iOS apps: the IAT from `iat-ios` (commit
       python3 scripts/check_sources.py
 
   compares every file in `iat/` with the app's copy, looked for in the folder
-  next to this one, and lists the ones that differ.
+  next to this one, and lists the ones that differ. The app's tests hold a
+  copy of the cases, taken by hand.
 - **The IAT for Android is connected** (the branch `kotlin-rewrite` of
   `iat-android`, a core without screens): it takes the description, the
-  definitions, the examples, the vectors, the cases and the script at a
-  recorded commit.
+  definitions, the examples, the vectors, the cases, the saved sessions with
+  their tables and the script at a recorded commit.
 
 Checked: `trail-making/reference/reference_layout.py vectors` reproduces
 `trail-making/vectors/layout-vectors.json` exactly from here.
@@ -92,19 +96,59 @@ Checked: `trail-making/reference/reference_layout.py vectors` reproduces
 checks a test's schemas against its definitions, its examples and its cases.
 Trail making has 42 cases, 33 to refuse and 9 to accept; the Swift core of
 the iOS app finds exactly the listed problems in every one of them. The IAT
-has 90, 70 to refuse and 20 to accept, for test files and study files; the
+has 91, 71 to refuse and 20 to accept, for test files and study files; the
 Kotlin core finds exactly the listed problems in every one, in its own
-tests. So does the Swift core, which reports sentences and not codes: it
-was checked from outside the app on 23 December 2026, at `3e38453`, with
-each sentence given its code by hand. The iOS app has no test for the cases
-yet.
+tests. So does the Swift core, which reports sentences and not codes: a
+table in its tests gives each sentence its code. Its tests hold the first 90
+cases (since `8fd332f`); the 91st, a test with no texts at all, was checked
+from outside the app at `d9ac08f`.
 
     python3 scripts/check_export.py
 
-checks that a test's reference exporter writes its example tables. For trail
+checks that a test's reference exporter writes its example tables, and that
+the saved sessions are valid by the test's schema for them, when it has one
+(that part needs `jsonschema` too). For trail
 making, four saved sessions give a sessions table and a targets table of 195
 rows; the Swift core writes the same two files byte for byte, and the
 touches scripted in its tests give exactly the four saved sessions.
+
+For the IAT, five saved sessions (`iat/export/sessions.json`) give a trials
+table of 892 rows, a sessions table and a codebook, which says what every
+column holds. The five are there for different things:
+
+1. an ordinary session of a study file on an iPhone, with a time point, a
+   few wrong and hasty answers and one answer slower than ten seconds;
+2. a session on Android with the reversed pairing first, a participant code
+   that has a comma and quotes in it, and a length that ends on half a tenth
+   of a second;
+3. a session with too many hasty answers, which is not valid and has no
+   score, no participant code and no known refresh rate;
+4. a single-target session with the target on the right, one ratio for all
+   blocks and answers under 400 ms left out;
+5. a session stopped before the last block, which has no score and says why.
+
+The sessions were made by a script in the Kotlin core's tests
+(`ExportExamplesTest` in `iat-android`), which gives exactly these five
+again. Three implementations write the same three tables from them, byte
+for byte: the Kotlin core in its own tests, the reference in Python, and
+the Swift core of the iOS app, which was checked from outside the app on 23
+December 2026 at `d9ac08f` and has no test of its own for them yet. Each
+also computes the saved scores again from the trials and gets the same.
+
+Two rules had to be found out for that, and are written at the top of
+[`iat/reference/reference_export.py`](iat/reference/reference_export.py):
+
+- **How a decimal number is rounded.** From the shortest decimal text that
+  reads back as the same number, to the nearest, and exactly half to the
+  even digit: 864.55 is `864.6` and 498.85 is `498.8`. This is what the iOS
+  core writes; it was measured on macOS 27.3.1 only, and not on older
+  versions of iOS. C and Java each round some of these numbers the other
+  way, so an app cannot use its language's usual formatting: of the 2676
+  times in the trials table, 816 lie on half a tenth of a millisecond, C's
+  `printf` would write 298 of them differently and a rule that rounds half
+  up 406.
+- **The length of a session** is worked out in whole milliseconds and half a
+  tenth rounds up, as in trail making.
 
 ## Known to be tied to one platform
 
@@ -123,12 +167,14 @@ Copied as they are, to be sorted out when an app is connected:
 
 ## Not here yet
 
-- For the IAT on iOS: a test that runs the cases, and codes for the
-  problems (the Swift core gives sentences).
+- For the IAT on iOS: codes for the problems in the core itself (it gives
+  sentences, and its tests map them to codes), and a test that holds it to
+  the saved sessions and their tables.
+- What an app does with a saved session of a `formatVersion` it does not
+  know, and which block `scoreError` names: the two apps agree, but no case
+  file says so.
 - The words an app shows for each problem in a test file. The cases fix the
   codes; each app still has its own sentences.
-- For the IAT: the export, with a description of every column and saved
-  sessions with the exact files they must produce. Trail making has them.
 - Touches to replay: the saved sessions hold every tap and every point of a
   drawn line, so an app could be required to reach the same circles, mistakes
   and lifts from them. Nothing asks for that yet.

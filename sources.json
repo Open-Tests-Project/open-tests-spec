@@ -4,7 +4,7 @@
     "iat-ios": {
       "folder": "../iat-ios",
       "branch": "swift-rewrite",
-      "commit": "3e38453d62bbcb5aeec018276272505d66d1ccd6"
+      "commit": "d9ac08fa4d6327973538c99babf0811f5a4fcec3"
     }
   },
   "folders": [
@@ -99,11 +99,18 @@
   ],
   "writtenHere": [
     "iat/cases/definition-cases.json",
+    "iat/export/codebook.csv",
+    "iat/export/sessions.csv",
+    "iat/export/sessions.json",
+    "iat/export/trials.csv",
+    "iat/reference/reference_export.py",
     "iat/schema/iat-definition.schema.json",
+    "iat/schema/iat-session.schema.json",
     "iat/schema/iat-study.schema.json"
   ],
   "connected": {
     "tmt-ios": "takes trail-making/ and scripts/shared_files.py at a recorded commit; see shared.json in that repository",
-    "iat-android": "takes the description, the definitions, the examples, the vectors and the cases of iat/ and scripts/shared_files.py at a recorded commit; see shared.json on its branch kotlin-rewrite"
+    "iat-android": "takes the description, the definitions, the examples, the vectors, the cases and the saved sessions with their tables of iat/, and scripts/shared_files.py, at a recorded commit; see shared.json on its branch kotlin-rewrite",
+    "iat-ios": "its tests hold a copy of iat/cases/definition-cases.json (IATCore/Tests/IATCoreTests/Resources/), taken by hand and not at a recorded commit; it does not take the saved sessions yet"
   }
 }

@@ -1,0 +1,893 @@
+session_id,participant,test_id,test_version,language,started_at,reference_pairing_first,block,block_scored,block_left,block_right,trial,stimulus,category,role,correct_side,onset_ms,first_latency_ms,latency_ms,errors,time_point
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,1,Assam,tea,target,left,0.0,364.5,864.6,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,2,Assam,tea,target,left,1116.7,558.4,558.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,3,Matcha,tea,target,left,1933.3,756.9,756.9,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,4,Americano,coffee,target,right,2941.7,286.4,286.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,5,Sencha,tea,target,left,3483.3,498.8,498.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,6,Mocha,coffee,target,right,4233.3,548.8,548.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,7,Cappuccino,coffee,target,right,5033.3,311.8,311.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,8,Cortado,coffee,target,right,5600.0,508.2,508.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,9,Ristretto,coffee,target,right,6358.3,273.6,273.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,10,Macchiato,coffee,target,right,6883.3,537.3,537.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,11,Chamomile,tea,target,left,7675.0,401.1,401.1,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,12,Latte,coffee,target,right,8333.3,770.8,770.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,13,Oolong,tea,target,left,9358.3,683.4,683.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,14,Espresso,coffee,target,right,10300.0,385.4,385.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,15,Oolong,tea,target,left,10941.7,540.6,540.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,16,Darjeeling,tea,target,left,11733.3,397.2,397.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,17,Jasmine,tea,target,left,12383.3,329.6,329.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,18,Earl Grey,tea,target,left,12966.7,243.6,243.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,19,Latte,coffee,target,right,13466.7,653.4,653.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,1,0,tea,coffee,20,Cappuccino,coffee,target,right,14375.0,547.2,547.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,1,Awful,bad,attribute,left,23866.7,704.6,704.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,2,Happy,good,attribute,right,24825.0,938.2,938.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,3,Love,good,attribute,right,26016.7,574.2,574.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,4,Peace,good,attribute,right,26841.7,757.2,757.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,5,Hurt,bad,attribute,left,27850.0,601.2,601.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,6,Glorious,good,attribute,right,28708.3,784.8,784.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,7,Glorious,good,attribute,right,29750.0,411.0,411.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,8,Nasty,bad,attribute,left,30416.7,248.8,825.2,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,9,Evil,bad,attribute,left,31500.0,864.8,864.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,10,Failure,bad,attribute,left,32616.7,437.8,437.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,11,Horrible,bad,attribute,left,33308.3,560.4,560.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,12,Horrible,bad,attribute,left,34125.0,510.3,510.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,13,Terrible,bad,attribute,left,34891.7,245.9,245.9,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,14,Failure,bad,attribute,left,35391.7,648.0,648.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,15,Agony,bad,attribute,left,36291.7,722.3,722.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,16,Wonderful,good,attribute,right,37266.7,520.2,520.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,17,Happy,good,attribute,right,38041.7,420.1,420.1,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,18,Pleasure,good,attribute,right,38716.7,209.6,209.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,19,Laughter,good,attribute,right,39183.3,910.6,910.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,2,0,bad,good,20,Joy,good,attribute,right,40350.0,440.8,440.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,1,Espresso,coffee,target,right,48216.7,551.9,551.9,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,2,Darjeeling,tea,target,left,49025.0,690.2,690.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,3,Nasty,bad,attribute,left,49966.7,316.6,316.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,4,Love,good,attribute,right,50533.3,778.5,778.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,5,Earl Grey,tea,target,left,51566.7,592.6,592.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,6,Glorious,good,attribute,right,52416.7,778.4,778.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,7,Ristretto,coffee,target,right,53450.0,1019.4,1019.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,8,Awful,bad,attribute,left,54725.0,812.8,812.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,9,Failure,bad,attribute,left,55791.7,582.6,582.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,10,Cappuccino,coffee,target,right,56625.0,544.0,544.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,11,Horrible,bad,attribute,left,57425.0,262.8,262.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,12,Mocha,coffee,target,right,57941.7,902.8,902.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,13,Jasmine,tea,target,left,59100.0,496.0,496.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,14,Macchiato,coffee,target,right,59850.0,559.4,559.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,15,Chamomile,tea,target,left,60666.7,577.5,577.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,16,Wonderful,good,attribute,right,61500.0,516.6,516.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,17,Peace,good,attribute,right,62266.7,471.2,471.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,18,Assam,tea,target,left,62991.7,853.8,853.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,19,Laughter,good,attribute,right,64100.0,770.5,770.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,3,1,tea+bad,coffee+good,20,Agony,bad,attribute,left,65125.0,853.6,853.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,1,Jasmine,tea,target,left,72583.3,398.1,398.1,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,2,Terrible,bad,attribute,left,73233.3,533.3,533.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,3,Macchiato,coffee,target,right,74016.7,576.7,576.7,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,4,Horrible,bad,attribute,left,74850.0,627.6,627.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,5,Darjeeling,tea,target,left,75733.3,781.5,781.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,6,Laughter,good,attribute,right,76766.7,638.0,638.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,7,Oolong,tea,target,left,77658.3,754.5,754.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,8,Matcha,tea,target,left,78666.7,811.0,811.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,9,Happy,good,attribute,right,79733.3,512.5,512.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,10,Nasty,bad,attribute,left,80500.0,347.8,347.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,11,Earl Grey,tea,target,left,81100.0,687.4,687.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,12,Wonderful,good,attribute,right,82041.7,964.7,964.7,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,13,Chamomile,tea,target,left,83258.3,290.3,952.8,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,14,Matcha,tea,target,left,84466.7,697.0,697.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,15,Agony,bad,attribute,left,85416.7,801.4,801.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,16,Espresso,coffee,target,right,86475.0,529.0,529.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,17,Hurt,bad,attribute,left,87258.3,12345.6,12345.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,18,Evil,bad,attribute,left,99858.3,579.8,579.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,19,Happy,good,attribute,right,100691.7,610.6,610.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,20,Horrible,bad,attribute,left,101558.3,519.4,519.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,21,Peace,good,attribute,right,102333.3,511.4,511.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,22,Assam,tea,target,left,103100.0,724.6,724.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,23,Glorious,good,attribute,right,104075.0,547.6,547.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,24,Failure,bad,attribute,left,104875.0,445.2,445.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,25,Awful,bad,attribute,left,105575.0,621.2,621.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,26,Americano,coffee,target,right,106450.0,839.3,839.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,27,Laughter,good,attribute,right,107541.7,684.8,684.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,28,Failure,bad,attribute,left,108483.3,554.7,554.7,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,29,Mocha,coffee,target,right,109291.7,341.8,341.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,30,Sencha,tea,target,left,109891.7,339.6,339.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,31,Assam,tea,target,left,110483.3,278.2,1063.8,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,32,Ristretto,coffee,target,right,111800.0,620.7,620.7,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,33,Americano,coffee,target,right,112675.0,838.2,838.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,34,Cortado,coffee,target,right,113766.7,452.3,452.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,35,Pleasure,good,attribute,right,114475.0,699.8,699.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,36,Joy,good,attribute,right,115425.0,660.2,660.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,37,Espresso,coffee,target,right,116341.7,787.4,787.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,38,Love,good,attribute,right,117383.3,376.0,376.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,39,Latte,coffee,target,right,118016.7,441.6,441.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,4,1,tea+bad,coffee+good,40,Cappuccino,coffee,target,right,118708.3,930.8,930.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,1,Espresso,coffee,target,left,128900.0,386.8,386.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,2,Cappuccino,coffee,target,left,129541.7,509.2,509.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,3,Sencha,tea,target,right,130308.3,450.5,450.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,4,Latte,coffee,target,left,131016.7,484.2,484.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,5,Cortado,coffee,target,left,131758.3,563.2,563.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,6,Cappuccino,coffee,target,left,132575.0,385.9,385.9,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,7,Americano,coffee,target,left,133216.7,542.0,542.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,8,Oolong,tea,target,right,134016.7,479.3,479.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,9,Jasmine,tea,target,right,134750.0,270.6,270.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,10,Ristretto,coffee,target,left,135275.0,191.4,191.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,11,Matcha,tea,target,right,135716.7,466.6,1202.0,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,12,Jasmine,tea,target,right,137175.0,668.4,668.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,13,Assam,tea,target,right,138100.0,780.8,780.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,14,Matcha,tea,target,right,139133.3,739.0,739.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,15,Darjeeling,tea,target,right,140125.0,678.2,678.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,16,Mocha,coffee,target,left,141058.3,673.4,673.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,17,Chamomile,tea,target,right,141983.3,880.6,880.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,18,Earl Grey,tea,target,right,143116.7,658.6,658.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,19,Americano,coffee,target,left,144033.3,859.9,859.9,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,5,0,coffee,tea,20,Macchiato,coffee,target,left,145150.0,827.8,827.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,1,Nasty,bad,attribute,left,154691.7,804.1,804.1,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,2,Happy,good,attribute,right,155750.0,824.0,824.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,3,Cappuccino,coffee,target,left,156825.0,913.3,913.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,4,Evil,bad,attribute,left,157991.7,888.2,888.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,5,Cortado,coffee,target,left,159133.3,734.8,734.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,6,Espresso,coffee,target,left,160125.0,653.6,653.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,7,Wonderful,good,attribute,right,161033.3,1295.2,1295.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,8,Matcha,tea,target,right,162583.3,1082.8,1082.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,9,Darjeeling,tea,target,right,163916.7,409.0,409.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,10,Hurt,bad,attribute,left,164583.3,348.7,863.4,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,11,Horrible,bad,attribute,left,165700.0,1041.5,1041.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,12,Oolong,tea,target,right,166991.7,551.9,551.9,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,13,Sencha,tea,target,right,167800.0,850.9,850.9,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,14,Peace,good,attribute,right,168908.3,1148.8,1148.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,15,Joy,good,attribute,right,170308.3,919.8,919.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,16,Assam,tea,target,right,171483.3,804.6,804.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,17,Failure,bad,attribute,left,172541.7,555.5,555.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,18,Laughter,good,attribute,right,173350.0,957.6,957.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,19,Mocha,coffee,target,left,174558.3,918.0,918.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,6,1,coffee+bad,tea+good,20,Americano,coffee,target,left,175733.3,578.9,578.9,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,1,Oolong,tea,target,right,183266.7,327.8,327.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,2,Ristretto,coffee,target,left,183850.0,387.0,387.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,3,Terrible,bad,attribute,left,184491.7,953.4,953.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,4,Terrible,bad,attribute,left,185700.0,596.5,596.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,5,Latte,coffee,target,left,186550.0,562.9,1249.9,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,6,Cortado,coffee,target,left,188050.0,881.4,881.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,7,Jasmine,tea,target,right,189183.3,851.6,851.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,8,Evil,bad,attribute,left,190291.7,958.0,958.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,9,Chamomile,tea,target,right,191500.0,328.6,328.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,10,Earl Grey,tea,target,right,192083.3,1383.1,1383.1,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,11,Laughter,good,attribute,right,193716.7,615.4,615.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,12,Nasty,bad,attribute,left,194583.3,646.2,646.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,13,Sencha,tea,target,right,195483.3,871.8,871.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,14,Macchiato,coffee,target,left,196608.3,1009.8,1009.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,15,Americano,coffee,target,left,197875.0,1112.2,1112.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,16,Happy,good,attribute,right,199241.7,557.6,557.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,17,Ristretto,coffee,target,left,200050.0,677.0,677.0,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,18,Nasty,bad,attribute,left,200983.3,409.8,409.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,19,Pleasure,good,attribute,right,201650.0,233.7,233.7,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,20,Horrible,bad,attribute,left,202141.7,650.8,650.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,21,Espresso,coffee,target,left,203050.0,874.8,874.8,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,22,Failure,bad,attribute,left,204175.0,628.2,628.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,23,Peace,good,attribute,right,205058.3,1072.5,1072.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,24,Macchiato,coffee,target,left,206383.3,575.7,575.7,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,25,Wonderful,good,attribute,right,207216.7,600.5,600.5,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,26,Love,good,attribute,right,208075.0,363.3,363.3,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,27,Laughter,good,attribute,right,208691.7,330.9,1039.4,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,28,Matcha,tea,target,right,209983.3,1083.7,1083.7,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,29,Joy,good,attribute,right,211325.0,858.7,858.7,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,30,Assam,tea,target,right,212441.7,701.1,701.1,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,31,Glorious,good,attribute,right,213400.0,1200.4,1200.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,32,Peace,good,attribute,right,214858.3,378.1,871.1,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,33,Jasmine,tea,target,right,215983.3,1144.2,1144.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,34,Hurt,bad,attribute,left,217383.3,694.2,694.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,35,Sencha,tea,target,right,218333.3,1254.6,1254.6,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,36,Awful,bad,attribute,left,219841.7,771.2,771.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,37,Cappuccino,coffee,target,left,220866.7,786.4,786.4,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,38,Agony,bad,attribute,left,221908.3,672.0,1326.2,1,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,39,Darjeeling,tea,target,right,223491.7,889.2,889.2,0,before
+5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01,P-01,example-coffee-tea-study,1.0.0,en,2027-01-15T08:00:00.000Z,1,7,1,coffee+bad,tea+good,40,Mocha,coffee,target,left,224633.3,977.8,977.8,0,before
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,1,Ristretto,coffee,target,left,0.0,616.0,616.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,2,Jasmine,tea,target,right,866.7,559.8,559.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,3,Latte,coffee,target,left,1683.3,724.2,724.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,4,Assam,tea,target,right,2658.3,394.9,394.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,5,Oolong,tea,target,right,3308.3,689.6,689.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,6,Darjeeling,tea,target,right,4250.0,608.9,608.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,7,Macchiato,coffee,target,left,5116.7,752.3,752.3,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,8,Matcha,tea,target,right,6125.0,878.8,878.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,9,Assam,tea,target,right,7258.3,921.4,921.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,10,Ristretto,coffee,target,left,8433.3,547.0,547.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,11,Chamomile,tea,target,right,9233.3,695.4,695.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,12,Sencha,tea,target,right,10183.3,507.5,1178.8,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,13,Earl Grey,tea,target,right,11616.7,912.4,912.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,14,Mocha,coffee,target,left,12783.3,659.0,659.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,15,Americano,coffee,target,left,13700.0,556.2,556.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,16,Darjeeling,tea,target,right,14508.3,561.4,561.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,17,Cappuccino,coffee,target,left,15325.0,683.6,683.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,18,Cortado,coffee,target,left,16266.7,851.6,851.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,19,Mocha,coffee,target,left,17375.0,534.5,534.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,1,0,coffee,tea,20,Espresso,coffee,target,left,18166.7,598.9,598.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,1,Joy,good,attribute,right,26525.0,832.5,832.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,2,Love,good,attribute,right,27608.3,715.6,715.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,3,Nasty,bad,attribute,left,28575.0,668.2,668.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,4,Laughter,good,attribute,right,29500.0,716.9,716.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,5,Awful,bad,attribute,left,30475.0,747.6,747.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,6,Evil,bad,attribute,left,31475.0,421.6,421.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,7,Pleasure,good,attribute,right,32150.0,722.7,722.7,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,8,Happy,good,attribute,right,33125.0,442.4,442.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,9,Agony,bad,attribute,left,33825.0,455.3,455.3,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,10,Awful,bad,attribute,left,34533.3,684.9,684.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,11,Peace,good,attribute,right,35475.0,534.6,534.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,12,Failure,bad,attribute,left,36266.7,772.4,772.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,13,Horrible,bad,attribute,left,37291.7,638.8,638.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,14,Wonderful,good,attribute,right,38183.3,820.2,820.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,15,Horrible,bad,attribute,left,39258.3,976.7,976.7,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,16,Joy,good,attribute,right,40491.7,502.0,502.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,17,Terrible,bad,attribute,left,41250.0,1064.4,1064.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,18,Glorious,good,attribute,right,42566.7,737.4,737.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,19,Hurt,bad,attribute,left,43558.3,845.5,845.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,2,0,bad,good,20,Pleasure,good,attribute,right,44658.3,434.6,434.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,1,Ristretto,coffee,target,left,53166.7,711.0,711.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,2,Failure,bad,attribute,left,54133.3,1078.0,1078.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,3,Wonderful,good,attribute,right,55466.7,566.8,566.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,4,Joy,good,attribute,right,56291.7,645.6,645.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,5,Sencha,tea,target,right,57191.7,905.0,905.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,6,Pleasure,good,attribute,right,58350.0,626.7,1195.9,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,7,Matcha,tea,target,right,59800.0,633.0,633.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,8,Evil,bad,attribute,left,60683.3,540.8,540.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,9,Earl Grey,tea,target,right,61475.0,621.4,621.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,10,Mocha,coffee,target,left,62350.0,751.4,751.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,11,Horrible,bad,attribute,left,63358.3,754.4,754.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,12,Hurt,bad,attribute,left,64366.7,791.3,791.3,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,13,Terrible,bad,attribute,left,65408.3,635.1,635.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,14,Laughter,good,attribute,right,66300.0,956.8,956.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,15,Cortado,coffee,target,left,67508.3,504.5,504.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,16,Oolong,tea,target,right,68266.7,38.2,370.0,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,17,Espresso,coffee,target,left,68891.7,576.2,576.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,18,Cappuccino,coffee,target,left,69725.0,915.4,915.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,19,Peace,good,attribute,right,70891.7,1099.6,1099.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,3,1,coffee+bad,tea+good,20,Assam,tea,target,right,72241.7,793.6,793.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,1,Glorious,good,attribute,right,82758.3,644.0,644.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,2,Peace,good,attribute,right,83658.3,524.0,1006.1,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,3,Assam,tea,target,right,84916.7,764.2,764.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,4,Nasty,bad,attribute,left,85933.3,552.9,552.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,5,Wonderful,good,attribute,right,86741.7,706.6,706.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,6,Latte,coffee,target,left,87700.0,796.2,796.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,7,Ristretto,coffee,target,left,88750.0,967.0,967.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,8,Pleasure,good,attribute,right,89975.0,862.4,862.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,9,Macchiato,coffee,target,left,91091.7,589.8,589.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,10,Espresso,coffee,target,left,91933.3,666.6,666.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,11,Assam,tea,target,right,92850.0,513.2,1062.2,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,12,Cortado,coffee,target,left,94166.7,338.8,338.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,13,Glorious,good,attribute,right,94758.3,640.2,640.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,14,Espresso,coffee,target,left,95650.0,733.6,733.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,15,Oolong,tea,target,right,96641.7,484.5,484.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,16,Love,good,attribute,right,97383.3,289.2,940.0,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,17,Joy,good,attribute,right,98575.0,448.3,448.3,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,18,Awful,bad,attribute,left,99275.0,806.7,806.7,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,19,Mocha,coffee,target,left,100333.3,684.8,684.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,20,Earl Grey,tea,target,right,101275.0,383.4,383.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,21,Terrible,bad,attribute,left,101916.7,949.6,949.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,22,Evil,bad,attribute,left,103116.7,782.8,782.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,23,Hurt,bad,attribute,left,104150.0,638.6,638.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,24,Sencha,tea,target,right,105041.7,725.2,725.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,25,Chamomile,tea,target,right,106025.0,1072.0,1072.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,26,Latte,coffee,target,left,107350.0,899.9,899.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,27,Matcha,tea,target,right,108500.0,501.2,501.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,28,Awful,bad,attribute,left,109258.3,609.5,609.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,29,Sencha,tea,target,right,110125.0,1146.6,1146.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,30,Americano,coffee,target,left,111525.0,590.4,590.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,31,Cappuccino,coffee,target,left,112366.7,658.4,658.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,32,Darjeeling,tea,target,right,113283.3,814.6,814.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,33,Horrible,bad,attribute,left,114350.0,279.5,842.2,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,34,Laughter,good,attribute,right,115450.0,855.8,855.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,35,Horrible,bad,attribute,left,116558.3,471.3,471.3,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,36,Love,good,attribute,right,117283.3,704.4,704.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,37,Failure,bad,attribute,left,118241.7,870.1,870.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,38,Jasmine,tea,target,right,119366.7,880.8,880.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,39,Happy,good,attribute,right,120500.0,727.8,727.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,4,1,coffee+bad,tea+good,40,Agony,bad,attribute,left,121483.3,577.6,577.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,1,Earl Grey,tea,target,left,130741.7,677.6,677.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,2,Chamomile,tea,target,left,131675.0,953.2,953.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,3,Oolong,tea,target,left,132883.3,284.1,284.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,4,Ristretto,coffee,target,right,133425.0,681.1,681.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,5,Ristretto,coffee,target,right,134358.3,782.8,782.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,6,Darjeeling,tea,target,left,135391.7,902.4,902.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,7,Chamomile,tea,target,left,136550.0,590.0,590.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,8,Assam,tea,target,left,137391.7,711.1,711.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,9,Mocha,coffee,target,right,138358.3,710.5,710.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,10,Latte,coffee,target,right,139325.0,736.0,736.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,11,Sencha,tea,target,left,140316.7,431.1,431.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,12,Oolong,tea,target,left,141000.0,596.7,596.7,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,13,Cappuccino,coffee,target,right,141850.0,667.2,667.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,14,Matcha,tea,target,left,142775.0,354.5,943.0,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,15,Cappuccino,coffee,target,right,143975.0,975.7,975.7,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,16,Macchiato,coffee,target,right,145208.3,853.2,853.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,17,Cortado,coffee,target,right,146316.7,430.0,430.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,18,Americano,coffee,target,right,147000.0,725.1,725.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,19,Jasmine,tea,target,left,147983.3,524.7,524.7,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,5,0,tea,coffee,20,Espresso,coffee,target,right,148758.3,678.4,678.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,1,Pleasure,good,attribute,right,154608.3,917.5,917.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,2,Macchiato,coffee,target,right,155783.3,808.4,808.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,3,Cortado,coffee,target,right,156850.0,854.6,854.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,4,Horrible,bad,attribute,left,157958.3,811.4,811.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,5,Awful,bad,attribute,left,159025.0,574.6,1426.8,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,6,Nasty,bad,attribute,left,160708.3,467.5,467.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,7,Espresso,coffee,target,right,161433.3,555.3,555.3,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,8,Matcha,tea,target,left,162241.7,704.0,704.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,9,Peace,good,attribute,right,163200.0,507.5,1204.0,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,10,Assam,tea,target,left,164658.3,839.3,839.3,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,11,Terrible,bad,attribute,left,165750.0,380.8,380.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,12,Darjeeling,tea,target,left,166383.3,352.6,352.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,13,Glorious,good,attribute,right,166991.7,804.0,804.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,14,Mocha,coffee,target,right,168050.0,336.2,336.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,15,Sencha,tea,target,left,168641.7,190.8,779.0,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,16,Latte,coffee,target,right,169675.0,703.6,703.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,17,Laughter,good,attribute,right,170633.3,717.0,717.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,18,Happy,good,attribute,right,171608.3,435.5,1418.6,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,19,Oolong,tea,target,left,173283.3,1114.9,1114.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,6,1,tea+bad,coffee+good,20,Failure,bad,attribute,left,174650.0,939.4,939.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,1,Darjeeling,tea,target,left,181591.7,473.8,1263.3,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,2,Sencha,tea,target,left,183108.3,576.6,576.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,3,Love,good,attribute,right,183941.7,1089.2,1089.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,4,Wonderful,good,attribute,right,185283.3,762.2,762.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,5,Ristretto,coffee,target,right,186300.0,257.1,257.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,6,Cortado,coffee,target,right,186808.3,1186.0,1186.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,7,Laughter,good,attribute,right,188250.0,886.6,886.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,8,Chamomile,tea,target,left,189391.7,910.5,910.5,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,9,Latte,coffee,target,right,190558.3,785.4,785.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,10,Awful,bad,attribute,left,191600.0,629.6,629.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,11,Joy,good,attribute,right,192483.3,926.1,926.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,12,Failure,bad,attribute,left,193666.7,941.8,941.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,13,Horrible,bad,attribute,left,194866.7,943.0,943.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,14,Americano,coffee,target,right,196066.7,1185.6,1185.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,15,Mocha,coffee,target,right,197508.3,974.0,974.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,16,Sencha,tea,target,left,198733.3,1404.8,1404.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,17,Pleasure,good,attribute,right,200391.7,352.4,352.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,18,Hurt,bad,attribute,left,201000.0,278.8,278.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,19,Macchiato,coffee,target,right,201533.3,382.2,382.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,20,Cappuccino,coffee,target,right,202166.7,654.0,654.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,21,Hurt,bad,attribute,left,203075.0,706.4,706.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,22,Peace,good,attribute,right,204033.3,857.9,857.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,23,Terrible,bad,attribute,left,205141.7,768.1,768.1,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,24,Agony,bad,attribute,left,206166.7,185.6,752.2,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,25,Evil,bad,attribute,left,207175.0,792.6,792.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,26,Cortado,coffee,target,right,208225.0,996.0,996.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,27,Americano,coffee,target,right,209475.0,1078.0,1078.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,28,Pleasure,good,attribute,right,210808.3,539.9,539.9,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,29,Happy,good,attribute,right,211600.0,813.7,813.7,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,30,Nasty,bad,attribute,left,212666.7,1009.6,1009.6,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,31,Peace,good,attribute,right,213933.3,824.4,824.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,32,Assam,tea,target,left,215008.3,260.0,260.0,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,33,Oolong,tea,target,left,215525.0,411.5,994.0,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,34,Evil,bad,attribute,left,216775.0,517.8,517.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,35,Earl Grey,tea,target,left,217550.0,846.2,846.2,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,36,Jasmine,tea,target,left,218650.0,659.8,659.8,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,37,Earl Grey,tea,target,left,219566.7,610.4,610.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,38,Matcha,tea,target,left,220433.3,813.4,813.4,0,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,39,Espresso,coffee,target,right,221500.0,294.4,968.4,1,
+5B0C1E2A-0002-4A6B-9C3D-1F2E3A4B5C02,"P-02, ""pilot""",example-coffee-tea,1.0.0,en,2027-01-15T09:30:12.480Z,0,7,1,tea+bad,coffee+good,40,Glorious,good,attribute,right,222725.0,922.0,922.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,1,Chamomile,tea,target,right,0.0,232.5,626.2,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,2,Cortado,coffee,target,left,883.3,663.0,663.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,3,Mocha,coffee,target,left,1800.0,485.4,485.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,4,Darjeeling,tea,target,right,2541.7,614.4,614.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,5,Cappuccino,coffee,target,left,3408.3,503.6,503.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,6,Americano,coffee,target,left,4166.7,393.8,393.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,7,Americano,coffee,target,left,4816.7,183.0,183.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,8,Sencha,tea,target,right,5250.0,284.8,284.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,9,Macchiato,coffee,target,left,5791.7,621.5,621.5,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,10,Assam,tea,target,right,6666.7,576.4,576.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,11,Jasmine,tea,target,right,7500.0,249.9,699.6,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,12,Latte,coffee,target,left,8450.0,148.8,148.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,13,Chamomile,tea,target,right,8850.0,429.7,429.7,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,14,Matcha,tea,target,right,9533.3,356.1,1099.9,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,15,Oolong,tea,target,right,10883.3,470.8,470.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,16,Ristretto,coffee,target,left,11608.3,286.5,795.6,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,17,Espresso,coffee,target,left,12658.3,428.4,428.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,18,Cortado,coffee,target,left,13341.7,568.8,568.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,19,Earl Grey,tea,target,right,14166.7,374.0,1120.4,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,1,0,coffee,tea,20,Earl Grey,tea,target,right,15541.7,451.0,451.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,1,Nasty,bad,attribute,left,20375.0,383.4,383.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,2,Joy,good,attribute,right,21016.7,586.2,586.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,3,Evil,bad,attribute,left,21858.3,456.0,456.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,4,Happy,good,attribute,right,22566.7,307.8,307.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,5,Peace,good,attribute,right,23125.0,329.7,329.7,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,6,Joy,good,attribute,right,23708.3,376.2,376.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,7,Failure,bad,attribute,left,24341.7,290.1,846.5,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,8,Glorious,good,attribute,right,25441.7,528.4,528.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,9,Laughter,good,attribute,right,26225.0,123.4,721.8,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,10,Awful,bad,attribute,left,27200.0,357.2,357.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,11,Laughter,good,attribute,right,27808.3,563.6,563.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,12,Hurt,bad,attribute,left,28625.0,237.6,237.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,13,Agony,bad,attribute,left,29116.7,686.4,686.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,14,Horrible,bad,attribute,left,30058.3,481.4,481.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,15,Pleasure,good,attribute,right,30791.7,400.4,400.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,16,Nasty,bad,attribute,left,31450.0,592.5,592.5,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,17,Hurt,bad,attribute,left,32300.0,390.4,390.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,18,Terrible,bad,attribute,left,32941.7,80.9,689.8,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,19,Wonderful,good,attribute,right,33883.3,243.7,875.1,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,2,0,bad,good,20,Love,good,attribute,right,35016.7,388.0,388.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,1,Latte,coffee,target,left,43950.0,761.5,761.5,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,2,Laughter,good,attribute,right,44966.7,678.4,678.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,3,Jasmine,tea,target,right,45900.0,537.4,537.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,4,Hurt,bad,attribute,left,46691.7,668.8,668.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,5,Peace,good,attribute,right,47616.7,285.2,876.4,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,6,Horrible,bad,attribute,left,48750.0,515.4,1454.3,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,7,Agony,bad,attribute,left,50458.3,301.8,301.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,8,Americano,coffee,target,left,51016.7,276.4,769.6,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,9,Joy,good,attribute,right,52041.7,450.7,1003.2,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,10,Chamomile,tea,target,right,53300.0,792.8,792.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,11,Assam,tea,target,right,54350.0,394.8,394.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,12,Oolong,tea,target,right,55000.0,515.2,515.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,13,Espresso,coffee,target,left,55766.7,311.6,311.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,14,Glorious,good,attribute,right,56333.3,267.8,267.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,15,Nasty,bad,attribute,left,56858.3,593.6,593.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,16,Awful,bad,attribute,left,57708.3,192.9,684.4,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,17,Love,good,attribute,right,58650.0,449.4,449.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,18,Macchiato,coffee,target,left,59350.0,102.2,625.4,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,19,Matcha,tea,target,right,60233.3,614.4,614.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,3,1,coffee+bad,tea+good,20,Mocha,coffee,target,left,61100.0,342.8,342.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,1,Laughter,good,attribute,right,68325.0,415.7,415.7,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,2,Latte,coffee,target,left,68991.7,429.6,429.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,3,Horrible,bad,attribute,left,69675.0,522.0,522.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,4,Matcha,tea,target,right,70450.0,567.6,567.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,5,Ristretto,coffee,target,left,71275.0,327.1,1053.0,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,6,Hurt,bad,attribute,left,72583.3,396.4,396.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,7,Awful,bad,attribute,left,73233.3,633.0,633.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,8,Awful,bad,attribute,left,74116.7,489.0,489.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,9,Cortado,coffee,target,left,74858.3,755.2,755.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,10,Terrible,bad,attribute,left,75866.7,683.8,683.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,11,Failure,bad,attribute,left,76808.3,238.2,238.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,12,Love,good,attribute,right,77300.0,264.3,264.3,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,13,Macchiato,coffee,target,left,77816.7,796.4,796.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,14,Cortado,coffee,target,left,78866.7,219.7,723.3,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,15,Love,good,attribute,right,79841.7,280.4,882.9,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,16,Earl Grey,tea,target,right,80975.0,449.6,449.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,17,Cappuccino,coffee,target,left,81675.0,769.9,769.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,18,Sencha,tea,target,right,82700.0,545.4,545.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,19,Oolong,tea,target,right,83500.0,324.9,324.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,20,Joy,good,attribute,right,84075.0,370.6,1130.8,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,21,Darjeeling,tea,target,right,85458.3,319.5,319.5,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,22,Assam,tea,target,right,86033.3,564.0,564.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,23,Americano,coffee,target,left,86850.0,185.0,185.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,24,Nasty,bad,attribute,left,87291.7,516.2,516.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,25,Mocha,coffee,target,left,88058.3,489.8,489.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,26,Failure,bad,attribute,left,88800.0,736.3,736.3,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,27,Matcha,tea,target,right,89791.7,534.6,534.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,28,Happy,good,attribute,right,90583.3,328.4,825.6,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,29,Americano,coffee,target,left,91666.7,107.9,517.1,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,30,Glorious,good,attribute,right,92441.7,306.9,306.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,31,Espresso,coffee,target,left,93000.0,512.0,512.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,32,Agony,bad,attribute,left,93766.7,987.4,987.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,33,Jasmine,tea,target,right,95008.3,588.0,588.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,34,Pleasure,good,attribute,right,95850.0,183.2,664.5,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,35,Joy,good,attribute,right,96766.7,268.3,1021.2,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,36,Peace,good,attribute,right,98041.7,419.8,419.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,37,Chamomile,tea,target,right,98716.7,482.4,482.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,38,Wonderful,good,attribute,right,99450.0,579.2,579.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,39,Evil,bad,attribute,left,100283.3,218.0,218.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,4,1,coffee+bad,tea+good,40,Jasmine,tea,target,right,100758.3,505.8,505.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,1,Espresso,coffee,target,right,109791.7,422.9,422.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,2,Earl Grey,tea,target,left,110466.7,285.8,856.6,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,3,Cortado,coffee,target,right,111575.0,265.3,935.2,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,4,Jasmine,tea,target,left,112766.7,471.2,471.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,5,Ristretto,coffee,target,right,113491.7,356.7,1036.8,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,6,Darjeeling,tea,target,left,114783.3,307.6,1068.1,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,7,Oolong,tea,target,left,116108.3,210.1,926.8,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,8,Americano,coffee,target,right,117291.7,307.0,307.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,9,Americano,coffee,target,right,117850.0,519.0,519.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,10,Latte,coffee,target,right,118625.0,529.6,529.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,11,Sencha,tea,target,left,119408.3,534.6,534.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,12,Macchiato,coffee,target,right,120200.0,200.0,570.6,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,13,Assam,tea,target,left,121025.0,414.2,414.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,14,Mocha,coffee,target,right,121691.7,224.6,774.1,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,15,Jasmine,tea,target,left,122716.7,438.3,438.3,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,16,Matcha,tea,target,left,123408.3,425.0,425.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,17,Cappuccino,coffee,target,right,124091.7,359.7,923.6,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,18,Assam,tea,target,left,125266.7,504.1,504.1,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,19,Latte,coffee,target,right,126025.0,630.8,630.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,5,0,tea,coffee,20,Chamomile,tea,target,left,126908.3,346.6,346.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,1,Matcha,tea,target,left,135750.0,520.8,520.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,2,Cappuccino,coffee,target,right,136525.0,722.0,722.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,3,Sencha,tea,target,left,137500.0,479.2,479.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,4,Cortado,coffee,target,right,138233.3,461.2,461.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,5,Latte,coffee,target,right,138950.0,366.2,366.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,6,Agony,bad,attribute,left,139566.7,307.9,307.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,7,Americano,coffee,target,right,140125.0,285.7,915.2,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,8,Pleasure,good,attribute,right,141291.7,490.8,490.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,9,Assam,tea,target,left,142033.3,281.3,281.3,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,10,Wonderful,good,attribute,right,142566.7,225.2,225.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,11,Chamomile,tea,target,left,143050.0,315.8,961.5,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,12,Love,good,attribute,right,144266.7,660.0,660.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,13,Jasmine,tea,target,left,145183.3,488.0,488.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,14,Ristretto,coffee,target,right,145925.0,594.6,594.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,15,Hurt,bad,attribute,left,146775.0,425.2,425.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,16,Glorious,good,attribute,right,147458.3,180.0,785.8,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,17,Happy,good,attribute,right,148500.0,468.9,1248.4,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,18,Horrible,bad,attribute,left,150000.0,246.8,246.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,19,Terrible,bad,attribute,left,150500.0,629.4,629.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,6,1,tea+bad,coffee+good,20,Awful,bad,attribute,left,151383.3,432.4,432.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,1,Hurt,bad,attribute,left,156133.3,599.8,599.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,2,Nasty,bad,attribute,left,156983.3,783.9,783.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,3,Terrible,bad,attribute,left,158025.0,515.1,515.1,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,4,Happy,good,attribute,right,158791.7,557.4,557.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,5,Glorious,good,attribute,right,159600.0,745.0,745.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,6,Latte,coffee,target,right,160600.0,591.2,591.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,7,Wonderful,good,attribute,right,161441.7,621.2,621.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,8,Mocha,coffee,target,right,162316.7,552.3,552.3,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,9,Pleasure,good,attribute,right,163125.0,396.6,396.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,10,Oolong,tea,target,left,163775.0,338.1,931.8,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,11,Horrible,bad,attribute,left,164958.3,138.0,484.4,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,12,Jasmine,tea,target,left,165700.0,611.1,611.1,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,13,Matcha,tea,target,left,166566.7,536.6,536.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,14,Cappuccino,coffee,target,right,167358.3,350.6,350.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,15,Sencha,tea,target,left,167966.7,251.4,251.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,16,Americano,coffee,target,right,168475.0,163.3,769.4,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,17,Love,good,attribute,right,169500.0,152.1,732.6,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,18,Ristretto,coffee,target,right,170483.3,260.1,260.1,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,19,Peace,good,attribute,right,171000.0,858.6,858.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,20,Chamomile,tea,target,left,172116.7,346.9,346.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,21,Laughter,good,attribute,right,172716.7,484.6,484.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,22,Earl Grey,tea,target,left,173458.3,207.2,787.8,1,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,23,Chamomile,tea,target,left,174500.0,730.4,730.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,24,Macchiato,coffee,target,right,175483.3,206.8,206.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,25,Awful,bad,attribute,left,175941.7,423.4,423.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,26,Agony,bad,attribute,left,176616.7,248.0,248.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,27,Espresso,coffee,target,right,177116.7,684.8,684.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,28,Cortado,coffee,target,right,178058.3,693.1,693.1,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,29,Macchiato,coffee,target,right,179008.3,394.4,394.4,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,30,Joy,good,attribute,right,179658.3,634.9,634.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,31,Failure,bad,attribute,left,180550.0,704.6,704.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,32,Nasty,bad,attribute,left,181508.3,731.9,731.9,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,33,Evil,bad,attribute,left,182491.7,753.7,753.7,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,34,Glorious,good,attribute,right,183500.0,575.8,575.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,35,Terrible,bad,attribute,left,184333.3,739.0,739.0,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,36,Sencha,tea,target,left,185325.0,315.6,315.6,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,37,Assam,tea,target,left,185891.7,420.8,420.8,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,38,Joy,good,attribute,right,186566.7,286.2,286.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,39,Latte,coffee,target,right,187108.3,664.2,664.2,0,
+5B0C1E2A-0003-4A6B-9C3D-1F2E3A4B5C03,,example-coffee-tea,1.0.0,en,2027-01-16T14:05:59.999Z,0,7,1,tea+bad,coffee+good,40,Darjeeling,tea,target,left,188025.0,439.9,439.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,1,Evil,bad,attribute,right,0.0,267.4,267.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,2,Terrible,bad,attribute,right,525.0,354.2,354.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,3,Failure,bad,attribute,right,1133.3,696.6,696.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,4,Love,good,attribute,left,2083.3,569.6,569.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,5,Glorious,good,attribute,left,2908.3,394.0,394.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,6,Joy,good,attribute,left,3558.3,323.7,323.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,7,Happy,good,attribute,left,4133.3,406.2,406.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,8,Laughter,good,attribute,left,4791.7,273.0,273.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,9,Awful,bad,attribute,right,5316.7,356.8,356.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,10,Hurt,bad,attribute,right,5925.0,410.0,410.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,11,Joy,good,attribute,left,6591.7,171.6,776.4,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,12,Nasty,bad,attribute,right,7625.0,236.5,236.5,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,13,Wonderful,good,attribute,left,8116.7,456.2,456.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,14,Horrible,bad,attribute,right,8825.0,503.6,503.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,15,Hurt,bad,attribute,right,9583.3,767.0,767.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,16,Horrible,bad,attribute,right,10608.3,275.8,275.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,17,Pleasure,good,attribute,left,11141.7,394.0,394.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,18,Glorious,good,attribute,left,11791.7,274.2,274.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,19,Peace,good,attribute,left,12316.7,651.4,651.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,1,0,good,bad,20,Agony,bad,attribute,right,13225.0,499.6,499.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,1,Ristretto,coffee,target,right,23625.0,456.6,456.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,2,Americano,coffee,target,right,24333.3,591.9,591.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,3,Joy,good,attribute,left,25183.3,662.2,662.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,4,Laughter,good,attribute,left,26100.0,560.4,560.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,5,Terrible,bad,attribute,right,26916.7,803.0,803.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,6,Horrible,bad,attribute,right,27975.0,425.3,425.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,7,Evil,bad,attribute,right,28658.3,745.0,745.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,8,Agony,bad,attribute,right,29658.3,311.0,311.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,9,Awful,bad,attribute,right,30225.0,528.4,528.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,10,Peace,good,attribute,left,31008.3,615.0,615.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,11,Failure,bad,attribute,right,31875.0,620.2,620.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,12,Cortado,coffee,target,right,32750.0,538.6,538.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,13,Pleasure,good,attribute,left,33541.7,516.2,516.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,14,Mocha,coffee,target,right,34308.3,552.6,552.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,15,Nasty,bad,attribute,right,35116.7,440.6,440.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,16,Joy,good,attribute,left,35808.3,326.1,326.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,17,Macchiato,coffee,target,right,36391.7,273.8,273.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,18,Love,good,attribute,left,36916.7,495.4,495.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,19,Espresso,coffee,target,right,37666.7,579.9,579.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,20,Wonderful,good,attribute,left,38500.0,446.8,446.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,21,Glorious,good,attribute,left,39200.0,443.9,443.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,22,Latte,coffee,target,right,39900.0,596.2,596.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,23,Laughter,good,attribute,left,40750.0,325.2,325.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,24,Happy,good,attribute,left,41333.3,314.7,314.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,25,Love,good,attribute,left,41900.0,521.2,521.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,26,Evil,bad,attribute,right,42675.0,623.2,623.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,27,Agony,bad,attribute,right,43550.0,344.0,344.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,28,Happy,good,attribute,left,44150.0,280.1,845.8,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,29,Love,good,attribute,left,45250.0,585.0,585.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,30,Hurt,bad,attribute,right,46091.7,390.2,390.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,31,Macchiato,coffee,target,right,46733.3,728.6,728.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,32,Pleasure,good,attribute,left,47716.7,544.8,544.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,33,Joy,good,attribute,left,48516.7,597.6,597.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,34,Wonderful,good,attribute,left,49366.7,410.2,410.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,35,Wonderful,good,attribute,left,50033.3,394.6,394.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,36,Glorious,good,attribute,left,50683.3,488.6,488.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,37,Americano,coffee,target,right,51425.0,662.7,662.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,38,Laughter,good,attribute,left,52341.7,424.8,424.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,39,Failure,bad,attribute,right,53016.7,238.4,238.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,40,Horrible,bad,attribute,right,53508.3,497.6,497.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,41,Peace,good,attribute,left,54258.3,707.4,707.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,42,Ristretto,coffee,target,right,55216.7,212.1,212.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,43,Nasty,bad,attribute,right,55683.3,488.5,488.5,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,44,Mocha,coffee,target,right,56425.0,544.4,544.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,45,Cappuccino,coffee,target,right,57225.0,365.7,365.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,46,Latte,coffee,target,right,57841.7,649.0,649.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,47,Cortado,coffee,target,right,58741.7,222.0,222.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,2,1,good,coffee+bad,48,Terrible,bad,attribute,right,59216.7,681.8,681.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,1,Terrible,bad,attribute,right,69650.0,382.6,382.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,2,Macchiato,coffee,target,right,70283.3,287.0,287.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,3,Mocha,coffee,target,right,70825.0,413.3,413.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,4,Wonderful,good,attribute,left,71491.7,670.9,670.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,5,Glorious,good,attribute,left,72416.7,403.3,403.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,6,Ristretto,coffee,target,right,73075.0,566.2,566.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,7,Latte,coffee,target,right,73891.7,501.3,501.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,8,Peace,good,attribute,left,74650.0,462.6,462.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,9,Hurt,bad,attribute,right,75366.7,242.4,895.8,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,10,Laughter,good,attribute,left,76516.7,233.3,854.8,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,11,Cappuccino,coffee,target,right,77625.0,347.6,347.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,12,Agony,bad,attribute,right,78225.0,548.6,548.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,13,Failure,bad,attribute,right,79025.0,497.1,497.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,14,Awful,bad,attribute,right,79775.0,357.2,357.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,15,Love,good,attribute,left,80383.3,739.8,739.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,16,Happy,good,attribute,left,81375.0,562.6,562.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,17,Glorious,good,attribute,left,82191.7,599.8,599.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,18,Evil,bad,attribute,right,83041.7,842.8,842.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,19,Nasty,bad,attribute,right,84141.7,501.4,501.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,20,Joy,good,attribute,left,84900.0,605.0,605.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,21,Americano,coffee,target,right,85758.3,576.5,576.5,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,22,Pleasure,good,attribute,left,86591.7,471.8,471.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,23,Espresso,coffee,target,right,87316.7,495.8,495.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,24,Laughter,good,attribute,left,88066.7,536.2,536.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,25,Pleasure,good,attribute,left,88858.3,808.0,808.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,26,Nasty,bad,attribute,right,89916.7,765.4,765.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,27,Love,good,attribute,left,90933.3,482.0,482.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,28,Ristretto,coffee,target,right,91666.7,694.8,694.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,29,Pleasure,good,attribute,left,92616.7,379.4,379.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,30,Wonderful,good,attribute,left,93250.0,407.2,407.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,31,Mocha,coffee,target,right,93908.3,404.8,404.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,32,Terrible,bad,attribute,right,94566.7,232.0,232.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,33,Peace,good,attribute,left,95050.0,415.0,415.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,34,Horrible,bad,attribute,right,95716.7,554.4,554.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,35,Agony,bad,attribute,right,96525.0,533.8,533.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,36,Failure,bad,attribute,right,97316.7,625.1,625.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,37,Cortado,coffee,target,right,98200.0,605.2,605.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,38,Evil,bad,attribute,right,99058.3,724.2,724.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,39,Joy,good,attribute,left,100033.3,302.0,302.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,40,Glorious,good,attribute,left,100591.7,363.0,363.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,41,Espresso,coffee,target,right,101208.3,640.4,640.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,42,Love,good,attribute,left,102100.0,317.4,317.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,43,Laughter,good,attribute,left,102675.0,576.2,576.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,44,Happy,good,attribute,left,103508.3,358.1,358.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,45,Latte,coffee,target,right,104116.7,654.4,654.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,46,Americano,coffee,target,right,105025.0,400.4,400.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,47,Cappuccino,coffee,target,right,105683.3,425.3,425.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,3,1,good,coffee+bad,48,Awful,bad,attribute,right,106366.7,219.8,219.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,1,Awful,bad,attribute,right,111625.0,212.2,212.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,2,Love,good,attribute,left,112091.7,392.4,392.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,3,Nasty,bad,attribute,right,112741.7,562.2,562.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,4,Failure,bad,attribute,right,113558.3,320.9,320.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,5,Mocha,coffee,target,left,114133.3,443.2,443.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,6,Joy,good,attribute,left,114833.3,798.0,798.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,7,Latte,coffee,target,left,115883.3,572.6,572.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,8,Glorious,good,attribute,left,116708.3,469.6,469.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,9,Happy,good,attribute,left,117433.3,305.2,305.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,10,Horrible,bad,attribute,right,117991.7,659.2,659.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,11,Macchiato,coffee,target,left,118908.3,452.4,452.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,12,Laughter,good,attribute,left,119616.7,448.6,448.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,13,Espresso,coffee,target,left,120316.7,610.4,610.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,14,Agony,bad,attribute,right,121183.3,349.3,349.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,15,Peace,good,attribute,left,121783.3,448.0,448.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,16,Terrible,bad,attribute,right,122483.3,786.4,786.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,17,Evil,bad,attribute,right,123525.0,563.2,563.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,18,Ristretto,coffee,target,left,124341.7,320.4,320.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,19,Hurt,bad,attribute,right,124916.7,704.9,704.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,20,Horrible,bad,attribute,right,125875.0,751.5,751.5,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,21,Pleasure,good,attribute,left,126883.3,405.8,405.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,22,Agony,bad,attribute,right,127541.7,269.4,716.8,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,23,Cappuccino,coffee,target,left,128516.7,218.3,218.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,24,Cortado,coffee,target,left,128991.7,360.2,360.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,25,Ristretto,coffee,target,left,129608.3,647.0,647.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,26,Terrible,bad,attribute,right,130508.3,377.9,377.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,27,Americano,coffee,target,left,131141.7,674.9,674.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,28,Evil,bad,attribute,right,132066.7,467.9,467.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,29,Awful,bad,attribute,right,132791.7,791.2,791.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,30,Failure,bad,attribute,right,133833.3,694.3,694.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,31,Hurt,bad,attribute,right,134783.3,738.3,738.3,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,32,Glorious,good,attribute,left,135775.0,535.6,1300.0,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,33,Nasty,bad,attribute,right,137333.3,793.2,793.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,34,Cortado,coffee,target,left,138383.3,461.1,1160.4,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,35,Happy,good,attribute,left,139800.0,427.1,427.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,36,Hurt,bad,attribute,right,140483.3,450.2,450.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,37,Evil,bad,attribute,right,141191.7,580.2,580.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,38,Mocha,coffee,target,left,142025.0,195.4,195.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,39,Macchiato,coffee,target,left,142475.0,528.9,528.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,40,Cappuccino,coffee,target,left,143258.3,174.9,174.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,41,Love,good,attribute,left,143683.3,553.0,553.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,42,Horrible,bad,attribute,right,144491.7,638.0,638.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,43,Latte,coffee,target,left,145383.3,693.9,693.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,44,Wonderful,good,attribute,left,146333.3,618.8,618.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,45,Pleasure,good,attribute,left,147208.3,260.6,993.9,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,46,Agony,bad,attribute,right,148458.3,508.6,508.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,47,Laughter,good,attribute,left,149225.0,725.4,725.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,4,1,coffee+good,bad,48,Peace,good,attribute,left,150208.3,382.0,382.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,1,Ristretto,coffee,target,left,158791.7,742.1,742.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,2,Latte,coffee,target,left,159791.7,245.6,245.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,3,Horrible,bad,attribute,right,160291.7,553.5,553.5,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,4,Mocha,coffee,target,left,161100.0,672.7,672.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,5,Cappuccino,coffee,target,left,162025.0,298.2,809.0,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,6,Happy,good,attribute,left,163091.7,627.6,627.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,7,Wonderful,good,attribute,left,163975.0,712.6,712.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,8,Nasty,bad,attribute,right,164941.7,634.7,634.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,9,Love,good,attribute,left,165833.3,523.1,523.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,10,Macchiato,coffee,target,left,166608.3,400.6,400.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,11,Terrible,bad,attribute,right,167266.7,785.8,785.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,12,Americano,coffee,target,left,168308.3,463.2,463.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,13,Awful,bad,attribute,right,169025.0,477.2,477.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,14,Glorious,good,attribute,left,169758.3,210.6,210.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,15,Failure,bad,attribute,right,170225.0,523.9,523.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,16,Pleasure,good,attribute,left,171000.0,711.8,711.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,17,Peace,good,attribute,left,171966.7,521.2,521.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,18,Hurt,bad,attribute,right,172741.7,584.9,584.9,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,19,Cortado,coffee,target,left,173583.3,737.8,737.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,20,Joy,good,attribute,left,174575.0,597.6,597.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,21,Agony,bad,attribute,right,175425.0,729.7,729.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,22,Awful,bad,attribute,right,176408.3,173.8,173.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,23,Terrible,bad,attribute,right,176833.3,284.2,824.7,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,24,Evil,bad,attribute,right,177908.3,662.2,662.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,25,Hurt,bad,attribute,right,178825.0,331.6,1108.0,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,26,Love,good,attribute,left,180183.3,465.5,465.5,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,27,Nasty,bad,attribute,right,180900.0,323.2,323.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,28,Evil,bad,attribute,right,181475.0,237.7,237.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,29,Peace,good,attribute,left,181966.7,771.6,771.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,30,Glorious,good,attribute,left,182991.7,505.0,505.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,31,Happy,good,attribute,left,183750.0,783.7,783.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,32,Ristretto,coffee,target,left,184791.7,595.8,595.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,33,Laughter,good,attribute,left,185641.7,709.2,709.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,34,Failure,bad,attribute,right,186608.3,447.4,447.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,35,Agony,bad,attribute,right,187308.3,595.7,595.7,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,36,Espresso,coffee,target,left,188158.3,516.6,516.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,37,Awful,bad,attribute,right,188925.0,504.8,504.8,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,38,Hurt,bad,attribute,right,189683.3,605.0,605.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,39,Terrible,bad,attribute,right,190541.7,283.5,283.5,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,40,Cappuccino,coffee,target,left,191083.3,397.1,397.1,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,41,Mocha,coffee,target,left,191733.3,322.4,762.2,1,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,42,Pleasure,good,attribute,left,192750.0,516.0,516.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,43,Latte,coffee,target,left,193516.7,656.6,656.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,44,Cortado,coffee,target,left,194425.0,600.6,600.6,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,45,Evil,bad,attribute,right,195283.3,694.0,694.0,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,46,Joy,good,attribute,left,196233.3,361.4,361.4,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,47,Macchiato,coffee,target,left,196850.0,336.2,336.2,0,
+5B0C1E2A-0004-4A6B-9C3D-1F2E3A4B5C04,P-03,example-coffee-single-target,1.0.0,en,2027-01-17T10:15:00.250Z,0,5,1,coffee+good,bad,48,Horrible,bad,attribute,right,197441.7,339.6,339.6,0,
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,1,Americano,coffee,target,left,0.0,544.8,544.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,2,Ristretto,coffee,target,left,800.0,643.6,643.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,3,Espresso,coffee,target,left,1700.0,775.0,775.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,4,Latte,coffee,target,left,2725.0,476.2,476.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,5,Assam,tea,target,right,3458.3,823.9,823.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,6,Macchiato,coffee,target,left,4533.3,882.0,882.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,7,Cortado,coffee,target,left,5666.7,368.7,851.2,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,8,Cappuccino,coffee,target,left,6775.0,546.4,546.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,9,Macchiato,coffee,target,left,7575.0,583.4,583.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,10,Darjeeling,tea,target,right,8416.7,456.6,456.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,11,Earl Grey,tea,target,right,9125.0,546.6,546.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,12,Oolong,tea,target,right,9925.0,658.8,658.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,13,Assam,tea,target,right,10841.7,938.9,938.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,14,Cappuccino,coffee,target,left,12033.3,685.2,685.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,15,Jasmine,tea,target,right,12975.0,597.2,597.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,16,Mocha,coffee,target,left,13825.0,375.0,375.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,17,Sencha,tea,target,right,14458.3,722.8,722.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,18,Matcha,tea,target,right,15433.3,838.2,838.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,19,Chamomile,tea,target,right,16525.0,746.3,746.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,1,0,coffee,tea,20,Chamomile,tea,target,right,17525.0,600.8,600.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,1,Happy,good,attribute,left,28191.7,445.2,445.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,2,Hurt,bad,attribute,right,28891.7,820.8,820.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,3,Agony,bad,attribute,right,29966.7,706.2,706.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,4,Peace,good,attribute,left,30925.0,198.5,198.5,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,5,Horrible,bad,attribute,right,31375.0,790.4,790.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,6,Nasty,bad,attribute,right,32416.7,532.0,532.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,7,Glorious,good,attribute,left,33200.0,705.2,705.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,8,Terrible,bad,attribute,right,34158.3,620.9,620.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,9,Wonderful,good,attribute,left,35033.3,558.8,558.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,10,Love,good,attribute,left,35850.0,542.8,542.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,11,Joy,good,attribute,left,36650.0,818.6,818.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,12,Evil,bad,attribute,right,37725.0,613.3,613.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,13,Laughter,good,attribute,left,38591.7,600.6,600.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,14,Peace,good,attribute,left,39450.0,538.2,538.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,15,Nasty,bad,attribute,right,40241.7,764.3,764.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,16,Awful,bad,attribute,right,41258.3,608.2,608.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,17,Failure,bad,attribute,right,42116.7,416.6,416.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,18,Hurt,bad,attribute,right,42783.3,534.2,534.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,19,Pleasure,good,attribute,left,43575.0,411.3,411.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,2,0,good,bad,20,Happy,good,attribute,left,44241.7,772.9,772.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,1,Wonderful,good,attribute,left,49958.3,755.2,755.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,2,Espresso,coffee,target,left,50966.7,413.4,413.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,3,Happy,good,attribute,left,51633.3,561.6,561.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,4,Laughter,good,attribute,left,52450.0,607.2,1275.0,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,5,Ristretto,coffee,target,left,53983.3,594.9,594.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,6,Darjeeling,tea,target,right,54833.3,856.6,856.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,7,Cappuccino,coffee,target,left,55941.7,671.9,1369.4,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,8,Terrible,bad,attribute,right,57566.7,863.4,863.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,9,Mocha,coffee,target,left,58683.3,168.8,659.2,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,10,Earl Grey,tea,target,right,59600.0,436.1,436.1,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,11,Peace,good,attribute,left,60291.7,755.7,755.7,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,12,Love,good,attribute,left,61300.0,525.3,525.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,13,Agony,bad,attribute,right,62083.3,561.0,561.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,14,Horrible,bad,attribute,right,62900.0,271.6,766.0,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,15,Chamomile,tea,target,right,63916.7,1025.6,1025.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,16,Oolong,tea,target,right,65200.0,1027.6,1027.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,17,Awful,bad,attribute,right,66483.3,980.8,980.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,18,Failure,bad,attribute,right,67716.7,802.4,802.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,19,Macchiato,coffee,target,left,68775.0,645.8,645.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,3,1,coffee+good,tea+bad,20,Matcha,tea,target,right,69675.0,829.7,829.7,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,1,Earl Grey,tea,target,right,80233.3,759.2,759.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,2,Evil,bad,attribute,right,81250.0,629.0,629.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,3,Love,good,attribute,left,82133.3,860.7,860.7,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,4,Laughter,good,attribute,left,83250.0,347.6,1068.4,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,5,Nasty,bad,attribute,right,84575.0,673.6,1205.2,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,6,Cortado,coffee,target,left,86033.3,409.3,1115.5,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,7,Latte,coffee,target,left,87400.0,620.3,620.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,8,Pleasure,good,attribute,left,88275.0,694.8,694.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,9,Cappuccino,coffee,target,left,89225.0,304.4,304.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,10,Terrible,bad,attribute,right,89783.3,679.5,1362.8,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,11,Failure,bad,attribute,right,91400.0,863.3,863.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,12,Awful,bad,attribute,right,92516.7,360.9,360.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,13,Hurt,bad,attribute,right,93133.3,463.6,463.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,14,Sencha,tea,target,right,93850.0,855.2,855.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,15,Peace,good,attribute,left,94958.3,522.3,522.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,16,Jasmine,tea,target,right,95733.3,738.0,738.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,17,Chamomile,tea,target,right,96725.0,556.8,556.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,18,Assam,tea,target,right,97533.3,727.6,727.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,19,Happy,good,attribute,left,98516.7,482.5,482.5,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,20,Macchiato,coffee,target,left,99250.0,784.9,784.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,21,Laughter,good,attribute,left,100291.7,614.2,614.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,22,Matcha,tea,target,right,101158.3,1054.4,1054.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,23,Glorious,good,attribute,left,102466.7,366.8,366.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,24,Americano,coffee,target,left,103091.7,865.2,865.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,25,Peace,good,attribute,left,104208.3,1052.4,1052.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,26,Cappuccino,coffee,target,left,105516.7,891.9,891.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,27,Americano,coffee,target,left,106666.7,774.4,774.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,28,Darjeeling,tea,target,right,107691.7,947.6,947.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,29,Mocha,coffee,target,left,108891.7,820.5,820.5,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,30,Agony,bad,attribute,right,109966.7,568.7,568.7,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,31,Darjeeling,tea,target,right,110791.7,305.4,898.7,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,32,Oolong,tea,target,right,111941.7,973.2,973.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,33,Terrible,bad,attribute,right,113166.7,631.8,631.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,34,Espresso,coffee,target,left,114050.0,484.2,484.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,35,Awful,bad,attribute,right,114791.7,666.6,1240.2,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,36,Joy,good,attribute,left,116283.3,619.6,619.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,37,Horrible,bad,attribute,right,117158.3,363.3,1027.9,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,38,Ristretto,coffee,target,left,118441.7,299.4,1102.8,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,39,Earl Grey,tea,target,right,119800.0,996.6,996.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,4,1,coffee+good,tea+bad,40,Wonderful,good,attribute,left,121050.0,472.6,472.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,1,Darjeeling,tea,target,left,126733.3,504.2,1178.6,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,2,Chamomile,tea,target,left,128166.7,878.5,878.5,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,3,Earl Grey,tea,target,left,129300.0,568.4,568.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,4,Cortado,coffee,target,right,130125.0,856.8,856.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,5,Oolong,tea,target,left,131233.3,242.0,242.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,6,Sencha,tea,target,left,131733.3,494.6,494.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,7,Earl Grey,tea,target,left,132483.3,477.0,477.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,8,Espresso,coffee,target,right,133216.7,436.0,1142.7,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,9,Cortado,coffee,target,right,134616.7,617.4,617.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,10,Americano,coffee,target,right,135491.7,449.9,449.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,11,Matcha,tea,target,left,136191.7,479.1,479.1,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,12,Ristretto,coffee,target,right,136925.0,810.2,810.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,13,Cappuccino,coffee,target,right,137991.7,656.7,656.7,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,14,Assam,tea,target,left,138900.0,570.6,570.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,15,Jasmine,tea,target,left,139725.0,663.1,663.1,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,16,Mocha,coffee,target,right,140641.7,681.8,681.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,17,Macchiato,coffee,target,right,141575.0,589.4,589.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,18,Jasmine,tea,target,left,142416.7,665.2,665.2,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,19,Latte,coffee,target,right,143333.3,255.0,255.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,5,0,tea,coffee,20,Cappuccino,coffee,target,right,143841.7,379.3,379.3,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,1,Chamomile,tea,target,left,148700.0,620.1,620.1,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,2,Hurt,bad,attribute,right,149575.0,1305.8,1305.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,3,Glorious,good,attribute,left,151133.3,201.8,201.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,4,Matcha,tea,target,left,151591.7,841.7,841.7,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,5,Awful,bad,attribute,right,152691.7,751.0,751.0,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,6,Nasty,bad,attribute,right,153700.0,352.8,352.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,7,Sencha,tea,target,left,154308.3,1018.9,1018.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,8,Joy,good,attribute,left,155583.3,457.7,457.7,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,9,Agony,bad,attribute,right,156291.7,1187.1,1187.1,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,10,Assam,tea,target,left,157733.3,946.6,946.6,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,11,Latte,coffee,target,right,158933.3,446.6,1283.1,1,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,12,Americano,coffee,target,right,160466.7,718.8,718.8,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,13,Mocha,coffee,target,right,161441.7,1147.9,1147.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,14,Happy,good,attribute,left,162841.7,1097.1,1097.1,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,15,Love,good,attribute,left,164191.7,621.9,621.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,16,Darjeeling,tea,target,left,165066.7,955.9,955.9,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,17,Peace,good,attribute,left,166275.0,807.4,807.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,18,Cortado,coffee,target,right,167333.3,812.4,812.4,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,19,Ristretto,coffee,target,right,168400.0,1208.7,1208.7,0,2
+5B0C1E2A-0005-4A6B-9C3D-1F2E3A4B5C05,P-04,example-coffee-tea,1.0.0,en,2027-01-18T16:40:03.000Z,1,6,1,tea+good,coffee+bad,20,Horrible,bad,attribute,right,169866.7,772.9,772.9,0,2

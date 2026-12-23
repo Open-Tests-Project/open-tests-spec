@@ -1,0 +1,56 @@
+file,column,type,description
+trials,session_id,text,Identifier of the session (a UUID). The same in the trials file and in the sessions file.
+trials,participant,text,The participant code the researcher typed. May be empty.
+trials,test_id,text,Identifier of the test that was given.
+trials,test_version,text,Version of the test that was given.
+trials,language,text,"Language the test was given in, as a language code (en, it)."
+trials,started_at,timestamp,"When the session started: ISO 8601, UTC, with milliseconds."
+trials,reference_pairing_first,flag,"1 when the first scored block paired the reference target with the reference attribute, 0 when it showed the reversed pairing first."
+trials,block,integer,"Number of the block, from 1."
+trials,block_scored,flag,1 when the block counts for the score.
+trials,block_left,text,"Identifiers of the categories shown on the left in this block, joined by +."
+trials,block_right,text,"Identifiers of the categories shown on the right in this block, joined by +."
+trials,trial,integer,"Position of the trial in its block, from 1."
+trials,stimulus,text,The word that was shown.
+trials,category,text,Identifier of the category the word belongs to.
+trials,role,text,Whether that category is a target or an attribute.
+trials,correct_side,text,The side of the correct response: left or right.
+trials,onset_ms,number,"When the word appeared, in milliseconds since the first word of the session."
+trials,first_latency_ms,number,"Milliseconds from the word's appearance to the first response, right or wrong."
+trials,latency_ms,number,"Milliseconds from the word's appearance to the correct response, including the time taken to correct a wrong one. The score uses this latency."
+trials,errors,integer,"Wrong responses. In the trials file: before the correct response of this trial. In the sessions file: in the whole session, all blocks."
+trials,time_point,text,"The researcher's label for when in the study the session took place (for example before, after, 2). Empty when none was set."
+sessions,session_id,text,Identifier of the session (a UUID). The same in the trials file and in the sessions file.
+sessions,participant,text,The participant code the researcher typed. May be empty.
+sessions,test_id,text,Identifier of the test that was given.
+sessions,test_version,text,Version of the test that was given.
+sessions,language,text,"Language the test was given in, as a language code (en, it)."
+sessions,started_at,timestamp,"When the session started: ISO 8601, UTC, with milliseconds."
+sessions,finished_at,timestamp,"When the session ended: ISO 8601, UTC, with milliseconds."
+sessions,duration_s,number,"Seconds from the start of the session to its end, to the nearest tenth; half a tenth rounds up."
+sessions,reference_pairing_first,flag,"1 when the first scored block paired the reference target with the reference attribute, 0 when it showed the reversed pairing first."
+sessions,left_target,text,Identifier of the target category that started on the left.
+sessions,left_attribute,text,Identifier of the attribute category that started on the left.
+sessions,valid,flag,1 when the session can be scored: not too many of its responses were faster than the fast limit of the scoring rules. Empty when no score could be computed (see score_error).
+sessions,d_score,number,The D score in the reference direction of the test: positive when the reference pairing was answered faster. Empty when the session is not valid.
+sessions,raw_d,number,"The D score as computed from the blocks, before it is turned to the reference direction: positive when the first block of each pair was answered faster."
+sessions,band,integer,"The interpretation band of d_score: 0 is the strongest association in the reference direction, the middle band is little or none, the last is the strongest in the opposite direction."
+sessions,scored_trials,integer,Trials the score is computed from: those of the scored blocks that the scoring rules do not leave out.
+sessions,fast_trials,integer,Trials of the scored blocks faster than the fast limit of the scoring rules.
+sessions,errors,integer,"Wrong responses. In the trials file: before the correct response of this trial. In the sessions file: in the whole session, all blocks."
+sessions,score_error,text,Why no score could be computed. Empty otherwise.
+sessions,device_model,text,"Hardware identifier of the device, for example iPhone17,3."
+sessions,system,text,Operating system of the device.
+sessions,system_version,text,Version of the operating system.
+sessions,display_hz,number,"Highest refresh rate of the display, in Hz. One frame at this rate is the resolution of the onset times."
+sessions,app_version,text,Version of the app.
+sessions,app_build,text,Build number of the app.
+sessions,test_file_sha256,text,"SHA-256 of the file the test was loaded from, in lowercase hexadecimal. Empty for the tests that come with the app."
+sessions,time_point,text,"The researcher's label for when in the study the session took place (for example before, after, 2). Empty when none was set."
+sessions,error_rate,number,"Share of the trials of the scored blocks with at least one wrong response, from 0 to 1."
+sessions,slow_trials,integer,"Trials of the scored blocks slower than the upper limit of the scoring rules, which the score leaves out."
+sessions,mean_latency_ms,number,"Mean latency, in milliseconds, of the trials the score is computed from."
+sessions,d_odd,number,"D from the odd-numbered trials of each scored block, in the reference direction. With d_even, for the split-half reliability of a sample. Empty when the session is not valid."
+sessions,d_even,number,"D from the even-numbered trials of each scored block, in the reference direction. Empty when the session is not valid."
+sessions,d_pair_1,number,"The ratio of pair 1 of the scored blocks on its own, in the reference direction. With per-pair scoring, d_score is the mean of these. Empty when the session is not valid or the test has fewer pairs."
+sessions,d_pair_2,number,"The ratio of pair 2 of the scored blocks on its own, in the reference direction. With per-pair scoring, d_score is the mean of these. Empty when the session is not valid or the test has fewer pairs."

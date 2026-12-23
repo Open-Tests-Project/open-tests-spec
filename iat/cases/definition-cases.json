@@ -344,6 +344,26 @@
       ]
     },
     {
+      "name": "No texts in any language",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/texts",
+          "to": {}
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "noTexts"
+        },
+        {
+          "code": "defaultLanguageWithoutTexts",
+          "language": "en"
+        }
+      ]
+    },
+    {
       "name": "A default language that has no texts",
       "base": "gender-career",
       "changes": [

@@ -200,6 +200,16 @@ A file may be up to 1 MB. `TestDefinition.problems()` gives the same list for a
 definition already in memory. `ImportedTestStore` keeps imported files in a
 folder, one `<id>.json` each, exactly as they came.
 
+Which files are refused, and for what, is fixed by 90 cases shared with the
+project's other apps: `Tests/IATCoreTests/Resources/definition-cases.json`, a
+copy of `iat/cases/definition-cases.json` of the
+[shared repository](https://github.com/Open-Tests-Project/open-tests-spec),
+which describes its format. Each case is a bundled test or an example with a
+few changes, and the problems to find in it, named by a code.
+`DefinitionCasesTests` builds every file, reads it with `TestImport.read` and
+compares; a table in that test gives each sentence of the list above its code.
+Change a case in the shared repository first, then copy the file here.
+
 ### Study file (`open-tests/iat-study`, version 1)
 
 A test definition together with the research settings of a study:
@@ -319,8 +329,9 @@ The trials file repeats the session's id, participant, test, language, start
 time and `reference_pairing_first` on every row, and adds each block's layout
 (`block_left`, `block_right`, for example `male+career`) and `block_scored`.
 
-The sessions file has one row per session: duration, which target and attribute
-were on the left, `valid`, `d_score` (oriented to the reference pairing),
+The sessions file has one row per session: duration (`duration_s`, worked out
+in whole milliseconds, finished minus started, with half a tenth rounded up:
+265.650 s is `265.7`), which target and attribute were on the left, `valid`, `d_score` (oriented to the reference pairing),
 `raw_d`, `band`, the counts of scored, fast and wrong responses, and the device
 model, OS, display refresh rate and app version. In a single-target test
 `left_target` is empty when the target started on the right, and

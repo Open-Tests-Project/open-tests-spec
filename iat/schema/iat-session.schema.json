@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IAT saved session (open-tests/iat-session, version 1)",
+  "description": "One session as research data: who took which test, on what device, every trial with its timing, and the score. It carries the sides, the block layout and the scoring rules, so the score can be computed again from the trials without the test file. An exported file holds an array of these. An optional field may be left out or be null. Fields this schema does not name are allowed and ignored.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "id",
+    "participant",
+    "startedAt",
+    "finishedAt",
+    "test",
+    "sides",
+    "referencePairingFirst",
+    "blocks",
+    "trials",
+    "scoring",
+    "environment"
+  ],
+  "properties": {
+    "format": {
+      "const": "open-tests/iat-session"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "description": "The session's identifier, a UUID. The apps write it in capitals and read either case; the tables have it in capitals.",
+      "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+    },
+    "participant": {
+      "type": "string",
+      "description": "The participant code the researcher typed. May be empty."
+    },
+    "timePoint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The researcher's label for when in a study the session took place (before, after, 2). Left out when none was set; never empty and without spaces around it."
+    },
+    "startedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "description": "When the session started: ISO 8601, UTC. The apps write milliseconds (2027-01-15T08:00:00.000Z)."
+    },
+    "finishedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "description": "When the session ended, in the same form."
+    },
+    "test": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "name",
+        "language",
+        "reference"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The test's id."
+        },
+        "version": {
+          "type": "string",
+          "description": "The test's version."
+        },
+        "name": {
+          "type": "string",
+          "description": "The test's name in the session's language."
+        },
+        "language": {
+          "type": "string",
+          "description": "The language the test was given in."
+        },
+        "reference": {
+          "$ref": "iat-definition.schema.json#/$defs/reference"
+        },
+        "fileSHA256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the test or study file the test was loaded from, in lowercase hexadecimal. Left out for a test that comes with the app."
+        }
+      }
+    },
+    "sides": {
+      "type": "object",
+      "description": "Which categories started on the left: the first of each list.",
+      "required": [
+        "targets",
+        "attributes"
+      ],
+      "properties": {
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The two target categories' ids. In a single-target test one of them is the empty string, the empty place."
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The two attribute categories' ids."
+        }
+      }
+    },
+    "referencePairingFirst": {
+      "type": "boolean",
+      "description": "Whether the first scored block put the reference target on the side of the reference attribute. D is the raw D when it did, and its opposite when it did not."
+    },
+    "blocks": {
+      "type": "array",
+      "description": "The blocks as the session showed them.",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "left",
+          "right",
+          "trials",
+          "isScored"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Counted from 1, as in the scoring rules."
+          },
+          "left": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of the categories on the left."
+          },
+          "right": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of the categories on the right."
+          },
+          "trials": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many trials the block has."
+          },
+          "isScored": {
+            "type": "boolean",
+            "description": "Whether the block counts for the score."
+          }
+        }
+      }
+    },
+    "trials": {
+      "type": "array",
+      "description": "Every answered trial, in the order answered.",
+      "items": {
+        "type": "object",
+        "required": [
+          "block",
+          "trial",
+          "stimulus",
+          "categoryID",
+          "role",
+          "correctSide",
+          "onsetMs",
+          "firstLatencyMs",
+          "latencyMs",
+          "errors"
+        ],
+        "properties": {
+          "block": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The block's number."
+          },
+          "trial": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The trial's place in its block, from 1."
+          },
+          "stimulus": {
+            "type": "string",
+            "description": "The word that was shown."
+          },
+          "categoryID": {
+            "type": "string",
+            "description": "The id of the word's category."
+          },
+          "role": {
+            "enum": [
+              "target",
+              "attribute"
+            ]
+          },
+          "correctSide": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "onsetMs": {
+            "type": "number",
+            "minimum": 0,
+            "description": "When the word appeared, in milliseconds since the session's first word."
+          },
+          "firstLatencyMs": {
+            "type": "number",
+            "minimum": 0,
+            "description": "From the word's appearance to the first response, right or wrong."
+          },
+          "latencyMs": {
+            "type": "number",
+            "minimum": 0,
+            "description": "From the word's appearance to the correct response. The score uses this one."
+          },
+          "errors": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Wrong responses before the correct one."
+          }
+        }
+      }
+    },
+    "scoring": {
+      "$ref": "iat-definition.schema.json#/$defs/scoring"
+    },
+    "score": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The score the trials give by the scoring rules. Left out when it could not be computed; scoreError then says why.",
+      "required": [
+        "isValid",
+        "trialCount",
+        "fastCount"
+      ],
+      "properties": {
+        "isValid": {
+          "type": "boolean",
+          "description": "False when too many responses were faster than the fast limit; rawD, d and band are then left out."
+        },
+        "trialCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Trials the score is computed from. For a session that is not valid: the trials of the scored blocks that are not too slow."
+        },
+        "fastCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Those faster than the fast limit."
+        },
+        "rawD": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "D as computed from the blocks: positive when the first block of each pair was answered faster."
+        },
+        "d": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "D in the reference direction."
+        },
+        "band": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The interpretation band of d, from 0."
+        }
+      }
+    },
+    "scoreError": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why there is no score. The apps write missingBlock(7) when block 7 has no trials, and noVariance(blocks: [3, 6]) when the trials of those blocks do not differ."
+    },
+    "environment": {
+      "type": "object",
+      "description": "Where the session ran and how its times were taken.",
+      "required": [
+        "app",
+        "appVersion",
+        "appBuild",
+        "deviceModel",
+        "system",
+        "systemVersion",
+        "onsetClock",
+        "responseClock"
+      ],
+      "properties": {
+        "app": {
+          "type": "string",
+          "description": "The app's identifier."
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "The app's version."
+        },
+        "appBuild": {
+          "type": "string",
+          "description": "The app's build number."
+        },
+        "deviceModel": {
+          "type": "string",
+          "description": "The device's model."
+        },
+        "system": {
+          "type": "string",
+          "description": "The operating system."
+        },
+        "systemVersion": {
+          "type": "string",
+          "description": "Its version."
+        },
+        "displayHz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The display's highest refresh rate, when known. One frame at this rate is the resolution of the onset times."
+        },
+        "onsetClock": {
+          "type": "string",
+          "description": "How the appearance of a word was timed, in words."
+        },
+        "responseClock": {
+          "type": "string",
+          "description": "How a response was timed, in words."
+        }
+      }
+    }
+  }
+}
