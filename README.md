@@ -110,7 +110,9 @@ the saved sessions are valid by the test's schema for them, when it has one
 (that part needs `jsonschema` too). For trail
 making, four saved sessions give a sessions table and a targets table of 195
 rows; the Swift core writes the same two files byte for byte, and the
-touches scripted in its tests give exactly the four saved sessions.
+touches scripted in its tests give exactly the four saved sessions. One of
+the four has a sheet 620.45 points wide, which the rounding rule below
+writes as `620.4` and C would write as `620.5`.
 
 For the IAT, five saved sessions (`iat/export/sessions.json`) give a trials
 table of 892 rows, a sessions table and a codebook, which says what every
@@ -147,8 +149,10 @@ merged yet: it writes the three tables byte for byte. The core at `d9ac08f`
 does not have the column, and `iat/spec.md`, taken from that commit, does
 not describe it yet.
 
-Two rules had to be found out for that, and are written at the top of
-[`iat/reference/reference_export.py`](iat/reference/reference_export.py):
+Two rules had to be found out for that. They hold for both tests, and are
+written at the top of
+[`iat/reference/reference_export.py`](iat/reference/reference_export.py)
+and in [`trail-making/spec.md`](trail-making/spec.md):
 
 - **How a decimal number is rounded.** From the shortest decimal text that
   reads back as the same number, to the nearest, and exactly half to the
