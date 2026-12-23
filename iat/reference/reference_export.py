@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Reference implementation of the three tables an app exports.
 
-It is written apart from any app, from the description in spec.md ("Research
-data"), and turns saved sessions (open-tests/iat-session, version 1) into the
+It is written apart from any app, from the description in spec.md ("What is
+saved"), and turns saved sessions (open-tests/iat-session, version 1) into the
 trials table, the sessions table and the codebook. Every app must write the
 same three files, byte for byte, from the same sessions: export/sessions.json
 gives export/trials.csv, export/sessions.csv and export/codebook.csv.

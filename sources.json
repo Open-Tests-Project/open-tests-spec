@@ -12,11 +12,6 @@
   ],
   "files": [
     {
-      "path": "iat/spec.md",
-      "app": "iat-ios",
-      "from": "IATCore/README.md"
-    },
-    {
       "path": "iat/definitions/flowers-insects.json",
       "app": "iat-ios",
       "from": "IATCore/Sources/IATCore/Definitions/flowers-insects.json"
@@ -106,7 +101,8 @@
     "iat/reference/reference_export.py",
     "iat/schema/iat-definition.schema.json",
     "iat/schema/iat-session.schema.json",
-    "iat/schema/iat-study.schema.json"
+    "iat/schema/iat-study.schema.json",
+    "iat/spec.md"
   ],
   "connected": {
     "tmt-ios": "takes trail-making/ and scripts/shared_files.py at a recorded commit; see shared.json in that repository",

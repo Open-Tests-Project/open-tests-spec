@@ -69,7 +69,11 @@ first, then taken into each app with `update`, and the app's tests are run.
 The files were copied from the two iOS apps: the IAT from `iat-ios` (commit
 `d9ac08f` of the `swift-rewrite` branch), trail making from `tmt-ios`
 (commit `625edfa`). The IAT's schemas, cases, saved sessions and reference
-exporter were written here.
+exporter were written here. So was its description, `iat/spec.md`: it began
+as the README of the Swift package `IATCore` and was rewritten for every
+platform, without the Swift calls and with what the saved sessions and the
+tables had settled since (the rounding, the reasons for a missing score,
+what a session was answered with).
 
 - **Trail making for iOS is connected:** it takes `trail-making/` and the
   script at a recorded commit. `trail-making/spec.md` and the header of the
@@ -146,8 +150,7 @@ here first: `environment.responseInput` in a saved session (`touch` or
 both tables, which says `touch` for a session that leaves it out. The Swift
 core that writes it is the branch `keyboard-answers` of `iat-ios`, not
 merged yet: it writes the three tables byte for byte. The core at `d9ac08f`
-does not have the column, and `iat/spec.md`, taken from that commit, does
-not describe it yet.
+does not have the column. `iat/spec.md` describes it.
 
 Two rules had to be found out for that. They hold for both tests, and are
 written at the top of
@@ -170,9 +173,6 @@ and in [`trail-making/spec.md`](trail-making/spec.md):
 
 Copied as they are, to be sorted out when an app is connected:
 
-- `iat/spec.md` is the README of the Swift package `IATCore`. It describes
-  the formats and the procedure, and also how to call the Swift code; the
-  latter belongs in the app.
 - `iat/features/TestEditor.feature` ends with a scenario that runs the
   iPhone's accessibility audit. It belongs with the iOS app's own
   accessibility scenarios.

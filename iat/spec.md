@@ -1,47 +1,18 @@
-# IATCore
+# The IAT: the test file, the session, the score, what is saved
 
-The UI-free core of the IAT app: it reads a test from a JSON definition, plans a
-session, records responses and computes the D-score. It has no dependencies
-beyond Foundation and runs on iOS 17+ and macOS 14+.
+The Implicit Association Test without any screen: what a test file holds, how
+a session is laid out, what a response means, how the score is worked out, and
+what is saved. An app shows the words and passes the responses; everything
+that decides a result is described here, and every app has to do the same.
 
-```sh
-swift test --package-path IATCore
-```
+Paths are given from this folder, `iat/` in the shared repository. The app for
+iOS has all of this in Swift, in its package `IATCore`; the app for Android
+has it in Kotlin, in its module `iatcore`.
 
-## Using it
+## Test file (`open-tests/iat-definition`, version 1)
 
-```swift
-import IATCore
-
-let definition = try TestDefinition.bundled("gender-career")
-let language = definition.language(for: Locale.preferredLanguages)   // "it-IT" → "it"
-var session = Session(definition: definition,
-                      plan: SessionPlan(definition: definition, language: language))
-
-// For each block: show session.currentBlock?.instructions, then
-session.startBlock()
-// For each trial: draw session.currentTrial?.stimulus, then report when it
-// actually reached the screen and when the participant answered, on the same
-// monotonic clock (seconds), e.g. CACurrentMediaTime() and UITouch.timestamp.
-session.stimulusShown(at: frameTimestamp)
-switch session.respond(.left, at: touch.timestamp) {
-case .correct: break        // next trial after definition.interTrialIntervalMs
-case .incorrect: break      // show the red X; the trial waits for the other side
-case .ignored: break
-}
-
-// When session.isFinished:
-let result = try session.score()      // valid?, D, band
-let sentence = session.interpretation(for: result)
-```
-
-The session never reads a clock itself, so timing can be tested exactly and the
-UI can use the most precise timestamps it has.
-
-## Test definition format (`open-tests/iat-definition`, version 1)
-
-One JSON file describes a complete IAT. Three are bundled, in
-`Sources/IATCore/Definitions/`, each in English and Italian:
+One JSON file describes a complete test. Three come with every app, in English
+and Italian, in `definitions/`:
 
 | Id | Targets | Attributes | A positive D means |
 |---|---|---|---|
@@ -49,31 +20,33 @@ One JSON file describes a complete IAT. Three are bundled, in
 | `gender-science` | Male, Female | Science, Liberal Arts | Male with Science |
 | `flowers-insects` | Flowers, Insects | Good, Bad | a preference for Flowers |
 
-`TestDefinition.bundledIDs` lists them and `TestDefinition.allBundled()` loads
-them. To add a test, add a JSON file to that folder: `swift test` checks every
-bundled file. Only add stimuli and texts with a licence that allows
-redistribution, and record them in `THIRD_PARTY_NOTICES.md`.
+Only stimuli and texts with a licence that allows them to be passed on may go
+into a test that comes with an app.
 
 | Field | Meaning |
 |---|---|
-| `id`, `version`, `name`, `license`, `sources` | Identity, licence of the content and where it comes from |
+| `id`, `version`, `name`, `license`, `sources` | Identity, the licence of the content and where it comes from |
 | `defaultLanguage` | Used when none of the participant's languages is available |
-| `categories` | Two with `role: "target"` (or one, for a [single-target test](#single-target-tests)) and two with `role: "attribute"`, each with a `label` and `stimuli` per language. A stimulus may appear in only one category |
+| `categories` | Two with `role: "target"` (or one, for a [single-target test](#single-target-tests)) and two with `role: "attribute"`, each with an `id`, and a `label` and `stimuli` for each language. A stimulus may appear in only one category |
 | `reference` | The pairing a **positive D** refers to: `target` sharing a side with `attribute` (for Gender–Career, Male with Career) |
-| `counterbalancing` | `randomSides`: each session shuffles, independently, which target (`T1`) and which attribute (`A1`) start on the left. `randomPairingOrder`: the attributes keep the definition's sides and only the targets are shuffled, which draws the pairing that comes first. `fixed`: always the definition's order |
+| `counterbalancing` | `randomSides`: each session shuffles, independently, which target (`T1`) and which attribute (`A1`) start on the left. `randomPairingOrder`: the attributes keep the file's sides and only the targets are shuffled, which draws the pairing that comes first. `fixed`: always the file's order |
 | `interTrialIntervalMs` | Pause between a correct response and the next stimulus |
-| `blocks` | In order. `left`/`right` list slots (`T1`, `T2`, `A1`, `A2`); `trials` must divide evenly over the categories shown |
-| `scoring` | `greenwald2003` with `pairs` of 1-based block numbers (first pairing, reversed pairing), the drop and fast limits, the allowed proportion of fast responses, `population` or `sample` standard deviation, and the band `thresholds`. Optional: `dropBelowMs` leaves the fastest trials out of the score, and `pooling: "pooled"` computes one ratio over all first blocks against all second blocks instead of the mean of one ratio per pair |
-| `texts` | Per language: interface texts, an optional `about` sentence for lists of tests, one `instructions` text per block, and `2 × thresholds + 1` `interpretation` texts from strongest in the reference direction to strongest in the opposite direction |
+| `blocks` | In order. `left` and `right` list slots (`T1`, `T2`, `A1`, `A2`); `trials` must divide evenly over the categories shown |
+| `scoring` | `greenwald2003` with `pairs` of block numbers counted from 1 (first pairing, reversed pairing), the limits `dropAboveMs` and `fastBelowMs`, the allowed share of fast responses `maxFastProportion`, `standardDeviation` (`population` or `sample`), and the band `thresholds`. Optional: `dropBelowMs` leaves the fastest trials out of the score, and `pooling: "pooled"` works out one ratio over all first blocks against all second blocks instead of the mean of one ratio for each pair |
+| `texts` | For each language: the texts the screens show (`title`, `testType`, `enterParticipantName`, `participantName`, `unknownParticipant`, `start`, `continue`, `left`, `right`, `or`, `yourScore`, `whichSuggests`, `notValid`, `moreInfo`), an optional `about` sentence for lists of tests, one `instructions` text for each block, and `2 × thresholds + 1` `interpretation` texts, from the strongest in the reference direction to the strongest in the opposite direction |
+
+The format is also written as a schema, `schema/iat-definition.schema.json`.
+The schema checks the shape of a file; the rules further down that tie one
+part of a file to another are beyond it.
 
 ### Single-target tests
 
-A definition with **one** target is a Single-Target IAT (also called
+A file with **one** target is a Single-Target IAT (also called
 Single-Category IAT): the target is sorted together with one attribute, then
 with the other. It measures the associations of one category on its own, for
 topics that have no natural opposite.
 
-The second target slot is empty. Blocks are written as for a standard IAT,
+The second target slot is empty. Blocks are written as for a standard test,
 with `T1` on one side and `T2` on the other; the side that gets the empty slot
 shows its attribute alone. The session decides which of the two slots is the
 empty one, and with it the side the target starts on.
@@ -120,8 +93,8 @@ Where this differs from the script and from the paper:
   one ratio, but its scorer takes the deviations around a mean that also
   includes the trials of the practice block. Its divisor is therefore a
   little larger than the standard deviation of the scored trials, and the
-  score it shows a little closer to zero than the one computed here. IATCore
-  does not reproduce this.
+  score it shows a little closer to zero than the one worked out here. The
+  score described here does not reproduce this.
 - **Parcels.** The paper averaged two D scores, from trials 1 to 24 and 25 to
   48 of each block; the script and the example use one. `pooling: "perPair"`
   gives the mean of two ratios, but its parcels are whole blocks (2 with 4,
@@ -139,50 +112,11 @@ own scoring. Bar-Anan & Nosek report that their modification made no
 difference to the psychometric qualities in two large samples. Say which
 procedure you used when you report results.
 
-### Writing a test in an editor
+### What a file must also hold
 
-`TestDraft` is a definition being written or changed by hand, for an editor
-such as the one in the app. It starts blank from a template
-(`TestDraft(new: .standard, language: "en")` or `.singleTarget`), as a copy of
-a test, or from a test to change in place, and it keeps the definition
-coherent while it is edited:
-
-- the test's id follows its name until someone types an id, and never takes
-  an id listed in `takenIDs`;
-- a category's id follows its label in the default language, because the id
-  is what the data files show; the reference pairing follows;
-- the seven result texts are written from the category labels, and rewritten
-  when a label changes, until one of them is edited by hand
-  (`writeResultTexts(language:)` starts that again);
-- `issues` lists what is still to put right as values an app can put into
-  words in its own language, and `isReady` is true exactly when the file
-  would pass the checks below;
-- `fileData()` gives the file: JSON with sorted keys, so the same definition
-  always has the same fingerprint.
-
-The templates are in `Sources/IATCore/Templates`: a blank definition of each
-kind with its texts in English and Italian, and the patterns of the result
-texts. Their instructions were written for this project. To add a language to
-the blank tests, add it to both template files.
-
-### Checking a file someone wrote
-
-`TestImport.read(_:)` reads a definition or a study file a researcher supplied
-and reports everything wrong with it at once, in words meant for the person
-who wrote the file:
-
-```swift
-do {
-    let test = try TestImport.read(data, reservedIDs: Set(TestDefinition.bundledIDs))
-    test.definition        // checked and ready to run
-    test.study             // the study's settings, when the file was a study file
-    test.sha256            // SHA-256 of the file, as `shasum -a 256` prints it
-} catch let error as ImportError {
-    error.messages         // ["In “texts”, “en”: “title” is missing."]
-}                          // ["block 4: 42 trials can't be split evenly over 4 categories", …]
-```
-
-Beyond the table above, a definition must have:
+An app reads a file a researcher supplied and reports everything wrong with
+it at once, not only the first thing. Beyond the table above, a test must
+have:
 
 - an `id` of 1 to 64 lowercase letters, digits or hyphens (it becomes a file
   name), and the same for category ids;
@@ -196,23 +130,22 @@ Beyond the table above, a definition must have:
 - `dropAboveMs` above `fastBelowMs`, `maxFastProportion` between 0 and 1, and
   positive, ascending thresholds.
 
-A file may be up to 1 MB. `TestDefinition.problems()` gives the same list for a
-definition already in memory. `ImportedTestStore` keeps imported files in a
-folder, one `<id>.json` each, exactly as they came.
+A file may be up to 1 MB (1,048,576 bytes). A file may not take the id of a
+test that comes with the app. A number written with a fraction where a whole
+number belongs (`20.5` trials) is refused, not rounded.
 
-Which files are refused, and for what, is fixed by 90 cases shared with the
-project's other apps: `Tests/IATCoreTests/Resources/definition-cases.json`, a
-copy of `iat/cases/definition-cases.json` of the
-[shared repository](https://github.com/Open-Tests-Project/open-tests-spec),
-which describes its format. Each case is a bundled test or an example with a
-few changes, and the problems to find in it, named by a code.
-`DefinitionCasesTests` builds every file, reads it with `TestImport.read` and
-compares; a table in that test gives each sentence of the list above its code.
-Change a case in the shared repository first, then copy the file here.
+Which files are refused, and for what, is fixed by the cases in
+`cases/definition-cases.json`: 91 files, 71 to refuse and 20 to accept. Each
+case is one of the tests or examples of this folder with a few changes, or a
+text that is not a test at all, and the problems an app must find in it. A
+problem is named by a code (`unevenTrials`, `sharedStimulus`, …) and by where
+it is: a block counted from 1, a category, a language, a word. The file lists
+every code with its meaning. The codes and the places are the same in every
+app; the sentence an app shows for a problem is its own.
 
 ### Study file (`open-tests/iat-study`, version 1)
 
-A test definition together with the research settings of a study:
+A test together with the research settings of a study:
 
 ```json
 {
@@ -227,158 +160,309 @@ A test definition together with the research settings of a study:
 
 `name`, `showScoreToParticipant` and `pairingOrder` (`random`,
 `referenceFirst`, `referenceLast`) are optional; a missing one leaves the
-device's setting as it is. See `examples/` at the top of the repository.
+device's setting as it is. `examples/coffee-tea-study.json` is one; the
+schema is `schema/iat-study.schema.json`.
 
-### Pairing order
+### Blank tests
 
-Which pairing comes first shifts the D-score a little, so studies usually
-balance it across participants. `SessionPlan(definition:language:pairingOrder:)`
-takes `.random` (the default: the definition's `counterbalancing` decides),
-`.referenceFirst` or `.referenceLast`. Left and right stay random.
+`templates/` holds a blank test of each kind, standard and single-target,
+with its texts in English and Italian and the patterns the result texts are
+written from. Their instructions were written for this project. An app that
+lets a researcher write a test starts from these. What its editor does while
+a test is written is the app's own; the scenarios in
+`features/TestEditor.feature` describe it for the iOS app.
 
-### Stimulus selection
+## A session
+
+### Language
+
+The session runs in the first of the participant's languages the file has
+texts for. Only the language itself is compared: `it-IT` is `it`. With none of
+them, it runs in `defaultLanguage`.
+
+### Sides and pairing order
+
+A session first decides which category is in which slot: the targets in `T1`
+and `T2`, the attributes in `A1` and `A2`. The file's `counterbalancing` says
+what is left to chance (see the table above). In a single-target test the
+empty slot is drawn like a target.
+
+Which pairing comes first shifts the D score a little, so studies usually
+balance it across participants. A session can therefore be asked for
+`referenceFirst` or `referenceLast`, in place of `random`, where the file's
+`counterbalancing` decides. The order is met by swapping two categories and
+leaving the rest to chance: the two targets when the file says
+`randomPairingOrder`, the two attributes otherwise.
+
+The pairing that comes first is the **reference pairing** when the first
+scored block (the first block of the first scoring pair) has the reference
+target on the same side as the reference attribute.
+
+### Which words a block shows
 
 Every category shown in a block gets the same share of its trials. Each
 category's stimuli are shuffled; when the share is larger than the list, the
 same shuffled list is used again from its start. Then the whole block is
-shuffled. This reproduces the original app's selection: 10 trials per category
-in 20-trial single blocks, 5 per category in 20-trial combined blocks, and 10
-per category in 40-trial combined blocks.
+shuffled. For the tests that come with the apps this gives 10 trials for each
+category in the 20-trial single blocks, 5 in the 20-trial combined blocks and
+10 in the 40-trial combined blocks.
 
-### Scoring
+A block with `proportions` is built from mini-blocks instead. Each mini-block
+takes the given number of trials of the target, of the attribute on its side
+and of the attribute on the other side, and is shuffled on its own. A
+category's shuffled list runs on from one mini-block to the next.
+
+The rule is shared; the draws are not. Two apps given the same seed do not
+show the same words in the same order, because each draws its random numbers
+in its own way.
+
+### What a response means
+
+The app measures time, and it reports two moments for each trial, both on one
+clock that never goes back: when the word actually appeared on the screen,
+and when the participant answered.
+
+- A response before the word has appeared is ignored.
+- A response on the wrong side counts as an error. The app shows the error
+  mark and the trial waits for the other side.
+- A response on the right side ends the trial. The next word comes after
+  `interTrialIntervalMs`; after the last trial of a block come the
+  instructions of the next block, and after the last block the session is
+  finished.
+
+For each trial this gives:
+
+| Value | Meaning |
+|---|---|
+| `onsetMs` | When the word appeared, in milliseconds since the first word of the session |
+| `firstLatencyMs` | From the word's appearance to the first response, right or wrong |
+| `latencyMs` | From the word's appearance to the correct response. It includes the time taken to correct an error, and it is the latency the score uses |
+| `errors` | Wrong responses before the correct one |
+
+A response stamped before its word's appearance counts as 0 ms, never as a
+negative time.
+
+## Scoring
 
 The improved algorithm of Greenwald, Nosek & Banaji (2003), with latencies
-measured to the correct response (built-in error penalty):
+measured to the correct response (the error penalty is built in). It uses
+the trials of the blocks the scoring pairs name.
 
-1. Drop trials slower than `dropAboveMs`.
-2. Not valid when more than `maxFastProportion` of the remaining scored trials are faster than `fastBelowMs`.
-3. For each pair: (mean of the second block − mean of the first) / standard deviation of both blocks together.
-   `standardDeviation` chooses the divisor: `sample` (n − 1) or `population` (n).
-4. The raw D is the mean of those ratios: positive when the first block's pairing was faster.
-5. D is the raw D multiplied by the session's **orientation**: +1 when the first scored block put the reference target with the reference attribute, −1 otherwise. A positive D therefore always means the reference pairing was easier, whichever sides the session used.
+1. Leave out the trials slower than `dropAboveMs`.
+2. Count the trials left, and those among them faster than `fastBelowMs`. The
+   session is **not valid** when the fast ones are more than
+   `maxFastProportion` of the count, in whole trials rounded down: with 120
+   trials and 0.1, up to 12 fast trials are allowed. A session that is not
+   valid has no D.
+3. With `dropBelowMs`, leave out the trials faster than it. The tests that
+   come with the apps do not have this rule.
+4. For each pair: (mean of the second block − mean of the first) / standard
+   deviation of both blocks together. `standardDeviation` chooses the
+   divisor: `sample` (n − 1) or `population` (n).
+5. The raw D is the mean of those ratios: positive when the first block's
+   pairing was faster. With `pooling: "pooled"` it is a single ratio instead:
+   all the second blocks together against all the first blocks together, over
+   the standard deviation of all those trials.
+6. D is the raw D multiplied by the session's **orientation**: +1 when the
+   reference pairing came first, −1 otherwise. A positive D therefore always
+   means the reference pairing was easier, whichever sides the session used.
 
-The bundled tests use `sample` since their version 1.1.0. This is what the
-reference implementations do: with it, `IATCore` gives the same D as the R
-packages `IAT` 0.3 and `IATscores` 0.2.8 on 300 sessions (largest difference
-5 × 10⁻¹¹). Version 1.0.0 of the bundled tests, like the original app, used
-`population`, which gives a D about 1% larger (a factor of 1.013 for a pair of
-20-trial blocks, 1.006 for a pair of 40-trial blocks). A saved session records
-the rules it was scored with, so the two can always be told apart.
+A mean adds its values in the order of the trials, so that every app gets the
+same last digit.
 
-One difference from those packages remains, in step 2. `IATCore` counts the
-fast trials over all scored trials, as the paper's wording says; the `IAT`
+The **band** of a D is its place among the `interpretation` texts, counted
+from 0. With the thresholds 0.15, 0.35 and 0.65: D of 0.65 or more is band 0,
+0.35 or more is 1, 0.15 or more is 2, −0.15 or more is 3 (little or none),
+−0.35 or more is 4, −0.65 or more is 5, and anything below is 6. A D exactly
+on a threshold belongs to the stronger band on the positive side and to the
+weaker one on the negative side.
+
+Two things leave a session without any score, valid or not:
+
+- a scored block has no trials at all, because the session was stopped
+  before it. The reason is saved as `missingBlock(7)`, with the lowest such
+  block;
+- the trials of a ratio do not differ, or there are fewer than two of them,
+  so there is nothing to divide by. The reason is saved as
+  `noVariance(blocks: [3, 6])`, with the blocks of that ratio.
+
+The tests that come with the apps use `sample` since their version 1.1.0.
+This is what the reference implementations do: with it, the iOS core gives
+the same D as the R packages `IAT` 0.3 and `IATscores` 0.2.8 on 300 sessions
+(largest difference 5 × 10⁻¹¹), and the Android core gives the same D as
+the iOS core on those sessions (largest difference 5 × 10⁻¹¹ again).
+Version 1.0.0 of those tests, like the first apps, used `population`, which
+gives a D about 1% larger (a factor of 1.013 for a pair of 20-trial blocks,
+1.006 for a pair of 40-trial blocks). A saved session holds the rules it was
+scored with, so the two can always be told apart.
+
+One difference from those packages remains, in step 2. Here the fast trials
+are counted over all scored trials, as the paper's wording says; the `IAT`
 package and the SAS macro it follows average the four blocks' percentages.
 The two can disagree for a session with close to 10% fast trials.
 
-Two optional rules change this, and the bundled tests use neither. With
-`dropBelowMs`, trials faster than it are left out after step 2. With
-`pooling: "pooled"`, step 3 computes a single ratio: all the second blocks
-together against all the first blocks together, over the standard deviation of
-all those trials. The [single-target example](#single-target-tests) uses both.
+`vectors/dscore-vectors.json` holds sessions with the score each must get,
+for steps 1 to 5 and the bands, worked out by an independent Python
+implementation with the sample standard deviation (format version 2; version
+1 used the population one). Every app has to pass them.
 
-`Tests/IATCoreTests/Resources/dscore-vectors.json` holds conformance vectors
-for steps 1–4 and the interpretation bands, computed by an independent Python
-implementation with the sample standard deviation (format version 2; version 1
-used the population one). Other clients (Android, web) should pass the same
-vectors.
+## What is saved (`open-tests/iat-session`, version 1)
 
-## Research data (`open-tests/iat-session`, version 1)
+One session is one JSON object. It holds the sides, the layout of the blocks
+and the scoring rules, so the score can be worked out again from the saved
+session alone. An app writes its files only where it is told to; saving a
+session sends nothing anywhere.
 
-A `SessionRecord` is one finished session as data. It carries the side
-assignment, the block layout and the scoring rules, so the score can be
-recomputed from the record alone.
-
-```swift
-let record = SessionRecord(session: session, participant: "P01",
-                           startedAt: start, finishedAt: Date(),
-                           environment: environment)   // device, OS, app, how times were taken
-
-let archive = SessionArchive(directory: sessionsFolder)
-try archive.save(record)                 // one <id>.json per session
-let all = archive.loadAll()              // newest first
-
-SessionRecord.trialsCSV(all)             // one row per trial
-SessionRecord.sessionsCSV(all)           // one row per session
-try SessionRecord.jsonData(for: all)     // everything, as a JSON array
-SessionRecord.codebookCSV(for: all)      // what every column of the two CSV files holds
-```
-
-IATCore writes files only where the app tells it to. It never sends anything.
-
-Pass `testFileSHA256:` to record which file the test came from. It is stored
-as `test.fileSHA256` in the JSON and as the column `test_file_sha256` of the
-sessions CSV. Records written before this value existed do not have it.
-
-Pass `timePoint:` to label when in a study the session took place ("before",
-"after", "2"). It is stored trimmed as `timePoint` in the JSON, left out when
-empty, and written to the column `time_point` of both CSV files.
-
-### What is recorded for each trial
-
-| Field (CSV column) | Meaning |
+| Field | Meaning |
 |---|---|
-| `block`, `trial` | 1-based block number and position in the block |
-| `stimulus`, `categoryID` (`category`), `role` | The word, its category and whether that is a target or an attribute |
-| `correctSide` (`correct_side`) | `left` or `right` |
-| `onsetMs` (`onset_ms`) | When the stimulus appeared, in ms since the session's first stimulus |
-| `firstLatencyMs` (`first_latency_ms`) | From onset to the first response, right or wrong |
-| `latencyMs` (`latency_ms`) | From onset to the correct response. The D-score uses this one |
+| `format`, `formatVersion` | `open-tests/iat-session`, 1 |
+| `id` | A UUID, in capitals |
+| `participant` | The code the researcher typed. May be empty |
+| `timePoint` | The researcher's label for when in a study the session took place ("before", "after", "2"). Saved without spaces around it, and left out when empty |
+| `startedAt`, `finishedAt` | ISO 8601 in UTC with milliseconds: `2027-01-15T08:00:00.000Z` |
+| `test` | `id`, `version`, `name`, `language` and `reference` of the test. `fileSHA256` is the SHA-256 of the file the test was read from, in lowercase hexadecimal, as `shasum -a 256` prints it; left out for the tests that come with the app |
+| `sides` | `targets` and `attributes`: the category ids in the slots `T1`, `T2` and `A1`, `A2`. In a single-target test the empty slot is an empty text |
+| `referencePairingFirst` | Whether the reference pairing came first |
+| `blocks` | For each block: `number` from 1, the category ids on the `left` and on the `right`, the count of `trials`, and `isScored` |
+| `trials` | The trials answered, in order: `block`, `trial` (its place in the block, from 1), `stimulus`, `categoryID`, `role`, `correctSide`, and the four values of [What a response means](#what-a-response-means) |
+| `scoring` | The scoring rules of the test, as in its file |
+| `score` | `isValid`; `trialCount`, the trials the score is worked out from (so without those under `dropBelowMs`; for a session that is not valid, the count of step 2); `fastCount`; and for a valid session `rawD`, `d` and `band`. Left out when no score could be worked out |
+| `scoreError` | Then, the reason, as written under Scoring |
+| `environment` | `app`, `appVersion`, `appBuild`, `deviceModel`, `system`, `systemVersion`; `displayHz`, the highest refresh rate of the display, when known; `onsetClock` and `responseClock`, in words, how the two moments were taken; `responseInput`, see below |
+
+A session stopped before its end is saved with the trials it has.
+
+`responseInput` says what the participant answered with: `touch`, the two
+buttons on the screen, or `keyboard`, two keys of a hardware keyboard. A
+session saved before there was a choice does not have it, and was answered by
+touch. An app that reads such a session and writes it again leaves the field
+out; it does not add it.
+
+The schema is `schema/iat-session.schema.json`. An app's own JSON file need
+not match another app's byte for byte: the fields may come in another order
+and a number may be written in another way. Read back, the values are the
+same.
+
+### The three tables
+
+An app exports the sessions it has saved as two tables and a codebook.
+`export/sessions.json` holds five saved sessions, and `export/trials.csv`,
+`export/sessions.csv` and `export/codebook.csv` are what every app must write
+from them, byte for byte.
+
+How the files are written:
+
+- UTF-8 without a byte-order mark; a header row; each row ends with a line
+  feed, the last one too. A field that holds a comma, a quote or a line break
+  is put in quotes, with the quotes inside it doubled (RFC 4180).
+- Sessions oldest first, by `startedAt`, whatever order they were saved in.
+- A number has a fixed count of decimals and a dot. It is rounded from the
+  shortest decimal text that reads back as the same number, to the nearest,
+  and when it lies exactly between two, to the even digit: a latency of
+  864.55 ms is `864.6`, one of 498.85 is `498.8`. This is what the iOS app
+  writes. C's `printf` and Java's `String.format` each round some numbers
+  that end in a 5 the other way, so an app on another platform needs its own
+  rounding. A negative number that rounds to zero keeps its sign.
+- `duration_s` has its own rule: it is worked out in whole milliseconds,
+  finished minus started, and half a tenth rounds up: 239.650 s is `239.7`.
+- A yes or no is `1` or `0`. What is not known or does not apply is empty.
+- Times of day as in the JSON file, always with milliseconds.
+
+**trials**: one row for each trial.
+
+| Columns | What they hold |
+|---|---|
+| `session_id`, `participant`, `test_id`, `test_version`, `language`, `started_at`, `reference_pairing_first` | The session, repeated on every row |
+| `block`, `block_scored`, `block_left`, `block_right` | The block and its layout; the category ids of a side are joined by `+` (`male+career`) |
+| `trial`, `stimulus`, `category`, `role`, `correct_side` | The trial |
+| `onset_ms`, `first_latency_ms`, `latency_ms` | One decimal |
 | `errors` | Wrong responses before the correct one |
+| `time_point`, `response_input` | Of the session. `response_input` is `touch` for a session without the field |
 
-The trials file repeats the session's id, participant, test, language, start
-time and `reference_pairing_first` on every row, and adds each block's layout
-(`block_left`, `block_right`, for example `male+career`) and `block_scored`.
+**sessions**: one row for each session.
 
-The sessions file has one row per session: duration (`duration_s`, worked out
-in whole milliseconds, finished minus started, with half a tenth rounded up:
-265.650 s is `265.7`), which target and attribute were on the left, `valid`, `d_score` (oriented to the reference pairing),
-`raw_d`, `band`, the counts of scored, fast and wrong responses, and the device
-model, OS, display refresh rate and app version. In a single-target test
-`left_target` is empty when the target started on the right, and
-`sides.targets` in the JSON file holds an empty string for the empty slot.
-The count of scored responses is the number the score was computed from, so
-it leaves out trials under `dropBelowMs` when the test has that rule.
+| Columns | What they hold |
+|---|---|
+| `session_id`, `participant`, `test_id`, `test_version`, `language`, `started_at`, `finished_at`, `duration_s` | The session; the duration with one decimal |
+| `reference_pairing_first`, `left_target`, `left_attribute` | The categories that started on the left. `left_target` is empty in a single-target test whose target started on the right |
+| `valid`, `d_score`, `raw_d`, `band` | The score; D and raw D with six decimals. `valid` is empty when no score could be worked out, and the others are empty when the session is not valid |
+| `scored_trials`, `fast_trials` | `trialCount` and `fastCount` of the saved score |
+| `errors` | Wrong responses in the whole session, all blocks |
+| `score_error` | The reason there is no score |
+| `device_model`, `system`, `system_version`, `display_hz`, `app_version`, `app_build` | Where the session ran; the refresh rate without decimals |
+| `test_file_sha256`, `time_point`, `response_input` | As in the saved session |
+| `error_rate`, `slow_trials`, `mean_latency_ms`, `d_odd`, `d_even`, `d_pair_1`, `d_pair_2`, … | See Quality and reliability |
 
-Both files are UTF-8 with a header row and a dot as decimal separator. Dates
-are ISO 8601 in UTC with milliseconds. Flags are `1` or `0`.
+**codebook**: one row for every column of the two tables: `file` (`trials`
+or `sessions`), `column`, `type` (`text`, `integer`, `number`, `flag`,
+`timestamp`) and `description`. An app exports it next to the data. The
+descriptions are part of what is shared, word for word.
+
+`reference/reference_export.py` writes the three tables from a file of saved
+sessions. It was written apart from any app, and it works every session's
+score out again from its trials before it writes anything.
 
 ### Quality and reliability
 
-The sessions file ends with figures that follow from the trials (`record.quality`
-in Swift; they are not stored in the JSON file):
+The sessions table ends with figures that follow from the trials. They are
+not kept in the saved session.
 
 | Column | Meaning |
 |---|---|
-| `error_rate` | Share of the trials of the scored blocks with at least one wrong response, 0 to 1 |
+| `error_rate` | Share of the trials of the scored blocks with at least one wrong response, from 0 to 1; six decimals |
 | `slow_trials` | Trials of the scored blocks over `dropAboveMs`, which the score leaves out |
-| `mean_latency_ms` | Mean latency of the trials the score is computed from |
-| `d_odd`, `d_even` | D from the odd-numbered trials of each scored block (the first, the third, …) and from the even-numbered ones |
-| `d_pair_1`, `d_pair_2`, … | The ratio of each pair of blocks on its own, in the order of `scoring.pairs`. With per-pair scoring, `d_score` is their mean. One column for each pair of the test with the most pairs, and never fewer than two |
+| `mean_latency_ms` | Mean latency of the trials the score is worked out from; one decimal |
+| `d_odd`, `d_even` | D from the odd-numbered trials of each scored block (the first, the third, …) and from the even-numbered ones; six decimals |
+| `d_pair_1`, `d_pair_2`, … | The ratio of each pair of blocks on its own, in the order of `scoring.pairs`; six decimals. With a ratio for each pair, `d_score` is their mean. One column for each pair of the test with the most pairs among the sessions exported, and never fewer than two |
 
-The half scores and the pair ratios use the same rules as the score and point
-in the reference direction. They are empty when the session is not valid;
-whether it is valid is decided on all its trials, not on a half.
+The half scores and the pair ratios use the same rules as the score, without
+step 2, and point in the reference direction. They are empty when the session
+is not valid: whether it is valid is decided on all its trials, not on a
+half.
 
 For the split-half reliability of a sample, correlate `d_odd` with `d_even`
 over the sessions and step the correlation up to the full length of the test
-with the Spearman–Brown formula, 2r / (1 + r). `SplitHalfReliability(records)`
-does this for sessions of one test; it needs at least three sessions with
-both half scores and gives nothing when a half does not vary. The app shows
-the figure from ten scored sessions of a test on. Odd and even trials are one
-way to split a test; others give somewhat different figures, so say in a
-report which split was used.
-
-### Codebook
-
-`SessionRecord.codebookCSV(for:)` gives one row for every column of the trials
-file and of the sessions file: `file` (`trials` or `sessions`), `column`,
-`type` (`text`, `integer`, `number`, `flag`, `timestamp`) and `description`.
-The app exports it next to the data. A test checks that no column is without
-an entry.
+with the Spearman–Brown formula, 2r / (1 + r). It needs at least three
+sessions of one test with both half scores, and there is none when a half
+does not vary. Odd and even trials are one way to split a test; others give
+somewhat different figures, so say in a report which split was used.
 
 ### Timing
 
-The app, not IATCore, measures time. It describes how in
-`environment.onsetClock` and `environment.responseClock`, and the display
-refresh rate in `environment.displayHz`: one frame at that rate is the
-resolution of the onset times. Keep those fields truthful when changing the UI.
+How exact the times are depends on the app and the device, and the saved
+session says how they were taken: `environment.onsetClock` and
+`environment.responseClock` describe the two sources in words, and
+`environment.displayHz` gives the display's refresh rate. One frame at that
+rate is the resolution of the onset times. These fields have to stay true
+when an app's screens change.
+
+The iOS app takes the onset from the display's frame time and the response
+from the time of the touch, or of the key going down; the delay of a
+keyboard itself is not measured.
+
+## What holds an app to this
+
+| Shared files | What an app shows with them |
+|---|---|
+| `definitions/`, `examples/`, `templates/` | It reads every one of them |
+| `cases/definition-cases.json` | It refuses and accepts the same files, for the same reasons |
+| `vectors/dscore-vectors.json` | It gives the same scores |
+| `export/` | It reads the five saved sessions and writes the three tables byte for byte |
+| `features/` | Scenarios of the screens, written for the iOS app |
+
+The README at the top of the repository says how the files are checked here
+and which apps take them.
+
+## References
+
+- Bar-Anan, Y., & Nosek, B. A. (2014). A comparative investigation of seven
+  indirect attitude measures. *Behavior Research Methods, 46*(3), 668–688.
+- Greenwald, A. G., McGhee, D. E., & Schwartz, J. L. K. (1998). Measuring
+  individual differences in implicit cognition: The Implicit Association
+  Test. *Journal of Personality and Social Psychology, 74*(6), 1464–1480.
+- Greenwald, A. G., Nosek, B. A., & Banaji, M. R. (2003). Understanding and
+  using the Implicit Association Test: I. An improved scoring algorithm.
+  *Journal of Personality and Social Psychology, 85*(2), 197–216.
+- Karpinski, A., & Steinman, R. B. (2006). The Single Category Implicit
+  Association Test as a measure of implicit social cognition. *Journal of
+  Personality and Social Psychology, 91*(1), 16–32.
