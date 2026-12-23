@@ -163,14 +163,55 @@ A test together with the research settings of a study:
 device's setting as it is. `examples/coffee-tea-study.json` is one; the
 schema is `schema/iat-study.schema.json`.
 
-### Blank tests
+### Writing a test in an editor
 
 `templates/` holds a blank test of each kind, standard and single-target,
 with its texts in English and Italian and the patterns the result texts are
 written from. Their instructions were written for this project. An app that
-lets a researcher write a test starts from these. What its editor does while
-a test is written is the app's own; the scenarios in
-`features/TestEditor.feature` describe it for the iOS app.
+lets a researcher write a test starts from these, from a copy of a test, or
+from a test that exists, to change it in place.
+
+How an editor looks is the app's own. What it makes of what the researcher
+does is the same in every app, so that the same work gives the same file:
+
+- **The test's id follows its name** in the default language, until someone
+  types an id. The id made from a name is its lowercase letters without
+  their accents, its digits, and one hyphen for whatever lies between them,
+  at most 56 characters: "Tè e caffè" gives `te-e-caffe`. A name that gives
+  nothing is `new-test`. An id another test has gets `-2`, `-3` and so on. A
+  test that exists keeps its id.
+- **A category's id follows its label** in the default language, because the
+  id is what the data files show, and the reference pairing follows with it.
+  A label that gives nothing is `target-1` or `attribute-2`, by the
+  category's role and its place among those of its role.
+- **The result texts are written from the labels**, with the patterns of the
+  blank tests, and written again when a label or the reference changes,
+  until one of them is edited by hand. They can be asked for again. In a
+  copy and in a test that exists they are left as they are until asked for.
+  There are patterns for English and Italian.
+- **A language is added** with names, labels and words copied from the
+  default language, to be translated. The other texts are those of the
+  blank test when the test started blank and the templates have the
+  language; otherwise they are copies too. The only language cannot be
+  removed; when the default language goes, the first of the others, in the
+  order of their codes, takes its place.
+- **A copy** has the app's word for a copy after every name, version 1.0.0,
+  and one more source that names the test it was made from.
+- **What is still to put right** is listed by code and place, as the
+  problems of a test file are: a missing name, an id that cannot be one or
+  that another test has, a missing version, a category without a label or
+  without words, a word listed twice or in two categories, a start or
+  continue button without words. A test can be saved when nothing is
+  listed and its file passes every check above.
+- **The file** has names, labels, words, the version and the licence
+  without the spaces around them, and no description when it is empty.
+
+`cases/draft-cases.json` fixes all of this: 47 tests being written, each
+with where it starts, what is done to it, and what its id, its issues and
+its file must be afterwards; and a table of names with the id each gives.
+Not fixed: a name in another script than the Latin one, which the iOS app
+turns into Latin letters with the system's own rules. The scenarios in
+`features/TestEditor.feature` describe the screens of the iOS app.
 
 ## A session
 
@@ -446,6 +487,7 @@ keyboard itself is not measured.
 |---|---|
 | `definitions/`, `examples/`, `templates/` | It reads every one of them |
 | `cases/definition-cases.json` | It refuses and accepts the same files, for the same reasons |
+| `cases/draft-cases.json` | Its editor makes the same test of the same steps |
 | `vectors/dscore-vectors.json` | It gives the same scores |
 | `export/` | It reads the five saved sessions and writes the three tables byte for byte |
 | `features/` | Scenarios of the screens, written for the iOS app |

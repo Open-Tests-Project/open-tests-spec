@@ -1,0 +1,3827 @@
+{
+  "format": "open-tests/iat-draft-cases",
+  "formatVersion": 1,
+  "description": [
+    "A test being written in an app's editor: where it starts, what is done to it, and what it has to be afterwards. An app's editor may look as it likes; what it makes of the same steps is the same in every app.",
+    "\"start\" is one of three. {\"new\": \"standard\" or \"single-target\", \"language\": code} is a blank test from ../templates in one language. {\"copyOf\": base} is a copy of a test, to change into a new one; \"suffix\" is the app's word for a copy, added to every name, and \"(copy)\" without it. {\"editing\": base} is a test that exists, changed in place. A base is a test of ../definitions by its id, or an example by its place (\"examples/coffee-tea\"). \"takenIDs\" lists the ids of the other tests on the device and of the tests that come with the app; without it none is taken.",
+    "\"steps\" are carried out in order; \"steps\" below says what each one is. A category and a block are given by their place in the file, counted from 1; a band is counted from 0, as in the description of the scoring. A step with \"gives\" answers yes or no, and the case says which.",
+    "Afterwards: \"id\" is the test's id. \"issues\" is what is still to put right, in the order of the editor's fields: the language codes, by language the names, then the id, the version, and by language each category's label and words and then the buttons. \"ready\" says whether the test can be saved: there are no issues and the file passes every check of a test file.",
+    "\"values\" are values of the file the test would be saved as, each at a JSON Pointer (RFC 6901); \"absent\" lists pointers at which the file has nothing; \"file\" is the whole file. The file is compared as JSON values, not as bytes: the order of its fields and the way it writes a number are the app's own.",
+    "\"slugs\" gives, for a name or a label, the id made from it: lowercase letters without their accents, digits, and one hyphen for whatever lies between them, at most 56 characters. A letter that is not a plain letter with an accent (ø, ł, æ) is left out like any other sign. An empty one means the name gives no id, and the test is then \"new-test\" and a category \"target-1\" or \"attribute-2\" by its role and its place among those of its role. A taken id gets \"-2\", \"-3\" and so on.",
+    "\"words\" gives, for a text typed or pasted into a list of words, the words it holds: one on each line, or separated by commas or semicolons, without the spaces around them.",
+    "Not among the cases: names in other scripts than the Latin one, which the iOS app turns into Latin letters with the system's own rules; signs that stand for other characters, such as ² or ĳ; the sentence an app shows for an issue."
+  ],
+  "steps": {
+    "setName": "The name of the test in a language. It is also the title participants see. In the default language the id follows it, until an id is typed.",
+    "setID": "The id as typed. From then on it does not follow the name. Not taken for a test that exists.",
+    "setVersion": "The version.",
+    "setLicense": "The licence.",
+    "setSources": "The list of sources.",
+    "setLabel": "The label of a category in a language. In the default language the category's id follows it, and the reference with it. The result texts of that language are written again when they are being written from the labels.",
+    "setWords": "The words of a category in a language.",
+    "setReference": "The pairing a positive score stands for: the ids of a target and of an attribute. The result texts being written from the labels are written again.",
+    "setText": "One of the texts of a language, named by \"field\" as in the test file (\"start\", \"continue\", ...).",
+    "setAbout": "The description of the test in a language. An empty one is left out of the file.",
+    "setInstructions": "The instructions of a block in a language.",
+    "setResultText": "One result text of a language, written by hand. The result texts of that language are no longer written from the labels.",
+    "writeResultTexts": "Writes the result texts of a language from the labels, with the patterns of ../templates, and keeps them in step with the labels from then on. No when the templates have no patterns for the language.",
+    "addLanguage": "Adds a language. Names, labels and words start as copies of the default language. The other texts are those of the blank test when the test started blank and ../templates has the language; otherwise copies. No when it is not a language code or is there already.",
+    "removeLanguage": "Removes a language. When it was the default language, the first of the others in the order of their codes takes its place. No when it is the only one or is not there.",
+    "setTakenIDs": "The ids other tests have, as they are from now on."
+  },
+  "issues": {
+    "noName": "No title in a language, or no name in the default language.",
+    "invalidID": "The id is not 1 to 64 lowercase letters, digits or hyphens, starting with a letter or a digit.",
+    "idTaken": "Another test has the id. Not raised for a test that exists.",
+    "noVersion": "The version is empty.",
+    "noLabel": "A category has no label in a language.",
+    "noWords": "A category has no words in a language, or an empty one among them.",
+    "repeatedWord": "A category lists a word twice in a language.",
+    "sharedWord": "Two categories list the same word in a language: \"categories\" are the two, the earlier first.",
+    "noButtonText": "The text of the start button or of the continue button is empty in a language.",
+    "invalidLanguage": "A language code is not two or three lowercase letters."
+  },
+  "cases": [
+    {
+      "name": "A new test, untouched",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name": {
+          "en": ""
+        },
+        "/defaultLanguage": "en",
+        "/version": "1.0.0",
+        "/texts/en/title": "",
+        "/categories/0/id": "target-1",
+        "/categories/1/id": "target-2",
+        "/categories/2/id": "attribute-1",
+        "/categories/3/id": "attribute-2",
+        "/reference": {
+          "attribute": "attribute-1",
+          "target": "target-1"
+        },
+        "/texts/en/interpretation/0": "a strong automatic association of  with  and  with .",
+        "/texts/en/interpretation/3": "little or no automatic association of  and  with  or ."
+      }
+    },
+    {
+      "name": "A new test when other tests have the first ids",
+      "start": {
+        "new": "standard",
+        "language": "en",
+        "takenIDs": [
+          "new-test",
+          "new-test-2"
+        ]
+      },
+      "id": "new-test-3",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false
+    },
+    {
+      "name": "A new test in Italian",
+      "start": {
+        "new": "standard",
+        "language": "it"
+      },
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "it"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "it"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "it"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "it"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "it"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "it"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "it"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "it"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "it"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name": {
+          "it": ""
+        },
+        "/defaultLanguage": "it",
+        "/texts/it/start": "Inizio",
+        "/texts/it/interpretation/3": "poca o nessuna associazione automatica di  e  con  o ."
+      }
+    },
+    {
+      "name": "A new test in a language the blank tests do not have starts from the English texts",
+      "start": {
+        "new": "standard",
+        "language": "de"
+      },
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "de"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "de"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "de"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "de"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "de"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "de"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "de"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "de"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "de"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name": {
+          "de": ""
+        },
+        "/defaultLanguage": "de",
+        "/texts/de/start": "Start",
+        "/texts/de/interpretation/3": ""
+      }
+    },
+    {
+      "name": "A new test under a code that is not a language code",
+      "start": {
+        "new": "standard",
+        "language": "EN"
+      },
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "invalidLanguage",
+          "language": "EN"
+        },
+        {
+          "code": "noName",
+          "language": "EN"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "EN"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "EN"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "EN"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "EN"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "EN"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "EN"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "EN"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "EN"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/defaultLanguage": "EN"
+      }
+    },
+    {
+      "name": "A new single-target test, untouched",
+      "start": {
+        "new": "single-target",
+        "language": "en"
+      },
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name": {
+          "en": ""
+        },
+        "/categories/0/id": "target-1",
+        "/categories/1/id": "attribute-1",
+        "/categories/2/id": "attribute-2",
+        "/reference": {
+          "attribute": "attribute-1",
+          "target": "target-1"
+        },
+        "/texts/en/interpretation/0": "a strong automatic association of  with .",
+        "/texts/en/interpretation/6": "a strong automatic association of  with ."
+      }
+    },
+    {
+      "name": "The id follows the name, and the title is the name",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tè e caffè",
+          "language": "en"
+        }
+      ],
+      "id": "te-e-caffe",
+      "issues": [
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name/en": "Tè e caffè",
+        "/texts/en/title": "Tè e caffè"
+      }
+    },
+    {
+      "name": "A name that gives an id another test has",
+      "start": {
+        "new": "standard",
+        "language": "en",
+        "takenIDs": [
+          "tea-and-coffee",
+          "tea-and-coffee-2"
+        ]
+      },
+      "steps": [
+        {
+          "setName": "Tea and Coffee",
+          "language": "en"
+        }
+      ],
+      "id": "tea-and-coffee-3",
+      "issues": [
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false
+    },
+    {
+      "name": "A name with no letters or digits",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea",
+          "language": "en"
+        },
+        {
+          "setName": "!?",
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name/en": "!?"
+      }
+    },
+    {
+      "name": "An empty name",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea",
+          "language": "en"
+        },
+        {
+          "setName": "   ",
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false
+    },
+    {
+      "name": "An id typed by hand no longer follows the name",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea",
+          "language": "en"
+        },
+        {
+          "setID": "study-7"
+        },
+        {
+          "setName": "Coffee",
+          "language": "en"
+        }
+      ],
+      "id": "study-7",
+      "issues": [
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name/en": "Coffee"
+      }
+    },
+    {
+      "name": "An id typed by hand that cannot be an id",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setID": "Study 7"
+        }
+      ],
+      "id": "Study 7",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "code": "invalidID"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false
+    },
+    {
+      "name": "An id typed by hand that another test has",
+      "start": {
+        "new": "standard",
+        "language": "en",
+        "takenIDs": [
+          "gender-career"
+        ]
+      },
+      "steps": [
+        {
+          "setID": "gender-career"
+        }
+      ],
+      "id": "gender-career",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "code": "idTaken"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false
+    },
+    {
+      "name": "An id that became taken while the test was written",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea",
+          "language": "en"
+        },
+        {
+          "setTakenIDs": [
+            "tea"
+          ]
+        }
+      ],
+      "id": "tea",
+      "issues": [
+        {
+          "code": "idTaken"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false
+    },
+    {
+      "name": "A category's id follows its label, and the reference with it",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setLabel": "Tè verde",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/id": "te-verde",
+        "/categories/1/id": "target-2",
+        "/categories/2/id": "good",
+        "/categories/3/id": "attribute-2",
+        "/reference": {
+          "attribute": "good",
+          "target": "te-verde"
+        },
+        "/texts/en/interpretation/0": "a strong automatic association of Tè verde with Good and  with .",
+        "/texts/en/interpretation/3": "little or no automatic association of Tè verde and  with Good or .",
+        "/texts/en/interpretation/6": "a strong automatic association of Tè verde with  and  with Good."
+      }
+    },
+    {
+      "name": "Two categories with the same label",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "tea",
+          "category": 3,
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/id": "tea",
+        "/categories/1/id": "tea-2",
+        "/categories/2/id": "tea-3",
+        "/categories/3/id": "attribute-2"
+      }
+    },
+    {
+      "name": "A label with no letters or digits",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "☕",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "—",
+          "category": 4,
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/id": "target-1",
+        "/categories/1/id": "target-2",
+        "/categories/2/id": "attribute-1",
+        "/categories/3/id": "attribute-2",
+        "/categories/0/label/en": "☕",
+        "/reference": {
+          "attribute": "attribute-1",
+          "target": "target-1"
+        }
+      }
+    },
+    {
+      "name": "A label that gives an id another category has",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setLabel": "Target 2",
+          "category": 1,
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/id": "target-2-2",
+        "/categories/1/id": "target-2",
+        "/categories/2/id": "attribute-1",
+        "/categories/3/id": "attribute-2"
+      }
+    },
+    {
+      "name": "Words: one twice, one in two categories, an empty one",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Joy"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Love",
+            " "
+          ],
+          "category": 4,
+          "language": "en"
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [
+        {
+          "category": 3,
+          "code": "repeatedWord",
+          "language": "en",
+          "word": "Joy"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "categories": [
+            3,
+            4
+          ],
+          "code": "sharedWord",
+          "language": "en",
+          "word": "Love"
+        }
+      ],
+      "ready": false
+    },
+    {
+      "name": "The same word in another case is another word",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "joy",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true
+    },
+    {
+      "name": "The other pairing as the reference",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setReference": {
+            "target": "coffee",
+            "attribute": "good"
+          }
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/reference": {
+          "attribute": "good",
+          "target": "coffee"
+        },
+        "/texts/en/interpretation/0": "a strong automatic association of Coffee with Good and Tea with Bad.",
+        "/texts/en/interpretation/6": "a strong automatic association of Coffee with Bad and Tea with Good."
+      }
+    },
+    {
+      "name": "A reference that names an attribute as the target is not taken",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setReference": {
+            "target": "good",
+            "attribute": "bad"
+          }
+        },
+        {
+          "setReference": {
+            "target": "tea",
+            "attribute": "nothing"
+          }
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/reference": {
+          "attribute": "good",
+          "target": "tea"
+        }
+      }
+    },
+    {
+      "name": "A result text written by hand stops the rewriting",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setResultText": "a strong link.",
+          "band": 0,
+          "language": "en"
+        },
+        {
+          "setLabel": "Green tea",
+          "category": 1,
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/id": "green-tea",
+        "/texts/en/interpretation/0": "a strong link.",
+        "/texts/en/interpretation/1": "a moderate automatic association of Tea with  and  with ."
+      }
+    },
+    {
+      "name": "Writing the result texts again starts the rewriting again",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setResultText": "a strong link.",
+          "band": 0,
+          "language": "en"
+        },
+        {
+          "writeResultTexts": "en",
+          "gives": true
+        },
+        {
+          "setLabel": "Green tea",
+          "category": 1,
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/texts/en/interpretation/0": "a strong automatic association of Green tea with  and  with .",
+        "/texts/en/interpretation/1": "a moderate automatic association of Green tea with  and  with ."
+      }
+    },
+    {
+      "name": "Result texts cannot be written in a language without patterns",
+      "start": {
+        "new": "standard",
+        "language": "de"
+      },
+      "steps": [
+        {
+          "setLabel": "Tee",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "writeResultTexts": "de",
+          "gives": false
+        },
+        {
+          "writeResultTexts": "it",
+          "gives": false
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "de"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "de"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "de"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "de"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "de"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "de"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "de"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "de"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "de"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/texts/de/interpretation/0": ""
+      }
+    },
+    {
+      "name": "A language the blank tests have is added with its own texts",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setAbout": "Tea or coffee?",
+          "language": "en"
+        },
+        {
+          "addLanguage": "it",
+          "gives": true
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/name": {
+          "en": "Tea and coffee",
+          "it": "Tea and coffee"
+        },
+        "/texts/it/title": "Tea and coffee",
+        "/texts/it/about": "Tea or coffee?",
+        "/texts/it/start": "Inizio",
+        "/texts/it/instructions/0": "In alto sono indicate due categorie. Al centro dello schermo apparirà una parola alla volta. Quando la parola appartiene alla categoria a sinistra, premete il bottone a sinistra; quando appartiene alla categoria a destra, premete il bottone a destra.\n\nSe commettete un errore apparirà una X rossa: premete l'altro bottone per continuare. Andate più veloci che potete, cercando di commettere meno errori possibile.",
+        "/texts/it/interpretation/0": "una forte associazione automatica tra Tea e Good e tra Coffee e Bad.",
+        "/categories/0/label": {
+          "en": "Tea",
+          "it": "Tea"
+        },
+        "/categories/0/stimuli/it": [
+          "Assam",
+          "Darjeeling",
+          "Oolong"
+        ],
+        "/defaultLanguage": "en"
+      }
+    },
+    {
+      "name": "A language the blank tests do not have is added as a copy",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "addLanguage": "de",
+          "gives": true
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/texts/de/start": "Start",
+        "/texts/de/interpretation/0": "a strong automatic association of Tea with Good and Coffee with Bad.",
+        "/categories/0/label": {
+          "de": "Tea",
+          "en": "Tea"
+        }
+      }
+    },
+    {
+      "name": "What is not a language code, or is there already, is not added",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addLanguage": "EN",
+          "gives": false
+        },
+        {
+          "addLanguage": "en",
+          "gives": false
+        },
+        {
+          "addLanguage": "english",
+          "gives": false
+        },
+        {
+          "addLanguage": "it-IT",
+          "gives": false
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name": {
+          "en": ""
+        }
+      }
+    },
+    {
+      "name": "In another language a label changes its result texts but not the id",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "addLanguage": "it",
+          "gives": true
+        },
+        {
+          "setLabel": "Tè",
+          "category": 1,
+          "language": "it"
+        },
+        {
+          "setName": "Tè e caffè",
+          "language": "it"
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/0/id": "tea",
+        "/categories/0/label": {
+          "en": "Tea",
+          "it": "Tè"
+        },
+        "/name": {
+          "en": "Tea and coffee",
+          "it": "Tè e caffè"
+        },
+        "/texts/it/title": "Tè e caffè",
+        "/texts/it/interpretation/0": "una forte associazione automatica tra Tè e Good e tra Coffee e Bad.",
+        "/texts/en/interpretation/0": "a strong automatic association of Tea with Good and Coffee with Bad."
+      }
+    },
+    {
+      "name": "The default language is removed and the first of the others takes its place",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "addLanguage": "it",
+          "gives": true
+        },
+        {
+          "addLanguage": "de",
+          "gives": true
+        },
+        {
+          "removeLanguage": "en",
+          "gives": true
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/defaultLanguage": "de",
+        "/name": {
+          "de": "Tea and coffee",
+          "it": "Tea and coffee"
+        },
+        "/categories/0/label": {
+          "de": "Tea",
+          "it": "Tea"
+        },
+        "/categories/0/id": "tea"
+      }
+    },
+    {
+      "name": "The only language is not removed, nor one that is not there",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "removeLanguage": "en",
+          "gives": false
+        },
+        {
+          "removeLanguage": "it",
+          "gives": false
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/defaultLanguage": "en"
+      }
+    },
+    {
+      "name": "What names a language, a category, a block or a band that is not there changes nothing",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tè",
+          "language": "it"
+        },
+        {
+          "setLabel": "Tè",
+          "category": 1,
+          "language": "it"
+        },
+        {
+          "setWords": [
+            "x"
+          ],
+          "category": 1,
+          "language": "it"
+        },
+        {
+          "setLabel": "Fifth",
+          "category": 5,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "x"
+          ],
+          "category": 0,
+          "language": "en"
+        },
+        {
+          "setInstructions": "x",
+          "block": 8,
+          "language": "en"
+        },
+        {
+          "setResultText": "x",
+          "band": 7,
+          "language": "en"
+        },
+        {
+          "setText": "Go",
+          "field": "start",
+          "language": "it"
+        },
+        {
+          "setAbout": "x",
+          "language": "it"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name": {
+          "en": ""
+        },
+        "/categories/0/id": "target-1",
+        "/categories/1/id": "target-2",
+        "/categories/2/id": "attribute-1",
+        "/categories/3/id": "attribute-2"
+      }
+    },
+    {
+      "name": "A start button without words",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setText": " ",
+          "field": "start",
+          "language": "en"
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [
+        {
+          "code": "noButtonText",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/texts/en/start": " "
+      }
+    },
+    {
+      "name": "Texts set by hand",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setText": "Go on",
+          "field": "continue",
+          "language": "en"
+        },
+        {
+          "setInstructions": "Sort the words.",
+          "block": 1,
+          "language": "en"
+        },
+        {
+          "setAbout": "Tea or coffee?",
+          "language": "en"
+        },
+        {
+          "setVersion": "0.9.0"
+        },
+        {
+          "setLicense": "CC BY 4.0"
+        },
+        {
+          "setSources": [
+            "Words chosen for this study."
+          ]
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/texts/en/continue": "Go on",
+        "/texts/en/instructions/0": "Sort the words.",
+        "/texts/en/about": "Tea or coffee?",
+        "/version": "0.9.0",
+        "/license": "CC BY 4.0",
+        "/sources": [
+          "Words chosen for this study."
+        ]
+      }
+    },
+    {
+      "name": "An empty description is left out of the file",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setAbout": "Tea or coffee?",
+          "language": "en"
+        },
+        {
+          "setAbout": "  ",
+          "language": "en"
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "absent": [
+        "/texts/en/about"
+      ]
+    },
+    {
+      "name": "No version",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setVersion": " "
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [
+        {
+          "code": "noVersion"
+        }
+      ],
+      "ready": false
+    },
+    {
+      "name": "Spaces around a name, a label, a word, the version and the licence are not saved",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "  Tea and coffee ",
+          "language": "en"
+        },
+        {
+          "setLabel": " Tea ",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            " Assam",
+            "Oolong  "
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setVersion": " 1.2.0 "
+        },
+        {
+          "setLicense": " MIT "
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/name/en": "Tea and coffee",
+        "/texts/en/title": "Tea and coffee",
+        "/categories/0/label/en": "Tea",
+        "/categories/0/stimuli/en": [
+          "Assam",
+          "Oolong"
+        ],
+        "/categories/0/id": "tea",
+        "/version": "1.2.0",
+        "/license": "MIT",
+        "/texts/en/interpretation/0": "a strong automatic association of Tea with  and  with ."
+      }
+    },
+    {
+      "name": "A finished test with two targets",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Darjeeling",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Mocha",
+            "Arabica"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        }
+      ],
+      "id": "tea-and-coffee",
+      "issues": [],
+      "ready": true,
+      "file": {
+        "blocks": [
+          {
+            "left": [
+              "T1"
+            ],
+            "right": [
+              "T2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "A1"
+            ],
+            "right": [
+              "A2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T1",
+              "A1"
+            ],
+            "right": [
+              "T2",
+              "A2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T1",
+              "A1"
+            ],
+            "right": [
+              "T2",
+              "A2"
+            ],
+            "trials": 40
+          },
+          {
+            "left": [
+              "T2"
+            ],
+            "right": [
+              "T1"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T2",
+              "A1"
+            ],
+            "right": [
+              "T1",
+              "A2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T2",
+              "A1"
+            ],
+            "right": [
+              "T1",
+              "A2"
+            ],
+            "trials": 40
+          }
+        ],
+        "categories": [
+          {
+            "id": "tea",
+            "label": {
+              "en": "Tea"
+            },
+            "role": "target",
+            "stimuli": {
+              "en": [
+                "Assam",
+                "Darjeeling",
+                "Oolong"
+              ]
+            }
+          },
+          {
+            "id": "coffee",
+            "label": {
+              "en": "Coffee"
+            },
+            "role": "target",
+            "stimuli": {
+              "en": [
+                "Espresso",
+                "Mocha",
+                "Arabica"
+              ]
+            }
+          },
+          {
+            "id": "good",
+            "label": {
+              "en": "Good"
+            },
+            "role": "attribute",
+            "stimuli": {
+              "en": [
+                "Joy",
+                "Love",
+                "Peace"
+              ]
+            }
+          },
+          {
+            "id": "bad",
+            "label": {
+              "en": "Bad"
+            },
+            "role": "attribute",
+            "stimuli": {
+              "en": [
+                "Agony",
+                "Evil",
+                "Hurt"
+              ]
+            }
+          }
+        ],
+        "counterbalancing": "randomSides",
+        "defaultLanguage": "en",
+        "format": "open-tests/iat-definition",
+        "formatVersion": 1,
+        "id": "tea-and-coffee",
+        "interTrialIntervalMs": 250,
+        "license": "",
+        "name": {
+          "en": "Tea and coffee"
+        },
+        "reference": {
+          "attribute": "good",
+          "target": "tea"
+        },
+        "scoring": {
+          "dropAboveMs": 10000,
+          "fastBelowMs": 300,
+          "maxFastProportion": 0.1,
+          "method": "greenwald2003",
+          "pairs": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "standardDeviation": "sample",
+          "thresholds": [
+            0.15,
+            0.35,
+            0.65
+          ]
+        },
+        "sources": [],
+        "texts": {
+          "en": {
+            "continue": "Continue",
+            "enterParticipantName": "Enter the name of the participant:",
+            "instructions": [
+              "Two categories are shown at the top. Words will appear one at a time in the middle of the screen. When a word belongs to the category on the left, press the left button; when it belongs to the category on the right, press the right button.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: the categories have changed, and so have the words. The rules are the same.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: the four categories you sorted separately now appear together. Each word still belongs to one category only. The colours of the labels and of the words help to tell the two kinds of category apart.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "Sort the same four categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: there are two categories again, and they have changed sides. Practise the new positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: the four categories appear together again, in a new arrangement.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "Sort the same four categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible."
+            ],
+            "interpretation": [
+              "a strong automatic association of Tea with Good and Coffee with Bad.",
+              "a moderate automatic association of Tea with Good and Coffee with Bad.",
+              "a slight automatic association of Tea with Good and Coffee with Bad.",
+              "little or no automatic association of Tea and Coffee with Good or Bad.",
+              "a slight automatic association of Tea with Bad and Coffee with Good.",
+              "a moderate automatic association of Tea with Bad and Coffee with Good.",
+              "a strong automatic association of Tea with Bad and Coffee with Good."
+            ],
+            "left": "left",
+            "moreInfo": "",
+            "notValid": "Test not valid: too many responses were faster than 300 ms to determine a result.",
+            "or": "or",
+            "participantName": "Participant's name:",
+            "right": "right",
+            "start": "Start",
+            "testType": "Implicit Association Test",
+            "title": "Tea and coffee",
+            "unknownParticipant": "unknown",
+            "whichSuggests": "which suggests ",
+            "yourScore": "Your IAT score (D-score) is:"
+          }
+        },
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "A finished test with one target",
+      "start": {
+        "new": "single-target",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Soda",
+          "language": "en"
+        },
+        {
+          "setLabel": "Soda",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Cola",
+            "Tonic",
+            "Lemonade"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 3,
+          "language": "en"
+        }
+      ],
+      "id": "soda",
+      "issues": [],
+      "ready": true,
+      "file": {
+        "blocks": [
+          {
+            "left": [
+              "A1"
+            ],
+            "right": [
+              "A2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T1",
+              "A1"
+            ],
+            "proportions": {
+              "otherAttribute": 10,
+              "pairedAttribute": 7,
+              "target": 7
+            },
+            "right": [
+              "T2",
+              "A2"
+            ],
+            "trials": 48
+          },
+          {
+            "left": [
+              "T1",
+              "A1"
+            ],
+            "proportions": {
+              "otherAttribute": 10,
+              "pairedAttribute": 7,
+              "target": 7
+            },
+            "right": [
+              "T2",
+              "A2"
+            ],
+            "trials": 48
+          },
+          {
+            "left": [
+              "T2",
+              "A1"
+            ],
+            "proportions": {
+              "otherAttribute": 10,
+              "pairedAttribute": 7,
+              "target": 7
+            },
+            "right": [
+              "T1",
+              "A2"
+            ],
+            "trials": 48
+          },
+          {
+            "left": [
+              "T2",
+              "A1"
+            ],
+            "proportions": {
+              "otherAttribute": 10,
+              "pairedAttribute": 7,
+              "target": 7
+            },
+            "right": [
+              "T1",
+              "A2"
+            ],
+            "trials": 48
+          }
+        ],
+        "categories": [
+          {
+            "id": "soda",
+            "label": {
+              "en": "Soda"
+            },
+            "role": "target",
+            "stimuli": {
+              "en": [
+                "Cola",
+                "Tonic",
+                "Lemonade"
+              ]
+            }
+          },
+          {
+            "id": "good",
+            "label": {
+              "en": "Good"
+            },
+            "role": "attribute",
+            "stimuli": {
+              "en": [
+                "Joy",
+                "Love",
+                "Peace"
+              ]
+            }
+          },
+          {
+            "id": "bad",
+            "label": {
+              "en": "Bad"
+            },
+            "role": "attribute",
+            "stimuli": {
+              "en": [
+                "Agony",
+                "Evil",
+                "Hurt"
+              ]
+            }
+          }
+        ],
+        "counterbalancing": "randomPairingOrder",
+        "defaultLanguage": "en",
+        "format": "open-tests/iat-definition",
+        "formatVersion": 1,
+        "id": "soda",
+        "interTrialIntervalMs": 250,
+        "license": "",
+        "name": {
+          "en": "Soda"
+        },
+        "reference": {
+          "attribute": "good",
+          "target": "soda"
+        },
+        "scoring": {
+          "dropAboveMs": 10000,
+          "dropBelowMs": 400,
+          "fastBelowMs": 150,
+          "maxFastProportion": 0.1,
+          "method": "greenwald2003",
+          "pairs": [
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "pooling": "pooled",
+          "standardDeviation": "sample",
+          "thresholds": [
+            0.15,
+            0.35,
+            0.65
+          ]
+        },
+        "sources": [],
+        "texts": {
+          "en": {
+            "continue": "Continue",
+            "enterParticipantName": "Enter the name of the participant:",
+            "instructions": [
+              "Two categories are shown at the top. Words will appear one at a time in the middle of the screen. When a word belongs to the category on the left, press the left button; when it belongs to the category on the right, press the right button.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: a third category now shares a side with one of the two. Words of all three categories will appear one at a time. Press the button on the side where the word's category is shown.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "Sort the same three categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: the third category has moved to the other side. Press the button on the side where the word's category is shown.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "Sort the same three categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible."
+            ],
+            "interpretation": [
+              "a strong automatic association of Soda with Good.",
+              "a moderate automatic association of Soda with Good.",
+              "a slight automatic association of Soda with Good.",
+              "little or no difference between the association of Soda with Good and with Bad.",
+              "a slight automatic association of Soda with Bad.",
+              "a moderate automatic association of Soda with Bad.",
+              "a strong automatic association of Soda with Bad."
+            ],
+            "left": "left",
+            "moreInfo": "",
+            "notValid": "Test not valid: too many responses were faster than 150 ms to determine a result.",
+            "or": "or",
+            "participantName": "Participant's name:",
+            "right": "right",
+            "start": "Start",
+            "testType": "Single-Target Implicit Association Test",
+            "title": "Soda",
+            "unknownParticipant": "unknown",
+            "whichSuggests": "which suggests ",
+            "yourScore": "Your IAT score (D-score) is:"
+          }
+        },
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "A finished test in two languages",
+      "start": {
+        "new": "standard",
+        "language": "it"
+      },
+      "steps": [
+        {
+          "setName": "Tè e caffè",
+          "language": "it"
+        },
+        {
+          "setLabel": "Tè",
+          "category": 1,
+          "language": "it"
+        },
+        {
+          "setWords": [
+            "Assam",
+            "Oolong"
+          ],
+          "category": 1,
+          "language": "it"
+        },
+        {
+          "setLabel": "Caffè",
+          "category": 2,
+          "language": "it"
+        },
+        {
+          "setWords": [
+            "Espresso",
+            "Moka"
+          ],
+          "category": 2,
+          "language": "it"
+        },
+        {
+          "setLabel": "Buono",
+          "category": 3,
+          "language": "it"
+        },
+        {
+          "setWords": [
+            "Gioia",
+            "Pace"
+          ],
+          "category": 3,
+          "language": "it"
+        },
+        {
+          "setLabel": "Cattivo",
+          "category": 4,
+          "language": "it"
+        },
+        {
+          "setWords": [
+            "Dolore",
+            "Male"
+          ],
+          "category": 4,
+          "language": "it"
+        },
+        {
+          "addLanguage": "en",
+          "gives": true
+        },
+        {
+          "setName": "Tea and coffee",
+          "language": "en"
+        },
+        {
+          "setLabel": "Tea",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Coffee",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Pain",
+            "Evil"
+          ],
+          "category": 4,
+          "language": "en"
+        }
+      ],
+      "id": "te-e-caffe",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/id": "te-e-caffe",
+        "/defaultLanguage": "it",
+        "/name": {
+          "en": "Tea and coffee",
+          "it": "Tè e caffè"
+        },
+        "/categories/0/id": "te",
+        "/categories/1/id": "caffe",
+        "/categories/2/id": "buono",
+        "/categories/3/id": "cattivo",
+        "/reference": {
+          "attribute": "buono",
+          "target": "te"
+        },
+        "/categories/0/stimuli": {
+          "en": [
+            "Assam",
+            "Oolong"
+          ],
+          "it": [
+            "Assam",
+            "Oolong"
+          ]
+        },
+        "/texts/en/interpretation/0": "a strong automatic association of Tea with Good and Coffee with Bad.",
+        "/texts/it/interpretation/0": "una forte associazione automatica tra Tè e Buono e tra Caffè e Cattivo.",
+        "/texts/en/start": "Start",
+        "/texts/it/start": "Inizio"
+      }
+    },
+    {
+      "name": "A copy of a test",
+      "start": {
+        "copyOf": "gender-career"
+      },
+      "id": "gender-career-iat-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/name": {
+          "en": "Gender – Career IAT (copy)",
+          "it": "IAT Genere – Lavoro (copy)"
+        },
+        "/version": "1.0.0",
+        "/reference": {
+          "attribute": "career",
+          "target": "male"
+        },
+        "/sources": [
+          "Stimuli, instructions and feedback wording adapted from Project Implicit's Minno IAT task scripts (https://github.com/baranan/minno-tasks), Apache License 2.0.",
+          "Nosek, B. A., Banaji, M. R., & Greenwald, A. G. (2002). Harvesting implicit group attitudes and beliefs from a demonstration web site. Group Dynamics, 6(1), 101-115.",
+          "Based on “Gender – Career IAT” (gender-career, version 1.1.0)."
+        ],
+        "/texts/en/title": "Gender - Career IAT",
+        "/categories/0/id": "male",
+        "/categories/1/id": "female",
+        "/categories/2/id": "career",
+        "/categories/3/id": "family"
+      }
+    },
+    {
+      "name": "A copy whose id another test has, with the app's own word for a copy",
+      "start": {
+        "copyOf": "examples/coffee-tea",
+        "suffix": "(copia)",
+        "takenIDs": [
+          "coffee-and-tea-copia"
+        ]
+      },
+      "id": "coffee-tea-iat-example-copia",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/name": {
+          "en": "Coffee – Tea IAT (example) (copia)"
+        },
+        "/sources": [
+          "An example of a custom test for the Open-Tests-Project IAT app. Change the id, the names, the categories and the texts to make your own.",
+          "Good and bad words, instructions and feedback wording adapted from Project Implicit's Minno IAT task scripts (https://github.com/baranan/minno-tasks), Apache License 2.0.",
+          "Based on “Coffee – Tea IAT (example)” (example-coffee-tea, version 1.0.0)."
+        ]
+      }
+    },
+    {
+      "name": "In a copy the result texts are not rewritten until asked",
+      "start": {
+        "copyOf": "gender-career"
+      },
+      "steps": [
+        {
+          "setLabel": "Men",
+          "category": 1,
+          "language": "en"
+        }
+      ],
+      "id": "gender-career-iat-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/0/id": "men",
+        "/reference": {
+          "attribute": "career",
+          "target": "men"
+        },
+        "/texts/en/interpretation/0": "a strong automatic association of Male with Career and Female with Family."
+      }
+    },
+    {
+      "name": "In a copy the result texts are rewritten once asked",
+      "start": {
+        "copyOf": "gender-career"
+      },
+      "steps": [
+        {
+          "writeResultTexts": "en",
+          "gives": true
+        },
+        {
+          "setLabel": "Men",
+          "category": 1,
+          "language": "en"
+        }
+      ],
+      "id": "gender-career-iat-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/texts/en/interpretation/0": "a strong automatic association of Men with Career and Female with Family.",
+        "/texts/it/interpretation/0": "una forte associazione automatica ed inconscia tra Uomini e Lavoro e tra Donne e Famiglia."
+      }
+    },
+    {
+      "name": "A copy of a single-target test",
+      "start": {
+        "copyOf": "examples/coffee-single-target"
+      },
+      "steps": [
+        {
+          "writeResultTexts": "en",
+          "gives": true
+        }
+      ],
+      "id": "coffee-single-target-iat-example-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/name": {
+          "en": "Coffee Single-Target IAT (example) (copy)"
+        },
+        "/texts/en/interpretation/0": "a strong automatic association of Coffee with Good."
+      }
+    },
+    {
+      "name": "A test that exists keeps its id",
+      "start": {
+        "editing": "examples/coffee-tea"
+      },
+      "steps": [
+        {
+          "setName": "Something else",
+          "language": "en"
+        },
+        {
+          "setID": "another-id"
+        },
+        {
+          "setTakenIDs": [
+            "example-coffee-tea"
+          ]
+        }
+      ],
+      "id": "example-coffee-tea",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/name/en": "Something else",
+        "/texts/en/title": "Something else",
+        "/version": "1.0.0"
+      }
+    },
+    {
+      "name": "In a test that exists a label still changes its category's id",
+      "start": {
+        "editing": "examples/coffee-tea"
+      },
+      "steps": [
+        {
+          "setLabel": "Green tea",
+          "category": 1,
+          "language": "en"
+        }
+      ],
+      "id": "example-coffee-tea",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/0/id": "green-tea",
+        "/categories/1/id": "tea",
+        "/categories/2/id": "good",
+        "/categories/3/id": "bad",
+        "/reference": {
+          "attribute": "good",
+          "note": "A positive D means Coffee was paired more easily with Good (and Tea with Bad): an automatic preference for coffee.",
+          "target": "green-tea"
+        },
+        "/texts/en/interpretation/0": "a strong automatic preference for Coffee over Tea."
+      }
+    }
+  ],
+  "slugs": [
+    {
+      "slug": "te-e-caffe",
+      "text": "Tè e caffè"
+    },
+    {
+      "slug": "coffee-tea",
+      "text": "Coffee & Tea!"
+    },
+    {
+      "slug": "manana-nino",
+      "text": "  Mañana   niño  "
+    },
+    {
+      "slug": "strasse",
+      "text": "Straße"
+    },
+    {
+      "slug": "uber-grosse",
+      "text": "Über-Größe"
+    },
+    {
+      "slug": "smorgasbord",
+      "text": "Smörgåsbord"
+    },
+    {
+      "slug": "naive-cafe",
+      "text": "naïve café"
+    },
+    {
+      "slug": "flowers-insects",
+      "text": "Flowers–Insects"
+    },
+    {
+      "slug": "l-ete",
+      "text": "L'été"
+    },
+    {
+      "slug": "123-go",
+      "text": "123 go"
+    },
+    {
+      "slug": "a",
+      "text": "A"
+    },
+    {
+      "slug": "",
+      "text": "---"
+    },
+    {
+      "slug": "",
+      "text": ""
+    },
+    {
+      "slug": "fine-full",
+      "text": "ﬁne ｆｕｌｌ"
+    },
+    {
+      "slug": "odz",
+      "text": "Łódź"
+    },
+    {
+      "slug": "r-l",
+      "text": "Ærø Øl"
+    },
+    {
+      "slug": "a-very-long-name-that-goes-on-and-on-and-on-well-past-th",
+      "text": "A very long name that goes on and on and on, well past the limit of fifty-six characters"
+    }
+  ],
+  "words": [
+    {
+      "text": "Joy, Love; Peace",
+      "words": [
+        "Joy",
+        "Love",
+        "Peace"
+      ]
+    },
+    {
+      "text": "Joy\nLove\r\nPeace\n",
+      "words": [
+        "Joy",
+        "Love",
+        "Peace"
+      ]
+    },
+    {
+      "text": "  Joy  ,, ;\n\n Love and peace ",
+      "words": [
+        "Joy",
+        "Love and peace"
+      ]
+    },
+    {
+      "text": "",
+      "words": []
+    },
+    {
+      "text": " , ; \n",
+      "words": []
+    },
+    {
+      "text": "one two",
+      "words": [
+        "one two"
+      ]
+    }
+  ]
+}

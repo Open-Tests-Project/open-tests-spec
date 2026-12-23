@@ -17,7 +17,8 @@ iat/                  the Implicit Association Test
   templates/          the files a researcher starts a new test from
   examples/           tests and a study written by hand, all valid
   schema/             the JSON Schemas of the test file, of the study file and of a saved session
-  cases/              test and study files an app must refuse, with the reason, and files it must accept
+  cases/              test and study files an app must refuse, with the reason, and files it must accept;
+                      tests being written in an editor, and what each must be afterwards
   vectors/            trial data with the score each one must give
   export/             saved sessions, and the three tables every app must write from them
   reference/          the export in Python, written apart from any app
@@ -66,8 +67,8 @@ first, then taken into each app with `update`, and the app's tests are run.
 
 ## State on 23 December 2026
 
-The files were copied from the two iOS apps: the IAT from `iat-ios` (commit
-`d9ac08f` of the `swift-rewrite` branch), trail making from `tmt-ios`
+The files were copied from the two iOS apps: the IAT from `iat-ios` (the scenarios as they are at commit
+`52766fc` of the `swift-rewrite` branch), trail making from `tmt-ios`
 (commit `625edfa`). The IAT's schemas, cases, saved sessions and reference
 exporter were written here. So was its description, `iat/spec.md`: it began
 as the README of the Swift package `IATCore` and was rewritten for every
@@ -85,8 +86,9 @@ what a session was answered with).
       python3 scripts/check_sources.py
 
   compares every file in `iat/` with the app's copy, looked for in the folder
-  next to this one, and lists the ones that differ. The app's tests hold a
-  copy of the cases, taken by hand.
+  next to this one, and lists the ones that differ. The app's tests hold
+  copies of the cases of test files and of the saved sessions with their
+  tables, taken by hand.
 - **The IAT for Android is connected** (`iat-android`, a core without
   screens): it takes the description, the
   definitions, the examples, the vectors, the cases, the saved sessions with
@@ -103,9 +105,17 @@ the iOS app finds exactly the listed problems in every one of them. The IAT
 has 91, 71 to refuse and 20 to accept, for test files and study files; the
 Kotlin core finds exactly the listed problems in every one, in its own
 tests. So does the Swift core, which reports sentences and not codes: a
-table in its tests gives each sentence its code. Its tests hold the first 90
-cases (since `8fd332f`); the 91st, a test with no texts at all, was checked
-from outside the app at `d9ac08f`.
+table in its tests gives each sentence its code (all 91 since `c41343d`).
+
+The same script checks `iat/cases/draft-cases.json`: 47 tests being written
+in an editor, each with where it starts, the steps, and the id, the issues
+and the file it must have afterwards; 17 names with the id each gives; 6
+typed lists of words. What each case expects was taken from the Swift
+editor core (`TestDraft` of `iat-ios` at `52766fc`), run from outside the
+app. The script holds the cases to their own description, has the schema
+accept every whole file they expect, and works the ids and the word lists
+out again from the rule in words, which agrees with the Swift core on all
+of them. No app runs these cases in its own tests yet.
 
     python3 scripts/check_export.py
 
@@ -140,17 +150,14 @@ The sessions were made by a script in the Kotlin core's tests
 (`ExportExamplesTest` in `iat-android`), which gives exactly these five
 again. Three implementations write the same three tables from them, byte
 for byte: the Kotlin core in its own tests, the reference in Python, and
-the Swift core of the iOS app, which was checked from outside the app on 23
-December 2026 and has no test of its own for them yet. Each also computes
-the saved scores again from the trials and gets the same.
+the Swift core of the iOS app in its own tests (since `52766fc`). Each also
+computes the saved scores again from the trials and gets the same.
 
 **What a session was answered with** was added to the format the same day,
 here first: `environment.responseInput` in a saved session (`touch` or
 `keyboard`, left out by older sessions) and the column `response_input` in
 both tables, which says `touch` for a session that leaves it out. The Swift
-core that writes it is the branch `keyboard-answers` of `iat-ios`, not
-merged yet: it writes the three tables byte for byte. The core at `d9ac08f`
-does not have the column. `iat/spec.md` describes it.
+core has it since `00eec5e`. `iat/spec.md` describes it.
 
 Two rules had to be found out for that. They hold for both tests, and are
 written at the top of
@@ -184,8 +191,11 @@ Copied as they are, to be sorted out when an app is connected:
 ## Not here yet
 
 - For the IAT on iOS: codes for the problems in the core itself (it gives
-  sentences, and its tests map them to codes), and a test that holds it to
-  the saved sessions and their tables.
+  sentences, and its tests map them to codes).
+- An editor on Android, and the editor cases run by each app in its own
+  tests. Names in other scripts than the Latin one: the iOS app turns them
+  into Latin letters with the system's rules, which another platform does
+  not have as they are.
 - What an app does with a saved session of a `formatVersion` it does not
   know, and which block `scoreError` names: the two apps agree, but no case
   file says so.

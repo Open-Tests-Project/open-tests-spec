@@ -48,7 +48,44 @@ Feature: Collecting data in research mode
     And I open the saved sessions
     And I open the saved session of "P03"
     Then the session details show "Time point" as "before"
-    And I see the text "D of odd and even trials"
+    And further down I see the text "D of odd and even trials"
+
+  @keyboard
+  Scenario: The participant answers with a keyboard
+    Given the app runs short sessions in English with a keyboard
+    When I open the settings
+    And I turn on research mode
+    And I choose to take the answers from the keyboard
+    And I close the settings
+    Then the start screen says that the keyboard answers
+    When I enter the participant name "P05"
+    And I start the test
+    Then the instructions say which keys to press
+    When I continue
+    And I wait for a word
+    Then the trial screen passes the accessibility audit
+    When I tap where the left button would be
+    Then the word is still there and no mistake is shown
+    When I complete every block with the keyboard, correcting my mistakes
+    Then I have answered 22 trials
+    And the result page shows "Thank you!"
+    When I close the results
+    And I open the settings
+    And I open the saved sessions
+    And I open the saved session of "P05"
+    Then the session details show "Answers" as "Keyboard"
+
+  @keyboard
+  Scenario: A session answered with the keyboard does not start without one
+    Given the app runs short sessions in English
+    When I open the settings
+    And I turn on research mode
+    And I choose to take the answers from the keyboard
+    And I close the settings
+    And I start the test
+    Then an alert says "No keyboard connected"
+    When I close the alert
+    Then the start screen says that the keyboard answers
 
   Scenario: Another test in Italian, with the score shown to the participant
     Given the app runs short sessions in Italian
