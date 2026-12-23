@@ -145,6 +145,21 @@ evenly.
 Times are the system's time stamps of the touches, stored in milliseconds
 since the sheet appeared.
 
+**Tapping and drawing are two tests.** A session is answered in one way,
+by touching each circle or by drawing a line through them, and every record
+says which (`input`: `tap` or `draw`). Times from the two are not to be
+pooled or compared, any more than times from the short form and the
+25-circle test. On paper the pencil can go through the circles without
+stopping; a touch inside each circle is a different movement (Woods et al.,
+2015). In one battery the drawn touch-screen version retested less well than
+the clicked one (Bergman et al., 2025), and on a 90-number trail a tablet
+with a pen was about 5 s faster than the same tablet with a finger
+(Rodriguez et al., 2019). We know of no study that compares tapping and
+drawing on the same sheet. Tapping gives the time of each circle, the
+mistakes and the misses, and nothing that depends on a line; drawing adds
+the line, the lifts and the length of the path. What touched the screen
+(`finger`, `pencil`) is saved for the same reason.
+
 **The margin.** The circle that is due is reached a little outside its edge:
 by `reachMargin`, which in the bundled tests is a tenth of a diameter, so the
 circle counts up to 1.2 times its radius (about 1.5 mm beyond the edge on an
@@ -181,6 +196,24 @@ and so does a touch outside every circle, which is counted as a miss.
 A mistake never adds a penalty: it costs the time it takes to correct, as on
 paper.
 
+**Interruptions.** The sheet's clock never stops. Two things can take the
+sheet away from the participant while it runs, and both are saved with the
+sheet, each with the time it began and the time it ended:
+
+- `stop-question`: the button that stops the test was touched, the question
+  "Stop the test?" came up, and the answer was to go on. A stop that is
+  confirmed ends the session and is not an interruption.
+- `app-inactive`: the app was no longer in front, because of a call, a
+  system message, the lock button or another app.
+
+The clock is not stopped for them because a stopped clock would give time
+to look at the sheet for nothing, and on paper the examiner's stopwatch
+runs on too. A time with an interruption in it is not corrected: whether to
+keep the sheet, to correct it or to leave it out is for the researcher to
+decide, and the saved times make each of those possible. Only what lies
+inside the sheet's own time is saved: an interruption that is still going
+when the sheet's time runs out ends there.
+
 **The time limit.** A sheet with a `timeLimitSeconds` ends when that time has
 passed since it appeared. What counts is the time stamp of each touch, not the
 moment the app noticed: a circle touched after the limit is not reached, and
@@ -207,8 +240,8 @@ apart. The sheet's result lists the tools that were used on it.
 
 For each sheet, practice sheets included: the sheet itself, when each circle
 was reached, every mistake (which circle, when, which one was due), every lift,
-every tap with its position, and in drawing mode the whole line as points with
-their times. For the session: the participant code, and when the researcher
+every tap with its position, every interruption (`kind`, `fromMs`, `toMs`),
+and in drawing mode the whole line as points with their times. For the session: the participant code, and when the researcher
 recorded them the hand the participant answered with (`handUsed`: `left` or
 `right`) and the hand they write with (`writingHand`: `left`, `right` or
 `both`), the test's id, version and
@@ -232,6 +265,7 @@ The result of a sheet:
 | `totalMs` | From the sheet's appearance to the last circle. This corresponds to the paper test, where the clock starts at "begin". Empty for a sheet that was not completed |
 | `firstTargetMs`, `fromFirstMs` | The time to the first circle, and from the first circle to the last |
 | `mistakes`, `lifts`, `misses` | Counts; lifts in drawing, misses in tapping |
+| `interruptions`, `interruptedMs` | How many times the sheet was interrupted, and for how long in all; time that two interruptions share is counted once |
 | `trailLength`, `pathLength` | The straight lines from the first circle to the last, and the line that was actually drawn, in sheet widths |
 | `tools` | What touched the screen, in the order of first use |
 
@@ -243,8 +277,9 @@ For a test with two parts the summary adds `differenceMs` (B − A) and `ratio`
 An app exports the saved sessions as two CSV files, and every app writes the
 same two files, byte for byte, from the same sessions. `export/` holds four
 sessions as examples (`sessions.json`: a tapped session with a touch on no
-circle and a mistake; a drawn one with a lift, an Apple Pencil, a line into a
-wrong circle and a part that ran out of time; one stopped during a practice,
+circle, a mistake and two interruptions; a drawn one with a lift, an Apple
+Pencil, a line into a wrong circle and a part that ran out of time during
+an interruption; one stopped during a practice,
 on a screen of unknown density; one in another alphabet) with the two tables
 they give (`sessions.csv`, `targets.csv`). `reference/reference_export.py`
 writes the tables in Python, apart from any app.
@@ -278,6 +313,7 @@ How the files are written:
 | `part_N_time_limit_s` | The part's time limit, when it has one | 0 decimals |
 | `part_N_total_ms` | From the sheet's appearance to the last circle. Empty for a part that was not completed: never the time limit | 1 decimal |
 | `part_N_mistakes` | Count | whole number |
+| `part_N_interrupted_ms` | For how long the sheet was interrupted, in all; `0.0` when it was not. It is part of `part_N_total_ms`, not taken out of it | 1 decimal |
 | `part_N_trail_length`, `part_N_near_trail` | The sheet's trail length in sheet widths, and the count of circles near its trail | 4 decimals; whole number |
 | `difference_ms`, `ratio` | Second part minus first, and second divided by first; empty unless the session has exactly two parts, both completed | 1 decimal; 4 decimals |
 | `marks_reached`, `sound_on_mistake`, `sound_on_reached`, `vibration_on_mistake`, `result_shown` | The settings the session ran with | `1` or `0` |
@@ -315,6 +351,11 @@ test and which device it came from.
 
 ## References
 
+- Bergman et al. (2025). *Scandinavian Journal of Psychology*.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC11735254/
+- Rodriguez et al. (2019). *Journal of Clinical and Experimental
+  Neuropsychology, 41*(7), 730–739.
+  https://doi.org/10.1080/13803395.2019.1616079 (abstract only read)
 - Dahmen, J., Cook, D., Fellows, R., & Schmitter-Edgecombe, M. (2017). An
   analysis of a digital variant of the Trail Making Test using machine
   learning techniques. *Technology and Health Care, 25*(2), 251–264.

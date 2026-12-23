@@ -40,6 +40,9 @@
     },
     "sheets" : [
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -63,6 +66,8 @@
           "completed" : true,
           "firstTargetMs" : 1250,
           "fromFirstMs" : 8750,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -191,6 +196,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -231,6 +239,8 @@
           "completed" : true,
           "firstTargetMs" : 1250,
           "fromFirstMs" : 30000,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -568,6 +578,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -591,6 +604,8 @@
           "completed" : true,
           "firstTargetMs" : 2000,
           "fromFirstMs" : 14000,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -719,6 +734,18 @@
         ]
       },
       {
+        "interruptions" : [
+          {
+            "fromMs" : 30000,
+            "kind" : "stop-question",
+            "toMs" : 33200
+          },
+          {
+            "fromMs" : 32000,
+            "kind" : "app-inactive",
+            "toMs" : 41000
+          }
+        ],
         "liftsMs" : [
 
         ],
@@ -744,25 +771,27 @@
           23250,
           27000,
           29500,
-          32000,
-          34500,
-          37000,
-          39500,
-          42000,
-          44500,
-          47000,
-          49500,
-          52000,
-          54500,
-          57000,
-          59500,
-          62000,
-          64500
+          43500,
+          46000,
+          48500,
+          51000,
+          53500,
+          56000,
+          58500,
+          61000,
+          63500,
+          66000,
+          68500,
+          71000,
+          73500,
+          76000
         ],
         "result" : {
           "completed" : true,
           "firstTargetMs" : 2500,
-          "fromFirstMs" : 62000,
+          "fromFirstMs" : 73500,
+          "interruptedMs" : 11000,
+          "interruptions" : 2,
           "lifts" : 0,
           "misses" : 1,
           "mistakes" : 1,
@@ -771,7 +800,7 @@
           "tools" : [
             "finger"
           ],
-          "totalMs" : 64500,
+          "totalMs" : 76000,
           "trailLength" : 6.140193100463583
         },
         "sheet" : {
@@ -1013,98 +1042,98 @@
             "y" : 0.849597357483642
           },
           {
-            "ms" : 32000,
+            "ms" : 43500,
             "target" : 11,
             "tool" : "finger",
             "x" : 0.8826008816219539,
             "y" : 0.4762223161195327
           },
           {
-            "ms" : 34500,
+            "ms" : 46000,
             "target" : 12,
             "tool" : "finger",
             "x" : 0.7378079525183363,
             "y" : 0.5784348999663396
           },
           {
-            "ms" : 37000,
+            "ms" : 48500,
             "target" : 13,
             "tool" : "finger",
             "x" : 0.7904545431855718,
             "y" : 0.1909663472015422
           },
           {
-            "ms" : 39500,
+            "ms" : 51000,
             "target" : 14,
             "tool" : "finger",
             "x" : 0.5544116779131659,
             "y" : 0.2570440018327057
           },
           {
-            "ms" : 42000,
+            "ms" : 53500,
             "target" : 15,
             "tool" : "finger",
             "x" : 0.38758660121728494,
             "y" : 0.32699923738601133
           },
           {
-            "ms" : 44500,
+            "ms" : 56000,
             "target" : 16,
             "tool" : "finger",
             "x" : 0.2959211887831462,
             "y" : 0.46385558694865886
           },
           {
-            "ms" : 47000,
+            "ms" : 58500,
             "target" : 17,
             "tool" : "finger",
             "x" : 0.5008343904400515,
             "y" : 0.4355457860917602
           },
           {
-            "ms" : 49500,
+            "ms" : 61000,
             "target" : 18,
             "tool" : "finger",
             "x" : 0.36143104085363137,
             "y" : 0.6406166674550655
           },
           {
-            "ms" : 52000,
+            "ms" : 63500,
             "target" : 19,
             "tool" : "finger",
             "x" : 0.09772794234753572,
             "y" : 1.0314951222425253
           },
           {
-            "ms" : 54500,
+            "ms" : 66000,
             "target" : 20,
             "tool" : "finger",
             "x" : 0.07992176069524011,
             "y" : 0.8661660150516861
           },
           {
-            "ms" : 57000,
+            "ms" : 68500,
             "target" : 21,
             "tool" : "finger",
             "x" : 0.1204469645076669,
             "y" : 0.6440985348522572
           },
           {
-            "ms" : 59500,
+            "ms" : 71000,
             "target" : 22,
             "tool" : "finger",
             "x" : 0.09622405882787968,
             "y" : 0.42103635254395977
           },
           {
-            "ms" : 62000,
+            "ms" : 73500,
             "target" : 23,
             "tool" : "finger",
             "x" : 0.08079547959978603,
             "y" : 0.1509903541078115
           },
           {
-            "ms" : 64500,
+            "ms" : 76000,
             "target" : 24,
             "tool" : "finger",
             "x" : 0.3857680584374096,
@@ -1115,11 +1144,12 @@
     ],
     "startedAt" : "2027-01-15T08:00:00.000Z",
     "summary" : {
-      "differenceMs" : 33250,
+      "differenceMs" : 44750,
       "parts" : [
         {
           "completed" : true,
           "id" : "A",
+          "interruptedMs" : 0,
           "mistakes" : 0,
           "nearTrail" : 12,
           "reached" : 25,
@@ -1132,17 +1162,18 @@
         {
           "completed" : true,
           "id" : "B",
+          "interruptedMs" : 11000,
           "mistakes" : 1,
           "nearTrail" : 10,
           "reached" : 25,
           "targets" : 25,
           "timeLimitSeconds" : 300,
           "timedOut" : false,
-          "totalMs" : 64500,
+          "totalMs" : 76000,
           "trailLength" : 6.140193100463583
         }
       ],
-      "ratio" : 2.064
+      "ratio" : 2.432
     },
     "test" : {
       "id" : "trail-making",
@@ -1192,6 +1223,9 @@
     },
     "sheets" : [
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -1262,6 +1296,8 @@
           "completed" : true,
           "firstTargetMs" : 1500,
           "fromFirstMs" : 6104.1,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -1336,6 +1372,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
           11600
         ],
@@ -1531,6 +1570,8 @@
           "completed" : true,
           "firstTargetMs" : 1500,
           "fromFirstMs" : 27810.5,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 1,
           "misses" : 0,
           "mistakes" : 0,
@@ -1697,6 +1738,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -1767,6 +1811,8 @@
           "completed" : true,
           "firstTargetMs" : 1500,
           "fromFirstMs" : 6127,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -1841,8 +1887,15 @@
         ]
       },
       {
+        "interruptions" : [
+          {
+            "fromMs" : 41000,
+            "kind" : "app-inactive",
+            "toMs" : 300000
+          }
+        ],
         "liftsMs" : [
-
+          37700
         ],
         "mistakes" : [
           {
@@ -1975,7 +2028,9 @@
         "result" : {
           "completed" : false,
           "firstTargetMs" : 1500,
-          "lifts" : 0,
+          "interruptedMs" : 259000,
+          "interruptions" : 1,
+          "lifts" : 1,
           "misses" : 0,
           "mistakes" : 1,
           "pathLength" : 4.702134172053149,
@@ -2144,6 +2199,7 @@
         {
           "completed" : true,
           "id" : "A",
+          "interruptedMs" : 0,
           "mistakes" : 0,
           "nearTrail" : 11,
           "reached" : 25,
@@ -2156,6 +2212,7 @@
         {
           "completed" : false,
           "id" : "B",
+          "interruptedMs" : 259000,
           "mistakes" : 1,
           "nearTrail" : 11,
           "reached" : 15,
@@ -2207,6 +2264,9 @@
     },
     "sheets" : [
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -2228,6 +2288,8 @@
           "completed" : true,
           "firstTargetMs" : 1500,
           "fromFirstMs" : 7500,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -2332,6 +2394,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -2360,6 +2425,8 @@
           "completed" : true,
           "firstTargetMs" : 1700,
           "fromFirstMs" : 20400,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -2553,6 +2620,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -2570,6 +2640,8 @@
         "result" : {
           "completed" : false,
           "firstTargetMs" : 2100,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -2658,6 +2730,7 @@
         {
           "completed" : true,
           "id" : "A",
+          "interruptedMs" : 0,
           "mistakes" : 0,
           "nearTrail" : 6,
           "reached" : 13,
@@ -2717,6 +2790,9 @@
     },
     "sheets" : [
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -2738,6 +2814,8 @@
           "completed" : true,
           "firstTargetMs" : 1400,
           "fromFirstMs" : 7000,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -2842,6 +2920,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -2870,6 +2951,8 @@
           "completed" : true,
           "firstTargetMs" : 1400,
           "fromFirstMs" : 16800,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -3063,6 +3146,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -3084,6 +3170,8 @@
           "completed" : true,
           "firstTargetMs" : 2300,
           "fromFirstMs" : 11500,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -3188,6 +3276,9 @@
         ]
       },
       {
+        "interruptions" : [
+
+        ],
         "liftsMs" : [
 
         ],
@@ -3216,6 +3307,8 @@
           "completed" : true,
           "firstTargetMs" : 2300,
           "fromFirstMs" : 27600,
+          "interruptedMs" : 0,
+          "interruptions" : 0,
           "lifts" : 0,
           "misses" : 0,
           "mistakes" : 0,
@@ -3416,6 +3509,7 @@
         {
           "completed" : true,
           "id" : "A",
+          "interruptedMs" : 0,
           "mistakes" : 0,
           "nearTrail" : 10,
           "reached" : 13,
@@ -3428,6 +3522,7 @@
         {
           "completed" : true,
           "id" : "B",
+          "interruptedMs" : 0,
           "mistakes" : 0,
           "nearTrail" : 7,
           "reached" : 13,

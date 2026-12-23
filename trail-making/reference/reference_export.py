@@ -21,9 +21,11 @@ SESSION_COLUMNS = [
     "session_id", "participant", "test_id", "test_version", "language", "started_at", "finished_at",
     "duration_s", "input", "tools", "hand_used", "writing_hand", "seed", "seed_fixed",
     "part_1", "part_1_completed", "part_1_timed_out", "part_1_reached", "part_1_targets", "part_1_time_limit_s",
-    "part_1_total_ms", "part_1_mistakes", "part_1_trail_length", "part_1_near_trail",
+    "part_1_total_ms", "part_1_mistakes", "part_1_interrupted_ms", "part_1_trail_length",
+    "part_1_near_trail",
     "part_2", "part_2_completed", "part_2_timed_out", "part_2_reached", "part_2_targets", "part_2_time_limit_s",
-    "part_2_total_ms", "part_2_mistakes", "part_2_trail_length", "part_2_near_trail",
+    "part_2_total_ms", "part_2_mistakes", "part_2_interrupted_ms", "part_2_trail_length",
+    "part_2_near_trail",
     "difference_ms", "ratio",
     "marks_reached", "sound_on_mistake", "sound_on_reached", "vibration_on_mistake", "result_shown",
     "countdown_s", "reach_margin",
@@ -94,10 +96,11 @@ def session_rows(records):
                 row += [
                     part["id"], flag(part["completed"]), flag(part["timedOut"]), str(part["reached"]),
                     str(part["targets"]), number(part.get("timeLimitSeconds"), 0), number(part.get("totalMs"), 1),
-                    str(part["mistakes"]), number(part["trailLength"], 4), str(part["nearTrail"]),
+                    str(part["mistakes"]), number(part["interruptedMs"], 1),
+                    number(part["trailLength"], 4), str(part["nearTrail"]),
                 ]
             else:
-                row += [""] * 10
+                row += [""] * 11
         first_sheet = record["sheets"][0]["sheet"] if record["sheets"] else None
         row += [
             number(summary.get("differenceMs"), 1), number(summary.get("ratio"), 4),

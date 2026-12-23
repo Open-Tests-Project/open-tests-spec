@@ -2,8 +2,8 @@
   "takenOn": "2026-12-23",
   "apps": {
     "iat-ios": {
-      "folder": "../iat-ios-custom-tests",
-      "branch": "custom-tests",
+      "folder": "../iat-ios",
+      "branch": "swift-rewrite",
       "commit": "47e15b4f9fcce22c888655638a5cc55b3208a163"
     }
   },

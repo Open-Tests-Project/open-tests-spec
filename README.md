@@ -62,9 +62,9 @@ first, then taken into each app with `update`, and the app's tests are run.
 
 ## State on 23 December 2026
 
-The files were copied from the two iOS apps: the IAT from the `custom-tests`
-branch of `iat-ios` (commit `47e15b4`), trail making from `tmt-ios` (commit
-`625edfa`).
+The files were copied from the two iOS apps: the IAT from `iat-ios` (commit
+`47e15b4`, on the `swift-rewrite` branch since the custom tests were merged
+into it), trail making from `tmt-ios` (commit `625edfa`).
 
 - **Trail making for iOS is connected:** it takes `trail-making/` and the
   script at a recorded commit. `trail-making/spec.md` and the header of the
