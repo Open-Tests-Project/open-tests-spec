@@ -21,6 +21,8 @@ iat/                  the Implicit Association Test
 trail-making/         the trail making test
   spec.md             the test file, how a sheet is generated, what a touch means, what is saved
   definitions/        the 25-circle test and the short form
+  schema/             the test file's JSON Schema
+  cases/              test files an app must refuse, with the reason, and files it must accept
   vectors/            seeds with the sheet each one must give
   reference/          the sheet generator in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
@@ -78,6 +80,12 @@ branch of `iat-ios` (commit `47e15b4`), trail making from `tmt-ios` (commit
 Checked: `trail-making/reference/reference_layout.py vectors` reproduces
 `trail-making/vectors/layout-vectors.json` exactly from here.
 
+    python3 scripts/check_cases.py     # needs: pip install jsonschema
+
+checks a test's schema against its definitions and its cases: 42 cases for
+trail making, 33 to refuse and 9 to accept. The Swift core of the iOS app
+finds exactly the listed problems in every one of them.
+
 ## Known to be tied to one platform
 
 Copied as they are, to be sorted out when an app is connected:
@@ -95,8 +103,10 @@ Copied as they are, to be sorted out when an app is connected:
 
 ## Not here yet
 
-- A JSON Schema for each format, and files that must be refused, each with
-  the reason.
+- For the IAT: a JSON Schema and files that must be refused, each with the
+  reason. Trail making has them.
+- The words an app shows for each problem in a test file. The cases fix the
+  codes; each app still has its own sentences.
 - The export: a description of every column, and saved sessions with the
   exact files they must produce.
 - What the tests have in common (participant code, saved sessions, archive,

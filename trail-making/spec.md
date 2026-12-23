@@ -30,10 +30,24 @@ on the other, and nothing here says how they relate.
 | `sheet` | `aspectRatio`: the sheet's width divided by its height; the sheet keeps this shape on every device. `circleDiameter`: in units of the sheet's width. Optional: `reachMargin`, how far outside its edge the circle that is due is still reached, in circle diameters, from 0 to 0.2 (see What a touch means) |
 | `texts` | Per language: `howToTap` and `howToDraw`, and for each part a `title`, the text before the `practice` sheet and the text before the `trial`. In those, `{sequence}` becomes the sheet's first labels ("1, A, 2, B, 3, C"; fewer on a sheet of fewer than eight circles), `{first}` and `{last}` its first and last label. `finished` is shown at the end |
 
-`TrailDefinition.load(from:)` reads and checks a file; `problems()` lists
-everything that is wrong with it in words: a series that is too short for the
-number of circles, a label that appears twice, a missing text, circles that
-cannot fit the sheet, a band for the trail's length that no sheet meets.
+An app reads a file, checks it, and tells the researcher everything that is
+wrong with it in words: a series that is too short for the number of circles,
+a label that appears twice, a missing text, circles that cannot fit the
+sheet, a band for the trail's length that no sheet meets. Two files say what
+"wrong" is, the same for every app:
+
+- `schema/trail-definition.schema.json`, a JSON Schema: which fields there
+  are, of which kind, and the limits of single values. Fields it does not
+  name are allowed and ignored; what may be left out may also be `null`.
+- `cases/definition-cases.json`: files that must be refused, each with the
+  problems an app has to find in it, under a code that is the same on every
+  platform, and files that must be accepted. Every app's tests go through
+  all of them. The schema alone never refuses a file that an app accepts; it
+  cannot see everything an app refuses, and each case says which it is.
+
+A label has 1 to 3 characters as a reader counts them: a letter with an
+accent written as a separate sign is one character, however many code points
+or bytes it takes.
 
 Both bundled tests set a `reachMargin` of 0.1 and a `timeLimitSeconds` of 300
 on each part.

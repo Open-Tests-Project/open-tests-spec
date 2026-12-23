@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trail-making test file (open-tests/trail-definition, version 1)",
+  "description": "The shape of a test file: which fields there are, of which kind, and the limits of single values. A file that this schema refuses is refused by every app. A file that it accepts can still be refused by an app, for what a schema cannot say: a series too short for the number of circles, a label that appears twice, a language without a name or texts, circles that do not fit the sheet, a band no sheet meets. Those are listed in ../cases/definition-cases.json. Fields this schema does not name are allowed and ignored.",
+  "type": "object",
+  "required": ["format", "formatVersion", "id", "version", "name", "license", "sources", "defaultLanguage", "series", "parts", "sheet", "texts"],
+  "properties": {
+    "format": { "const": "open-tests/trail-definition" },
+    "formatVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1, "description": "The same on every platform; saved with every session." },
+    "version": { "type": "string", "minLength": 1, "description": "Changes whenever a test that has collected data changes." },
+    "name": {
+      "type": "object",
+      "description": "The test's name, by language. Every language that has texts needs one.",
+      "additionalProperties": { "type": "string" }
+    },
+    "license": { "type": "string", "description": "The licence of the texts in the file." },
+    "sources": { "type": "array", "items": { "type": "string" }, "description": "Where the content comes from." },
+    "defaultLanguage": { "type": "string", "description": "Used when none of the participant's languages has texts. It must have texts itself." },
+    "series": {
+      "type": "object",
+      "description": "Named lists of labels, which the parts take their circles' labels from.",
+      "additionalProperties": { "$ref": "#/$defs/series" }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/part" }
+    },
+    "sheet": { "$ref": "#/$defs/sheet" },
+    "texts": {
+      "type": "object",
+      "description": "What the participant reads, by language.",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/texts" }
+    }
+  },
+  "$defs": {
+    "series": {
+      "description": "Either the numbers from numbersFrom upwards, or labels written out for each language. Not both and not neither.",
+      "type": "object",
+      "oneOf": [
+        {
+          "required": ["numbersFrom"],
+          "properties": {
+            "numbersFrom": { "type": "integer" },
+            "labels": { "type": "null" }
+          }
+        },
+        {
+          "required": ["labels"],
+          "properties": {
+            "numbersFrom": { "type": "null" },
+            "labels": {
+              "type": "object",
+              "description": "By language; the key \"*\" serves every language without a list of its own. A label that is used has 1 to 3 characters, counted as a reader counts them (a letter with its accent is one).",
+              "additionalProperties": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      ]
+    },
+    "part": {
+      "type": "object",
+      "required": ["id", "series", "targets", "practiceTargets"],
+      "properties": {
+        "id": { "type": "string" },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "Names of the series to take labels from, in turn."
+        },
+        "targets": { "type": "integer", "minimum": 2, "description": "Circles on the timed sheet." },
+        "practiceTargets": {
+          "type": "integer",
+          "minimum": 0,
+          "not": { "const": 1 },
+          "description": "Circles on the practice sheet: 0 for no practice, else from 2 to the part's targets."
+        },
+        "trailLength": {
+          "description": "The shortest and the longest trail a timed sheet may have, both included, in sheet widths.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["from", "to"],
+              "properties": {
+                "from": { "type": "number", "exclusiveMinimum": 0 },
+                "to": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          ]
+        },
+        "timeLimitSeconds": {
+          "description": "The timed sheet ends this many seconds after it appeared, finished or not.",
+          "oneOf": [{ "type": "null" }, { "type": "number", "minimum": 1 }]
+        }
+      }
+    },
+    "sheet": {
+      "type": "object",
+      "required": ["aspectRatio", "circleDiameter"],
+      "properties": {
+        "aspectRatio": { "type": "number", "minimum": 0.5, "maximum": 2, "description": "Width divided by height." },
+        "circleDiameter": { "type": "number", "minimum": 0.04, "maximum": 0.2, "description": "In units of the sheet's width." },
+        "reachMargin": {
+          "description": "How far outside its edge the circle that is due is still reached, in circle diameters.",
+          "oneOf": [{ "type": "null" }, { "type": "number", "minimum": 0, "maximum": 0.2 }]
+        }
+      }
+    },
+    "texts": {
+      "type": "object",
+      "required": ["howToTap", "howToDraw", "parts", "finished"],
+      "properties": {
+        "about": { "type": ["string", "null"] },
+        "howToTap": { "type": "string", "minLength": 1 },
+        "howToDraw": { "type": "string", "minLength": 1 },
+        "parts": {
+          "type": "object",
+          "description": "By part id. Every part needs an entry in every language.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["title", "practice", "trial"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "practice": { "type": "string", "description": "Before the practice sheet; may be empty for a part without practice." },
+              "trial": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "finished": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
