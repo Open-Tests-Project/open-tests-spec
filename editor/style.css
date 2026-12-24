@@ -1,0 +1,612 @@
+/* The page of the test editor.
+
+   Every colour is a role of design/open-tests.tokens.json, through
+   tokens.css; a test holds this file to naming none of its own. The fonts
+   are the system's, as in the apps. The page follows the device, light or
+   dark; the trial screen in it is light on every device, as it is in the
+   apps. */
+
+:root {
+  color-scheme: light dark;
+  --radius-field: 8px;
+  --radius-card: 12px;
+  --radius-screen: 16px;
+  --gap: 16px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The page is the IAT's, so what can be pressed has the IAT's colour. */
+  --accent: var(--project-iat-accent);
+  /* What is read on the trial screen beside the ink: "or", the counter. */
+  --instrument-ink-soft: color-mix(in srgb, var(--instrument-ink) 55%, var(--instrument-page));
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--interface-grouped);
+  color: var(--interface-text);
+  font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, p, ul, figure, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The top of the page */
+
+.top,
+.bench,
+.foot {
+  width: min(100% - 2 * var(--gap), 1120px);
+  margin-inline: auto;
+}
+
+.top { padding-block: 40px 24px; }
+
+.project {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--interface-text-secondary);
+}
+
+h1 {
+  margin-top: 4px;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+}
+
+.lede {
+  max-width: 62ch;
+  margin-top: 12px;
+  font-size: 1.0625rem;
+  color: var(--interface-text-secondary);
+}
+
+.starts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.notice {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-field);
+  background: var(--interface-raised);
+  border: 1px solid var(--interface-border);
+}
+
+/* Buttons and fields */
+
+.button,
+.choice select {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--interface-border);
+  border-radius: 10px;
+  background: var(--interface-raised);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice { display: block; min-width: 0; max-width: 100%; }
+.choice select { max-width: 100%; }
+
+.button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--interface-on-accent);
+}
+
+.button-plain {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.field { display: block; }
+.field + .field { margin-top: var(--gap); }
+
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input[type="text"],
+.field textarea,
+.field select {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--interface-border);
+  border-radius: var(--radius-field);
+  background: var(--interface-page);
+}
+
+.field textarea { min-height: 5.5em; resize: vertical; }
+.field input:disabled { color: var(--interface-text-secondary); background: var(--interface-grouped); }
+.field input.is-id { font-family: var(--mono); font-size: 0.9375rem; }
+.field input[size] { width: auto; }
+
+.hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--interface-text-secondary);
+}
+
+.hint code,
+.in-data {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.refusal {
+  display: block;
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 3px solid var(--interface-warning);
+  font-size: 0.875rem;
+}
+
+/* The form */
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 48px;
+}
+
+.sheet { display: grid; gap: var(--gap); }
+
+.loading { color: var(--interface-text-secondary); }
+
+.card {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--interface-raised);
+}
+
+.card > h2,
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card > * + * { margin-top: var(--gap); }
+.card > h2 + .hint { margin-top: 4px; }
+.card > .role + h2 { margin-top: 0; }
+.card > .refusal { margin-top: 8px; }
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--gap);
+}
+.pair > .field + .field { margin-top: 0; }
+
+/* The languages of the test */
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.language {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--interface-border);
+  border-radius: 999px;
+  background: var(--interface-page);
+  cursor: pointer;
+}
+
+.language[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--interface-on-accent);
+  font-weight: 600;
+}
+
+.language-add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.language-add input {
+  width: 5.5em;
+  padding: 8px 10px;
+  border: 1px solid var(--interface-border);
+  border-radius: var(--radius-field);
+  background: var(--interface-page);
+}
+
+.language-add .button { min-height: 38px; padding-block: 6px; }
+
+/* A category */
+
+.role {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--interface-text-secondary);
+}
+
+.category > h2 { overflow-wrap: anywhere; }
+
+.pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.picture {
+  width: 84px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.picture img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  border: 1px solid var(--interface-border);
+  border-radius: var(--radius-field);
+  /* A picture is shown on the page of the instrument, as in a session. */
+  background: var(--instrument-page);
+}
+
+.picture[aria-expanded="true"] img {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+
+.picture span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.picture-add {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 1px dashed var(--interface-text-secondary);
+  border-radius: var(--radius-field);
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.category.is-dropping { outline: 2px dashed var(--accent); outline-offset: -6px; }
+
+.picture-editor {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--gap);
+  margin-top: 12px;
+  padding: var(--gap);
+  border: 1px solid var(--interface-border);
+  border-radius: var(--radius-field);
+}
+
+.picture-editor img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: var(--radius-field);
+  background: var(--instrument-page);
+}
+
+.picture-editor .button { margin-top: var(--gap); }
+
+/* Texts that fold away */
+
+details.card > summary {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+details.card > summary small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--interface-text-secondary);
+}
+
+.sentence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sentence select {
+  padding: 8px 10px;
+  border: 1px solid var(--interface-border);
+  border-radius: var(--radius-field);
+  background: var(--interface-page);
+}
+
+/* The side: the trial screen, what is left to do, the download */
+
+.side {
+  position: sticky;
+  top: var(--gap);
+  display: grid;
+  gap: var(--gap);
+  max-height: calc(100vh - 2 * var(--gap));
+  overflow-y: auto;
+  /* Room for the focus ring of what touches the edge. */
+  padding: 3px;
+  margin: -3px;
+}
+
+.trial figcaption {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+}
+
+.trial-caption { font-size: 0.875rem; font-weight: 600; }
+.trial-block { font-size: 0.8125rem; color: var(--interface-text-secondary); min-height: 1.45em; }
+
+.trial-screen {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  /* A share of the width. The sizes inside are shares of what is left
+     (cqw), taken from the app's screen: 330 points between its margins. */
+  padding: 7%;
+  border: 1px solid var(--instrument-outline);
+  border-radius: var(--radius-screen);
+  background: var(--instrument-page);
+  color: var(--instrument-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.trial-counter {
+  position: absolute;
+  top: 2.5cqw;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 4cqw;
+  color: var(--instrument-ink-soft);
+}
+
+.trial-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 4cqw;
+  padding-top: 2cqw;
+}
+
+.trial-labels {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 48%;
+}
+.trial-labels-right { text-align: right; }
+
+.trial-label {
+  font-size: 8.5cqw;
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.trial-or { font-size: 5.6cqw; color: var(--instrument-ink-soft); }
+
+.trial-middle {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding-block: 2cqw;
+}
+
+.trial-stimulus {
+  font-size: 13.3cqw;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.trial-picture {
+  max-width: 62cqw;
+  max-height: 62cqw;
+  object-fit: contain;
+}
+
+.is-attribute { color: var(--instrument-attribute); }
+
+/* What the test does not have yet: said in outline, not in ink. */
+.trial-screen .is-missing {
+  color: var(--instrument-ink-soft);
+  font-weight: 400;
+  text-decoration: underline dashed;
+  text-underline-offset: 0.2em;
+}
+
+.trial-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6cqw;
+}
+
+.trial-answer {
+  display: grid;
+  place-items: center;
+  min-height: 24cqw;
+  padding: 2cqw;
+  border-radius: 8cqw;
+  background: var(--instrument-answer);
+  color: var(--instrument-on-answer);
+  font-size: 6.6cqw;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.block-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.block-step {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--interface-border);
+  border-radius: 50%;
+  background: var(--interface-raised);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.block-step[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--interface-on-accent);
+}
+
+.status {
+  padding: var(--gap);
+  border-radius: var(--radius-card);
+  background: var(--interface-raised);
+}
+
+.status h2 { font-size: 1rem; font-weight: 700; }
+.status h2::before { margin-right: 6px; font-weight: 700; }
+.status.is-ready h2::before { content: "✓" / ""; color: var(--interface-positive); }
+.status.is-waiting h2::before { content: "!" / ""; color: var(--interface-warning); }
+
+.status li { margin-top: 8px; font-size: 0.9375rem; }
+.status li button { text-align: left; color: var(--interface-text); text-decoration-color: var(--interface-warning); text-underline-offset: 0.2em; }
+
+.save .button { width: 100%; }
+
+/* The foot */
+
+.foot {
+  padding-block: 0 48px;
+  font-size: 0.875rem;
+  color: var(--interface-text-secondary);
+}
+.foot p + p { margin-top: 6px; }
+
+/* Dialogs */
+
+.dialog {
+  width: min(100% - 2 * var(--gap), 520px);
+  padding: 24px;
+  border: 1px solid var(--interface-border);
+  border-radius: var(--radius-screen);
+  background: var(--interface-raised);
+  color: var(--interface-text);
+}
+
+.dialog::backdrop { background: color-mix(in srgb, var(--interface-text) 40%, transparent); }
+.dialog h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; }
+.dialog form > * + * { margin-top: var(--gap); }
+.dialog legend { margin-bottom: 8px; font-size: 0.875rem; font-weight: 600; }
+.dialog li { margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--interface-warning); }
+
+.radio {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 0;
+}
+.radio input { margin-top: 5px; accent-color: var(--accent); }
+.radio i { color: var(--interface-text-secondary); }
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* A narrow window: the trial screen first, then the form, then what is left
+   and the download, which stays in reach at the bottom. */
+
+@media (max-width: 900px) {
+  .bench { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  .side { display: contents; }
+  .trial { order: -1; width: min(100%, 340px); margin-inline: auto; }
+  .save {
+    position: sticky;
+    bottom: 0;
+    margin-inline: calc(-1 * var(--gap));
+    padding: 12px var(--gap);
+    background: var(--interface-grouped);
+    border-top: 1px solid var(--interface-border);
+  }
+  .picture-editor { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .language, .block-step { transition: background-color 120ms, border-color 120ms; }
+}

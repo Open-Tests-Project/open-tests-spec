@@ -1,0 +1,55 @@
+/* Made by tools/tokens-css.js from design/open-tests.tokens.json. Not edited by hand. */
+:root {
+  --instrument-page: #ffffff;
+  --instrument-ink: #000000;
+  --instrument-attribute: #00802e;
+  --instrument-error: #ff3b30;
+  --instrument-on-error: #ffffff;
+  --instrument-reached: #c7edd6;
+  --instrument-line: rgb(0 0 0 / 0.5);
+  --instrument-return: #000000;
+  --instrument-outline: #c6c6c8;
+  --instrument-answer: #e9e9eb;
+  --instrument-on-answer: #000000;
+  --mark-ground: #02032f;
+  --mark-band: #ffffff;
+  --project-hub-mark: #681109;
+  --project-hub-accent: #8f3126;
+  --project-iat-mark: #003f4a;
+  --project-iat-accent: #037084;
+  --project-trail-making-mark: #342872;
+  --project-trail-making-accent: #504799;
+  --interface-on-accent: #ffffff;
+  --interface-page: #ffffff;
+  --interface-grouped: #f2f2f7;
+  --interface-raised: #ffffff;
+  --interface-text: #000000;
+  --interface-text-secondary: #5c5c5c;
+  --interface-border: #c6c6c8;
+  --interface-warning: #b35400;
+  --interface-positive: #00802e;
+  --size-stimulus-text: 44px;
+  --size-picture: 220px;
+  --size-error-mark: 64px;
+  --size-answer-area: 110px;
+  --size-answer-label-max: 34px;
+  --size-tablet-scale: 1.6;
+  --size-circle-outline: 2px;
+  --size-return-outline: 5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --project-hub-accent: #f7a598;
+    --project-iat-accent: #4dc5d9;
+    --project-trail-making-accent: #b7b5fc;
+    --interface-on-accent: #000000;
+    --interface-page: #000000;
+    --interface-grouped: #000000;
+    --interface-raised: #1c1c1e;
+    --interface-text: #ffffff;
+    --interface-text-secondary: #bdbdbd;
+    --interface-border: #38383a;
+    --interface-warning: #ff9f0a;
+    --interface-positive: #59d973;
+  }
+}

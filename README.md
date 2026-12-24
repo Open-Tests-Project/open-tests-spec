@@ -37,6 +37,7 @@ trail-making/         the trail making test
   reference/          the sheet generator, the touches and the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
 design/               the colours and sizes of the apps, each named by its role, and their check
+editor/               a web page that writes and checks an IAT test file, held to the cases of iat/
 sources.json          where each file of an app that is not connected was taken from
 scripts/              what an app uses to take the files, and the check described below
 ```
@@ -299,7 +300,8 @@ sessions with their tables, the selections and the zip of an export, and
 the comparison with the IAT for iOS. For
 the last one it fetches the commit of `iat-ios` that `sources.json` records
 and puts it next to this repository. `.github/workflows/design.yml` runs the
-check of `design/`, which its README describes.
+check of `design/`, which its README describes, and
+`.github/workflows/editor.yml` runs the tests of `editor/`.
 
 ## Known to be tied to one platform
 

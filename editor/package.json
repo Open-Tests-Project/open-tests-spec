@@ -1,0 +1,9 @@
+{
+  "name": "open-tests-editor",
+  "description": "The rules of the test editor, shared by the page and its tests.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
