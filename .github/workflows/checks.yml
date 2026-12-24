@@ -41,6 +41,9 @@ jobs:
       - name: The selections and the zip of an export
         run: python open-tests-spec/scripts/check_zip.py
 
+      - name: The sounds are the ones their script writes
+        run: python open-tests-spec/trail-making/sounds/make_sounds.py --check
+
       # sources.json records the commit of iat-ios the IAT's files were taken
       # from. That commit is put next to this repository, where the script
       # looks for it.

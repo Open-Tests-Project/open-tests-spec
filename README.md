@@ -36,6 +36,7 @@ trail-making/         the trail making test
                       selections of them, and a zip as a researcher takes it away
   reference/          the sheet generator, the touches and the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
+  sounds/             the two sounds an app may play, and the script that wrote them
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
@@ -298,7 +299,9 @@ over the files loose and always all the sessions.
 `.github/workflows/checks.yml` asks GitHub to run the four scripts above at
 every push to `main` and at every pull request: the cases, the saved
 sessions with their tables, the selections and the zip of an export, and
-the comparison with the IAT for iOS. For
+the comparison with the IAT for iOS; and it asks
+`trail-making/sounds/make_sounds.py --check` whether the two sounds are
+still the ones that script writes. For
 the last one it fetches the commit of `iat-ios` that `sources.json` records
 and puts it next to this repository. `.github/workflows/design.yml` runs the
 check of `design/`, which its README describes, and
@@ -344,4 +347,6 @@ Copied as they are, to be sorted out when an app is connected:
 ## Licence
 
 MIT, see [`LICENSE`](LICENSE). Each test file names its own licence and its
-sources.
+sources. The two sounds in `trail-making/sounds` are the project's own:
+each is one sine tone written by the script beside it, not a recording and
+not taken from anywhere.
