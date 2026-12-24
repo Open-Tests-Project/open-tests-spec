@@ -62,7 +62,7 @@ colour, a white line, a field, and the test's sign in white on the field.
 | Picture | What it shows |
 | --- | --- |
 | [`icons/project.svg`](icons/project.svg) | the project: maroon, the white band, navy; no sign |
-| [`icons/iat.svg`](icons/iat.svg) | the IAT: a teal band, a grey field, three white dots, as its icon has been since version 1 |
+| [`icons/iat.svg`](icons/iat.svg) | the IAT: a teal band, a grey field, three white dots, evenly spaced about the middle (180 of 1024 from one centre to the next); until December 2026 they sat a little left and unevenly |
 | [`icons/trail-making.svg`](icons/trail-making.svg) | trail making: a green band, a navy field (the colours of its Android icon of 2011), and the white circles 1, A and 2 joined by the trail |
 
     python3 design/icons/make_icons.py --png

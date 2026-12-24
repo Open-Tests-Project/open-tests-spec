@@ -26,8 +26,8 @@ MARK_BAND_TOP, MARK_BAND_BOTTOM = 391.68, 501.76      # 38.25% and 49% of the he
 # An app's icon: the band ends at 257, the white line is 20 thick.
 LINE_TOP, LINE_BOTTOM = 257, 277
 
-# The IAT: three dots, where its icon has had them since version 1.
-IAT_DOTS, IAT_RADIUS = [(326.5, 590.5), (511.5, 590.5), (683.5, 590.5)], 62
+# The IAT: three dots, 180 from one centre to the next, about the middle.
+IAT_DOTS, IAT_RADIUS = [(332, 590.5), (512, 590.5), (692, 590.5)], 62
 
 # Trail making: the circles in the order of the trail, and their labels.
 TRAIL_CIRCLES, TRAIL_RADIUS, TRAIL_WIDTH = [("1", 313, 807), ("A", 485, 495), ("2", 711, 697)], 102, 30
