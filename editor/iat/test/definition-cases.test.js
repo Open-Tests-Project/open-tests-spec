@@ -1,7 +1,7 @@
 // The cases every app must agree on: test files and study files to refuse,
 // each with what is wrong with it, and files to accept.
 //
-// ../../iat/cases/definition-cases.json describes its own format. A case
+// ../../../iat/cases/definition-cases.json describes its own format. A case
 // passes when the problems found are the ones it lists, in any order.
 
 import assert from "node:assert/strict";

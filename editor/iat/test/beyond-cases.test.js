@@ -28,7 +28,7 @@ describe("Reading a file, beyond the cases", () => {
   });
 
   test("a file may be given as its bytes, with or without a mark at its start", () => {
-    const bytes = readFileSync(new URL("../../iat/examples/coffee-tea.json", import.meta.url));
+    const bytes = readFileSync(new URL("../../../iat/examples/coffee-tea.json", import.meta.url));
     assert.deepEqual(readTestFile(new Uint8Array(bytes)).problems, []);
     const marked = new Uint8Array([0xef, 0xbb, 0xbf, ...bytes]);
     assert.deepEqual(readTestFile(marked).problems, []);

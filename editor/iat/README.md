@@ -12,11 +12,11 @@ will see it.
 ## How it is held to the apps
 
 What a test file must be, and what an editor makes of each step, is written
-once for every platform: [`../iat/spec.md`](../iat/spec.md), with the cases
-in [`../iat/cases/`](../iat/cases/). `core/` is the JavaScript twin of the
+once for every platform: [`../../iat/spec.md`](../../iat/spec.md), with the cases
+in [`../../iat/cases/`](../../iat/cases/). `core/` is the JavaScript twin of the
 Swift and Kotlin cores, and its tests play every one of those cases:
 
-    cd editor
+    cd editor/iat
     node --test
 
 - `test/definition-cases.test.js`: every file of `definition-cases.json` is
@@ -54,18 +54,18 @@ test-support/       what the tests share
 
 ## Trying it
 
-The page reads the blank tests and the examples from `../iat/`, so it is
+The page reads the blank tests and the examples from `../../iat/`, so it is
 served from the top folder of this repository:
 
     python3 -m http.server 8000
-    # then open http://localhost:8000/editor/
+    # then open http://localhost:8000/editor/iat/
 
 ## Colours
 
 The page takes every colour from the design tokens the apps share
-([`../design/`](../design/)). After a change to the tokens file:
+([`../../design/`](../../design/)). After a change to the tokens file:
 
-    node editor/tools/tokens-css.js
+    node editor/iat/tools/tokens-css.js
 
 and both files are committed together; a test fails when they differ.
 
@@ -73,9 +73,11 @@ and both files are committed together; a test fails when they differ.
 
 GitHub Pages serves this repository as it is, from the `main` branch and
 its root, so the page is at
-<https://open-tests-project.github.io/open-tests-spec/editor/>. The page
-reads its examples from `../iat/`, which is why the whole repository is
-served and not this folder alone. `.nojekyll` at the root asks GitHub to
+<https://open-tests-project.github.io/open-tests-spec/editor/iat/>. The page
+reads its examples from `../../iat/`, which is why the whole repository is
+served and not this folder alone. It has a folder of its own under
+`editor/` because another test will have an editor of its own beside it;
+`editor/index.html` lists them. `.nojekyll` at the root asks GitHub to
 serve the files untouched.
 
 ## Known limits

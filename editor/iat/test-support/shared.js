@@ -1,17 +1,17 @@
-// The shared, language-neutral files of ../../iat, read from the disk for
+// The shared, language-neutral files of ../../../iat, read from the disk for
 // the tests: the cases, the tests and examples a case starts from, and the
 // blank tests. The code under test never reads a file itself.
 
 import { readFileSync } from "node:fs";
 
-const IAT = new URL("../../iat/", import.meta.url);
+const IAT = new URL("../../../iat/", import.meta.url);
 
-/** The text of a file of ../../iat. */
+/** The text of a file of ../../../iat. */
 export function sharedText(path) {
   return readFileSync(new URL(path, IAT), "utf8");
 }
 
-/** A JSON file of ../../iat. */
+/** A JSON file of ../../../iat. */
 export function sharedJSON(path) {
   return JSON.parse(sharedText(path));
 }

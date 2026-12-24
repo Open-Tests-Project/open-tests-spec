@@ -7,9 +7,9 @@ import test from "node:test";
 import { bandRange, issueSentence, problemSentence } from "../words.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const definitionCases = read("../../iat/cases/definition-cases.json");
-const draftCases = read("../../iat/cases/draft-cases.json");
-const blank = read("../../iat/templates/standard.json").definition;
+const definitionCases = read("../../../iat/cases/definition-cases.json");
+const draftCases = read("../../../iat/cases/draft-cases.json");
+const blank = read("../../../iat/templates/standard.json").definition;
 
 test("every problem code of a file has a sentence of its own", () => {
   for (const code of [...Object.keys(definitionCases.codes), "tooLarge"]) {

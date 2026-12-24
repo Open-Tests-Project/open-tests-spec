@@ -1,7 +1,7 @@
 // Writes the page's colours and sizes as CSS custom properties, from the
-// design tokens the apps share (../../design/open-tests.tokens.json).
+// design tokens the apps share (../../../design/open-tests.tokens.json).
 //
-//     node editor/tools/tokens-css.js          writes editor/tokens.css
+//     node editor/iat/tools/tokens-css.js      writes editor/iat/tokens.css
 //
 // The page has no build step, so tokens.css is kept in the repository, and
 // a test holds it to what this file gives: a value is changed in the tokens
@@ -70,8 +70,8 @@ export function cssFromTokens(document) {
 if (typeof process !== "undefined" && process.argv[1] && import.meta.url.endsWith("/tools/tokens-css.js")
     && process.argv[1].endsWith("tokens-css.js")) {
   const { readFileSync, writeFileSync } = await import("node:fs");
-  const tokens = new URL("../../design/open-tests.tokens.json", import.meta.url);
+  const tokens = new URL("../../../design/open-tests.tokens.json", import.meta.url);
   const css = new URL("../tokens.css", import.meta.url);
   writeFileSync(css, cssFromTokens(JSON.parse(readFileSync(tokens, "utf8"))));
-  console.log("wrote editor/tokens.css");
+  console.log("wrote editor/iat/tokens.css");
 }

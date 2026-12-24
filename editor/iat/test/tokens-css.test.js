@@ -7,11 +7,11 @@ import test from "node:test";
 import { cssFromTokens } from "../tools/tokens-css.js";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const tokens = JSON.parse(read("../../design/open-tests.tokens.json"));
+const tokens = JSON.parse(read("../../../design/open-tests.tokens.json"));
 
 test("tokens.css is what the tokens file gives", () => {
   assert.equal(read("../tokens.css"), cssFromTokens(tokens),
-    "run: node editor/tools/tokens-css.js");
+    "run: node editor/iat/tools/tokens-css.js");
 });
 
 // The two tests below use a small document of their own, so that a value

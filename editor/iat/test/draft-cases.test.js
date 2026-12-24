@@ -1,7 +1,7 @@
 // The cases every editor must agree on: a test being written, what is done
 // to it, and what it has to be afterwards.
 //
-// ../../iat/cases/draft-cases.json describes its own format. A case passes
+// ../../../iat/cases/draft-cases.json describes its own format. A case passes
 // when every step answers as the case says, and afterwards the id, the
 // issues in their order, whether the test is ready, and the file are the
 // ones the case gives. The file is compared as JSON values.

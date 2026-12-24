@@ -17,7 +17,7 @@ import {
 } from "./words.js";
 
 // The files the apps share, beside this folder.
-const shared = new URL("../iat/", import.meta.url);
+const shared = new URL("../../iat/", import.meta.url);
 
 /** The tests that come with the apps. No other test may have their ids. */
 const shipped = ["flowers-insects", "gender-career", "gender-science"];
