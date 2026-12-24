@@ -7,9 +7,10 @@ by its name and takes its value from this file, so that a value changes here
 and nowhere else. No app reads the file yet: the iOS apps are the first to
 follow.
 
-**The names are settled; the values are a starting point.** They are what
-the iOS apps used in December 2026 and are expected to change when a
-designer has looked at the apps. A value can change freely. A name is
+**The names are settled; the values are a starting point.** Those of the
+instrument, the interface and the sizes are what the iOS apps used in
+December 2026; the colours of the mark and of the projects are new. All
+are expected to change when a designer has looked at the apps. A value can change freely. A name is
 changed only together with everything that uses it.
 
 ## The roles
@@ -32,6 +33,25 @@ each role has one value.
 | `outline` | the edge of the sheet, the dashed edge of the IAT's answer areas |
 | `answer`, `on-answer` | IAT: the fill of the two answer areas, and the words on them |
 
+**mark**: the three bands every project carries: the project's own colour
+above, a white band, navy below. They come from the organisation's picture.
+
+| Name | What it is |
+| --- | --- |
+| `ground` | the lower band, navy, the same for every project |
+| `band` | the white band between the two |
+
+**project**: one group a project: `hub` (the project's own pages, which are
+about all of it), `iat`, `trail-making`. A page made for one test, such as
+the IAT's editor on the web, has that test's colour. A later project gets a group of
+its own. The colours of the projects are one colour turned to other hues,
+so that they read as a family.
+
+| Name | What it is |
+| --- | --- |
+| `mark` | the project's colour in the upper band of the mark |
+| `accent` | the same hue for buttons, links, the tint of controls and what is chosen, with a `light` and a `dark` value; never on the instrument |
+
 **interface**: everything around the instrument (start, instructions,
 result, settings, the editor) and the web page. It follows the device, so
 each role is a group with a `light` and a `dark` value. On iOS and Android
@@ -40,7 +60,7 @@ here are for the web.
 
 | Name | What it is |
 | --- | --- |
-| `accent`, `on-accent` | the colour of buttons, links and what is chosen, and text on it; never on the instrument |
+| `on-accent` | text on a button filled with a project's accent |
 | `page`, `grouped`, `raised` | backgrounds: plain, behind the cards of a form, a card |
 | `text`, `text-secondary` | text; captions, footers and hints |
 | `border` | separators and the edges of fields |
@@ -68,10 +88,7 @@ number; names may not begin with `$` or hold `.`, `{` or `}`), to each
 colour's `hex` saying what its `components` say, and to every contrast it
 declares. It needs nothing but Python.
 
-## Not decided, and not in the file yet
-
-Whether every app has the same accent. The value here is the one of the
-trail making app; the IAT for iOS has the system's blue today.
+## Not in the file yet
 
 The roles of type (label, stimulus, counter, instruction, button), which map
 to each platform's own text styles, and where the parts of a trial screen
