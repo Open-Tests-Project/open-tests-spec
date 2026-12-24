@@ -133,6 +133,51 @@ def words_in(text):
     return [word.strip(" \t") for word in re.split(r"[\n\r,;]", text) if word.strip(" \t")]
 
 
+PICTURE_REFUSALS = ("notAPicture", "pictureTooLarge", "tooManyPictures")
+PICTURE_STARTS = (bytes.fromhex("89504e470d0a1a0a"), bytes.fromhex("ffd8ff"))
+LARGEST_PICTURE = 1048576
+
+
+def picture_step_faults(step):
+    """What is wrong with a step that adds or renames a picture, as far as the step alone can say."""
+    faults = []
+    gives = step.get("gives")
+    if gives is not False and not isinstance(gives, str):
+        faults.append("a step that adds or renames a picture gives a name or no")
+    if "renamePicture" in step:
+        if isinstance(gives, str) and gives != slug(step.get("to", "")):
+            faults.append(f"\"{step.get('to')}\" gives the name \"{slug(step.get('to', ''))}\", not \"{gives}\"")
+        return faults
+    given = step.get("file", {})
+    try:
+        if "base64" in given:
+            start, size = base64.b64decode(given["base64"], validate=True), None
+        else:
+            start, size = bytes.fromhex(given["hex"]), given.get("bytes")
+    except (KeyError, ValueError):
+        return faults + ["the file of a picture is given in base64, or by its first bytes in hexadecimal"]
+    size = len(start) if size is None else size
+    if size < len(start):
+        faults.append("a file is not shorter than the bytes it begins with")
+    # What the first bytes and the size alone decide; the third reason depends on the pictures already there.
+    is_picture = any(start.startswith(first) for first in PICTURE_STARTS)
+    why = step.get("why")
+    expected = "notAPicture" if not is_picture else "pictureTooLarge" if size > LARGEST_PICTURE else None
+    if why is not None and why not in PICTURE_REFUSALS:
+        faults.append(f"\"{why}\" is not a reason to refuse a picture")
+    elif expected and why != expected:
+        faults.append(f"the file is refused as {expected}, and the step says {why}")
+    elif not expected and why not in (None, "tooManyPictures"):
+        faults.append(f"the file is a picture of {size} bytes, and the step says {why}")
+    if why is not None and gives is not False:
+        faults.append("a file that is refused gives no name")
+    if isinstance(gives, str):
+        base = slug(step["addPicture"]) or "picture"
+        if not (gives == base or (gives.startswith(base + "-") and gives[len(base) + 1:].isdigit())):
+            faults.append(f"\"{step['addPicture']}\" gives the name \"{base}\" or that with a number, not \"{gives}\"")
+    return faults
+
+
 def check_drafts(folder, definitions, errors_in):
     """The cases of a test being written in an editor. Returns how many are wrong."""
     path = folder / "cases" / "draft-cases.json"
@@ -162,7 +207,10 @@ def check_drafts(folder, definitions, errors_in):
             fault(case, f"there is no test \"{start[kinds[0]]}\" to start from")
         for step in case.get("steps", []):
             if len([key for key in step if key in drafts["steps"]]) != 1:
-                fault(case, f"a step must be one of those described: {json.dumps(step, ensure_ascii=False)}")
+                fault(case, f"a step must be one of those described: {json.dumps(step, ensure_ascii=False)[:200]}")
+            if "addPicture" in step or "renamePicture" in step:
+                for text in picture_step_faults(step):
+                    fault(case, text)
         for issue in case["issues"]:
             if issue["code"] not in drafts["issues"]:
                 fault(case, f"the issue {issue['code']} is not described")

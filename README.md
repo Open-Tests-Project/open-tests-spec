@@ -130,12 +130,16 @@ sentence changed: the codebook's line for the stimulus, "The word that was
 shown, or the name of the picture." One code no case asks for,
 `unreadablePicture`: whether a device can draw a picture is for the app.
 
-The same script checks `iat/cases/draft-cases.json`: 53 tests being written
+The same script checks `iat/cases/draft-cases.json`: 74 tests being written
 in an editor, each with where it starts, the steps, and the id, the issues
 and the file it must have afterwards; 17 names with the id each gives; 6
 typed lists of words. What each case expects was taken from the Swift
 editor core (`TestDraft` of `iat-ios` at `52766fc`, the five with pictures at `3f0a30b`), run from outside the
-app. The script holds the cases to their own description, has the schema
+app. The 21 in which a picture is added, removed, renamed or described
+were taken from the Kotlin core; the Swift core's steps for the same,
+which are not in `iat-ios` yet, were run from outside the app and give
+the same for all 21. A file in those cases is given whole in base64, or
+by its first bytes and its size. The script holds the cases to their own description, has the schema
 accept every whole file they expect, and works the ids and the word lists
 out again from the rule in words, which agrees with the Swift core on all
 of them. The Kotlin core runs these cases in its own tests and gives what
@@ -284,7 +288,6 @@ Copied as they are, to be sorted out when an app is connected:
 - Names in other scripts than the Latin one: the iOS app turns them into
   Latin letters with the system's rules, which another platform does not
   have as they are; on Android such a name gives `new-test`.
-- Steps in the editor that add or remove a picture, and cases for them.
 - A case for a test of version 2 whose lists of pictures are all empty,
   saved by the editor. Both editors write it as version 1 without the lists
   (the Swift one since `iat-ios` `f6d515e`); no case holds them to it.

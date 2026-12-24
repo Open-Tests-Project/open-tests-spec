@@ -271,15 +271,41 @@ does is the same in every app, so that the same work gives the same file:
   problems of a test file are: a missing name, an id that cannot be one or
   that another test has, a missing version, a category without a label or
   with neither words nor pictures, a word listed twice or in two
-  categories, a start or continue button without words. A test can be saved when nothing is
+  categories, a start or continue button without words, a picture whose
+  name is also a word. A test can be saved when nothing is
   listed and its file passes every check above.
 - **The file** has names, labels, words, the version and the licence
   without the spaces around them, and no description when it is empty.
 - **Pictures are kept.** A test with pictures keeps them through every
-  step, and its file is of version 2; a test without is saved as version 1.
-  There is no step yet that adds or removes a picture.
+  step, and its file is of version 2; a test without is saved as version 1,
+  also when its last picture has just been removed.
+- **A picture is added** to a category from a file, at the end of the
+  category's pictures. Its name is made from a text, such as the name of
+  the file, as an id is made from a name; it is `picture` when the text
+  gives none, and gets `-2`, `-3` and so on while a picture or a word of
+  the test, in any language, has that name. The type is read from the
+  first bytes of the file. A file is not added when it does not begin as a
+  PNG or a JPEG or is empty (`notAPicture`), when it is larger than
+  1,048,576 bytes (`pictureTooLarge`), or when the files of the test's
+  pictures would be more than 6,291,456 bytes with it (`tooManyPictures`):
+  6 MB of files are 8 MB in base64, which leaves room for the rest of a
+  file that may be 10 MB. Making a picked photo fit these limits is the
+  app's: its size, its direction, what a camera wrote into it.
+- **A picture is removed** from the test and from the category that lists
+  it. A category left with neither pictures nor words is to put right.
+- **A picture is renamed** with the name made from a text. It keeps its
+  place in the list and its description. It is not renamed when the text
+  gives no name, or when another picture or a word of the test has the
+  name.
+- **A picture is described** in each language of the test, for screen
+  readers and lists. A blank description is left out, and the file has
+  descriptions without the spaces around them. A language that is removed
+  takes its descriptions with it; a language that is added has none.
+- **A word that is a picture's name** is listed among what is still to put
+  right (`pictureNamedAsWord`), after everything else. It can only come
+  about when the word is typed after the picture was named.
 
-`cases/draft-cases.json` fixes all of this: 53 tests being written, each
+`cases/draft-cases.json` fixes all of this: 74 tests being written, each
 with where it starts, what is done to it, and what its id, its issues and
 its file must be afterwards; and a table of names with the id each gives.
 Not fixed: a name in another script than the Latin one, which the iOS app

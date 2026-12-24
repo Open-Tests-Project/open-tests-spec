@@ -4,10 +4,11 @@
   "description": [
     "A test being written in an app's editor: where it starts, what is done to it, and what it has to be afterwards. An app's editor may look as it likes; what it makes of the same steps is the same in every app.",
     "\"start\" is one of three. {\"new\": \"standard\" or \"single-target\", \"language\": code} is a blank test from ../templates in one language. {\"copyOf\": base} is a copy of a test, to change into a new one; \"suffix\" is the app's word for a copy, added to every name, and \"(copy)\" without it. {\"editing\": base} is a test that exists, changed in place. A base is a test of ../definitions by its id, or an example by its place (\"examples/coffee-tea\"). \"takenIDs\" lists the ids of the other tests on the device and of the tests that come with the app; without it none is taken.",
-    "\"steps\" are carried out in order; \"steps\" below says what each one is. A category and a block are given by their place in the file, counted from 1; a band is counted from 0, as in the description of the scoring. A step with \"gives\" answers yes or no, and the case says which.",
-    "Afterwards: \"id\" is the test's id. \"issues\" is what is still to put right, in the order of the editor's fields: the language codes, by language the names, then the id, the version, and by language each category's label and words and then the buttons. \"ready\" says whether the test can be saved: there are no issues and the file passes every check of a test file.",
+    "\"steps\" are carried out in order; \"steps\" below says what each one is. A category and a block are given by their place in the file, counted from 1; a band is counted from 0, as in the description of the scoring. A step with \"gives\" answers yes or no, or with a name, and the case says which.",
+    "Afterwards: \"id\" is the test's id. \"issues\" is what is still to put right, in the order of the editor's fields: the language codes, by language the names, then the id, the version, and by language each category's label and words and then the buttons, and last the pictures whose name is a word. \"ready\" says whether the test can be saved: there are no issues and the file passes every check of a test file.",
     "\"values\" are values of the file the test would be saved as, each at a JSON Pointer (RFC 6901); \"absent\" lists pointers at which the file has nothing; \"file\" is the whole file. The file is compared as JSON values, not as bytes: the order of its fields and the way it writes a number are the app's own.",
-    "A test with pictures keeps them through every step, and its file is of version 2; a test without pictures gives a file of version 1. A category that has pictures needs no words. No step adds or removes a picture yet.",
+    "A test with pictures keeps them through every step, and its file is of version 2; a test without pictures gives a file of version 1. A category that has pictures needs no words. A picture is added, removed, renamed and described by the four steps below.",
+    "The file of an \"addPicture\" step is given in one of two ways: {\"base64\": text} is the whole file in base64; {\"hex\": text, \"bytes\": n} is its first bytes in hexadecimal, followed by zeros up to n bytes in all (without \"bytes\", the bytes given and no more). A file given by its first bytes is not a picture anyone could draw: an editor's core looks at the first bytes and at the size, and whether a picture can be drawn is asked by the app, as for a file that is imported. The step gives the name the picture got, or no; when it is no because of the file, \"why\" says which of three: \"notAPicture\", \"pictureTooLarge\", \"tooManyPictures\", asked in that order and said whatever the category. \"renamePicture\" gives the name the picture has afterwards, or no; \"removePicture\" gives yes or no.",
     "\"slugs\" gives, for a name or a label, the id made from it: lowercase letters without their accents, digits, and one hyphen for whatever lies between them, at most 56 characters. A letter that is not a plain letter with an accent (ø, ł, æ) is left out like any other sign. An empty one means the name gives no id, and the test is then \"new-test\" and a category \"target-1\" or \"attribute-2\" by its role and its place among those of its role. A taken id gets \"-2\", \"-3\" and so on.",
     "\"words\" gives, for a text typed or pasted into a list of words, the words it holds: one on each line, or separated by commas or semicolons, without the spaces around them.",
     "Not among the cases: names in other scripts than the Latin one, which the iOS app turns into Latin letters with the system's own rules; signs that stand for other characters, such as ² or ĳ; the sentence an app shows for an issue."
@@ -27,8 +28,12 @@
     "setResultText": "One result text of a language, written by hand. The result texts of that language are no longer written from the labels.",
     "writeResultTexts": "Writes the result texts of a language from the labels, with the patterns of ../templates, and keeps them in step with the labels from then on. No when the templates have no patterns for the language.",
     "addLanguage": "Adds a language. Names, labels and words start as copies of the default language. The other texts are those of the blank test when the test started blank and ../templates has the language; otherwise copies. No when it is not a language code or is there already.",
-    "removeLanguage": "Removes a language. When it was the default language, the first of the others in the order of their codes takes its place. No when it is the only one or is not there.",
-    "setTakenIDs": "The ids other tests have, as they are from now on."
+    "removeLanguage": "Removes a language. When it was the default language, the first of the others in the order of their codes takes its place. Every picture loses its description in that language, and its description when none is left. No when it is the only one or is not there.",
+    "setTakenIDs": "The ids other tests have, as they are from now on.",
+    "addPicture": "Adds a file as a picture at the end of a category's pictures. The text is the name wanted, such as the name of the file: the picture's name is made from it as an id is, \"picture\" when it gives none, with \"-2\", \"-3\" and so on while a picture or a word of the test, in any language, has that name. Not added, and nothing changes, when the file does not begin as a PNG or a JPEG or is empty, when it is larger than 1,048,576 bytes, when the files of the test's pictures would be more than 6,291,456 bytes with it, or when the category is not there. Gives the name, or no.",
+    "removePicture": "Takes a picture, by its name, out of the test and out of every category's list. No when no picture and no list has the name.",
+    "renamePicture": "Gives a picture the name made from the text \"to\", as an id is made. The name is replaced where it is listed, at the same place, and the picture keeps its description. No, and nothing changes, when there is no such picture, when the text gives no name, or when another picture or a word of the test has the name. A text that gives the name the picture already has is a yes that changes nothing. Gives the name the picture has now, or no.",
+    "setPictureDescription": "What a picture shows, in a language, for a picture that is there and a language the test has. A blank text removes that language's description, and the description itself when none is left."
   },
   "issues": {
     "noName": "No title in a language, or no name in the default language.",
@@ -40,7 +45,8 @@
     "repeatedWord": "A category lists a word twice in a language.",
     "sharedWord": "Two categories list the same word in a language: \"categories\" are the two, the earlier first.",
     "noButtonText": "The text of the start button or of the continue button is empty in a language.",
-    "invalidLanguage": "A language code is not two or three lowercase letters."
+    "invalidLanguage": "A language code is not two or three lowercase letters.",
+    "pictureNamedAsWord": "A picture's name is also a word of the test, in any language: \"picture\" is the name. These come after everything else, in the order of the names."
   },
   "cases": [
     {
@@ -3938,6 +3944,1925 @@
         },
         "/texts/en/interpretation/0": "a strong automatic preference for Coffee over Tea."
       }
+    },
+    {
+      "name": "A picture added to a new test",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Fruit and tools",
+          "language": "en"
+        },
+        {
+          "setLabel": "Fruit",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Tools",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Hammer",
+            "Saw",
+            "Drill"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "addPicture": "Red Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "red-apple"
+        }
+      ],
+      "id": "fruit-and-tools",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/formatVersion": 2,
+        "/pictures": {
+          "red-apple": {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg==",
+            "type": "image/png"
+          }
+        },
+        "/categories/0/pictures": [
+          "red-apple"
+        ],
+        "/categories/0/stimuli": {
+          "en": []
+        }
+      },
+      "absent": [
+        "/pictures/red-apple/description",
+        "/categories/1/pictures"
+      ],
+      "file": {
+        "blocks": [
+          {
+            "left": [
+              "T1"
+            ],
+            "right": [
+              "T2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "A1"
+            ],
+            "right": [
+              "A2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T1",
+              "A1"
+            ],
+            "right": [
+              "T2",
+              "A2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T1",
+              "A1"
+            ],
+            "right": [
+              "T2",
+              "A2"
+            ],
+            "trials": 40
+          },
+          {
+            "left": [
+              "T2"
+            ],
+            "right": [
+              "T1"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T2",
+              "A1"
+            ],
+            "right": [
+              "T1",
+              "A2"
+            ],
+            "trials": 20
+          },
+          {
+            "left": [
+              "T2",
+              "A1"
+            ],
+            "right": [
+              "T1",
+              "A2"
+            ],
+            "trials": 40
+          }
+        ],
+        "categories": [
+          {
+            "id": "fruit",
+            "label": {
+              "en": "Fruit"
+            },
+            "pictures": [
+              "red-apple"
+            ],
+            "role": "target",
+            "stimuli": {
+              "en": []
+            }
+          },
+          {
+            "id": "tools",
+            "label": {
+              "en": "Tools"
+            },
+            "role": "target",
+            "stimuli": {
+              "en": [
+                "Hammer",
+                "Saw",
+                "Drill"
+              ]
+            }
+          },
+          {
+            "id": "good",
+            "label": {
+              "en": "Good"
+            },
+            "role": "attribute",
+            "stimuli": {
+              "en": [
+                "Joy",
+                "Love",
+                "Peace"
+              ]
+            }
+          },
+          {
+            "id": "bad",
+            "label": {
+              "en": "Bad"
+            },
+            "role": "attribute",
+            "stimuli": {
+              "en": [
+                "Agony",
+                "Evil",
+                "Hurt"
+              ]
+            }
+          }
+        ],
+        "counterbalancing": "randomSides",
+        "defaultLanguage": "en",
+        "format": "open-tests/iat-definition",
+        "formatVersion": 2,
+        "id": "fruit-and-tools",
+        "interTrialIntervalMs": 250,
+        "license": "",
+        "name": {
+          "en": "Fruit and tools"
+        },
+        "pictures": {
+          "red-apple": {
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg==",
+            "type": "image/png"
+          }
+        },
+        "reference": {
+          "attribute": "good",
+          "target": "fruit"
+        },
+        "scoring": {
+          "dropAboveMs": 10000,
+          "fastBelowMs": 300,
+          "maxFastProportion": 0.1,
+          "method": "greenwald2003",
+          "pairs": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "standardDeviation": "sample",
+          "thresholds": [
+            0.15,
+            0.35,
+            0.65
+          ]
+        },
+        "sources": [],
+        "texts": {
+          "en": {
+            "continue": "Continue",
+            "enterParticipantName": "Enter the name of the participant:",
+            "instructions": [
+              "Two categories are shown at the top. Words will appear one at a time in the middle of the screen. When a word belongs to the category on the left, press the left button; when it belongs to the category on the right, press the right button.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: the categories have changed, and so have the words. The rules are the same.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: the four categories you sorted separately now appear together. Each word still belongs to one category only. The colours of the labels and of the words help to tell the two kinds of category apart.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "Sort the same four categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: there are two categories again, and they have changed sides. Practise the new positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "See above: the four categories appear together again, in a new arrangement.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible.",
+              "Sort the same four categories again, in the same positions.\n\nIf you make a mistake, a red X will appear: press the other button to continue. Go as fast as you can while making as few mistakes as possible."
+            ],
+            "interpretation": [
+              "a strong automatic association of Fruit with Good and Tools with Bad.",
+              "a moderate automatic association of Fruit with Good and Tools with Bad.",
+              "a slight automatic association of Fruit with Good and Tools with Bad.",
+              "little or no automatic association of Fruit and Tools with Good or Bad.",
+              "a slight automatic association of Fruit with Bad and Tools with Good.",
+              "a moderate automatic association of Fruit with Bad and Tools with Good.",
+              "a strong automatic association of Fruit with Bad and Tools with Good."
+            ],
+            "left": "left",
+            "moreInfo": "",
+            "notValid": "Test not valid: too many responses were faster than 300 ms to determine a result.",
+            "or": "or",
+            "participantName": "Participant's name:",
+            "right": "right",
+            "start": "Start",
+            "testType": "Implicit Association Test",
+            "title": "Fruit and tools",
+            "unknownParticipant": "unknown",
+            "whichSuggests": "which suggests ",
+            "yourScore": "Your IAT score (D-score) is:"
+          }
+        },
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "The type of a picture is read from the first bytes of its file",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addPicture": "Drawing",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 2048
+          },
+          "category": 1,
+          "gives": "drawing"
+        },
+        {
+          "addPicture": "Photo",
+          "file": {
+            "hex": "ffd8ff",
+            "bytes": 2048
+          },
+          "category": 2,
+          "gives": "photo"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/formatVersion": 2,
+        "/pictures/drawing/type": "image/png",
+        "/pictures/photo/type": "image/jpeg",
+        "/categories/0/pictures": [
+          "drawing"
+        ],
+        "/categories/1/pictures": [
+          "photo"
+        ]
+      }
+    },
+    {
+      "name": "A picture's name is made like an id, and is \"picture\" when the text gives none",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addPicture": "Crème brûlée.PNG",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "creme-brulee-png"
+        },
+        {
+          "addPicture": "---",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "picture"
+        },
+        {
+          "addPicture": "",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "picture-2"
+        },
+        {
+          "addPicture": "A very long name for a picture that goes on well past the limit of fifty-six characters",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "a-very-long-name-for-a-picture-that-goes-on-well-past-th"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/pictures": [
+          "creme-brulee-png",
+          "picture",
+          "picture-2",
+          "a-very-long-name-for-a-picture-that-goes-on-well-past-th"
+        ]
+      }
+    },
+    {
+      "name": "A name another picture has gets a number",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "apple"
+        },
+        {
+          "addPicture": "apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 2,
+          "gives": "apple-2"
+        },
+        {
+          "addPicture": "APPLE!",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "apple-3"
+        },
+        {
+          "removePicture": "apple-2",
+          "gives": true
+        },
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 3,
+          "gives": "apple-2"
+        },
+        {
+          "addPicture": "Apple 2",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 3,
+          "gives": "apple-2-2"
+        },
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 4,
+          "gives": "apple-4"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/pictures": [
+          "apple",
+          "apple-3"
+        ],
+        "/categories/1/pictures": [],
+        "/categories/2/pictures": [
+          "apple-2",
+          "apple-2-2"
+        ],
+        "/categories/3/pictures": [
+          "apple-4"
+        ]
+      }
+    },
+    {
+      "name": "A name that is a word of the test, in any language, gets a number",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addLanguage": "it",
+          "gives": true
+        },
+        {
+          "setWords": [
+            "apple",
+            "Pear"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "mela",
+            "pera"
+          ],
+          "category": 3,
+          "language": "it"
+        },
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "apple-2"
+        },
+        {
+          "addPicture": "Mela",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "mela-2"
+        },
+        {
+          "addPicture": "Pear",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "pear"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "code": "noName",
+          "language": "it"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "it"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "it"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "it"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "it"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "it"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "it"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/pictures": [
+          "apple-2",
+          "mela-2",
+          "pear"
+        ]
+      }
+    },
+    {
+      "name": "What is not a PNG or a JPEG file is not added",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addPicture": "Notes",
+          "file": {
+            "base64": "Tm90IGEgcGljdHVyZS4="
+          },
+          "category": 1,
+          "gives": false,
+          "why": "notAPicture"
+        },
+        {
+          "addPicture": "Empty",
+          "file": {
+            "base64": ""
+          },
+          "category": 1,
+          "gives": false,
+          "why": "notAPicture"
+        },
+        {
+          "addPicture": "Animation",
+          "file": {
+            "hex": "474946383961",
+            "bytes": 64
+          },
+          "category": 1,
+          "gives": false,
+          "why": "notAPicture"
+        },
+        {
+          "addPicture": "Cut short",
+          "file": {
+            "hex": "89504e47"
+          },
+          "category": 1,
+          "gives": false,
+          "why": "notAPicture"
+        },
+        {
+          "addPicture": "Almost",
+          "file": {
+            "hex": "ffd8"
+          },
+          "category": 1,
+          "gives": false,
+          "why": "notAPicture"
+        },
+        {
+          "addPicture": "Large",
+          "file": {
+            "hex": "00",
+            "bytes": 1048577
+          },
+          "category": 1,
+          "gives": false,
+          "why": "notAPicture"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/formatVersion": 1
+      },
+      "absent": [
+        "/pictures",
+        "/categories/0/pictures"
+      ]
+    },
+    {
+      "name": "A picture may be up to 1,048,576 bytes",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addPicture": "Largest",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048576
+          },
+          "category": 1,
+          "gives": "largest"
+        },
+        {
+          "addPicture": "Too large",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048577
+          },
+          "category": 1,
+          "gives": false,
+          "why": "pictureTooLarge"
+        },
+        {
+          "addPicture": "Too large",
+          "file": {
+            "hex": "ffd8ff",
+            "bytes": 1048577
+          },
+          "category": 2,
+          "gives": false,
+          "why": "pictureTooLarge"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/pictures": [
+          "largest"
+        ]
+      },
+      "absent": [
+        "/categories/1/pictures"
+      ]
+    },
+    {
+      "name": "The pictures of a test may be up to 6,291,456 bytes together",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addPicture": "a",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048576
+          },
+          "category": 1,
+          "gives": "a"
+        },
+        {
+          "addPicture": "b",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048576
+          },
+          "category": 1,
+          "gives": "b"
+        },
+        {
+          "addPicture": "c",
+          "file": {
+            "hex": "ffd8ff",
+            "bytes": 1048576
+          },
+          "category": 2,
+          "gives": "c"
+        },
+        {
+          "addPicture": "d",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048576
+          },
+          "category": 2,
+          "gives": "d"
+        },
+        {
+          "addPicture": "e",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048576
+          },
+          "category": 3,
+          "gives": "e"
+        },
+        {
+          "addPicture": "f",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048576
+          },
+          "category": 4,
+          "gives": "f"
+        },
+        {
+          "addPicture": "One more",
+          "file": {
+            "hex": "ffd8ff",
+            "bytes": 3
+          },
+          "category": 1,
+          "gives": false,
+          "why": "tooManyPictures"
+        },
+        {
+          "removePicture": "a",
+          "gives": true
+        },
+        {
+          "addPicture": "Small",
+          "file": {
+            "hex": "ffd8ff",
+            "bytes": 3
+          },
+          "category": 1,
+          "gives": "small"
+        },
+        {
+          "addPicture": "Too much",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048576
+          },
+          "category": 1,
+          "gives": false,
+          "why": "tooManyPictures"
+        },
+        {
+          "addPicture": "Fits",
+          "file": {
+            "hex": "89504e470d0a1a0a",
+            "bytes": 1048573
+          },
+          "category": 1,
+          "gives": "fits"
+        },
+        {
+          "addPicture": "Full",
+          "file": {
+            "hex": "ffd8ff",
+            "bytes": 3
+          },
+          "category": 1,
+          "gives": false,
+          "why": "tooManyPictures"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/pictures": [
+          "b",
+          "small",
+          "fits"
+        ],
+        "/categories/1/pictures": [
+          "c",
+          "d"
+        ],
+        "/categories/2/pictures": [
+          "e"
+        ],
+        "/categories/3/pictures": [
+          "f"
+        ]
+      }
+    },
+    {
+      "name": "A category that is not there takes no picture",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 5,
+          "gives": false
+        },
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 0,
+          "gives": false
+        },
+        {
+          "addPicture": "Notes",
+          "file": {
+            "base64": "Tm90IGEgcGljdHVyZS4="
+          },
+          "category": 5,
+          "gives": false,
+          "why": "notAPicture"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/formatVersion": 1
+      },
+      "absent": [
+        "/pictures"
+      ]
+    },
+    {
+      "name": "A picture is removed from the test and from its category",
+      "start": {
+        "editing": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "removePicture": "ring",
+          "gives": true
+        },
+        {
+          "removePicture": "ring",
+          "gives": false
+        },
+        {
+          "removePicture": "Circle",
+          "gives": false
+        }
+      ],
+      "id": "shapes-pictures",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/formatVersion": 2,
+        "/categories/0/pictures": [
+          "circle",
+          "oval",
+          "cloud",
+          "pill"
+        ],
+        "/categories/1/pictures": [
+          "triangle",
+          "diamond",
+          "star",
+          "cross",
+          "bolt"
+        ]
+      },
+      "absent": [
+        "/pictures/ring"
+      ]
+    },
+    {
+      "name": "Without its last picture a test is saved as version 1 again",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Fruit and tools",
+          "language": "en"
+        },
+        {
+          "setLabel": "Fruit",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Tools",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Hammer",
+            "Saw",
+            "Drill"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Apple",
+            "Cherry",
+            "Plum"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "addPicture": "Pear",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "pear"
+        },
+        {
+          "addPicture": "Wrench",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 2,
+          "gives": "wrench"
+        },
+        {
+          "removePicture": "wrench",
+          "gives": true
+        },
+        {
+          "removePicture": "pear",
+          "gives": true
+        }
+      ],
+      "id": "fruit-and-tools",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/formatVersion": 1,
+        "/categories/0/stimuli": {
+          "en": [
+            "Apple",
+            "Cherry",
+            "Plum"
+          ]
+        }
+      },
+      "absent": [
+        "/pictures",
+        "/categories/0/pictures",
+        "/categories/1/pictures"
+      ]
+    },
+    {
+      "name": "A category whose pictures are all removed needs words",
+      "start": {
+        "copyOf": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "removePicture": "triangle",
+          "gives": true
+        },
+        {
+          "removePicture": "diamond",
+          "gives": true
+        },
+        {
+          "removePicture": "star",
+          "gives": true
+        },
+        {
+          "removePicture": "cross",
+          "gives": true
+        },
+        {
+          "removePicture": "bolt",
+          "gives": true
+        }
+      ],
+      "id": "round-angular-shapes-iat-pictures-copy",
+      "issues": [
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noWords",
+          "language": "it"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/formatVersion": 2,
+        "/categories/0/pictures": [
+          "circle",
+          "oval",
+          "ring",
+          "cloud",
+          "pill"
+        ],
+        "/categories/1/pictures": []
+      },
+      "absent": [
+        "/pictures/star"
+      ]
+    },
+    {
+      "name": "A picture is renamed where it is listed, and keeps its description",
+      "start": {
+        "editing": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "renamePicture": "ring",
+          "to": "Hollow circle",
+          "gives": "hollow-circle"
+        }
+      ],
+      "id": "shapes-pictures",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/0/pictures": [
+          "circle",
+          "oval",
+          "hollow-circle",
+          "cloud",
+          "pill"
+        ],
+        "/pictures/hollow-circle/description": {
+          "en": "A ring",
+          "it": "Un anello"
+        },
+        "/pictures/hollow-circle/type": "image/png"
+      },
+      "absent": [
+        "/pictures/ring"
+      ]
+    },
+    {
+      "name": "A picture is not renamed to nothing, to another picture's name or to a word",
+      "start": {
+        "copyOf": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "setWords": [
+            "happy",
+            "Glorious"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "renamePicture": "ring",
+          "to": "---",
+          "gives": false
+        },
+        {
+          "renamePicture": "ring",
+          "to": "Circle",
+          "gives": false
+        },
+        {
+          "renamePicture": "ring",
+          "to": "Happy",
+          "gives": false
+        },
+        {
+          "renamePicture": "hoop",
+          "to": "Wheel",
+          "gives": false
+        },
+        {
+          "renamePicture": "ring",
+          "to": "RING!",
+          "gives": "ring"
+        },
+        {
+          "renamePicture": "oval",
+          "to": "Glorious",
+          "gives": "glorious"
+        }
+      ],
+      "id": "round-angular-shapes-iat-pictures-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/0/pictures": [
+          "circle",
+          "glorious",
+          "ring",
+          "cloud",
+          "pill"
+        ]
+      },
+      "absent": [
+        "/pictures/oval",
+        "/pictures/happy",
+        "/pictures/wheel"
+      ]
+    },
+    {
+      "name": "A picture is described in each language, without the spaces around",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Fruit and tools",
+          "language": "en"
+        },
+        {
+          "setLabel": "Fruit",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Tools",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Hammer",
+            "Saw",
+            "Drill"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "apple"
+        },
+        {
+          "setPictureDescription": "A red apple",
+          "picture": "apple",
+          "language": "en"
+        },
+        {
+          "addLanguage": "it",
+          "gives": true
+        },
+        {
+          "setPictureDescription": "  Una mela rossa \n",
+          "picture": "apple",
+          "language": "it"
+        }
+      ],
+      "id": "fruit-and-tools",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/pictures/apple/description": {
+          "en": "A red apple",
+          "it": "Una mela rossa"
+        }
+      }
+    },
+    {
+      "name": "A blank description is left out, and with the last one the description itself",
+      "start": {
+        "editing": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "setPictureDescription": "",
+          "picture": "circle",
+          "language": "en"
+        },
+        {
+          "setPictureDescription": "   ",
+          "picture": "oval",
+          "language": "en"
+        },
+        {
+          "setPictureDescription": "",
+          "picture": "oval",
+          "language": "it"
+        },
+        {
+          "setPictureDescription": "Un anneau",
+          "picture": "ring",
+          "language": "fr"
+        },
+        {
+          "setPictureDescription": "A wheel",
+          "picture": "wheel",
+          "language": "en"
+        },
+        {
+          "setPictureDescription": " \t ",
+          "picture": "cloud",
+          "language": "it"
+        }
+      ],
+      "id": "shapes-pictures",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/pictures/circle/description": {
+          "it": "Un cerchio"
+        },
+        "/pictures/ring/description": {
+          "en": "A ring",
+          "it": "Un anello"
+        },
+        "/pictures/cloud/description": {
+          "en": "A cloud of circles"
+        }
+      },
+      "absent": [
+        "/pictures/oval/description",
+        "/pictures/wheel"
+      ]
+    },
+    {
+      "name": "A language that is removed takes its descriptions with it",
+      "start": {
+        "copyOf": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "setPictureDescription": "",
+          "picture": "circle",
+          "language": "en"
+        },
+        {
+          "removeLanguage": "it",
+          "gives": true
+        }
+      ],
+      "id": "round-angular-shapes-iat-pictures-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/pictures/oval/description": {
+          "en": "An oval"
+        },
+        "/defaultLanguage": "en"
+      },
+      "absent": [
+        "/pictures/circle/description"
+      ]
+    },
+    {
+      "name": "A word typed later that is a picture's name",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "setName": "Fruit and tools",
+          "language": "en"
+        },
+        {
+          "setLabel": "Fruit",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setLabel": "Tools",
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Hammer",
+            "Saw",
+            "Drill"
+          ],
+          "category": 2,
+          "language": "en"
+        },
+        {
+          "setLabel": "Good",
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "category": 3,
+          "language": "en"
+        },
+        {
+          "setLabel": "Bad",
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Agony",
+            "Evil",
+            "Hurt"
+          ],
+          "category": 4,
+          "language": "en"
+        },
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "apple"
+        },
+        {
+          "addLanguage": "it",
+          "gives": true
+        },
+        {
+          "setWords": [
+            "Gioia",
+            "apple"
+          ],
+          "category": 3,
+          "language": "it"
+        }
+      ],
+      "id": "fruit-and-tools",
+      "issues": [
+        {
+          "code": "pictureNamedAsWord",
+          "picture": "apple"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/pictures": [
+          "apple"
+        ],
+        "/categories/2/stimuli": {
+          "en": [
+            "Joy",
+            "Love",
+            "Peace"
+          ],
+          "it": [
+            "Gioia",
+            "apple"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pictures named as words come last among what is to put right, in the order of their names",
+      "start": {
+        "new": "standard",
+        "language": "en"
+      },
+      "steps": [
+        {
+          "addPicture": "Pear",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "pear"
+        },
+        {
+          "addPicture": "Apple",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 2,
+          "gives": "apple"
+        },
+        {
+          "addPicture": "Plum",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 1,
+          "gives": "plum"
+        },
+        {
+          "setWords": [
+            "pear",
+            "apple",
+            "pear"
+          ],
+          "category": 3,
+          "language": "en"
+        }
+      ],
+      "id": "new-test",
+      "issues": [
+        {
+          "code": "noName",
+          "language": "en"
+        },
+        {
+          "category": 1,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 2,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 3,
+          "code": "repeatedWord",
+          "language": "en",
+          "word": "pear"
+        },
+        {
+          "category": 4,
+          "code": "noLabel",
+          "language": "en"
+        },
+        {
+          "category": 4,
+          "code": "noWords",
+          "language": "en"
+        },
+        {
+          "code": "pictureNamedAsWord",
+          "picture": "apple"
+        },
+        {
+          "code": "pictureNamedAsWord",
+          "picture": "pear"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/0/pictures": [
+          "pear",
+          "plum"
+        ]
+      }
+    },
+    {
+      "name": "A copy of a test with pictures takes one more, at the end of its category",
+      "start": {
+        "copyOf": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "addPicture": "Star",
+          "file": {
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg=="
+          },
+          "category": 2,
+          "gives": "star-2"
+        },
+        {
+          "setPictureDescription": "A grey dot",
+          "picture": "star-2",
+          "language": "en"
+        }
+      ],
+      "id": "round-angular-shapes-iat-pictures-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/1/pictures": [
+          "triangle",
+          "diamond",
+          "star",
+          "cross",
+          "bolt",
+          "star-2"
+        ],
+        "/pictures/star-2": {
+          "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR42mNoAAAAggCB2kUIOwAAAABJRU5ErkJggg==",
+          "description": {
+            "en": "A grey dot"
+          },
+          "type": "image/png"
+        }
+      }
+    },
+    {
+      "name": "A test that exists takes a picture, keeps its id and becomes version 2",
+      "start": {
+        "editing": "examples/coffee-tea"
+      },
+      "steps": [
+        {
+          "addPicture": "Cup",
+          "file": {
+            "hex": "ffd8ff",
+            "bytes": 512
+          },
+          "category": 1,
+          "gives": "cup"
+        }
+      ],
+      "id": "example-coffee-tea",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/formatVersion": 2,
+        "/categories/0/pictures": [
+          "cup"
+        ],
+        "/pictures/cup/type": "image/jpeg"
+      },
+      "absent": [
+        "/categories/1/pictures"
+      ]
     }
   ],
   "slugs": [
