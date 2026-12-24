@@ -245,6 +245,14 @@ and in [`trail-making/spec.md`](trail-making/spec.md):
 - **The length of a session** is worked out in whole milliseconds and half a
   tenth rounds up, as in trail making.
 
+## The checks on GitHub
+
+`.github/workflows/checks.yml` asks GitHub to run the three scripts above at
+every push to `main` and at every pull request: the cases, the saved
+sessions with their tables, and the comparison with the IAT for iOS. For
+the last one it fetches the commit of `iat-ios` that `sources.json` records
+and puts it next to this repository.
+
 ## Known to be tied to one platform
 
 Copied as they are, to be sorted out when an app is connected:

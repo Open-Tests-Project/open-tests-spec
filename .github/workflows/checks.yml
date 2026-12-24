@@ -1,0 +1,57 @@
+# Runs the checks of this repository on GitHub at every push and pull request:
+# the same three scripts the README names, with nothing added.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Cases, tables and sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: open-tests-spec
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install jsonschema
+        run: python -m pip install "jsonschema>=4,<5"
+
+      - name: The cases
+        run: python open-tests-spec/scripts/check_cases.py
+
+      - name: The saved sessions and their tables
+        run: python open-tests-spec/scripts/check_export.py
+
+      # sources.json records the commit of iat-ios the IAT's files were taken
+      # from. That commit is put next to this repository, where the script
+      # looks for it.
+      - name: Read the recorded commit of iat-ios
+        id: sources
+        run: |
+          commit="$(python -c "import json; print(json.load(open('open-tests-spec/sources.json'))['apps']['iat-ios']['commit'])")"
+          echo "iat_ios=$commit" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Open-Tests-Project/iat-ios
+          ref: ${{ steps.sources.outputs.iat_ios }}
+          path: iat-ios
+
+      - name: The files are still those of the app
+        run: python open-tests-spec/scripts/check_sources.py
