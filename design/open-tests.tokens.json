@@ -123,14 +123,14 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.3137,
-          0.2784,
-          0.6
+          0.0,
+          0.0,
+          0.0
         ],
-        "hex": "#504799",
-        "alpha": 0.75
+        "hex": "#000000",
+        "alpha": 0.5
       },
-      "$description": "Trail making: the line drawn or the trail tapped so far, three quarters opaque so that the labels show through. The hue of the project, with a name of its own so that the accent can change without the sheet changing.",
+      "$description": "Trail making: the line drawn or the trail tapped so far: the ink at half strength, like pencil on the paper, so that it does not compete with the circles. Not the project's colour: nothing on the sheet is.",
       "$extensions": {
         "org.open-tests-project": {
           "contrast": [
@@ -146,13 +146,13 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.3137,
-          0.2784,
-          0.6
+          0.0,
+          0.0,
+          0.0
         ],
-        "hex": "#504799"
+        "hex": "#000000"
       },
-      "$description": "Trail making: the thick outline of the circle the line has to come back to.",
+      "$description": "Trail making: the thick outline of the circle to come back to. The ink; its thickness is what sets it apart (size.return-outline).",
       "$extensions": {
         "org.open-tests-project": {
           "contrast": [
