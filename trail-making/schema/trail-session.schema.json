@@ -1,0 +1,832 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trail making saved session (open-tests/trail-session, version 1)",
+  "description": "One session as research data: who took which test, with which settings and on what device, and for every sheet the sheet itself, every touch with its time, and what the sheet gave. An exported file holds an array of these. An optional field may be left out or be null. Fields this schema does not name are allowed and ignored. A whole number may be written with a fraction of zero (3.0), and no count is larger than 2147483647. The schema says how a session is built and which values a field can hold; it does not check that the numbers agree with one another (that the result follows from the touches, or the summary from the sheets).",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "id",
+    "participant",
+    "startedAt",
+    "finishedAt",
+    "test",
+    "settings",
+    "sheets",
+    "summary",
+    "display",
+    "environment"
+  ],
+  "properties": {
+    "format": {
+      "const": "open-tests/trail-session"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+      "description": "The session's identifier, a UUID. The apps write it in capitals and read either case; the tables have it in capitals."
+    },
+    "participant": {
+      "type": "string",
+      "description": "The participant code the researcher typed. May be empty."
+    },
+    "handUsed": {
+      "enum": [
+        "left",
+        "right",
+        null
+      ],
+      "description": "The hand the participant answered with, when the researcher recorded it."
+    },
+    "writingHand": {
+      "enum": [
+        "left",
+        "right",
+        "both",
+        null
+      ],
+      "description": "The hand the participant writes with, when the researcher recorded it."
+    },
+    "startedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "description": "When the session started: ISO 8601, UTC. The apps write milliseconds (2027-01-15T08:00:00.000Z)."
+    },
+    "finishedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "description": "When the session ended, in the same form."
+    },
+    "test": {
+      "type": "object",
+      "description": "The test that was given.",
+      "required": [
+        "id",
+        "version",
+        "name",
+        "language"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The test's id."
+        },
+        "version": {
+          "type": "string",
+          "description": "The test's version."
+        },
+        "name": {
+          "type": "string",
+          "description": "The test's name in the session's language."
+        },
+        "language": {
+          "type": "string",
+          "description": "The language the test was given in."
+        },
+        "fileSHA256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the test file the test was loaded from, in lowercase hexadecimal. Left out for a test that comes with the app."
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "description": "The settings the session was run with.",
+      "required": [
+        "input",
+        "seed",
+        "seedFixed",
+        "marksReached",
+        "soundOnMistake",
+        "soundOnReached",
+        "vibrationOnMistake",
+        "resultShown",
+        "countdownSeconds"
+      ],
+      "properties": {
+        "input": {
+          "enum": [
+            "tap",
+            "draw"
+          ],
+          "description": "How the participant answered: touching each circle, or drawing a line through the circles. The two are not compared with each other."
+        },
+        "seed": {
+          "type": "integer",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "description": "The seed the sheets were made from."
+        },
+        "seedFixed": {
+          "type": "boolean",
+          "description": "Whether the researcher set the seed; otherwise the app drew it."
+        },
+        "marksReached": {
+          "type": "boolean",
+          "description": "Whether a reached circle was marked."
+        },
+        "soundOnMistake": {
+          "type": "boolean",
+          "description": "Whether a mistake made a sound."
+        },
+        "soundOnReached": {
+          "type": "boolean",
+          "description": "Whether reaching a circle made a sound."
+        },
+        "vibrationOnMistake": {
+          "type": "boolean",
+          "description": "Whether a mistake made the device vibrate."
+        },
+        "resultShown": {
+          "type": "boolean",
+          "description": "Whether the result was shown to the participant at the end."
+        },
+        "countdownSeconds": {
+          "type": "integer",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "description": "The seconds counted down before each sheet."
+        }
+      }
+    },
+    "sheets": {
+      "type": "array",
+      "description": "Every sheet that was shown, practice sheets included, in the order they were shown.",
+      "items": {
+        "type": "object",
+        "required": [
+          "sheet",
+          "result",
+          "reachedMs",
+          "mistakes",
+          "liftsMs",
+          "taps",
+          "interruptions",
+          "path",
+          "strokeTools"
+        ],
+        "properties": {
+          "sheet": {
+            "type": "object",
+            "description": "The sheet as it was shown. With the seed, the sheet's number and the rules it carries, the generator makes it again.",
+            "required": [
+              "partID",
+              "isPractice",
+              "generator",
+              "seed",
+              "sheetIndex",
+              "aspectRatio",
+              "circleDiameter",
+              "reachMargin",
+              "targets",
+              "trailLength",
+              "nearTrail"
+            ],
+            "properties": {
+              "partID": {
+                "type": "string",
+                "description": "The id of the part of the test this sheet belongs to."
+              },
+              "isPractice": {
+                "type": "boolean",
+                "description": "Whether this is the part's practice sheet. Practice sheets are saved too and are not in the summary."
+              },
+              "generator": {
+                "type": "string",
+                "description": "The name of the method that made the sheet (untangle-2)."
+              },
+              "seed": {
+                "type": "integer",
+                "maximum": 4294967295,
+                "minimum": 0,
+                "description": "The session's seed."
+              },
+              "sheetIndex": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "The sheet's number in the session, from 0."
+              },
+              "aspectRatio": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "The sheet's width divided by its height."
+              },
+              "circleDiameter": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "The diameter of a circle, in sheet widths."
+              },
+              "reachMargin": {
+                "type": "number",
+                "minimum": 0,
+                "description": "How far outside its edge the circle that is due is still reached, in circle diameters."
+              },
+              "timeLimitSeconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0,
+                "description": "The sheet ends this many seconds after it appeared. Left out when the test sets no limit."
+              },
+              "trailLengthBand": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "The band the trail's length had to fall in, in sheet widths. Left out when the test sets none.",
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "number",
+                    "description": "The least length."
+                  },
+                  "to": {
+                    "type": "number",
+                    "description": "The greatest length."
+                  }
+                }
+              },
+              "targets": {
+                "type": "array",
+                "description": "The circles, in the order they are to be reached.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "What is written in the circle."
+                    },
+                    "x": {
+                      "type": "number",
+                      "description": "The centre, in sheet widths from the left edge."
+                    },
+                    "y": {
+                      "type": "number",
+                      "description": "The centre, in sheet widths from the top edge: the sheet's height is 1 divided by its aspect ratio."
+                    }
+                  }
+                }
+              },
+              "trailLength": {
+                "type": "number",
+                "minimum": 0,
+                "description": "The straight lines from the first circle to the last, in sheet widths."
+              },
+              "nearTrail": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "How crowded the trail is: for every line of the trail, the circles other than its two ends whose centre is within one and a half diameters of the line, added over the lines."
+              }
+            }
+          },
+          "result": {
+            "type": "object",
+            "description": "What the sheet gave.",
+            "required": [
+              "completed",
+              "timedOut",
+              "reached",
+              "mistakes",
+              "lifts",
+              "misses",
+              "interruptions",
+              "interruptedMs",
+              "trailLength",
+              "tools"
+            ],
+            "properties": {
+              "completed": {
+                "type": "boolean",
+                "description": "Whether the last circle was reached."
+              },
+              "timedOut": {
+                "type": "boolean",
+                "description": "Whether the sheet's time limit passed before the last circle."
+              },
+              "reached": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "How many circles were reached."
+              },
+              "totalMs": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "From the sheet's appearance to the last circle. Left out for a sheet that was not completed."
+              },
+              "firstTargetMs": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "From the sheet's appearance to the first circle. Left out when no circle was reached."
+              },
+              "fromFirstMs": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "From the first circle to the last. Left out for a sheet that was not completed."
+              },
+              "mistakes": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "How many times a circle was touched or entered out of turn."
+              },
+              "lifts": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "In drawing, how many times the finger left the sheet between the first circle and the last. 0 in tapping."
+              },
+              "misses": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "In tapping, how many taps touched no circle. 0 in drawing."
+              },
+              "interruptions": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "How many times the sheet was interrupted."
+              },
+              "interruptedMs": {
+                "type": "number",
+                "minimum": 0,
+                "description": "For how long in all; time that two interruptions share is counted once."
+              },
+              "trailLength": {
+                "type": "number",
+                "minimum": 0,
+                "description": "The straight lines from the first circle to the last, in sheet widths."
+              },
+              "pathLength": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "The length of the line that was drawn, in sheet widths. Left out in tapping."
+              },
+              "tools": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/tool"
+                },
+                "description": "What touched the screen during the sheet, in the order of first use."
+              }
+            }
+          },
+          "reachedMs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ms"
+            },
+            "description": "When each circle was reached, in order: as many times as circles reached."
+          },
+          "mistakes": {
+            "type": "array",
+            "description": "Every mistake, in order.",
+            "items": {
+              "type": "object",
+              "required": [
+                "ms",
+                "target",
+                "expected"
+              ],
+              "properties": {
+                "ms": {
+                  "$ref": "#/$defs/ms"
+                },
+                "target": {
+                  "$ref": "#/$defs/index",
+                  "description": "The circle touched or entered out of turn."
+                },
+                "expected": {
+                  "$ref": "#/$defs/index",
+                  "description": "The circle that was due."
+                }
+              }
+            }
+          },
+          "liftsMs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ms"
+            },
+            "description": "In drawing, when the finger left the sheet, for every lift that is counted. Empty in tapping."
+          },
+          "taps": {
+            "type": "array",
+            "description": "In tapping, every tap, in order. Empty in drawing.",
+            "items": {
+              "type": "object",
+              "required": [
+                "ms",
+                "x",
+                "y",
+                "tool"
+              ],
+              "properties": {
+                "ms": {
+                  "$ref": "#/$defs/ms"
+                },
+                "x": {
+                  "type": "number",
+                  "description": "Where, in sheet widths from the left edge."
+                },
+                "y": {
+                  "type": "number",
+                  "description": "Where, in sheet widths from the top edge."
+                },
+                "target": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 2147483647,
+                  "description": "The index of the circle touched; the circle that was due counts as touched within its margin. Left out when the tap touched no circle."
+                },
+                "tool": {
+                  "$ref": "#/$defs/tool"
+                }
+              }
+            }
+          },
+          "interruptions": {
+            "type": "array",
+            "description": "Every stretch of time in which the sheet was taken from the participant while its clock ran on, within the time of the sheet.",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "fromMs",
+                "toMs"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "stop-question",
+                    "app-inactive"
+                  ],
+                  "description": "The question about stopping the test was open and the answer was to go on, or the app was not in front."
+                },
+                "fromMs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "When it began, in milliseconds since the sheet appeared."
+                },
+                "toMs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "When it ended."
+                }
+              }
+            }
+          },
+          "path": {
+            "type": "array",
+            "description": "In drawing, the whole line as points, in order. Empty in tapping.",
+            "items": {
+              "type": "object",
+              "required": [
+                "stroke",
+                "ms",
+                "x",
+                "y"
+              ],
+              "properties": {
+                "stroke": {
+                  "type": "integer",
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "description": "The number of the stroke the point belongs to, from 1; a new stroke begins each time the finger touches down."
+                },
+                "ms": {
+                  "$ref": "#/$defs/ms"
+                },
+                "x": {
+                  "type": "number",
+                  "description": "Where, in sheet widths from the left edge."
+                },
+                "y": {
+                  "type": "number",
+                  "description": "Where, in sheet widths from the top edge."
+                }
+              }
+            }
+          },
+          "strokeTools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/tool"
+            },
+            "description": "In drawing, what drew each stroke, in order: the first is stroke 1. Empty in tapping."
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "The timed sheets side by side.",
+      "required": [
+        "parts"
+      ],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "description": "One entry for each sheet that is not a practice sheet, in order.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "completed",
+              "timedOut",
+              "reached",
+              "targets",
+              "mistakes",
+              "interruptedMs",
+              "trailLength",
+              "nearTrail"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The part's id."
+              },
+              "completed": {
+                "type": "boolean",
+                "description": "Whether the last circle was reached."
+              },
+              "timedOut": {
+                "type": "boolean",
+                "description": "Whether the time limit passed first."
+              },
+              "reached": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "How many circles were reached."
+              },
+              "targets": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "How many circles the sheet had."
+              },
+              "timeLimitSeconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0,
+                "description": "The sheet's time limit. Left out when the test sets none."
+              },
+              "totalMs": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "From the sheet's appearance to the last circle. Left out for a sheet that was not completed."
+              },
+              "mistakes": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "How many mistakes."
+              },
+              "interruptedMs": {
+                "type": "number",
+                "minimum": 0,
+                "description": "For how long the sheet was interrupted in all."
+              },
+              "trailLength": {
+                "type": "number",
+                "minimum": 0,
+                "description": "The sheet's trail length, in sheet widths."
+              },
+              "nearTrail": {
+                "type": "integer",
+                "maximum": 2147483647,
+                "minimum": 0,
+                "description": "How crowded the sheet's trail is, as in the sheet."
+              }
+            }
+          }
+        },
+        "differenceMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "For a test with two parts both completed: the second part's time minus the first's (B minus A). Left out otherwise."
+        },
+        "ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "For the same sessions: the second part's time divided by the first's (B / A)."
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "description": "How large the sheet and a circle were on the screen. The sizes named in points are in points on iOS and in dp on Android.",
+      "required": [
+        "sheetWidthPoints",
+        "sheetHeightPoints",
+        "circleDiameterPoints"
+      ],
+      "properties": {
+        "sheetWidthPoints": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The sheet's width."
+        },
+        "sheetHeightPoints": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The sheet's height."
+        },
+        "circleDiameterPoints": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "A circle's diameter."
+        },
+        "pointsPerInch": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "How many of that unit make an inch on the screen as it was set up. Left out when the density is not known; the millimetres are then left out too."
+        },
+        "densityBasis": {
+          "enum": [
+            "known-model",
+            "device-type",
+            null
+          ],
+          "description": "Where the density comes from. On iOS: looked up for the model, or the usual density of iPhones or iPads. On Android device-type means the density the device itself reports."
+        },
+        "sheetWidthMm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The sheet's width in millimetres, to a tenth."
+        },
+        "sheetHeightMm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The sheet's height in millimetres, to a tenth."
+        },
+        "circleDiameterMm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "A circle's diameter in millimetres, to a tenth."
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "description": "Where the session ran and how its times were taken.",
+      "required": [
+        "app",
+        "appVersion",
+        "appBuild",
+        "deviceModel",
+        "system",
+        "systemVersion",
+        "onsetClock",
+        "responseClock"
+      ],
+      "properties": {
+        "app": {
+          "type": "string",
+          "description": "The app's identifier."
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "The app's version."
+        },
+        "appBuild": {
+          "type": "string",
+          "description": "The app's build number."
+        },
+        "deviceModel": {
+          "type": "string",
+          "description": "The device's model."
+        },
+        "system": {
+          "type": "string",
+          "description": "The operating system."
+        },
+        "systemVersion": {
+          "type": "string",
+          "description": "Its version."
+        },
+        "displayHz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The display's highest refresh rate, when known. One frame at this rate is the resolution of the time a sheet appeared."
+        },
+        "onsetClock": {
+          "type": "string",
+          "description": "How the appearance of a sheet was timed, in words."
+        },
+        "responseClock": {
+          "type": "string",
+          "description": "How a touch was timed, in words."
+        },
+        "windowWidth": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The width of the app's window when the session started, in points on iOS and in dp on Android: a size of the layout, not millimetres. Left out by sessions saved before the apps wrote it. An app writes the width and the height together or neither."
+        },
+        "windowHeight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The height of that window, in the same unit."
+        },
+        "textScale": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The system's text size setting when the session started, as the factor it applies to ordinary body text: 1 when untouched, to two decimals. It is about the texts around the sheet; the size of the sheet is in display. Left out by sessions saved before the apps wrote it."
+        }
+      },
+      "dependentRequired": {
+        "windowWidth": [
+          "windowHeight"
+        ],
+        "windowHeight": [
+          "windowWidth"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "ms": {
+      "type": "number",
+      "description": "A time in milliseconds since the sheet appeared, to a tenth of a millisecond. It is the touch's own time stamp minus the sheet's, so a touch the system stamped before the sheet's appearance has a time below zero."
+    },
+    "tool": {
+      "enum": [
+        "finger",
+        "pencil",
+        "pointer",
+        "assistive"
+      ],
+      "description": "What touched the screen: a finger (or a stylus the screen cannot tell from one), a stylus the screen can tell from a finger (Apple Pencil, or what Android reports as a stylus), the pointer of a mouse or trackpad, or an assistive technology such as a screen reader."
+    },
+    "index": {
+      "type": "integer",
+      "maximum": 2147483647,
+      "minimum": 0,
+      "description": "The index of a circle in the sheet's targets, from 0."
+    }
+  }
+}

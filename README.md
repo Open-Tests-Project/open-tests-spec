@@ -27,7 +27,7 @@ iat/                  the Implicit Association Test
 trail-making/         the trail making test
   spec.md             the test file, how a sheet is generated, what a touch means, what is saved
   definitions/        the 25-circle test and the short form
-  schema/             the test file's JSON Schema
+  schema/             the JSON Schemas of the test file and of a saved session
   cases/              test files an app must refuse, with the reason, and files it must accept;
                       sheets with scripted touches, what each touch gives and what the sheet saves
   vectors/            seeds with the sheet each one must give
@@ -179,6 +179,20 @@ rows; the Swift core writes the same two files byte for byte, and the
 touches scripted in its tests give exactly the four saved sessions. One of
 the four has a sheet 620.45 points wide, which the rounding rule below
 writes as `620.4` and C would write as `620.5`.
+
+Trail making's saved session has a schema too,
+`trail-making/schema/trail-session.schema.json`, and the four saved sessions
+are valid by it. It says how a session is built and which values a field can
+hold; it does not check that the numbers agree with one another. To see
+whether it says what the apps do, 4,857 broken copies of the four sessions
+were made (every field in turn removed, emptied or given a value of another
+kind or size) and read by the Kotlin core, by the Swift core at `tmt-ios`
+`7bf5675` and by the schema. The two cores agree on every one. The schema
+refuses everything they refuse, and 176 more that they read: a size or a
+count below zero, a window's width without its height, a file's hash that is
+not one. The run found one difference between the cores, a seed below zero
+or above 4,294,967,295, which the Kotlin core read and now refuses as the
+Swift core does. The broken copies are not kept here as cases.
 
 For the IAT, five saved sessions (`iat/export/sessions.json`) give a trials
 table of 892 rows, a sessions table and a codebook, which says what every
