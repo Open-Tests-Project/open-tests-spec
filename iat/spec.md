@@ -97,10 +97,15 @@ device, and the app sees to it:
 - every picture is shown whole, with its proportions, in a frame of the same
   size, where a word would be.
 
+A picture is best at least 720 pixels on its longer side: a smaller one is
+enlarged on the screen and looks soft. This is advice and not a rule; no
+file is refused for the size of its pictures in pixels.
+
 `examples/shapes-pictures.json` is a test with pictures: round and angular
-shapes sorted with good and bad words. Its ten shapes are drawn by a script
-of the iOS app (`scripts/draw-shapes-example.py` there), so nobody else has
-rights in them.
+shapes sorted with good and bad words. Its ten shapes, each 720 pixels
+square, are drawn by a script of the iOS app
+(`scripts/draw-shapes-example.py` there), so nobody else has rights in
+them.
 
 ### Single-target tests
 

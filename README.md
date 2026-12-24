@@ -102,10 +102,9 @@ Checked: `trail-making/reference/reference_layout.py vectors` reproduces
 
 checks a test's schemas against its definitions, its examples and its cases.
 Trail making has 47 cases, 37 to refuse and 10 to accept. The Kotlin core
-finds exactly the listed problems in every one, in its own tests. The Swift
-core of the iOS app does so in its own tests for the 42 that were there
-first, and for all 47 when run from outside the app (`tmt-ios` at
-`29987aa`). The last five (a format that is not text, a version that is
+finds exactly the listed problems in every one, in its own tests, and so
+does the Swift core of the iOS app in its own (`tmt-ios` since `809bbf8`).
+The last five (a format that is not text, a version that is
 text, a time limit of half a second and of one, a band for the trail's
 length that the first sheet meets and the second does not) were written
 with the Kotlin core, after faults put into it showed that no case noticed
@@ -210,7 +209,8 @@ decimals than the table gives, a width without its height, a size that is
 text). The two Kotlin cores and the references in Python write the new
 tables. The Swift core of the IAT, with a change for these fields that is
 not committed yet, gives what all 58 cases say and writes the same
-sessions table and codebook; the Swift core of trail making follows.
+sessions table and codebook; the Swift core of trail making has the
+fields and the columns since `tmt-ios` `809bbf8`.
 
 Two rules had to be found out for that. They hold for both tests, and are
 written at the top of
