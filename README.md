@@ -70,7 +70,7 @@ first, then taken into each app with `update`, and the app's tests are run.
 ## State on 24 December 2026
 
 The files were copied from the two iOS apps: the IAT from `iat-ios` (the scenarios as they are at commit
-`f2df9f2` of the `swift-rewrite` branch), trail making from `tmt-ios`
+`1b43779` of the `swift-rewrite` branch), trail making from `tmt-ios`
 (commit `625edfa`). The IAT's schemas, cases, saved sessions and reference
 exporter were written here. So was its description, `iat/spec.md`: it began
 as the README of the Swift package `IATCore` and was rewritten for every
@@ -102,20 +102,24 @@ Checked: `trail-making/reference/reference_layout.py vectors` reproduces
     python3 scripts/check_cases.py     # needs: pip install jsonschema
 
 checks a test's schemas against its definitions, its examples and its cases.
-Trail making has 47 cases, 37 to refuse and 10 to accept. The Kotlin core
+Trail making has 50 cases, 39 to refuse and 11 to accept. The Kotlin core
 finds exactly the listed problems in every one, in its own tests, and so
-does the Swift core of the iOS app in its own (`tmt-ios` since `809bbf8`).
+does the Swift core of the iOS app in its own (`tmt-ios` since `809bbf8`)
+for the 47 that were there first; the three about a zero-width space and
+a unit separator were run through it from outside the app, at `7e40ae6`.
 The last five (a format that is not text, a version that is
 text, a time limit of half a second and of one, a band for the trail's
 length that the first sheet meets and the second does not) were written
 with the Kotlin core, after faults put into it showed that no case noticed
 them. The IAT
-has 148, 113 to refuse and 35 to accept, for test files and study files; the
+has 152, 116 to refuse and 36 to accept, for test files and study files; the
 Kotlin core finds exactly the listed problems in every one, in its own
 tests. The Swift core does so for the 91 that were there before pictures
 (since `c41343d`; since `c3a3c81` it names each problem by its code and its
-place), and for the rest when it has taken this file: all 148 were run
-through it from outside the app, at `3f0a30b`, and none differs.
+place), and for the rest when it has taken this file: 148 were run
+through it from outside the app, at `3f0a30b`, and none differs; the four
+added last (a category id that starts with a hyphen, and three words made
+of one character that cannot be seen) at `1b43779`, the same way.
 
 **Pictures as stimuli** came on 24 December 2026, from the iOS core
 (`365e67b`): a test file of version 2 carries its pictures inside it, PNG or
@@ -130,15 +134,19 @@ sentence changed: the codebook's line for the stimulus, "The word that was
 shown, or the name of the picture." One code no case asks for,
 `unreadablePicture`: whether a device can draw a picture is for the app.
 
-The same script checks `iat/cases/draft-cases.json`: 74 tests being written
+The same script checks `iat/cases/draft-cases.json`: 77 tests being written
 in an editor, each with where it starts, the steps, and the id, the issues
-and the file it must have afterwards; 17 names with the id each gives; 6
+and the file it must have afterwards; 19 names with the id each gives; 11
 typed lists of words. What each case expects was taken from the Swift
 editor core (`TestDraft` of `iat-ios` at `52766fc`, the five with pictures at `3f0a30b`), run from outside the
 app. The 21 in which a picture is added, removed, renamed or described
-were taken from the Kotlin core; the Swift core's steps for the same,
-which are not in `iat-ios` yet, were run from outside the app and give
-the same for all 21. A file in those cases is given whole in base64, or
+were taken from the Kotlin core; the Swift core's steps for the same
+(`iat-ios` `12db056`) were run from outside the app and give
+the same for all 21. Three cases, two names and five typed lists are about
+what a space and a line break are: the two cores drew that line in
+different places (a zero-width space, the next-line character and the
+separators U+001C to U+001F), the Kotlin core now follows the Swift one,
+and the description of the test file says where the line is. A file in those cases is given whole in base64, or
 by its first bytes and its size. The script holds the cases to their own description, has the schema
 accept every whole file they expect, and works the ids and the word lists
 out again from the rule in words, which agrees with the Swift core on all

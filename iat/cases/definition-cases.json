@@ -9,7 +9,8 @@
     "\"schema\" says what the schema of the file's format alone makes of it (../schema/iat-definition.schema.json, or iat-study.schema.json for a study file): \"accepts\", \"refuses\", or \"not JSON\". The schema never refuses a file that an app accepts.",
     "For \"unreadable\" only the code counts: how the app words what it could not read is its own. A file that is unreadable, of another kind or of another version has that one problem and no other.",
     "\"unreadablePicture\" is a code the apps share and no case asks for: the bytes of a picture follow every rule here, and the device still cannot draw it. That takes the platform, so a core is told by its app, and a core that is not told never gives this code.",
-    "Not among the cases: an app refuses a file of more than 10 MB (10,485,760 bytes), whatever it holds."
+    "A text is empty when it holds nothing but spaces and line breaks. A space is a tab, a space of any width (the characters Unicode calls space separators, among them the no-break space) or a zero-width space (U+200B). A line break is one of U+000A to U+000D, the next-line character (U+0085), the line separator (U+2028) or the paragraph separator (U+2029). Nothing else is a space: not the separators U+001C to U+001F, not a zero-width joiner.",
+    "Not among the cases: an app refuses a file of more than 10 MB (10,485,760 bytes), whatever it holds, with the code \"tooLarge\"."
   ],
   "codes": {
     "unreadable": "Not JSON, not one JSON object, or a field is missing or holds the wrong kind of value.",
@@ -21,7 +22,7 @@
     "missingVersion": "\"version\" is empty or only spaces.",
     "wrongCategories": "There are not one or two targets and exactly two attributes.",
     "repeatedCategory": "Two categories have the same id.",
-    "invalidCategoryID": "A category's id is not 1 to 64 lowercase letters, digits or hyphens. Value: category.",
+    "invalidCategoryID": "A category's id is not 1 to 64 lowercase letters, digits or hyphens, starting with a letter or digit. Value: category.",
     "noTexts": "\"texts\" is empty.",
     "defaultLanguageWithoutTexts": "\"defaultLanguage\" has no texts. Value: language.",
     "missingName": "The test has no name in the default language. Value: language.",
@@ -65,7 +66,8 @@
     "scoredBlockNotCombined": "A block of a scoring pair does not show a target and an attribute on each side. Once for each such pair.",
     "pairingNotReversed": "The second block of a scoring pair shows the same pairing as the first. Value: pair.",
     "mixedFirstPairings": "The first blocks of the scoring pairs do not all show the same pairing.",
-    "blockScoredTwice": "A block is in two scoring pairs."
+    "blockScoredTwice": "A block is in two scoring pairs.",
+    "tooLarge": "The file is larger than 10 MB (10,485,760 bytes), whatever it holds. Said before the file is read; no case here asks for it."
   },
   "cases": [
     {
@@ -307,6 +309,27 @@
       ]
     },
     {
+      "name": "A category id that starts with a hyphen",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/id",
+          "to": "-male"
+        },
+        {
+          "set": "/reference/target",
+          "to": "-male"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidCategoryID",
+          "category": "-male"
+        }
+      ]
+    },
+    {
       "name": "A role that does not exist",
       "base": "gender-career",
       "changes": [
@@ -532,6 +555,54 @@
           "language": "en"
         }
       ]
+    },
+    {
+      "name": "A word that is a zero-width space",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/en/7",
+          "to": "\u200b"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "emptyStimulus",
+          "category": "male",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "name": "A word that is a next-line character",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/en/7",
+          "to": "\u0085"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "emptyStimulus",
+          "category": "male",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "name": "A word that is a unit separator, which is not a space",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/en/7",
+          "to": "\u001f"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
     },
     {
       "name": "A word twice in one category",

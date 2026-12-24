@@ -64,6 +64,46 @@ Feature: Writing a test in the app
     When I go back
     Then no session has been saved
 
+  @pictures
+  Scenario: Pictures are added to a test, named, removed and shown in a session
+    Given the app runs short sessions in English with a picture to add
+    When I open the settings
+    And I start a new single-target test
+    And I name the test "Fruit"
+    And I fill category 2 with the label "Good" and the words "Joy, Love"
+    And I fill category 3 with the label "Bad" and the words "Evil, Hurt"
+    And I open category 1 and label it "Fruit"
+    And I add the picture to the category
+    Then the category lists the picture "test-picture"
+    When I add the picture to the category
+    Then the category lists the picture "test-picture-2"
+    When I open the picture "test-picture-2"
+    Then the picture is 720 pixels wide and 480 high
+    When I name the picture "Red Apple"
+    Then the data will call the picture "red-apple"
+    When I go back
+    And I open the picture "red-apple"
+    And I name the picture "test-picture"
+    Then the picture cannot take that name
+    And the data will call the picture "red-apple"
+    When I name the picture "cherry"
+    And I describe the picture as "A red cherry"
+    And I go back
+    Then the category lists the picture "cherry" as "A red cherry"
+    When I open the picture "test-picture"
+    And I remove the picture
+    Then the category does not list the picture "test-picture"
+    And the category lists the picture "cherry"
+    When I go back
+    Then the editor says the test can be saved
+    When I try the test
+    And I complete every block, correcting my mistakes
+    Then I have answered 14 trials
+    When I close the results
+    And I save the test
+    And I open the imported test "Fruit"
+    Then the page says "A red cherry"
+
   Scenario: A test on the device is edited in place
     Given the app runs short sessions in English with the file "coffee-tea.json" to import
     When I open the settings
@@ -106,6 +146,9 @@ Feature: Writing a test in the app
   # Each screen is audited as it opens. Scrolled part of the way, a form has
   # rows cut by the edge of the screen, which the audit reports as clipped.
   # On iPad the steps run without the audit (see the step's comment).
+  # The screens of a category's pictures and of one picture are not audited:
+  # there the audit reports the text size of rows and notes that do grow with
+  # it, as pictures taken at a large accessibility size showed (24 December 2026).
   @accessibility
   Scenario: The editor's screens pass the accessibility audit on iPhone
     Given the app runs short sessions in English

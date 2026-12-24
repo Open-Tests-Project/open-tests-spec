@@ -199,12 +199,23 @@ have:
 - `dropAboveMs` above `fastBelowMs`, `maxFastProportion` between 0 and 1, and
   positive, ascending thresholds.
 
-A file may be up to 10 MB (10,485,760 bytes), a study file too. A file may not take the id of a
-test that comes with the app. A number written with a fraction where a whole
+A file may be up to 10 MB (10,485,760 bytes), a study file too; a larger one is refused
+as `tooLarge` before it is read. A file may not take the id of a
+test that comes with the app.
+
+A name, a label, a word, a version or a button's text is empty when it holds
+nothing but spaces and line breaks. A space is a tab, a space of any width
+(the characters Unicode calls space separators, the no-break space among
+them) or a zero-width space (U+200B). A line break is one of U+000A to
+U+000D, the next-line character (U+0085), the line separator (U+2028) or the
+paragraph separator (U+2029). Nothing else is a space. A programming
+language's own idea of "blank" is rarely this one: the cases hold a word
+that is a zero-width space, one that is a next-line character, and one that
+is a unit separator (U+001F), which is a word. A number written with a fraction where a whole
 number belongs (`20.5` trials) is refused, not rounded.
 
 Which files are refused, and for what, is fixed by the cases in
-`cases/definition-cases.json`: 148 files, 113 to refuse and 35 to accept. Each
+`cases/definition-cases.json`: 152 files, 116 to refuse and 36 to accept. Each
 case is one of the tests or examples of this folder with a few changes, or a
 text that is not a test at all, and the problems an app must find in it. A
 problem is named by a code (`unevenTrials`, `sharedStimulus`, …) and by where
@@ -246,8 +257,11 @@ does is the same in every app, so that the same work gives the same file:
 
 - **The test's id follows its name** in the default language, until someone
   types an id. The id made from a name is its lowercase letters without
-  their accents, its digits, and one hyphen for whatever lies between them,
-  at most 56 characters: "Tè e caffè" gives `te-e-caffe`. A name that gives
+  their accents, its digits, and one hyphen for whatever lies between them:
+  "Tè e caffè" gives `te-e-caffe`. Nothing is added once it has 56
+  characters. It never ends in a hyphen, because a hyphen comes together
+  with the letter or digit after it; so an id that had 55 characters gets
+  57. A name that gives
   nothing is `new-test`. An id another test has gets `-2`, `-3` and so on. A
   test that exists keeps its id.
 - **A category's id follows its label** in the default language, because the
@@ -305,7 +319,7 @@ does is the same in every app, so that the same work gives the same file:
   right (`pictureNamedAsWord`), after everything else. It can only come
   about when the word is typed after the picture was named.
 
-`cases/draft-cases.json` fixes all of this: 74 tests being written, each
+`cases/draft-cases.json` fixes all of this: 77 tests being written, each
 with where it starts, what is done to it, and what its id, its issues and
 its file must be afterwards; and a table of names with the id each gives.
 Not fixed: a name in another script than the Latin one, which the iOS app

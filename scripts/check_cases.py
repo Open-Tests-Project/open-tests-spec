@@ -112,7 +112,9 @@ def build(case, definitions):
 
 def slug(text, longest=56):
     """The id made from a name: lowercase letters without their accents,
-    digits, and one hyphen for whatever lies between them."""
+    digits, and one hyphen for whatever lies between them. No more once it
+    has `longest` characters; a hyphen comes with the character after it, so
+    an id that had one fewer gets one more."""
     plain = unicodedata.normalize("NFKD", text.casefold())
     made, gap = "", False
     for character in plain:
@@ -128,9 +130,26 @@ def slug(text, longest=56):
     return made
 
 
+def is_space(character):
+    """A tab, a space of any width, or a zero-width space."""
+    return character in "\t\u200b" or unicodedata.category(character) == "Zs"
+
+
+LINE_BREAKS = "\n\x0b\x0c\r\x85\u2028\u2029"
+
+
 def words_in(text):
-    """The words of a typed list: one on each line, or separated by commas or semicolons."""
-    return [word.strip(" \t") for word in re.split(r"[\n\r,;]", text) if word.strip(" \t")]
+    """The words of a typed list: one on each line, or separated by commas or
+    semicolons, without the spaces around them."""
+    words = []
+    for word in re.split("[" + LINE_BREAKS + ",;]", text):
+        while word and is_space(word[0]):
+            word = word[1:]
+        while word and is_space(word[-1]):
+            word = word[:-1]
+        if word:
+            words.append(word)
+    return words
 
 
 PICTURE_REFUSALS = ("notAPicture", "pictureTooLarge", "tooManyPictures")
