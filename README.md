@@ -18,7 +18,8 @@ iat/                  the Implicit Association Test
   examples/           tests and a study written by hand, all valid
   schema/             the JSON Schemas of the test file, of the study file and of a saved session
   cases/              test and study files an app must refuse, with the reason, and files it must accept;
-                      tests being written in an editor, and what each must be afterwards
+                      tests being written in an editor, and what each must be afterwards;
+                      saved sessions an app must read or refuse
   vectors/            trial data with the score each one must give
   export/             saved sessions, and the three tables every app must write from them
   reference/          the export in Python, written apart from any app
@@ -117,8 +118,18 @@ app. The script holds the cases to their own description, has the schema
 accept every whole file they expect, and works the ids and the word lists
 out again from the rule in words, which agrees with the Swift core on all
 of them. The Kotlin core runs these cases in its own tests (`iat-android`
-`e4a10df`) and gives what every one of them says. The Swift core does not
-run them in its own tests yet.
+`e4a10df`) and gives what every one of them says. So does the Swift core
+in its own (`iat-ios` `d8d6503`).
+
+And `iat/cases/session-cases.json`: 51 files made from the five saved
+sessions, 18 that an app must refuse and 33 that it must read; for 19 of
+them what the trials give when they are scored again, and for 20 some
+values the tables must hold. What each case expects was taken from the
+Swift core (`SessionRecord` and `DScore` of `iat-ios` at `d8d6503`), run
+from outside the app. The script holds the schema to each case, never lets
+it accept a file an app refuses, and works the scores, the reasons and the
+table values out again with the reference in Python. No app runs these
+cases in its own tests yet.
 
     python3 scripts/check_export.py
 
@@ -193,13 +204,13 @@ Copied as they are, to be sorted out when an app is connected:
 
 ## Not here yet
 
-- The editor cases run by the iOS app in its own tests. Names in other
-  scripts than the Latin one: the iOS app turns them into Latin letters
-  with the system's rules, which another platform does not have as they
-  are; on Android such a name gives `new-test`.
-- What an app does with a saved session of a `formatVersion` it does not
-  know, and which block `scoreError` names: the two apps agree, but no case
-  file says so.
+- Names in other scripts than the Latin one: the iOS app turns them into
+  Latin letters with the system's rules, which another platform does not
+  have as they are; on Android such a name gives `new-test`.
+- The session cases run by each app in its own tests.
+- A time saved with more than milliseconds that lies exactly halfway
+  between two of them: the Swift core and the Kotlin core round it to
+  different milliseconds. No app writes such a time.
 - The words an app shows for each problem in a test file. The cases fix the
   codes; each app still has its own sentences.
 - Touches to replay: the saved sessions hold every tap and every point of a

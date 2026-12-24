@@ -129,14 +129,24 @@ def number(value, decimals):
     return rounded(Decimal(repr(float(value))), decimals)
 
 
+def whole(value):
+    """A whole number without a fraction, also when the file writes it as 3.0."""
+    return str(int(value))
+
+
 def flag(value):
     return "1" if value else "0"
 
 
 def milliseconds(stamp):
-    """Whole milliseconds since 1970 of a time like 2027-01-15T08:00:00.000Z."""
+    """Whole milliseconds since 1970 of a time like 2027-01-15T08:00:00.000Z.
+    An app writes Z; a time with an offset, like +01:00, is read as the same moment."""
+    offset = 0
+    if stamp[-6:-5] in ("+", "-") and stamp[-3] == ":":
+        offset = (int(stamp[-5:-3]) * 3600 + int(stamp[-2:]) * 60) * (-1 if stamp[-6] == "-" else 1)
+        stamp = stamp[:-6]
     whole, _, fraction = stamp.rstrip("Z").partition(".")
-    seconds = int(datetime.strptime(whole, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp())
+    seconds = int(datetime.strptime(whole, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()) - offset
     part = Decimal("0." + fraction) if fraction else Decimal(0)
     return seconds * 1000 + int((part * 1000).quantize(Decimal(1), rounding=ROUND_HALF_UP))
 
@@ -356,12 +366,12 @@ def trial_rows(records):
             block = blocks.get(trial["block"])
             rows.append([
                 record["id"].upper(), record["participant"], test["id"], test["version"], test["language"],
-                timestamp(record["startedAt"]), flag(record["referencePairingFirst"]), str(trial["block"]),
+                timestamp(record["startedAt"]), flag(record["referencePairingFirst"]), whole(trial["block"]),
                 flag(block["isScored"]) if block else "",
                 "+".join(block["left"]) if block else "", "+".join(block["right"]) if block else "",
-                str(trial["trial"]), trial["stimulus"], trial["categoryID"], trial["role"], trial["correctSide"],
+                whole(trial["trial"]), trial["stimulus"], trial["categoryID"], trial["role"], trial["correctSide"],
                 number(trial["onsetMs"], 1), number(trial["firstLatencyMs"], 1), number(trial["latencyMs"], 1),
-                str(trial["errors"]), record.get("timePoint") or "", response_input(record),
+                whole(trial["errors"]), record.get("timePoint") or "", response_input(record),
             ])
     return rows
 
@@ -379,9 +389,9 @@ def session_rows(records):
             sides["targets"][0] if sides["targets"] else "", sides["attributes"][0] if sides["attributes"] else "",
             flag(saved["isValid"]) if saved else "",
             number(saved.get("d"), 6) if saved else "", number(saved.get("rawD"), 6) if saved else "",
-            str(saved["band"]) if saved and saved.get("band") is not None else "",
-            str(saved["trialCount"]) if saved else "", str(saved["fastCount"]) if saved else "",
-            str(sum(trial["errors"] for trial in record["trials"])), record.get("scoreError") or "",
+            whole(saved["band"]) if saved and saved.get("band") is not None else "",
+            whole(saved["trialCount"]) if saved else "", whole(saved["fastCount"]) if saved else "",
+            whole(sum(trial["errors"] for trial in record["trials"])), record.get("scoreError") or "",
             environment["deviceModel"], environment["system"], environment["systemVersion"],
             number(environment.get("displayHz"), 0), environment["appVersion"], environment["appBuild"],
             test.get("fileSHA256") or "", record.get("timePoint") or "", response_input(record),

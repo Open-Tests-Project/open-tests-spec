@@ -1,0 +1,916 @@
+{
+  "format": "open-tests/iat-session-cases",
+  "formatVersion": 1,
+  "description": [
+    "Saved sessions an app must refuse to read, and saved sessions it must read, with what it then makes of them.",
+    "A case is made from one of the five saved sessions of ../export/sessions.json, \"session\", counted from 1 in the order of that file. \"changes\" are applied in order. {\"set\": pointer, \"to\": value}, {\"remove\": pointer} and {\"copy\": pointer, \"to\": pointer} are those of definition-cases.json. {\"inBlock\": number, \"set\": field, \"to\": value} gives a field of every trial of a block that value. {\"removeBlock\": number} takes away every trial of a block. {\"addTrial\": {\"block\": number, \"latencyMs\": value}} adds, after the last trial, a copy of the session's first trial in that block, with the next place in the block, that latency as both its latencies, and no error. \"asList\" puts the session in a list, as a file of several sessions has them. A case with \"text\" is that text, as the whole file.",
+    "\"read\" is what an app makes of the file when it reads it as one saved session: \"accepts\"; \"unsupportedFormat\", when the file says it is of another format or of another version than this one, with the \"format\" and the \"version\" it says; \"unreadable\" for anything else that cannot be read. A file an app does not read is left where it is: it may be a session of a later version of the app.",
+    "\"schema\" says what ../schema/iat-session.schema.json alone makes of the file: \"accepts\", \"refuses\" or \"not JSON\". The schema says what an app writes, and an app reads every file the schema accepts. An app reads a little more than that: a time written with an offset from UTC, which no app writes, is read as the same moment.",
+    "\"rescored\" is what the trials give when they are scored again with the session's own rules and its own direction: a \"score\" as a saved session holds it, or the \"scoreError\" as it is saved, letter for letter. D and raw D are compared to nine decimals. With several scored blocks missing, the reason names the one with the lowest number; with several pairs that give no ratio, the first pair as the rules list them; pooled scoring names every block of the pairs, in the order the rules list them. Reading a session does not score it again: \"score\" and \"scoreError\" of a saved session are taken as they are, also when the trials would give something else.",
+    "\"table\" gives, for some columns of the sessions table, what the row of this session holds when the session is exported alone.",
+    "\"trialRow\" gives the same for one row of the trials table, \"row\", counted from 1 after the line of the column names.",
+    "Not among the cases: a time written with more than milliseconds that lies exactly halfway between two of them, which the apps do not round the same way, and which no app writes; a session that holds both a score and a reason for having none; a file that is not text in UTF-8."
+  ],
+  "cases": [
+    {
+      "name": "A saved session as it is",
+      "session": 1,
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "score": {
+          "band": 0,
+          "d": 0.7609912259385149,
+          "fastCount": 2,
+          "isValid": true,
+          "rawD": 0.7609912259385149,
+          "trialCount": 119
+        }
+      },
+      "table": {
+        "session_id": "5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01",
+        "started_at": "2027-01-15T08:00:00.000Z",
+        "response_input": "touch",
+        "time_point": "before"
+      }
+    },
+    {
+      "name": "Not JSON",
+      "text": "hello",
+      "schema": "not JSON",
+      "read": "unreadable"
+    },
+    {
+      "name": "A list where one session is expected",
+      "session": 1,
+      "asList": true,
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "A later version of the format",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/formatVersion",
+          "to": 2
+        }
+      ],
+      "schema": "refuses",
+      "read": "unsupportedFormat",
+      "format": "open-tests/iat-session",
+      "version": 2
+    },
+    {
+      "name": "Another format",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/format",
+          "to": "open-tests/trail-session"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unsupportedFormat",
+      "format": "open-tests/trail-session",
+      "version": 1
+    },
+    {
+      "name": "No format",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/format"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "No version of the format",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/formatVersion"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "The version as text",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/formatVersion",
+          "to": "1"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "A field this version does not know",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/later",
+          "to": {
+            "a": 1
+          }
+        },
+        {
+          "set": "/trials/0/pressure",
+          "to": 0.4
+        },
+        {
+          "set": "/environment/battery",
+          "to": 80
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "session_id": "5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01"
+      }
+    },
+    {
+      "name": "An id in small letters",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/id",
+          "to": "5b0c1e2a-0001-4a6b-9c3d-1f2e3a4b5c01"
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "session_id": "5B0C1E2A-0001-4A6B-9C3D-1F2E3A4B5C01"
+      }
+    },
+    {
+      "name": "An id that is not a UUID",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/id",
+          "to": "session-1"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "Times without milliseconds",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/startedAt",
+          "to": "2027-01-15T08:00:00Z"
+        },
+        {
+          "set": "/finishedAt",
+          "to": "2027-01-15T08:04:25Z"
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "started_at": "2027-01-15T08:00:00.000Z",
+        "finished_at": "2027-01-15T08:04:25.000Z",
+        "duration_s": "265.0"
+      }
+    },
+    {
+      "name": "Times with more than milliseconds",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/startedAt",
+          "to": "2027-01-15T08:00:00.123456Z"
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "started_at": "2027-01-15T08:00:00.123Z"
+      },
+      "trialRow": {
+        "row": 1,
+        "values": {
+          "started_at": "2027-01-15T08:00:00.123Z"
+        }
+      }
+    },
+    {
+      "name": "A time written with an offset from UTC",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/startedAt",
+          "to": "2027-01-15T09:00:00.000+01:00"
+        }
+      ],
+      "schema": "refuses",
+      "read": "accepts",
+      "table": {
+        "started_at": "2027-01-15T08:00:00.000Z"
+      }
+    },
+    {
+      "name": "A time that is not a time",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/startedAt",
+          "to": "yesterday"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "A time as a number",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/startedAt",
+          "to": 1800000000
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "No participant",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/participant"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "An empty participant",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/participant",
+          "to": ""
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "participant": ""
+      }
+    },
+    {
+      "name": "No time point",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/timePoint"
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "time_point": ""
+      }
+    },
+    {
+      "name": "An empty time point",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/timePoint",
+          "to": ""
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "time_point": ""
+      }
+    },
+    {
+      "name": "A time point with spaces around it",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/timePoint",
+          "to": "  before "
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "time_point": "  before "
+      }
+    },
+    {
+      "name": "Answered with something this version does not know",
+      "session": 2,
+      "changes": [
+        {
+          "set": "/environment/responseInput",
+          "to": "voice"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "Answered with nothing said, written as null",
+      "session": 2,
+      "changes": [
+        {
+          "set": "/environment/responseInput",
+          "to": null
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "response_input": "touch"
+      }
+    },
+    {
+      "name": "No refresh rate",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/environment/displayHz"
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "display_hz": ""
+      }
+    },
+    {
+      "name": "No device model",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/environment/deviceModel"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "No score and no reason",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/score"
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "valid": "",
+        "d_score": "",
+        "score_error": ""
+      }
+    },
+    {
+      "name": "A saved score the trials do not give",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/score/d",
+          "to": 0.5
+        },
+        {
+          "set": "/score/band",
+          "to": 1
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "score": {
+          "band": 0,
+          "d": 0.7609912259385149,
+          "fastCount": 2,
+          "isValid": true,
+          "rawD": 0.7609912259385149,
+          "trialCount": 119
+        }
+      },
+      "table": {
+        "d_score": "0.500000",
+        "band": "1"
+      }
+    },
+    {
+      "name": "A role that is neither",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/trials/0/role",
+          "to": "other"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "A side that is neither",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/trials/0/correctSide",
+          "to": "middle"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "A latency as text",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/trials/0/latencyMs",
+          "to": "512.0"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "Half an error",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/trials/0/errors",
+          "to": 1.5
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "A whole number written with a fraction",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/trials/0/errors",
+          "to": 1.0
+        },
+        {
+          "set": "/trials/0/block",
+          "to": 1.0
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "errors": "10"
+      },
+      "trialRow": {
+        "row": 1,
+        "values": {
+          "block": "1",
+          "trial": "1",
+          "errors": "1"
+        }
+      }
+    },
+    {
+      "name": "No trials at all",
+      "session": 1,
+      "changes": [
+        {
+          "set": "/trials",
+          "to": []
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "missingBlock(3)"
+      },
+      "table": {
+        "valid": "1",
+        "score_error": "",
+        "scored_trials": "119",
+        "errors": "0",
+        "error_rate": "",
+        "mean_latency_ms": ""
+      }
+    },
+    {
+      "name": "No file fingerprint",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/test/fileSHA256"
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "test_file_sha256": ""
+      }
+    },
+    {
+      "name": "No sides",
+      "session": 1,
+      "changes": [
+        {
+          "remove": "/sides"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "The trials of the last block are missing",
+      "session": 1,
+      "changes": [
+        {
+          "removeBlock": 7
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "missingBlock(7)"
+      }
+    },
+    {
+      "name": "The trials of two scored blocks are missing",
+      "session": 1,
+      "changes": [
+        {
+          "removeBlock": 7
+        },
+        {
+          "removeBlock": 4
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "missingBlock(4)"
+      }
+    },
+    {
+      "name": "The trials of two scored blocks of different pairs are missing",
+      "session": 1,
+      "changes": [
+        {
+          "removeBlock": 6
+        },
+        {
+          "removeBlock": 4
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "missingBlock(4)"
+      }
+    },
+    {
+      "name": "The trials of every scored block are missing",
+      "session": 1,
+      "changes": [
+        {
+          "removeBlock": 3
+        },
+        {
+          "removeBlock": 4
+        },
+        {
+          "removeBlock": 6
+        },
+        {
+          "removeBlock": 7
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "missingBlock(3)"
+      }
+    },
+    {
+      "name": "One pair of blocks in which every answer took the same time",
+      "session": 1,
+      "changes": [
+        {
+          "inBlock": 3,
+          "set": "latencyMs",
+          "to": 600.0
+        },
+        {
+          "inBlock": 6,
+          "set": "latencyMs",
+          "to": 600.0
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "noVariance(blocks: [3, 6])"
+      }
+    },
+    {
+      "name": "The other pair of blocks in which every answer took the same time",
+      "session": 1,
+      "changes": [
+        {
+          "inBlock": 4,
+          "set": "latencyMs",
+          "to": 600.0
+        },
+        {
+          "inBlock": 7,
+          "set": "latencyMs",
+          "to": 600.0
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "noVariance(blocks: [4, 7])"
+      }
+    },
+    {
+      "name": "Both pairs of blocks in which every answer took the same time",
+      "session": 1,
+      "changes": [
+        {
+          "inBlock": 3,
+          "set": "latencyMs",
+          "to": 600.0
+        },
+        {
+          "inBlock": 6,
+          "set": "latencyMs",
+          "to": 600.0
+        },
+        {
+          "inBlock": 4,
+          "set": "latencyMs",
+          "to": 700.0
+        },
+        {
+          "inBlock": 7,
+          "set": "latencyMs",
+          "to": 700.0
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "noVariance(blocks: [3, 6])"
+      }
+    },
+    {
+      "name": "One trial in each block of a pair",
+      "session": 1,
+      "changes": [
+        {
+          "removeBlock": 3
+        },
+        {
+          "removeBlock": 6
+        },
+        {
+          "addTrial": {
+            "block": 3,
+            "latencyMs": 600.0
+          }
+        },
+        {
+          "addTrial": {
+            "block": 6,
+            "latencyMs": 700.0
+          }
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "score": {
+          "band": 0,
+          "d": 1.0427200057550263,
+          "fastCount": 1,
+          "isValid": true,
+          "rawD": 1.0427200057550263,
+          "trialCount": 81
+        }
+      }
+    },
+    {
+      "name": "One trial in a pair of blocks",
+      "session": 1,
+      "changes": [
+        {
+          "removeBlock": 3
+        },
+        {
+          "removeBlock": 6
+        },
+        {
+          "addTrial": {
+            "block": 3,
+            "latencyMs": 600.0
+          }
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "missingBlock(6)"
+      }
+    },
+    {
+      "name": "Pooled scoring in which every answer took the same time",
+      "session": 4,
+      "changes": [
+        {
+          "inBlock": 2,
+          "set": "latencyMs",
+          "to": 600.0
+        },
+        {
+          "inBlock": 3,
+          "set": "latencyMs",
+          "to": 600.0
+        },
+        {
+          "inBlock": 4,
+          "set": "latencyMs",
+          "to": 600.0
+        },
+        {
+          "inBlock": 5,
+          "set": "latencyMs",
+          "to": 600.0
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "noVariance(blocks: [2, 4, 3, 5])"
+      }
+    },
+    {
+      "name": "Pooled scoring with a block missing",
+      "session": 4,
+      "changes": [
+        {
+          "removeBlock": 5
+        },
+        {
+          "removeBlock": 3
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "missingBlock(3)"
+      }
+    },
+    {
+      "name": "Every answer slower than the limit",
+      "session": 1,
+      "changes": [
+        {
+          "inBlock": 3,
+          "set": "latencyMs",
+          "to": 20000.0
+        },
+        {
+          "inBlock": 4,
+          "set": "latencyMs",
+          "to": 20000.0
+        },
+        {
+          "inBlock": 6,
+          "set": "latencyMs",
+          "to": 20000.0
+        },
+        {
+          "inBlock": 7,
+          "set": "latencyMs",
+          "to": 20000.0
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "noVariance(blocks: [3, 6])"
+      }
+    },
+    {
+      "name": "Too many fast answers, in a pair of blocks in which every answer took the same time",
+      "session": 1,
+      "changes": [
+        {
+          "inBlock": 3,
+          "set": "latencyMs",
+          "to": 100.0
+        },
+        {
+          "inBlock": 6,
+          "set": "latencyMs",
+          "to": 100.0
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "score": {
+          "fastCount": 41,
+          "isValid": false,
+          "trialCount": 119
+        }
+      }
+    },
+    {
+      "name": "A block of trials no block of the session describes",
+      "session": 1,
+      "changes": [
+        {
+          "addTrial": {
+            "block": 9,
+            "latencyMs": 600.0
+          }
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "score": {
+          "band": 0,
+          "d": 0.7609912259385149,
+          "fastCount": 2,
+          "isValid": true,
+          "rawD": 0.7609912259385149,
+          "trialCount": 119
+        }
+      },
+      "trialRow": {
+        "row": 181,
+        "values": {
+          "block": "9",
+          "block_scored": "",
+          "block_left": "",
+          "block_right": "",
+          "trial": "1",
+          "latency_ms": "600.0"
+        }
+      }
+    },
+    {
+      "name": "A stopped session, as it was saved",
+      "session": 5,
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "scoreError": "missingBlock(7)"
+      },
+      "table": {
+        "valid": "",
+        "score_error": "missingBlock(7)",
+        "d_score": "",
+        "scored_trials": ""
+      }
+    },
+    {
+      "name": "A session that is not valid, as it was saved",
+      "session": 3,
+      "schema": "accepts",
+      "read": "accepts",
+      "rescored": {
+        "score": {
+          "fastCount": 13,
+          "isValid": false,
+          "trialCount": 120
+        }
+      },
+      "table": {
+        "valid": "0",
+        "d_score": "",
+        "band": "",
+        "scored_trials": "120",
+        "fast_trials": "13",
+        "d_odd": "",
+        "d_pair_1": ""
+      }
+    }
+  ]
+}

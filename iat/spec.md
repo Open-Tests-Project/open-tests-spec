@@ -325,7 +325,9 @@ Two things leave a session without any score, valid or not:
   block;
 - the trials of a ratio do not differ, or there are fewer than two of them,
   so there is nothing to divide by. The reason is saved as
-  `noVariance(blocks: [3, 6])`, with the blocks of that ratio.
+  `noVariance(blocks: [3, 6])`, with the blocks of that ratio: of the first
+  pair that gives none, in the order of the rules, or of every pair when one
+  ratio is worked out for all.
 
 The tests that come with the apps use `sample` since their version 1.1.0.
 This is what the reference implementations do: with it, the iOS core gives
@@ -383,6 +385,31 @@ The schema is `schema/iat-session.schema.json`. An app's own JSON file need
 not match another app's byte for byte: the fields may come in another order
 and a number may be written in another way. Read back, the values are the
 same.
+
+### Reading a saved session
+
+An app reads a session as it was saved:
+
+- **Another format or another version.** A file that says it is of another
+  `format`, or of a `formatVersion` other than 1, is not read, and the app
+  says which format and which version the file names. It is left where it
+  is: it may be a session of a later version of the app.
+- **What cannot be read.** A file that is not JSON, that lacks a field of
+  the table above not marked as left out, or that holds a value of another
+  kind (a role that is neither `target` nor `attribute`, a time that is not
+  a time, a count that is not whole) is not read either.
+- **What is read all the same.** A field this version does not know is
+  passed over. An `id` in small letters is the same id. A time without
+  milliseconds, or with more of them, is that moment to the millisecond. A
+  time with an offset from UTC is the same moment; no app writes one, and
+  the schema does not accept it. A whole number written as `3.0` is 3.
+- **The score is not worked out again.** `score` and `scoreError` are taken
+  as they are, also when the trials would give something else. The tables
+  show the saved values.
+
+`cases/session-cases.json` fixes this: 51 files made from the five saved
+sessions, each with what an app makes of it; for 19 of them, what the trials
+give when they are scored again; for 20, values the tables must hold.
 
 ### The three tables
 
@@ -488,6 +515,7 @@ keyboard itself is not measured.
 | `definitions/`, `examples/`, `templates/` | It reads every one of them |
 | `cases/definition-cases.json` | It refuses and accepts the same files, for the same reasons |
 | `cases/draft-cases.json` | Its editor makes the same test of the same steps |
+| `cases/session-cases.json` | It reads and refuses the same saved sessions, and gives the same reason when the trials give no score |
 | `vectors/dscore-vectors.json` | It gives the same scores |
 | `export/` | It reads the five saved sessions and writes the three tables byte for byte |
 | `features/` | Scenarios of the screens, written for the iOS app |

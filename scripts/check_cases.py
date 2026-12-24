@@ -12,6 +12,12 @@ For every test folder that has schema/ and cases/:
   and the issues the file describes, and a whole file it expects must be
   accepted by the schema. The ids it expects from names, and the words it
   expects from typed lists, are worked out again here from the rule in words.
+- when there is cases/session-cases.json, the cases of a saved session
+  being read: each must be made from a saved session of export/sessions.json
+  by changes this script knows, the schema must make of it what the case
+  says, and must not accept a file the case says an app refuses. What
+  the trials give when scored again, and the values of the sessions table,
+  are worked out again here with reference/reference_export.py.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -23,6 +29,7 @@ Needs the package jsonschema (pip install jsonschema). What an app makes of
 each case is checked by the app's own tests, which read the same cases.
 """
 import copy
+import importlib.util
 import json
 import re
 import sys
@@ -176,6 +183,145 @@ def check_drafts(folder, definitions, errors_in):
     return wrong
 
 
+def session_file(case, sessions):
+    """The file a session case describes, as a JSON value, or nothing when it is not JSON."""
+    if "text" in case:
+        try:
+            return json.loads(case["text"])
+        except ValueError:
+            return None
+    document = copy.deepcopy(sessions[case["session"] - 1])
+    for change in case.get("changes", []):
+        if "inBlock" in change:
+            for trial in document["trials"]:
+                if trial["block"] == change["inBlock"]:
+                    trial[change["set"]] = change["to"]
+        elif "removeBlock" in change:
+            document["trials"] = [trial for trial in document["trials"] if trial["block"] != change["removeBlock"]]
+        elif "addTrial" in change:
+            wanted = change["addTrial"]
+            trial = dict(document["trials"][0])
+            trial.update(block=wanted["block"], latencyMs=wanted["latencyMs"], firstLatencyMs=wanted["latencyMs"],
+                         errors=0, trial=1 + sum(1 for other in document["trials"] if other["block"] == wanted["block"]))
+            document["trials"].append(trial)
+        else:
+            apply(document, change)
+    return [document] if case.get("asList") else document
+
+
+def no_score(reference, record):
+    """Why the trials give no score, in the words a saved session holds."""
+    rules = record["scoring"]
+    latencies = reference.by_block(record["trials"])
+    missing = sorted(block for block in reference.scored_blocks(rules) if block not in latencies)
+    if missing:
+        return "missingBlock(%d)" % missing[0]
+    sifted = reference.kept(latencies, rules)
+    pairs = rules["pairs"]
+    if (rules.get("pooling") or "perPair") == "pooled":
+        failing = [block for pair in pairs for block in pair]
+    else:
+        failing = None
+        for pair in pairs:
+            try:
+                reference.ratio(sifted[pair[0]], sifted[pair[1]], rules)
+            except reference.NoScore:
+                failing = pair
+                break
+    return "noVariance(blocks: [%s])" % ", ".join(str(block) for block in failing)
+
+
+def same_score(expected, found):
+    if found is None or set(expected) != set(found):
+        return False
+    for key, value in expected.items():
+        if key in ("rawD", "d"):
+            if abs(value - found[key]) > 1e-9:
+                return False
+        elif value != found[key]:
+            return False
+    return True
+
+
+def check_sessions(folder, by_format):
+    """The cases of a saved session being read, when the folder has them."""
+    path = folder / "cases" / "session-cases.json"
+    if not path.exists():
+        return 0
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    sessions = json.loads((folder / "export" / "sessions.json").read_text(encoding="utf-8"))
+    schema = by_format[sessions[0]["format"]]
+    sys.dont_write_bytecode = True  # the reference is read here, and nothing is left beside it
+    module = importlib.util.spec_from_file_location("reference_export", folder / "reference" / "reference_export.py")
+    reference = importlib.util.module_from_spec(module)
+    module.loader.exec_module(reference)
+
+    wrong = 0
+
+    def say(case, text):
+        nonlocal wrong
+        wrong += 1
+        print(f"{folder.name}: session case \"{case['name']}\": {text}")
+
+    names = set()
+    for case in cases["cases"]:
+        if case["name"] in names:
+            say(case, "two cases have this name")
+        names.add(case["name"])
+        if "text" not in case and not 1 <= case.get("session", 0) <= len(sessions):
+            say(case, "there is no such saved session")
+            continue
+        for change in case.get("changes", []):
+            kinds = [key for key in ("inBlock", "removeBlock", "addTrial", "remove", "copy") if key in change]
+            if len(kinds) > 1 or (not kinds and set(change) != {"set", "to"}):
+                say(case, f"a change this script does not know: {change}")
+        document = session_file(case, sessions)
+        verdict = "not JSON" if document is None else ("refuses" if list(schema.iter_errors(document)) else "accepts")
+        if verdict != case["schema"]:
+            say(case, f"the schema {verdict}, the case says {case['schema']}")
+        if case["read"] not in ("accepts", "unsupportedFormat", "unreadable"):
+            say(case, f"\"{case['read']}\" is not something an app makes of a file")
+        if verdict == "accepts" and case["read"] != "accepts":
+            say(case, f"the schema accepts the file and the case says an app gives {case['read']}")
+        if case["read"] == "unsupportedFormat":
+            if (document.get("format"), document.get("formatVersion")) != (case.get("format"), case.get("version")):
+                say(case, "the format and the version it names are not those of the file")
+            if (case["format"], case["version"]) == (schema.schema["properties"]["format"]["const"], 1):
+                say(case, "the file is of this format and this version")
+        if case["read"] != "accepts":
+            if "rescored" in case or "table" in case or "trialRow" in case:
+                say(case, "a file no app reads is not scored and has no row")
+            continue
+        if "rescored" in case:
+            again = reference.score(document)
+            expected = case["rescored"]
+            if "score" in expected:
+                if not same_score(expected["score"], again):
+                    say(case, f"the trials give {again}")
+            elif again is not None or no_score(reference, document) != expected["scoreError"]:
+                say(case, f"the trials give {again or no_score(reference, document)}")
+        if "table" in case:
+            header, row = reference.session_rows([document])
+            values = dict(zip(header, row))
+            for column, value in case["table"].items():
+                if values.get(column) != value:
+                    say(case, f"the column {column} holds \"{values.get(column)}\", the case says \"{value}\"")
+
+        if "trialRow" in case:
+            rows = reference.trial_rows([document])
+            values = dict(zip(rows[0], rows[case["trialRow"]["row"]]))
+            for column, value in case["trialRow"]["values"].items():
+                if values.get(column) != value:
+                    say(case, f"the trials table's column {column} holds \"{values.get(column)}\", "
+                              f"the case says \"{value}\"")
+
+    refused = sum(1 for case in cases["cases"] if case["read"] != "accepts")
+    scored = sum(1 for case in cases["cases"] if "rescored" in case)
+    print(f"{folder.name}: {len(cases['cases'])} cases of a saved session being read "
+          f"({refused} to refuse, {scored} scored again), {wrong} wrong")
+    return wrong
+
+
 def validators(folder):
     """The folder's schemas: the first one, and each by the "format" it is for.
     One schema may point to another by its file name."""
@@ -242,7 +388,7 @@ def check(folder):
     refused = sum(1 for case in cases["cases"] if case["problems"])
     print(f"{folder.name}: {len(definitions)} definitions and examples, {len(cases['cases'])} cases "
           f"({refused} to refuse, {len(cases['cases']) - refused} to accept), {wrong} wrong")
-    return wrong + check_drafts(folder, definitions, errors_in)
+    return wrong + check_drafts(folder, definitions, errors_in) + check_sessions(folder, by_format)
 
 
 def main():
