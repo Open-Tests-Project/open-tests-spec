@@ -36,7 +36,7 @@ trail-making/         the trail making test
                       selections of them, and a zip as a researcher takes it away
   reference/          the sheet generator, the touches and the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
-design/               the colours and sizes of the apps, each named by its role, and their check
+design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
 sources.json          where each file of an app that is not connected was taken from

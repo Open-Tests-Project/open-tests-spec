@@ -17,8 +17,13 @@
   --project-hub-accent: #8f3126;
   --project-iat-mark: #003f4a;
   --project-iat-accent: #037084;
-  --project-trail-making-mark: #342872;
-  --project-trail-making-accent: #504799;
+  --project-iat-icon-band: #037084;
+  --project-iat-icon-field: #373538;
+  --project-trail-making-mark: #1a3c12;
+  --project-trail-making-accent: #2a5c1f;
+  --project-trail-making-icon-band: #1a3c12;
+  --project-trail-making-icon-field: #1c2454;
+  --project-trail-making-icon-trail: #c3c8ea;
   --interface-on-accent: #ffffff;
   --interface-page: #ffffff;
   --interface-grouped: #f2f2f7;
@@ -41,7 +46,7 @@
   :root {
     --project-hub-accent: #f7a598;
     --project-iat-accent: #4dc5d9;
-    --project-trail-making-accent: #b7b5fc;
+    --project-trail-making-accent: #96d184;
     --interface-on-accent: #000000;
     --interface-page: #000000;
     --interface-grouped: #000000;

@@ -39,7 +39,7 @@ above, a white band, navy below. They come from the organisation's picture.
 | Name | What it is |
 | --- | --- |
 | `ground` | the lower band, navy, the same for every project |
-| `band` | the white band between the two |
+| `band` | the white band between the two; in an app's icon, the white line and the sign |
 
 **project**: one group a project: `hub` (the project's own pages, which are
 about all of it), `iat`, `trail-making`. A page made for one test, such as
@@ -51,6 +51,33 @@ so that they read as a family.
 | --- | --- |
 | `mark` | the project's colour in the upper band of the mark |
 | `accent` | the same hue for buttons, links, the tint of controls and what is chosen, with a `light` and a `dark` value; never on the instrument |
+| `icon` | an app's icon: `band`, the band above the white line, and `field`, the field under it where the sign is; trail making also has `trail`, the line that joins its circles |
+
+## The mark and the icons
+
+Decided by the owner on 24 December 2026, "for now": the project's picture
+stays as it is, and an app's icon is built like it. A band of the project's
+colour, a white line, a field, and the test's sign in white on the field.
+
+| Picture | What it shows |
+| --- | --- |
+| [`icons/project.svg`](icons/project.svg) | the project: maroon, the white band, navy; no sign |
+| [`icons/iat.svg`](icons/iat.svg) | the IAT: a teal band, a grey field, three white dots, as its icon has been since version 1 |
+| [`icons/trail-making.svg`](icons/trail-making.svg) | trail making: a green band, a navy field (the colours of its Android icon of 2011), and the white circles 1, A and 2 joined by the trail |
+
+    python3 design/icons/make_icons.py --png
+
+draws them from the tokens file: every colour is a token, every measure is
+in the script, on a square of 1024. The pictures are full squares, because
+each platform cuts its own corners; an Android adaptive icon keeps the sign
+inside the middle 61%. No typeface is used: the labels 1, A and 2 are shapes
+drawn in the script, so every platform draws the same ones. The `.png` files
+are the same pictures at 1024 by 1024, for where an SVG cannot go. Trail
+making's `accent` is its icon's green, a step lighter, so that a button is
+not almost black.
+
+A page of the project on the web carries the band and the white line of its
+icon across its top, as the IAT's editor does.
 
 **interface**: everything around the instrument (start, instructions,
 result, settings, the editor) and the web page. It follows the device, so
