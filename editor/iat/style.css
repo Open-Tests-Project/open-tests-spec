@@ -50,8 +50,52 @@ a { color: var(--accent); }
   white-space: nowrap;
 }
 
+/* The band: the top of the IAT's icon, as wide as the page. The icon's
+   band and its white line, the same on a light and on a dark device; the
+   page under it is the icon's field. */
+
+.band {
+  background: var(--project-iat-icon-band);
+  border-bottom: 5px solid var(--mark-band);
+  color: var(--mark-band);
+}
+
+.band-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  min-height: 64px;
+  padding-block: 10px;
+}
+
+.band a { color: inherit; }
+.band a:focus-visible { outline-color: var(--mark-band); }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  border-radius: 22.5%;
+  outline: 1px solid color-mix(in srgb, var(--mark-band) 45%, transparent);
+}
+
+.brand-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.band-link { font-size: 0.875rem; }
+
 /* The top of the page */
 
+.band-in,
 .top,
 .bench,
 .foot {
@@ -59,7 +103,7 @@ a { color: var(--accent); }
   margin-inline: auto;
 }
 
-.top { padding-block: 40px 24px; }
+.top { padding-block: 32px 24px; }
 
 .project {
   font-size: 0.8125rem;
@@ -554,6 +598,9 @@ details.card > summary small {
   color: var(--interface-text-secondary);
 }
 .foot p + p { margin-top: 6px; }
+.foot-mark { display: flex; align-items: center; gap: 10px; }
+.foot-mark img { display: block; flex: none; border-radius: 22.5%; }
+.foot-mark + p { margin-top: 12px; }
 
 /* Dialogs */
 
