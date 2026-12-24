@@ -266,6 +266,12 @@ iPhones or iPads (`device-type`), which a new kind of device may not have. The
 device model is saved, so the figure can be checked. Without a density the
 millimetres are left empty.
 
+Android gives an app a density for its screen. An Android app works the
+millimetres out from that figure and saves `device-type` as well: there the
+word means the density the device itself reports, which is usually right
+and on some models is not. The device model is saved, so the figure can be
+checked there too.
+
 The `environment` of a session can also say how large the app's window was
 and how large the text: `windowWidth` and `windowHeight`, the size of the
 window when the session started, in points on iOS and in dp on Android (a
