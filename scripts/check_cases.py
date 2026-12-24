@@ -18,6 +18,10 @@ For every test folder that has schema/ and cases/:
   says, and must not accept a file the case says an app refuses. What
   the trials give when scored again, and the values of the sessions table,
   are worked out again here with reference/reference_export.py.
+- when there is cases/touch-cases.json, the cases of touches on a sheet:
+  what each touch gives and what the sheet saves are worked out again here
+  with reference/reference_touches.py, and a few things that hold for every
+  saved sheet are looked at without it.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -328,6 +332,95 @@ def check_sessions(folder, by_format):
     return wrong
 
 
+def check_touches(folder):
+    """The cases of touches on a sheet, when the folder has them."""
+    path = folder / "cases" / "touch-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    sys.dont_write_bytecode = True  # the reference is read here, and nothing is left beside it
+    module = importlib.util.spec_from_file_location("reference_touches", folder / "reference" / "reference_touches.py")
+    reference = importlib.util.module_from_spec(module)
+    module.loader.exec_module(reference)
+    wrong = 0
+
+    def say(case, text):
+        nonlocal wrong
+        wrong += 1
+        print(f"{folder.name}: touch case \"{case['name']}\": {text}")
+
+    names = set()
+    events = 0
+    for case in cases["cases"]:
+        if case["name"] in names:
+            say(case, "another case has the same name")
+        names.add(case["name"])
+        events += len(case["events"])
+        if case["input"] not in ("tap", "draw"):
+            say(case, f"the input is \"{case['input']}\"")
+            continue
+        for number, event in enumerate(case["events"], start=1):
+            if event.get("tool", "finger") not in reference.TOOLS:
+                say(case, f"event {number} names the tool \"{event['tool']}\"")
+            if "interrupted" in event and event["interrupted"] not in reference.KINDS:
+                say(case, f"event {number} names the interruption \"{event['interrupted']}\"")
+        played = reference.play(case)
+        for number, (given, worked) in enumerate(zip(case["events"], played["events"]), start=1):
+            for key in ("gives", "goBack"):
+                if given.get(key) != worked.get(key):
+                    say(case, f"event {number}: {key} is {json.dumps(given.get(key))}, "
+                              f"the reference gives {json.dumps(worked.get(key))}")
+        saves = case.get("saves", {})
+        for key in sorted(set(saves) | set(played["saves"])):
+            if saves.get(key) != played["saves"].get(key):
+                say(case, f"saves {key} {json.dumps(saves.get(key))}, the reference saves {json.dumps(played['saves'].get(key))}")
+        # What holds for every saved sheet, whatever worked it out.
+        result = saves.get("result", {})
+        circles = len(case["sheet"]["circles"])
+        reached = saves.get("reachedMs", [])
+        held = {
+            "reached": len(reached), "mistakes": len(saves.get("mistakes", [])), "lifts": len(saves.get("liftsMs", [])),
+            "interruptions": len(saves.get("interruptions", [])), "completed": len(reached) == circles,
+            "misses": sum(1 for tap in saves.get("taps", []) if "target" not in tap),
+        }
+        for key, value in held.items():
+            if result.get(key) != value:
+                say(case, f"the result's {key} is {json.dumps(result.get(key))}, what is saved with it gives {json.dumps(value)}")
+        if result.get("completed") and result.get("timedOut"):
+            say(case, "the sheet is both completed and out of time")
+        if ("totalMs" in result) != bool(result.get("completed")) or (result.get("completed") and result["totalMs"] != reached[-1]):
+            say(case, "totalMs is not the time of the last circle of a completed sheet")
+        if ("firstTargetMs" in result) != bool(reached) or (reached and result["firstTargetMs"] != reached[0]):
+            say(case, "firstTargetMs is not the time of the first circle reached")
+        if reached != sorted(reached):
+            say(case, "the circles were not reached in the order of time")
+        if ("pathLength" in result) != (case["input"] == "draw"):
+            say(case, "pathLength belongs to a sheet that is drawn on, and only to one")
+        if case["input"] == "tap" and (saves.get("path") or saves.get("strokeTools") or saves.get("liftsMs")):
+            say(case, "a sheet that is tapped saved a line")
+        if case["input"] == "draw" and saves.get("taps"):
+            say(case, "a sheet that is drawn on saved taps")
+        strokes = [point["stroke"] for point in saves.get("path", [])]
+        if strokes != sorted(strokes) or (strokes and sorted(set(strokes)) != list(range(1, len(saves.get("strokeTools", [])) + 1))):
+            say(case, "the strokes of the line are not numbered from 1, one for each tool saved")
+        limit = case["sheet"].get("timeLimitSeconds")
+        end = reached[-1] if result.get("completed") else limit * 1000 if result.get("timedOut") and limit else None
+        for interruption in saves.get("interruptions", []):
+            if not (0 <= interruption["fromMs"] < interruption["toMs"]) or (end is not None and interruption["toMs"] > end):
+                say(case, "an interruption does not lie inside the sheet's time")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    cases["cases"] = [reference.play(case) for case in cases["cases"]]
+    if json.dumps(cases, indent=1, ensure_ascii=False) + "\n" != text:
+        wrong += 1
+        print(f"{folder.name}: cases/touch-cases.json is not as reference/reference_touches.py writes it")
+    drawn = sum(1 for case in cases["cases"] if case["input"] == "draw")
+    print(f"{folder.name}: {len(cases['cases'])} cases of touches on a sheet ({drawn} drawn, "
+          f"{len(cases['cases']) - drawn} tapped, {events} events), {wrong} wrong")
+    return wrong
+
+
 def validators(folder):
     """The folder's schemas: the first one, and each by the "format" it is for.
     One schema may point to another by its file name."""
@@ -394,7 +487,8 @@ def check(folder):
     refused = sum(1 for case in cases["cases"] if case["problems"])
     print(f"{folder.name}: {len(definitions)} definitions and examples, {len(cases['cases'])} cases "
           f"({refused} to refuse, {len(cases['cases']) - refused} to accept), {wrong} wrong")
-    return wrong + check_drafts(folder, definitions, errors_in) + check_sessions(folder, by_format)
+    return (wrong + check_drafts(folder, definitions, errors_in) + check_sessions(folder, by_format)
+            + check_touches(folder))
 
 
 def main():

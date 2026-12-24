@@ -28,10 +28,11 @@ trail-making/         the trail making test
   spec.md             the test file, how a sheet is generated, what a touch means, what is saved
   definitions/        the 25-circle test and the short form
   schema/             the test file's JSON Schema
-  cases/              test files an app must refuse, with the reason, and files it must accept
+  cases/              test files an app must refuse, with the reason, and files it must accept;
+                      sheets with scripted touches, what each touch gives and what the sheet saves
   vectors/            seeds with the sheet each one must give
   export/             saved sessions, and the two tables every app must write from them
-  reference/          the sheet generator and the export in Python, written apart from any app
+  reference/          the sheet generator, the touches and the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
 sources.json          where each file of an app that is not connected was taken from
 scripts/              what an app uses to take the files, and the check described below
@@ -69,7 +70,7 @@ first, then taken into each app with `update`, and the app's tests are run.
 ## State on 24 December 2026
 
 The files were copied from the two iOS apps: the IAT from `iat-ios` (the scenarios as they are at commit
-`a90479a` of the `swift-rewrite` branch), trail making from `tmt-ios`
+`f2df9f2` of the `swift-rewrite` branch), trail making from `tmt-ios`
 (commit `625edfa`). The IAT's schemas, cases, saved sessions and reference
 exporter were written here. So was its description, `iat/spec.md`: it began
 as the README of the Swift package `IATCore` and was rewritten for every
@@ -153,6 +154,21 @@ works the scores, the reasons and the table values out again with the
 reference in Python. Both cores run these
 cases in their own tests (`iat-android` `a8ee4f3`, `iat-ios` `3f0a30b`).
 
+Trail making also has 42 cases of touches on a sheet, 27 drawn and 15
+tapped, 334 events in all: what each touch gives, whether the line then has
+to go back, and what the sheet saves. The script works every one out again
+with `trail-making/reference/reference_touches.py`, a second implementation
+of the touch rules, in Python. The Kotlin core gives and saves exactly what
+the cases say, in its own tests, and so does the Swift core, run from
+outside the iOS app at `tmt-ios` `809bbf8`; the iOS app's own tests do not
+read the file yet. Of 71 faults put into the touch rules of the Kotlin core,
+one at a time, the cases alone notice 65; the other six change nothing that
+can be seen (a guard that cannot be met, circles that would have to
+overlap). Ten of those were noticed only after cases were written for them:
+touches exactly on an edge, a time exactly half way between two tenths of a
+millisecond, one interruption inside another, the order tools were first
+used in.
+
     python3 scripts/check_export.py
 
 checks that a test's reference exporter writes its example tables, and that
@@ -207,10 +223,10 @@ the IAT's five saved sessions and two of trail making's four have them.
 Seven session cases say what an app makes of them (left out, null, more
 decimals than the table gives, a width without its height, a size that is
 text). The two Kotlin cores and the references in Python write the new
-tables. The Swift core of the IAT, with a change for these fields that is
-not committed yet, gives what all 58 cases say and writes the same
-sessions table and codebook; the Swift core of trail making has the
-fields and the columns since `tmt-ios` `809bbf8`.
+tables. The Swift core of the IAT gives what all 58 cases say and writes
+the same sessions table and codebook since `iat-ios` `837844d`; the Swift
+core of trail making has the fields and the columns since `tmt-ios`
+`809bbf8`.
 
 Two rules had to be found out for that. They hold for both tests, and are
 written at the top of

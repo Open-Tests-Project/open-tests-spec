@@ -4,7 +4,7 @@
     "iat-ios": {
       "folder": "../iat-ios",
       "branch": "swift-rewrite",
-      "commit": "a90479a6c4fd489847355ae05c9d252bee4c3126"
+      "commit": "f2df9f26f153f72744a7dcd42028f87ba127bc8c"
     }
   },
   "folders": [

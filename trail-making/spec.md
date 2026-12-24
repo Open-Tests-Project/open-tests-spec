@@ -143,7 +143,11 @@ evenly.
 ## What a touch means
 
 Times are the system's time stamps of the touches, stored in milliseconds
-since the sheet appeared.
+since the sheet appeared, to a tenth of a millisecond: the time of the touch
+minus the time the sheet appeared, in seconds, times 1000, times 10, to the
+nearest whole number with a half going away from zero, divided by 10. The
+difference between two saved times (`fromFirstMs`, the interruptions put
+together) is rounded in the same way.
 
 **Tapping and drawing are two tests.** A session is answered in one way,
 by touching each circle or by drawing a line through them, and every record
@@ -237,6 +241,22 @@ trackpad) or `assistive` (the circle was activated through VoiceOver or a
 similar aid). A stylus without electronics is a `finger` to the screen and
 cannot be told apart. Which stylus it was follows from the device model,
 which is saved. The sheet's result lists the tools that were used on it.
+
+**The cases.** `cases/touch-cases.json` holds this section as cases: sheets
+given by their circles, each with scripted touches, what an app answers to
+every one of them, whether the line then has to go back, and what the sheet
+saves in the end. `reference/reference_touches.py`, a small implementation
+in Python that belongs to no app, works them out, and every app's tests go
+through all of them. It was written by someone who knew the Kotlin core, so
+it is a second implementation of this section and not a separate reading of
+it. The numbers have to be the same to the last digit,
+not nearly the same. For a saved time that follows from the rule at the top
+of this section. For the moment a line enters a circle it means working it
+out the way the reference does, step by step (its function `entry`, and how
+a move is followed from one circle met to the next): the same steps on the
+same numbers give the same result on every platform. Some cases put a touch
+exactly on an edge, with numbers a computer holds exactly, so that "up to
+the edge" is held to the last digit too.
 
 ## What is saved (`open-tests/trail-session`, version 1)
 
