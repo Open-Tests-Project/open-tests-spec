@@ -38,6 +38,9 @@ jobs:
       - name: The saved sessions and their tables
         run: python open-tests-spec/scripts/check_export.py
 
+      - name: The selections and the zip of an export
+        run: python open-tests-spec/scripts/check_zip.py
+
       # sources.json records the commit of iat-ios the IAT's files were taken
       # from. That commit is put next to this repository, where the script
       # looks for it.

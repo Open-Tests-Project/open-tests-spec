@@ -21,7 +21,8 @@ iat/                  the Implicit Association Test
                       tests being written in an editor, and what each must be afterwards;
                       saved sessions an app must read or refuse
   vectors/            trial data with the score each one must give
-  export/             saved sessions, and the three tables every app must write from them
+  export/             saved sessions, and the three tables every app must write from them;
+                      selections of them, and a zip as a researcher takes it away
   reference/          the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
 trail-making/         the trail making test
@@ -31,7 +32,8 @@ trail-making/         the trail making test
   cases/              test files an app must refuse, with the reason, and files it must accept;
                       sheets with scripted touches, what each touch gives and what the sheet saves
   vectors/            seeds with the sheet each one must give
-  export/             saved sessions, and the two tables every app must write from them
+  export/             saved sessions, and the two tables every app must write from them;
+                      selections of them, and a zip as a researcher takes it away
   reference/          the sheet generator, the touches and the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
 design/               the colours and sizes of the apps, each named by its role, and their check
@@ -272,11 +274,29 @@ and in [`trail-making/spec.md`](trail-making/spec.md):
 - **The length of a session** is worked out in whole milliseconds and half a
   tenth rounds up, as in trail making.
 
+    python3 scripts/check_zip.py
+
+checks what a researcher takes away when the sessions are exported: one zip,
+of all the saved sessions or of a selection. It works out again which
+sessions each selection of `export/selection-cases.json` holds (21 for the
+IAT, 12 for trail making), and it reads the example zip of each test: is it
+a zip any reader opens, does its first file say truthfully what it holds,
+are its tables what the reference writes from the sessions in it. Given the
+name of a zip, it reads that one instead, so an app's own export can be
+held to the same. The two example zips were made by the Kotlin cores, which
+write the zip themselves, byte by byte; Python's reader, Java's and the
+`unzip` of macOS read them. Fourteen ways of spoiling one (the sizes after
+the data, a folder, a comment, a count that is not true, a selection that
+does not hold the sessions, a table cut short with its checksum put right)
+are each noticed. The iOS apps do not make this zip yet: today they hand
+over the files loose and always all the sessions.
+
 ## The checks on GitHub
 
-`.github/workflows/checks.yml` asks GitHub to run the three scripts above at
+`.github/workflows/checks.yml` asks GitHub to run the four scripts above at
 every push to `main` and at every pull request: the cases, the saved
-sessions with their tables, and the comparison with the IAT for iOS. For
+sessions with their tables, the selections and the zip of an export, and
+the comparison with the IAT for iOS. For
 the last one it fetches the commit of `iat-ios` that `sources.json` records
 and puts it next to this repository. `.github/workflows/design.yml` runs the
 check of `design/`, which its README describes.

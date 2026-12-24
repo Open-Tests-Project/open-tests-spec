@@ -102,6 +102,8 @@
     "iat/cases/draft-cases.json",
     "iat/cases/session-cases.json",
     "iat/export/codebook.csv",
+    "iat/export/iat-export-20270119-0905.zip",
+    "iat/export/selection-cases.json",
     "iat/export/sessions.csv",
     "iat/export/sessions.json",
     "iat/export/trials.csv",
