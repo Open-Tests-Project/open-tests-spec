@@ -365,6 +365,118 @@
       "read": "unreadable"
     },
     {
+      "name": "The size of the window and of the text, as they were saved",
+      "session": 2,
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "window_width": "411.4",
+        "window_height": "923.4",
+        "text_scale": "1.15"
+      }
+    },
+    {
+      "name": "Saved before the size of the window and of the text were written",
+      "session": 1,
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "window_width": "",
+        "window_height": "",
+        "text_scale": ""
+      }
+    },
+    {
+      "name": "The size of the window and of the text written as null",
+      "session": 2,
+      "changes": [
+        {
+          "set": "/environment/windowWidth",
+          "to": null
+        },
+        {
+          "set": "/environment/windowHeight",
+          "to": null
+        },
+        {
+          "set": "/environment/textScale",
+          "to": null
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "window_width": "",
+        "window_height": "",
+        "text_scale": ""
+      }
+    },
+    {
+      "name": "Sizes with more decimals than the tables give",
+      "session": 2,
+      "changes": [
+        {
+          "set": "/environment/windowWidth",
+          "to": 402.25
+        },
+        {
+          "set": "/environment/windowHeight",
+          "to": 873.75
+        },
+        {
+          "set": "/environment/textScale",
+          "to": 1.125
+        }
+      ],
+      "schema": "accepts",
+      "read": "accepts",
+      "table": {
+        "window_width": "402.2",
+        "window_height": "873.8",
+        "text_scale": "1.12"
+      }
+    },
+    {
+      "name": "The width of the window without its height",
+      "session": 2,
+      "changes": [
+        {
+          "remove": "/environment/windowHeight"
+        }
+      ],
+      "schema": "refuses",
+      "read": "accepts",
+      "table": {
+        "window_width": "411.4",
+        "window_height": "",
+        "text_scale": "1.15"
+      }
+    },
+    {
+      "name": "The width of the window as text",
+      "session": 2,
+      "changes": [
+        {
+          "set": "/environment/windowWidth",
+          "to": "411"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
+      "name": "The size of the text as text",
+      "session": 2,
+      "changes": [
+        {
+          "set": "/environment/textScale",
+          "to": "large"
+        }
+      ],
+      "schema": "refuses",
+      "read": "unreadable"
+    },
+    {
       "name": "No score and no reason",
       "session": 1,
       "changes": [

@@ -69,7 +69,7 @@ first, then taken into each app with `update`, and the app's tests are run.
 ## State on 24 December 2026
 
 The files were copied from the two iOS apps: the IAT from `iat-ios` (the scenarios as they are at commit
-`3f0a30b` of the `swift-rewrite` branch), trail making from `tmt-ios`
+`010ce33` of the `swift-rewrite` branch), trail making from `tmt-ios`
 (commit `625edfa`). The IAT's schemas, cases, saved sessions and reference
 exporter were written here. So was its description, `iat/spec.md`: it began
 as the README of the Swift package `IATCore` and was rewritten for every
@@ -101,8 +101,15 @@ Checked: `trail-making/reference/reference_layout.py vectors` reproduces
     python3 scripts/check_cases.py     # needs: pip install jsonschema
 
 checks a test's schemas against its definitions, its examples and its cases.
-Trail making has 42 cases, 33 to refuse and 9 to accept; the Swift core of
-the iOS app finds exactly the listed problems in every one of them. The IAT
+Trail making has 47 cases, 37 to refuse and 10 to accept. The Kotlin core
+finds exactly the listed problems in every one, in its own tests. The Swift
+core of the iOS app does so in its own tests for the 42 that were there
+first, and for all 47 when run from outside the app (`tmt-ios` at
+`29987aa`). The last five (a format that is not text, a version that is
+text, a time limit of half a second and of one, a band for the trail's
+length that the first sheet meets and the second does not) were written
+with the Kotlin core, after faults put into it showed that no case noticed
+them. The IAT
 has 148, 113 to refuse and 35 to accept, for test files and study files; the
 Kotlin core finds exactly the listed problems in every one, in its own
 tests. The Swift core does so for the 91 that were there before pictures
@@ -135,14 +142,16 @@ of them. The Kotlin core runs these cases in its own tests and gives what
 every one of them says. So does the Swift core in its own for the 48 that
 were there before pictures (`iat-ios` `d8d6503`).
 
-And `iat/cases/session-cases.json`: 51 files made from the five saved
-sessions, 18 that an app must refuse and 33 that it must read; for 19 of
-them what the trials give when they are scored again, and for 20 some
-values the tables must hold. What each case expects was taken from the
-Swift core (`SessionRecord` and `DScore` of `iat-ios` at `d8d6503`), run
-from outside the app. The script holds the schema to each case, never lets
-it accept a file an app refuses, and works the scores, the reasons and the
-table values out again with the reference in Python. Both cores run these
+And `iat/cases/session-cases.json`: 58 files made from the five saved
+sessions, 20 that an app must refuse and 38 that it must read; for 19 of
+them what the trials give when they are scored again, and for 25 some
+values the tables must hold. What each of the first 51 expects was taken
+from the Swift core (`SessionRecord` and `DScore` of `iat-ios` at
+`d8d6503`), run from outside the app; the seven about the size of the
+window and of the text were written with the Kotlin core. The script holds
+the schema to each case, never lets it accept a file an app refuses, and
+works the scores, the reasons and the table values out again with the
+reference in Python. Both cores run these
 cases in their own tests (`iat-android` `a8ee4f3`, `iat-ios` `3f0a30b`).
 
     python3 scripts/check_export.py
@@ -187,6 +196,22 @@ here first: `environment.responseInput` in a saved session (`touch` or
 both tables, which says `touch` for a session that leaves it out. The Swift
 core has it since `00eec5e`. `iat/spec.md` describes it.
 
+**How large the window and the text were** was added on 24 December 2026,
+for both tests: `windowWidth`, `windowHeight` and `textScale` in a saved
+session's `environment`, all three optional, and the columns
+`window_width`, `window_height` and `text_scale` in each test's sessions
+table, after `app_build`. The window is in points on iOS and in dp on
+Android; the text size setting is the factor the system applies to ordinary
+body text. The format's version stays 1: a reader passes over a field it
+does not know, and a session without the three is read as before. Three of
+the IAT's five saved sessions and two of trail making's four have them.
+Seven session cases say what an app makes of them (left out, null, more
+decimals than the table gives, a width without its height, a size that is
+text). The two Kotlin cores and the references in Python write the new
+tables. The Swift core of the IAT, with a change for these fields that is
+not committed yet, gives what all 58 cases say and writes the same
+sessions table and codebook; the Swift core of trail making follows.
+
 Two rules had to be found out for that. They hold for both tests, and are
 written at the top of
 [`iat/reference/reference_export.py`](iat/reference/reference_export.py)
@@ -222,10 +247,9 @@ Copied as they are, to be sorted out when an app is connected:
   Latin letters with the system's rules, which another platform does not
   have as they are; on Android such a name gives `new-test`.
 - Steps in the editor that add or remove a picture, and cases for them.
-- A test of version 2 whose lists of pictures are all empty, saved by the
-  editor: the Kotlin editor writes version 1 without the lists; the Swift
-  editor (at `3f0a30b`) writes version 1 and keeps them, which a file of
-  version 1 may not have. No case has such a test.
+- A case for a test of version 2 whose lists of pictures are all empty,
+  saved by the editor. Both editors write it as version 1 without the lists
+  (the Swift one since `iat-ios` `f6d515e`); no case holds them to it.
 - How large an app shows a picture. The description says in a frame of one
   size, whole, with its proportions; the size is each app's.
 - A time saved with more than milliseconds that lies exactly halfway

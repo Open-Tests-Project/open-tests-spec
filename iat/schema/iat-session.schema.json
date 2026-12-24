@@ -358,7 +358,39 @@
             null
           ],
           "description": "What the participant answered with: the two buttons on the screen, or two keys of a hardware keyboard. Left out by sessions saved before there was a choice, which were all answered by touch; the tables say touch for them."
+        },
+        "windowWidth": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The width of the app's window when the session started, in points on iOS and in dp on Android: a size of the layout, not millimetres. Left out by sessions saved before the apps wrote it. An app writes the width and the height together or neither."
+        },
+        "windowHeight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The height of that window, in the same unit."
+        },
+        "textScale": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The system's text size setting when the session started, as the factor it applies to ordinary body text: 1 when untouched, to two decimals. Larger text may be scaled by less, so this is not how much larger the stimulus was. Left out by sessions saved before the apps wrote it."
         }
+      },
+      "dependentRequired": {
+        "windowWidth": [
+          "windowHeight"
+        ],
+        "windowHeight": [
+          "windowWidth"
+        ]
       }
     }
   }

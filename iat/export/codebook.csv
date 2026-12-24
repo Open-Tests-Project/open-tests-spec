@@ -46,6 +46,9 @@ sessions,system_version,text,Version of the operating system.
 sessions,display_hz,number,"Highest refresh rate of the display, in Hz. One frame at this rate is the resolution of the onset times."
 sessions,app_version,text,Version of the app.
 sessions,app_build,text,Build number of the app.
+sessions,window_width,number,"Width of the app's window when the session started, in points on iOS and in dp on Android: a size of the layout, not millimetres. Empty when the session does not say."
+sessions,window_height,number,"Height of the app's window when the session started, in the same unit as window_width."
+sessions,text_scale,number,"The system's text size setting when the session started, as the factor it applies to ordinary body text: 1.00 when untouched. Larger text may be scaled by less. Empty when the session does not say."
 sessions,test_file_sha256,text,"SHA-256 of the file the test was loaded from, in lowercase hexadecimal. Empty for the tests that come with the app."
 sessions,time_point,text,"The researcher's label for when in the study the session took place (for example before, after, 2). Empty when none was set."
 sessions,response_input,text,What the participant answered with: touch (the two buttons on the screen) or keyboard (two keys of a hardware keyboard).

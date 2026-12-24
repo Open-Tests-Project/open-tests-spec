@@ -440,7 +440,7 @@ session sends nothing anywhere.
 | `scoring` | The scoring rules of the test, as in its file |
 | `score` | `isValid`; `trialCount`, the trials the score is worked out from (so without those under `dropBelowMs`; for a session that is not valid, the count of step 2); `fastCount`; and for a valid session `rawD`, `d` and `band`. Left out when no score could be worked out |
 | `scoreError` | Then, the reason, as written under Scoring |
-| `environment` | `app`, `appVersion`, `appBuild`, `deviceModel`, `system`, `systemVersion`; `displayHz`, the highest refresh rate of the display, when known; `onsetClock` and `responseClock`, in words, how the two moments were taken; `responseInput`, see below |
+| `environment` | `app`, `appVersion`, `appBuild`, `deviceModel`, `system`, `systemVersion`; `displayHz`, the highest refresh rate of the display, when known; `onsetClock` and `responseClock`, in words, how the two moments were taken; `responseInput`, `windowWidth`, `windowHeight` and `textScale`, see below |
 
 A session stopped before its end is saved with the trials it has.
 
@@ -449,6 +449,16 @@ buttons on the screen, or `keyboard`, two keys of a hardware keyboard. A
 session saved before there was a choice does not have it, and was answered by
 touch. An app that reads such a session and writes it again leaves the field
 out; it does not add it.
+
+`windowWidth` and `windowHeight` are the size of the app's window when the
+session started, in points on iOS and in dp on Android: a size of the
+layout, not millimetres, and not always the whole screen. An app writes both
+or neither. `textScale` is the system's text size setting at that moment, as
+the factor it applies to ordinary body text: 1 when the setting was not
+touched, written to two decimals. A system may scale larger text by less, so
+it does not say how much larger the stimulus was; it says whether the
+participant had changed the setting, and how far. A session saved before the
+apps wrote these three does not have them.
 
 The schema is `schema/iat-session.schema.json`. An app's own JSON file need
 not match another app's byte for byte: the fields may come in another order
@@ -471,14 +481,16 @@ An app reads a session as it was saved:
   passed over. An `id` in small letters is the same id. A time without
   milliseconds, or with more of them, is that moment to the millisecond. A
   time with an offset from UTC is the same moment; no app writes one, and
-  the schema does not accept it. A whole number written as `3.0` is 3.
+  the schema does not accept it. A whole number written as `3.0` is 3. A
+  window's width without its height is read as it is; no app writes one,
+  and the schema does not accept it.
 - **The score is not worked out again.** `score` and `scoreError` are taken
   as they are, also when the trials would give something else. The tables
   show the saved values.
 
-`cases/session-cases.json` fixes this: 51 files made from the five saved
+`cases/session-cases.json` fixes this: 58 files made from the five saved
 sessions, each with what an app makes of it; for 19 of them, what the trials
-give when they are scored again; for 20, values the tables must hold.
+give when they are scored again; for 25, values the tables must hold.
 
 ### The three tables
 
@@ -527,6 +539,7 @@ How the files are written:
 | `errors` | Wrong responses in the whole session, all blocks |
 | `score_error` | The reason there is no score |
 | `device_model`, `system`, `system_version`, `display_hz`, `app_version`, `app_build` | Where the session ran; the refresh rate without decimals |
+| `window_width`, `window_height`, `text_scale` | The size of the app's window with one decimal, and the text size setting with two; empty when the session does not have them |
 | `test_file_sha256`, `time_point`, `response_input` | As in the saved session |
 | `error_rate`, `slow_trials`, `mean_latency_ms`, `d_odd`, `d_even`, `d_pair_1`, `d_pair_2`, … | See Quality and reliability |
 

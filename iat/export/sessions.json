@@ -4639,7 +4639,10 @@
             "displayHz": 90.0,
             "onsetClock": "Choreographer frame time of the first frame after the stimulus was set (resolution: one display frame)",
             "responseClock": "MotionEvent.getEventTimeNanos at touch-down on the response button (same time base as the onset)",
-            "responseInput": "touch"
+            "responseInput": "touch",
+            "windowWidth": 411.42857142857144,
+            "windowHeight": 923.4285714285714,
+            "textScale": 1.15
         }
     },
     {
@@ -9637,7 +9640,10 @@
             "displayHz": 120.0,
             "onsetClock": "CADisplayLink.targetTimestamp of the first frame after the stimulus was set (resolution: one display frame)",
             "responseClock": "UIPress.timestamp at key-down of the E or I key of a hardware keyboard (same time base as the onset; the keyboard's own delay is not measured)",
-            "responseInput": "keyboard"
+            "responseInput": "keyboard",
+            "windowWidth": 834.0,
+            "windowHeight": 1210.0,
+            "textScale": 1.0
         }
     },
     {
@@ -11472,7 +11478,10 @@
             "displayHz": 120.0,
             "onsetClock": "CADisplayLink.targetTimestamp of the first frame after the stimulus was set (resolution: one display frame)",
             "responseClock": "UITouch.timestamp at touch-down on the response button (same time base as the onset)",
-            "responseInput": "touch"
+            "responseInput": "touch",
+            "windowWidth": 402.0,
+            "windowHeight": 874.0,
+            "textScale": 1.35
         }
     }
 ]
