@@ -79,6 +79,14 @@ not almost black.
 A page of the project on the web carries the band and the white line of its
 icon across its top, as the IAT's editor does.
 
+The list of editors (`editor/index.html`) belongs to the project and to no
+one test, so it carries the strip of the common design instead: the navy
+and the three projects' colours side by side, and a trail of seven white
+discs joined by one line. The line is drawn once when the page opens, in
+under two seconds, and then nothing moves; where the device asks for less
+motion it is whole from the start. A page someone works on, like the IAT's
+editor, keeps a still band.
+
 **interface**: everything around the instrument (start, instructions,
 result, settings, the editor) and the web page. It follows the device, so
 each role is a group with a `light` and a `dark` value. On iOS and Android

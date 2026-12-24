@@ -12,19 +12,40 @@
   <link rel="stylesheet" href="iat/tokens.css">
   <style>
     /* Every colour is a token (design/open-tests.tokens.json, as iat/tokens.css
-       writes it). The band is the top of the project's picture: its maroon
-       and its white band; the links are the same maroon as an accent. */
+       writes it). The links are the project's maroon as an accent. */
     body { margin: 0; font: 1.0625rem/1.5 system-ui, sans-serif;
            background: var(--interface-page); color: var(--interface-text); }
     a, a:visited { color: var(--project-hub-accent); }
     a:focus-visible { outline: 2px solid var(--project-hub-accent); outline-offset: 2px; }
-    .band { background: var(--project-hub-mark); border-bottom: 8px solid var(--mark-band); color: var(--mark-band); }
-    .band a { display: flex; align-items: center; gap: 12px; max-width: 38rem; margin: 0 auto; padding: 0.75rem 1.25rem;
-              color: inherit; text-decoration: none; font-weight: 700; }
-    .band a:focus-visible { outline-color: var(--mark-band); outline-offset: -4px; }
-    .band img, li img { display: block; flex: none; border-radius: 22.5%; }
-    .band img { outline: 1px solid color-mix(in srgb, var(--mark-band) 45%, transparent); }
-    main { max-width: 38rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    li img { display: block; flex: none; border-radius: 22.5%; }
+
+    /* The strip across the top is the cover of the common design: the navy
+       and the three projects' colours, and a trail of seven discs in the
+       white of the band. On a window wider than the strip the two end
+       colours go on to the edges. The line is drawn once when the page
+       opens, and then nothing moves; it is whole and still from the start
+       for whoever asked for less motion. */
+    .strip { background: linear-gradient(to right, var(--mark-ground) 50%, var(--project-trail-making-mark) 50%); }
+    .strip svg { display: block; width: min(100%, 1120px); height: auto; margin: 0 auto; }
+    .ground { fill: var(--mark-ground); }
+    .hub { fill: var(--project-hub-mark); }
+    .iat { fill: var(--project-iat-mark); }
+    .trailmaking { fill: var(--project-trail-making-mark); }
+    .disc { fill: var(--mark-band); }
+    .trail { fill: none; stroke: var(--mark-band); stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; }
+    .name a { display: flex; align-items: center; gap: 12px; max-width: 38rem; margin: 0 auto; padding: 1.25rem 1.25rem 0;
+              color: var(--interface-text); text-decoration: none; font-weight: 700; }
+    .name a:focus-visible { outline-offset: -2px; }
+    .name img { display: block; flex: none; border-radius: 22.5%;
+                outline: 1px solid color-mix(in srgb, var(--interface-text) 20%, transparent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .trail { stroke-dasharray: 1; animation: draw 1.8s linear both; }
+      .disc { transform-box: fill-box; transform-origin: center;
+               animation: arrive 260ms cubic-bezier(.2,.9,.3,1.2) both; animation-delay: var(--d); }
+      @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes arrive { from { transform: scale(0); } to { transform: scale(1); } }
+    }
+    main { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
     h1 { margin: 0 0 1rem; font-size: 2rem; line-height: 1.2; }
     ul { padding: 0; list-style: none; }
     li { display: flex; gap: 1rem; align-items: flex-start; margin: 1.75rem 0; }
@@ -35,9 +56,25 @@
   </style>
 </head>
 <body>
-  <div class="band">
+  <div class="strip">
+    <svg viewBox="0 0 960 112" aria-hidden="true">
+      <rect class="ground" x="0" y="0" width="400" height="112"/>
+      <rect class="hub" x="400" y="0" width="160" height="112"/>
+      <rect class="iat" x="560" y="0" width="128" height="112"/>
+      <rect class="trailmaking" x="688" y="0" width="272" height="112"/>
+      <polyline class="trail" pathLength="1" points="64,72 176,36 304,76 480,40 624,32 768,76 896,40"/>
+      <circle class="disc" style="--d:0.00s" cx="64" cy="72" r="16"/>
+      <circle class="disc" style="--d:0.25s" cx="176" cy="36" r="16"/>
+      <circle class="disc" style="--d:0.53s" cx="304" cy="76" r="16"/>
+      <circle class="disc" style="--d:0.90s" cx="480" cy="40" r="16"/>
+      <circle class="disc" style="--d:1.21s" cx="624" cy="32" r="16"/>
+      <circle class="disc" style="--d:1.52s" cx="768" cy="76" r="16"/>
+      <circle class="disc" style="--d:1.80s" cx="896" cy="40" r="16"/>
+    </svg>
+  </div>
+  <div class="name">
     <a href="https://github.com/Open-Tests-Project">
-      <img src="../design/icons/project.svg" width="40" height="40" alt="">
+      <img src="../design/icons/project.svg" width="32" height="32" alt="">
       Open Tests Project
     </a>
   </div>
