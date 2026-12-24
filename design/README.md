@@ -1,0 +1,79 @@
+# The colours and sizes the apps share
+
+`open-tests.tokens.json` names every colour and size of the project's apps by
+its role, in the Design Tokens Format Module 2025.10 of the Design Tokens
+Community Group (designtokens.org). An app or a web page refers to a role
+by its name and takes its value from this file, so that a value changes here
+and nowhere else. No app reads the file yet: the iOS apps are the first to
+follow.
+
+**The names are settled; the values are a starting point.** They are what
+the iOS apps used in December 2026 and are expected to change when a
+designer has looked at the apps. A value can change freely. A name is
+changed only together with everything that uses it.
+
+## The roles
+
+**instrument**: what a participant answers on, which is the trial screen of
+the IAT and the sheet of trail making. It is light on every device,
+whatever the device is set to, so that every participant sees the same;
+each role has one value.
+
+| Name | What it is |
+| --- | --- |
+| `page` | the background of a trial screen, the paper of a sheet |
+| `ink` | stimulus words, category labels, the circles' outlines and labels |
+| `attribute` | IAT: the labels and words of the attribute categories |
+| `error` | the mark of a mistake |
+| `on-error` | trail making: the label of a circle filled with the error colour |
+| `reached` | trail making: the fill of a circle that has been reached |
+| `line` | trail making: the line drawn so far |
+| `return` | trail making: the outline of the circle to come back to |
+| `outline` | the edge of the sheet, the dashed edge of the IAT's answer areas |
+| `answer`, `on-answer` | IAT: the fill of the two answer areas, and the words on them |
+
+**interface**: everything around the instrument (start, instructions,
+result, settings, the editor) and the web page. It follows the device, so
+each role is a group with a `light` and a `dark` value. On iOS and Android
+the page, the text and the separators are the system's own; their values
+here are for the web.
+
+| Name | What it is |
+| --- | --- |
+| `accent`, `on-accent` | the colour of buttons, links and what is chosen, and text on it; never on the instrument |
+| `page`, `grouped`, `raised` | backgrounds: plain, behind the cards of a form, a card |
+| `text`, `text-secondary` | text; captions, footers and hints |
+| `border` | separators and the edges of fields |
+| `warning`, `positive` | the sign beside what is still to put right, and the sign that nothing is |
+
+**size**: the sizes of the instrument, before the system's text size and
+before the enlargement of a tablet. A size of 1 px is 1 point on iOS, 1 dp
+on Android and 1 CSS pixel.
+
+## Two rules the file keeps
+
+- **Colour is never the only sign.** The attribute green is repeated by the
+  labels' places; a mistake is a cross as well as red; a warning comes with
+  a sentence.
+- **Every colour that is read says what it is read on**, and the least
+  contrast it must have there (WCAG 2), under `$extensions` →
+  `org.open-tests-project` → `contrast`.
+
+## The check
+
+    python3 design/check_tokens.py --table design/open-tests.tokens.json
+
+holds the file to its shape (the types used here are color, dimension and
+number; names may not begin with `$` or hold `.`, `{` or `}`), to each
+colour's `hex` saying what its `components` say, and to every contrast it
+declares. It needs nothing but Python.
+
+## Not decided, and not in the file yet
+
+Whether every app has the same accent. The value here is the one of the
+trail making app; the IAT for iOS has the system's blue today.
+
+The roles of type (label, stimulus, counter, instruction, button), which map
+to each platform's own text styles, and where the parts of a trial screen
+sit. Light and dark are written here as two tokens of a group, because the
+format itself has no notion of them.

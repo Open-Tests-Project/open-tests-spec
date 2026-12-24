@@ -1,0 +1,29 @@
+# Checks the design tokens on GitHub at every push and pull request: the
+# shape of the file, each colour's two spellings, and every contrast it
+# declares.
+name: Design
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: design-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tokens:
+    name: Design tokens
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # The check needs nothing but the Python the runner comes with.
+      - name: The design tokens
+        run: python3 --version && python3 design/check_tokens.py --table design/open-tests.tokens.json
