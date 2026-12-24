@@ -9,22 +9,29 @@
   <meta name="description" content="Pages that write and check a test file for the Open Tests apps. Free, open source, and nothing leaves your browser.">
   <link rel="icon" type="image/svg+xml" href="../design/icons/project.svg">
   <link rel="apple-touch-icon" href="../design/icons/project.png">
+  <link rel="stylesheet" href="iat/tokens.css">
   <style>
-    /* The band is the top of the project's picture: its maroon and its white
-       band (design/open-tests.tokens.json: project.hub.mark, mark.band). */
-    body { margin: 0; font: 1.0625rem/1.5 system-ui, sans-serif; background: Canvas; color: CanvasText; }
-    .band { background: #681109; border-bottom: 8px solid #ffffff; color: #ffffff; }
+    /* Every colour is a token (design/open-tests.tokens.json, as iat/tokens.css
+       writes it). The band is the top of the project's picture: its maroon
+       and its white band; the links are the same maroon as an accent. */
+    body { margin: 0; font: 1.0625rem/1.5 system-ui, sans-serif;
+           background: var(--interface-page); color: var(--interface-text); }
+    a, a:visited { color: var(--project-hub-accent); }
+    a:focus-visible { outline: 2px solid var(--project-hub-accent); outline-offset: 2px; }
+    .band { background: var(--project-hub-mark); border-bottom: 8px solid var(--mark-band); color: var(--mark-band); }
     .band a { display: flex; align-items: center; gap: 12px; max-width: 38rem; margin: 0 auto; padding: 0.75rem 1.25rem;
               color: inherit; text-decoration: none; font-weight: 700; }
+    .band a:focus-visible { outline-color: var(--mark-band); outline-offset: -4px; }
     .band img, li img { display: block; flex: none; border-radius: 22.5%; }
-    .band img { outline: 1px solid rgb(255 255 255 / 0.45); }
+    .band img { outline: 1px solid color-mix(in srgb, var(--mark-band) 45%, transparent); }
     main { max-width: 38rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
     h1 { margin: 0 0 1rem; font-size: 2rem; line-height: 1.2; }
     ul { padding: 0; list-style: none; }
     li { display: flex; gap: 1rem; align-items: flex-start; margin: 1.75rem 0; }
     li a { font-size: 1.25rem; font-weight: 600; }
     li p { margin: 0.25rem 0 0; }
-    footer { max-width: 38rem; margin: 0 auto; padding: 0 1.25rem 3rem; font-size: 0.875rem; }
+    footer { max-width: 38rem; margin: 0 auto; padding: 0 1.25rem 3rem; font-size: 0.875rem;
+             color: var(--interface-text-secondary); }
   </style>
 </head>
 <body>
