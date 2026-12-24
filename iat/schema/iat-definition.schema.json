@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "IAT test file (open-tests/iat-definition, version 1)",
-  "description": "The shape of a test file: which fields there are, of which kind, and the limits of single values. A file that this schema refuses is refused by every app. A file that it accepts can still be refused by an app, for what a schema cannot say: how many targets and attributes there are, a word in two categories, a language without labels or words, trials that cannot be split evenly, scoring pairs that do not reverse each other. Those are listed in ../cases/definition-cases.json. Fields this schema does not name are allowed and ignored. An optional field may also be null.",
+  "title": "IAT test file (open-tests/iat-definition, versions 1 and 2)",
+  "description": "The shape of a test file: which fields there are, of which kind, and the limits of single values. A file that this schema refuses is refused by every app. A file that it accepts can still be refused by an app, for what a schema cannot say: how many targets and attributes there are, a word in two categories, a language without labels or words, trials that cannot be split evenly, scoring pairs that do not reverse each other. Those are listed in ../cases/definition-cases.json. Of a picture the schema checks the name, the type and that the data is base64 of no more than 1 MB; that the bytes are those of the type, and which category lists which picture, is for the app. Fields this schema does not name are allowed and ignored. An optional field may also be null.",
   "type": "object",
   "required": [
     "format",
@@ -25,7 +25,11 @@
       "const": "open-tests/iat-definition"
     },
     "formatVersion": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ],
+      "description": "2 for a file with pictures; 1 for every other file, so that an app that knows only version 1 reads it."
     },
     "id": {
       "type": "string",
@@ -64,6 +68,19 @@
       "description": "Two targets, or one for a single-target test, and two attributes.",
       "items": {
         "$ref": "#/$defs/category"
+      }
+    },
+    "pictures": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The pictures of the test, each under its name. Only in a file of version 2. A name is 1 to 64 lowercase letters, digits or hyphens, starting with a letter or digit; a saved session gives it as the stimulus of a picture trial.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/picture"
       }
     },
     "reference": {
@@ -105,6 +122,32 @@
       }
     }
   },
+  "if": {
+    "properties": {
+      "formatVersion": {
+        "const": 1
+      }
+    },
+    "required": [
+      "formatVersion"
+    ]
+  },
+  "then": {
+    "properties": {
+      "pictures": {
+        "type": "null"
+      },
+      "categories": {
+        "items": {
+          "properties": {
+            "pictures": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    }
+  },
   "$defs": {
     "category": {
       "type": "object",
@@ -135,12 +178,58 @@
         },
         "stimuli": {
           "type": "object",
-          "description": "The words to sort, by language. A word may appear once, in one category.",
+          "description": "The words to sort, by language. A word may appear once, in one category. A list may be empty when the category has pictures.",
           "additionalProperties": {
             "type": "array",
             "items": {
               "type": "string"
             }
+          }
+        },
+        "pictures": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "The names of the category's pictures, the same in every language. Only in a file of version 2. A picture is listed once, by one category.",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "picture": {
+      "type": "object",
+      "required": [
+        "type",
+        "data"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "image/png",
+            "image/jpeg"
+          ]
+        },
+        "data": {
+          "type": "string",
+          "description": "The picture's file in base64 (RFC 4648): the 64 characters only, in groups of four, the last one padded with =, without line breaks. Up to 1,048,576 bytes once decoded.",
+          "minLength": 4,
+          "maxLength": 1398104,
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+        },
+        "description": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "What the picture shows, by language, for screen readers and lists. Optional, and it need not be in every language of the test.",
+          "propertyNames": {
+            "pattern": "^[a-z]{2,3}$"
+          },
+          "additionalProperties": {
+            "type": "string"
           }
         }
       }

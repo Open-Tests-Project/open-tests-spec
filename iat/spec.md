@@ -2,14 +2,14 @@
 
 The Implicit Association Test without any screen: what a test file holds, how
 a session is laid out, what a response means, how the score is worked out, and
-what is saved. An app shows the words and passes the responses; everything
+what is saved. An app shows the words and the pictures and passes the responses; everything
 that decides a result is described here, and every app has to do the same.
 
 Paths are given from this folder, `iat/` in the shared repository. The app for
 iOS has all of this in Swift, in its package `IATCore`; the app for Android
 has it in Kotlin, in its module `iatcore`.
 
-## Test file (`open-tests/iat-definition`, version 1)
+## Test file (`open-tests/iat-definition`, versions 1 and 2)
 
 One JSON file describes a complete test. Three come with every app, in English
 and Italian, in `definitions/`:
@@ -27,7 +27,7 @@ into a test that comes with an app.
 |---|---|
 | `id`, `version`, `name`, `license`, `sources` | Identity, the licence of the content and where it comes from |
 | `defaultLanguage` | Used when none of the participant's languages is available |
-| `categories` | Two with `role: "target"` (or one, for a [single-target test](#single-target-tests)) and two with `role: "attribute"`, each with an `id`, and a `label` and `stimuli` for each language. A stimulus may appear in only one category |
+| `categories` | Two with `role: "target"` (or one, for a [single-target test](#single-target-tests)) and two with `role: "attribute"`, each with an `id`, and a `label` and `stimuli` for each language: the words to sort. A word may appear in only one category. A category may also list [pictures](#pictures) |
 | `reference` | The pairing a **positive D** refers to: `target` sharing a side with `attribute` (for Gender–Career, Male with Career) |
 | `counterbalancing` | `randomSides`: each session shuffles, independently, which target (`T1`) and which attribute (`A1`) start on the left. `randomPairingOrder`: the attributes keep the file's sides and only the targets are shuffled, which draws the pairing that comes first. `fixed`: always the file's order |
 | `interTrialIntervalMs` | Pause between a correct response and the next stimulus |
@@ -38,6 +38,69 @@ into a test that comes with an app.
 The format is also written as a schema, `schema/iat-definition.schema.json`.
 The schema checks the shape of a file; the rules further down that tie one
 part of a file to another are beyond it.
+
+A file with [pictures](#pictures) is version 2 of the format. Every other
+file is version 1, so that an app that knows only version 1 still reads it.
+
+### Pictures
+
+A stimulus can be a picture. The pictures travel inside the test file, so
+one file is still one complete test:
+
+```json
+"formatVersion": 2,
+"categories": [
+  { "id": "round", "role": "target", "label": { "en": "Round" },
+    "stimuli": { "en": [] }, "pictures": ["circle", "ring"] }
+],
+"pictures": {
+  "circle": { "type": "image/png", "data": "iVBORw0KGgo…",
+              "description": { "en": "A circle" } }
+}
+```
+
+- **`pictures` at the top** holds each picture under its name: its `type`,
+  `image/png` or `image/jpeg`; the picture's file as `data`, in base64; and,
+  if wished, a `description` by language, for screen readers and for lists.
+  A description need not be in every language of the test, nor only in
+  those.
+- **A category lists its pictures by name**, in `pictures`. They are the same
+  in every language. `stimuli` stays the words by language and may be an
+  empty list: in a language a category shows its words of that language,
+  then its pictures, as one list. It needs at least one of either.
+- **A name** is 1 to 64 lowercase letters, digits or hyphens, starting with
+  a letter or digit. It is what a saved session and the tables give as the
+  stimulus of a picture trial, so it may not also be one of the test's
+  words, letter for letter, in any category or language.
+- **The data** is base64 as RFC 4648 writes it, and the rule is on the text,
+  so that every platform refuses the same files: only the 64 characters
+  `A`–`Z`, `a`–`z`, `0`–`9`, `+` and `/`, in groups of four, the last group
+  padded with `=`, with no line break or space. Decoded, a picture may be up
+  to 1 MB (1,048,576 bytes), and its first bytes must be those of its type:
+  `89 50 4E 47 0D 0A 1A 0A` for PNG, `FF D8 FF` for JPEG.
+- **Every picture is listed by exactly one category, once.** A category may
+  not list a picture the file does not hold, and the file may not hold a
+  picture no category lists.
+- **Versions.** A file of version 1 has no `pictures`, at the top or in a
+  category, not even empty. A file of version 2 need not have any; but an
+  app writes version 1 for a test without pictures.
+
+These rules are on the bytes. Whether a picture can be drawn takes the
+device, and the app sees to it:
+
+- when a file is imported, the app tries to decode every picture, and a
+  picture it cannot draw refuses the file, as any other problem does
+  (`unreadablePicture`);
+- the pictures of a session are decoded before its first block, never during
+  a trial: the onset of a trial must not include decoding;
+- a picture is decoded to no more than the size it is shown at;
+- every picture is shown whole, with its proportions, in a frame of the same
+  size, where a word would be.
+
+`examples/shapes-pictures.json` is a test with pictures: round and angular
+shapes sorted with good and bad words. Its ten shapes are drawn by a script
+of the iOS app (`scripts/draw-shapes-example.py` there), so nobody else has
+rights in them.
 
 ### Single-target tests
 
@@ -121,7 +184,8 @@ have:
 - an `id` of 1 to 64 lowercase letters, digits or hyphens (it becomes a file
   name), and the same for category ids;
 - language codes of two or three lowercase letters, a name in the default
-  language, and no empty label or stimulus;
+  language, and no empty label or word; in every language, each category
+  has a word or a picture;
 - at most 400 trials in a block and an `interTrialIntervalMs` of 0 to 5000;
 - `proportions` only in single-target blocks that show the target, with a
   number of trials that fills whole mini-blocks;
@@ -130,16 +194,16 @@ have:
 - `dropAboveMs` above `fastBelowMs`, `maxFastProportion` between 0 and 1, and
   positive, ascending thresholds.
 
-A file may be up to 1 MB (1,048,576 bytes). A file may not take the id of a
+A file may be up to 10 MB (10,485,760 bytes), a study file too. A file may not take the id of a
 test that comes with the app. A number written with a fraction where a whole
 number belongs (`20.5` trials) is refused, not rounded.
 
 Which files are refused, and for what, is fixed by the cases in
-`cases/definition-cases.json`: 91 files, 71 to refuse and 20 to accept. Each
+`cases/definition-cases.json`: 148 files, 113 to refuse and 35 to accept. Each
 case is one of the tests or examples of this folder with a few changes, or a
 text that is not a test at all, and the problems an app must find in it. A
 problem is named by a code (`unevenTrials`, `sharedStimulus`, …) and by where
-it is: a block counted from 1, a category, a language, a word. The file lists
+it is: a block counted from 1, a category, a language, a word, a picture. The file lists
 every code with its meaning. The codes and the places are the same in every
 app; the sentence an app shows for a problem is its own.
 
@@ -160,8 +224,9 @@ A test together with the research settings of a study:
 
 `name`, `showScoreToParticipant` and `pairingOrder` (`random`,
 `referenceFirst`, `referenceLast`) are optional; a missing one leaves the
-device's setting as it is. `examples/coffee-tea-study.json` is one; the
-schema is `schema/iat-study.schema.json`.
+device's setting as it is. The test inside may be of version 1 or 2.
+`examples/coffee-tea-study.json` is one; the schema is
+`schema/iat-study.schema.json`.
 
 ### Writing a test in an editor
 
@@ -200,13 +265,16 @@ does is the same in every app, so that the same work gives the same file:
 - **What is still to put right** is listed by code and place, as the
   problems of a test file are: a missing name, an id that cannot be one or
   that another test has, a missing version, a category without a label or
-  without words, a word listed twice or in two categories, a start or
-  continue button without words. A test can be saved when nothing is
+  with neither words nor pictures, a word listed twice or in two
+  categories, a start or continue button without words. A test can be saved when nothing is
   listed and its file passes every check above.
 - **The file** has names, labels, words, the version and the licence
   without the spaces around them, and no description when it is empty.
+- **Pictures are kept.** A test with pictures keeps them through every
+  step, and its file is of version 2; a test without is saved as version 1.
+  There is no step yet that adds or removes a picture.
 
-`cases/draft-cases.json` fixes all of this: 48 tests being written, each
+`cases/draft-cases.json` fixes all of this: 53 tests being written, each
 with where it starts, what is done to it, and what its id, its issues and
 its file must be afterwards; and a table of names with the id each gives.
 Not fixed: a name in another script than the Latin one, which the iOS app
@@ -241,8 +309,9 @@ target on the same side as the reference attribute.
 
 ### Which words a block shows
 
-Every category shown in a block gets the same share of its trials. Each
-category's stimuli are shuffled; when the share is larger than the list, the
+Every category shown in a block gets the same share of its trials. A
+category's stimuli are its words in the session's language and then its
+pictures, as one list. Each category's stimuli are shuffled; when the share is larger than the list, the
 same shuffled list is used again from its start. Then the whole block is
 shuffled. For the tests that come with the apps this gives 10 trials for each
 category in the 20-trial single blocks, 5 in the 20-trial combined blocks and
@@ -367,7 +436,7 @@ session sends nothing anywhere.
 | `sides` | `targets` and `attributes`: the category ids in the slots `T1`, `T2` and `A1`, `A2`. In a single-target test the empty slot is an empty text |
 | `referencePairingFirst` | Whether the reference pairing came first |
 | `blocks` | For each block: `number` from 1, the category ids on the `left` and on the `right`, the count of `trials`, and `isScored` |
-| `trials` | The trials answered, in order: `block`, `trial` (its place in the block, from 1), `stimulus`, `categoryID`, `role`, `correctSide`, and the four values of [What a response means](#what-a-response-means) |
+| `trials` | The trials answered, in order: `block`, `trial` (its place in the block, from 1), `stimulus` (the word, or the name of the picture), `categoryID`, `role`, `correctSide`, and the four values of [What a response means](#what-a-response-means) |
 | `scoring` | The scoring rules of the test, as in its file |
 | `score` | `isValid`; `trialCount`, the trials the score is worked out from (so without those under `dropBelowMs`; for a session that is not valid, the count of step 2); `fastCount`; and for a valid session `rawD`, `d` and `band`. Left out when no score could be worked out |
 | `scoreError` | Then, the reason, as written under Scoring |
@@ -442,7 +511,7 @@ How the files are written:
 |---|---|
 | `session_id`, `participant`, `test_id`, `test_version`, `language`, `started_at`, `reference_pairing_first` | The session, repeated on every row |
 | `block`, `block_scored`, `block_left`, `block_right` | The block and its layout; the category ids of a side are joined by `+` (`male+career`) |
-| `trial`, `stimulus`, `category`, `role`, `correct_side` | The trial |
+| `trial`, `stimulus`, `category`, `role`, `correct_side` | The trial; the stimulus is the word, or the name of the picture |
 | `onset_ms`, `first_latency_ms`, `latency_ms` | One decimal |
 | `errors` | Wrong responses before the correct one |
 | `time_point`, `response_input` | Of the session. `response_input` is `touch` for a session without the field |

@@ -11,7 +11,7 @@ trials,block_scored,flag,1 when the block counts for the score.
 trials,block_left,text,"Identifiers of the categories shown on the left in this block, joined by +."
 trials,block_right,text,"Identifiers of the categories shown on the right in this block, joined by +."
 trials,trial,integer,"Position of the trial in its block, from 1."
-trials,stimulus,text,The word that was shown.
+trials,stimulus,text,"The word that was shown, or the name of the picture."
 trials,category,text,Identifier of the category the word belongs to.
 trials,role,text,Whether that category is a target or an attribute.
 trials,correct_side,text,The side of the correct response: left or right.

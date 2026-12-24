@@ -1,10 +1,10 @@
 {
-  "takenOn": "2026-12-23",
+  "takenOn": "2026-12-24",
   "apps": {
     "iat-ios": {
       "folder": "../iat-ios",
       "branch": "swift-rewrite",
-      "commit": "52766fcc9e9971ae55b9cd5a6d2516aa7cbec5d3"
+      "commit": "3f0a30b0d69712d52b38c34945d2fdd78c932403"
     }
   },
   "folders": [
@@ -50,6 +50,11 @@
       "path": "iat/examples/coffee-tea.json",
       "app": "iat-ios",
       "from": "examples/coffee-tea.json"
+    },
+    {
+      "path": "iat/examples/shapes-pictures.json",
+      "app": "iat-ios",
+      "from": "examples/shapes-pictures.json"
     },
     {
       "path": "iat/vectors/dscore-vectors.json",

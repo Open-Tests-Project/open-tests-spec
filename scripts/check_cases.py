@@ -28,6 +28,7 @@ with the first schema when it has none of them.
 Needs the package jsonschema (pip install jsonschema). What an app makes of
 each case is checked by the app's own tests, which read the same cases.
 """
+import base64
 import copy
 import importlib.util
 import json
@@ -63,10 +64,15 @@ def at(document, pointer):
 
 
 def apply(document, change):
-    """One change of a case: {"set": pointer, "to": value}, {"remove": pointer}
-    or {"copy": pointer, "to": pointer}."""
+    """One change of a case: {"set": pointer, "to": value}, {"remove": pointer},
+    {"copy": pointer, "to": pointer}, or {"set": pointer, "toBase64": {"hex":
+    bytes, "zeros": count}}, which puts there the base64 of those bytes
+    followed by that many zero bytes."""
     if "copy" in change:
         change = {"set": change["to"], "to": copy.deepcopy(at(document, change["copy"]))}
+    if "toBase64" in change:
+        made = bytes.fromhex(change["toBase64"]["hex"]) + bytes(change["toBase64"]["zeros"])
+        change = {"set": change["set"], "to": base64.b64encode(made).decode("ascii")}
     pointer = change["set"] if "set" in change else change["remove"]
     steps = tokens(pointer)
     parent = document

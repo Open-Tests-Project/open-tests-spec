@@ -1,0 +1,374 @@
+{
+  "blocks": [
+    {
+      "left": [
+        "T1"
+      ],
+      "right": [
+        "T2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "A1"
+      ],
+      "right": [
+        "A2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T1",
+        "A1"
+      ],
+      "right": [
+        "T2",
+        "A2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T1",
+        "A1"
+      ],
+      "right": [
+        "T2",
+        "A2"
+      ],
+      "trials": 40
+    },
+    {
+      "left": [
+        "T2"
+      ],
+      "right": [
+        "T1"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T2",
+        "A1"
+      ],
+      "right": [
+        "T1",
+        "A2"
+      ],
+      "trials": 20
+    },
+    {
+      "left": [
+        "T2",
+        "A1"
+      ],
+      "right": [
+        "T1",
+        "A2"
+      ],
+      "trials": 40
+    }
+  ],
+  "categories": [
+    {
+      "id": "round",
+      "label": {
+        "en": "Round",
+        "it": "Tondo"
+      },
+      "pictures": [
+        "circle",
+        "oval",
+        "ring",
+        "cloud",
+        "pill"
+      ],
+      "role": "target",
+      "stimuli": {
+        "en": [],
+        "it": []
+      }
+    },
+    {
+      "id": "angular",
+      "label": {
+        "en": "Angular",
+        "it": "Spigoloso"
+      },
+      "pictures": [
+        "triangle",
+        "diamond",
+        "star",
+        "cross",
+        "bolt"
+      ],
+      "role": "target",
+      "stimuli": {
+        "en": [],
+        "it": []
+      }
+    },
+    {
+      "id": "good",
+      "label": {
+        "en": "Good",
+        "it": "Positivo"
+      },
+      "role": "attribute",
+      "stimuli": {
+        "en": [
+          "Laughter",
+          "Happy",
+          "Glorious",
+          "Joy",
+          "Wonderful",
+          "Peace",
+          "Pleasure",
+          "Love"
+        ],
+        "it": [
+          "Risata",
+          "Felice",
+          "Glorioso",
+          "Gioia",
+          "Meraviglioso",
+          "Pace",
+          "Piacere",
+          "Amore"
+        ]
+      }
+    },
+    {
+      "id": "bad",
+      "label": {
+        "en": "Bad",
+        "it": "Negativo"
+      },
+      "role": "attribute",
+      "stimuli": {
+        "en": [
+          "Awful",
+          "Failure",
+          "Agony",
+          "Hurt",
+          "Horrible",
+          "Terrible",
+          "Nasty",
+          "Evil"
+        ],
+        "it": [
+          "Tremendo",
+          "Fallimento",
+          "Agonia",
+          "Dolore",
+          "Orribile",
+          "Terribile",
+          "Cattivo",
+          "Malvagio"
+        ]
+      }
+    }
+  ],
+  "counterbalancing": "randomSides",
+  "defaultLanguage": "en",
+  "format": "open-tests/iat-definition",
+  "formatVersion": 2,
+  "id": "shapes-pictures",
+  "interTrialIntervalMs": 250,
+  "license": "Apache-2.0",
+  "name": {
+    "en": "Round – Angular shapes IAT (pictures)",
+    "it": "IAT Forme tonde – Forme spigolose (figure)"
+  },
+  "pictures": {
+    "bolt": {
+      "data": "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",
+      "description": {
+        "en": "A lightning bolt",
+        "it": "Una saetta"
+      },
+      "type": "image/png"
+    },
+    "circle": {
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAPAAAADwBAMAAADMe/ShAAAAMFBMVEX////+///+/v79/f38/f38/PzW3d92ipMuTVkoSFUnR1QnRlQmRlMlRlMgQU4YOkjpH1msAAAErElEQVR42u2cv2/TQBTHDzs2KwN/QJQSdbUqwhx+7VZDW8ZIqCEgQRFSm05kos1CsiE5ctOtUirT/gmdbR1iQxQh2CCpRLLRlkLCBcSABLXPvvMXqfddku2jd/f87Hv33iNESUlJSUlJSUlJSUkpNeWmbjDN5NKF3izN/P4/VbiVElwrlCY/c/MVpsW5yf9CKSsde65gETJfqdUazdFgMOw1arXKIiF66YJc7qUiMSq1xng8Ghw4TDuD4XjcqFVskrkmc5VLxLi7ujf+zJDbHmUKttnf9+OT9RWbFKStt14k86vDke9s0z+07bjD0foiyVhyuHlmbnPUbdO/qNse9pjRszK4l8mV1XH/r9if6M54/Q65Lp47Q5i5jkf/qcBhRpMpCdzWQZuequ7OkXAy437Yd2mI/I3vgsl5cnfoezRUgTtaEelhBuM6NJIcRraFPb/Rub/Igp5nzV5odWlktY+WDTExrGi29imHNo7KGSGOZTzpezzgoPPJnhWxwdWvLuWSv7smYJvthQEnl5EHy0ZS7kWz5VBuOUflqwk9OnuvT2Oo81xL5tnWwnc3Dtj/sKwnCllGvU1jqXtoJwlgdvWYxtTmWgL/MsymGxfs98rxTbaX9mlsbXwx4ht84sYH+3uxTbaXAppAXlyTDfOblwQcvIppckKDY5uc1ODYJic2OKbJhvnVSwoOdmOYbFX3aWJtrHFHbC3fdJOD/d4s70vq0vQxFaDNx7zHZrvuigD7hwavawkxmJnM6V7W/bdiwC+2uNxLm2u6YsB+b47HvYzzglaarfUjnrUuLrmiwP6XDE8OrSkO3OPIvglcab61Lj50xYH9jxnESnOttdCV5lnrXPWtSPCLtVy6cZo7XmfMPhWqTrkY7Sgudosnm2yl/zDxPFBWXTT4UIdscdRN1qePRYM3H0fZZOsBFa7XUda6KHqLJ5scwbs045knGhy8sbNpB+ro4Vq73RcP7jzNph8+ooYQuy4DHP6e0IymJx4c9EK9S9gRgvdAISFuRYtd2dsHMsA7TzWEU0dxaylOHcWt8zKceuLWIbcUuilli9kml630I3WUaJ2RBy4inqbw5yl7/50c8MstLSSP6MoB+yHZRUmPcfiDbMkD6yGJRE8OODg9uaiZz2SB35Sz6Z4iop0mMuaxLPDmqWBpETMsZuoywdb/CNYW5DnXchbxjgh7S5w9sPXQkwUOPurp5Kn58taSvqrDv6wVWIHlgVGPEyyAqJdEamDYh8DZ++aCfd7CPuhhRxjYoQ12TIUdzHGpCFjyBZZugiXYYClFWBIVljaGJcpxVwOwyxDY9Q/swgt2xQe71IRd4+IurmFX9bjiBFQ5BqwABVdyAysygpVVwQrJcKVzsGJBWHkkrCAUVwILK/qFlTnDCrtxpeyw4n1YuwKuQQPWkgJrwsG1HcEarXCtZbBmOlj7IK5hEtYiimuKhbUB4xqfYa3euOZ2WDs/boABbGQDbkgFbCwHbhAJbPQKbtgMbrwObKAQboQSbmgUbEwWbjAYbhQabvgbbtwdbsAfbqQhbogjbmwlblAnbjQpwQ1jxY2fBQ7cRY4YVlJSUlJSUlJSUlI64/oBGksFxAC4/0IAAAAASUVORK5CYII=",
+      "description": {
+        "en": "A circle",
+        "it": "Un cerchio"
+      },
+      "type": "image/png"
+    },
+    "cloud": {
+      "data": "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",
+      "description": {
+        "en": "A cloud of circles",
+        "it": "Una nuvola di cerchi"
+      },
+      "type": "image/png"
+    },
+    "cross": {
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAPAAAADwBAMAAADMe/ShAAAAMFBMVEX////+/v78/f3y9PXx8/Tw8/PL1NZVbng0Ul4pSVYnR1QmRlMjRFEjQ1AiQ1AcPkslF7MQAAABO0lEQVR42u3csUlDURSA4ffUARJdIFrYCxYZIAEHsNBOLFwkClFEKwtFsJUnOIDBAWzMAG5gkQkEhdTecyFyeRK+vz/349QHblVJkiRJ8+puUGcZN94YBO2Uczv9cdCoLgfvfc2STU9Lwm9Nsvui8Ock2TMYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAYXhruZNg8i+Gw9N7/4yv0IHi38bL07iNuPNx5mxoe9hLs6znUxCXrMTZ8f/S7Xa9fvs7iPCH7NDM+mSfjyrol7iuCXzHDzkISvwof/HBgMBoPBYDAYDAaDwWAwGAwGg8FgcLvHkLbOP20dvFo78bV31Py/Z1ynejAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDE78bXybrOjfxoffQTfl4Gr7JOi4WsJWtoJ6lSRJkjTvBz9pZteqUHp6AAAAAElFTkSuQmCC",
+      "description": {
+        "en": "A cross",
+        "it": "Una croce"
+      },
+      "type": "image/png"
+    },
+    "diamond": {
+      "data": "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",
+      "description": {
+        "en": "A diamond",
+        "it": "Un rombo"
+      },
+      "type": "image/png"
+    },
+    "oval": {
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAPAAAADwBAMAAADMe/ShAAAAMFBMVEX////+///9/f78/f38/Pzq7e6xvcFjeoMsS1goSFUnR1QnRlMmRlMlRlMeP00XOUcmfbYRAAAD5ElEQVR42u2bP0/bQBTAXcdJ1op+Adc1ewr9AFYapR2jSgTGDPnTiTKUJEvJ0jYMNJmdmmQOCjD3G+DoKsYWVMEGCRJ4axIEds9UHRB24iQ+XiXeT4pAAemn93x+Pt+94zgEQRAEQRAEQRAEQRAEQRAEQRAEQRA2zEjzsVhUukGOxealp/chfRaT7n4rxeaYymfkqP1jdiGbzeYKN+Tprwtv7G/lKCv3M9s6m8wWil8uLMsy6Mcy6efiZ7mQzdhyec5/6yM5Qq1UemyZ54fqLbaPDOuayqk7EH3sr9fWJnPrhnmuq2qtRW7RbqqqdmSY6/mMrfYzyQonJAsV67yp1ogL9E9HVqeQof/qV8L5lzTa4r55oG6RoWypm8ZVmUb9QvQlXJGLF3ZNXW2RkbRVzbgspDneh6BlLpirmHqNeKSpGZ18gpv2SvMKFy9aXZWMgVq3ymlOmCrdfITPVa69JPl2wo87eTEwhfmJGMwZ3RoZm2bdzCf455Nf3lDRbLbIBLRrRjk16YWWufjatUomRD0+TU9mFrhk6axGJqa508twykTealcjU6DX+xOYeTFePZjKS82b/TQvjnsfhardFpmSdr2fGvOuigRL03ttcy8RGMcrBT8MNOIDeuNHQhpnYL298sVLzfufvQ8wXlk0ffJSs7HquWyLoWqN+Eazn+I9JlpY6xIfqZ8q3pKtLA40P8V6Y1XwdIVDlQ3iK3udlOildCwfEJ/ZPPFQRsSwv4n+m+yVkeOLF0pfie986ymjQhYXB4QBjdURIfPB0gYL8V4vMTxk6VWfMKH6XhpeLNkEbIc8tHAKYUYB05BXhpUv5Z3GSqz/HlK+AqHLFitxezcVcR9aS13CjPon9+GllDR2Yr0nuGd6QBjScM21tHTIUrztmusIy0zbuQ6AZNo913y4y1ZcX3EuXpFlja1YP3HOtVRiLe45jq5AkHGmaa4TEccHxIC1uOH4oBBfn7EW73zkIcaW2+hSSuzFjuVarrRYi9udqNM07zthzi+HKZ8QGrAXN1LK/yPmw/chdqjWYGKJff2wK8jdai2ynX78m4TwKIYTgw2uh3cfP8BaDfVYBJsIwE19wCZ7YNNbsAk92CsM2Esb3Gsq2Is52FIE2OIL3HIT2AIb2JIi3CIq2LIx2EI53NYA2GYI2PYP3IYX2BYf3KYm2DYu3MY12FY9XHMCXDsGWAMKXMsNWJMRXFsVXCMZXOscWLMgXHskXEMoXAssXNMvXJszXGM3XCs7XPM+4HEFuAMacEdSAA/hAB47gjtoBXm0DPAwHeTxQQRBEARBEARBEARBEARBEARBEARBHiZ/AHAXsk/KKRIzAAAAAElFTkSuQmCC",
+      "description": {
+        "en": "An oval",
+        "it": "Un ovale"
+      },
+      "type": "image/png"
+    },
+    "pill": {
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAPAAAADwBAMAAADMe/ShAAAAMFBMVEX////+///+/v78/f319/fQ19pheYIrSlcoSFUnR1QnRlMmRlMlRlMiQ1AdPkwYOkhP+n9LAAAEAklEQVR42u2du24TQRSGRzvr1BG8gGMj6sEG6ohrawliV4RbHEsgJU1IQFbsCrC14FQIIyAtT4Ds1QjScamoUEgBVNggEVIRB0XOsgbENY5npDM7Qvq/F/h0zp6ZcXN+MwYAAAAAoImTTH8nHq32N196JDpvMs7csexkj7HRUD0cUbkp5mYLi8FWEKwF3dn8CcYj6bcj2FghWH12vRIy570JGnnBRRReN7v0sVKVP6hXHndnM44w740Vtho/tT386tq1jGO62yJ2oVuRf1F/0cpww/PsXty8Iv+hWTNs5iy3WZTb0Fx4Ikx+ZnGsu603NC/lDR6qZKxclX14sGqu2Q6bWpZ98dZHhbFGf/H6i/1y3lDJ3J0uyh1otDNmShbZjtyR0iUjJfNYqbizuPnWSMnxY205gJu3DJTs7JkuDhI3lw2UvHuoIwdSm0nQj9bggsPBbpH/BuOxDalA+Qx1rxO5FRVx8zO30eneeB2KE3e6I6WNXidyz9XE1L1W7HQobpPONY+9l9JGr/nQhqr4PukdIsY9VXFjnZN+YmWxT3mgeOyGVGaB8KHgQx11ce0cnTh+fEVd7L+k+8jitKcuppwu5evjW8WtFNmPD3f+rrpYLpJNl8a9RXt3aQ11eJ7oxHs3dMT3Zxwbpyl8oN5RjbU4pTNbskH2JGsdY8qDrHWMw1YTirUqbrao3idNsb88SiROWRJr3pjhw0h0Z0IMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMMcQQ/01yytKGl7XVMm0x3TJdUdpZH7S2MDnu2VkRtbYU6xzUWny+R7YGrLn4XDsXjzZ2RZKvemvemTW66AStG4Tu4rIYYKB1nijDV7TGenFmxEbyCnH2ilB/kf2ndLPVm66ineiVXRqX5kNuI8iIPMoorfqRfeLwJuUnmfYTa5zk2vkUqdjZX1Iq2X9EncImxu/a6LRyr8tnhZXwN/JAspDE8bbCz62X3ECi4fzA8fKXTGQaityrQeL6O24kxLE7oGR/4YyR3EqRG/CVvRYftpFbaSi18lvJO57l0lVTaaxhNmm9v/d2J2Ms+VYMferb7OaLCW4wUTnXLwfWL19iBqN+uTvV3tbsz69nUoyZDHOefu9t5+0YjnMO46unP1T/DXPuTJgOsObxA1Pdyp9vc+VxZ4IZj+zmLFYIXv1S+3Vv7ckJlmLG2R13s+WtleuV6p079crlG2ub+UwU3rBmwY5OloKt1dev3wRBe3aMOfsYiyZ3n7Gj2cnC3NzsZP6k6OXhR0WyN0rukSOHew1IsShJfv97g3Q6NcyixkkkRhgAAAAA/mO+Aq1w8O+xf8NlAAAAAElFTkSuQmCC",
+      "description": {
+        "en": "A rounded bar",
+        "it": "Una barra arrotondata"
+      },
+      "type": "image/png"
+    },
+    "ring": {
+      "data": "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",
+      "description": {
+        "en": "A ring",
+        "it": "Un anello"
+      },
+      "type": "image/png"
+    },
+    "star": {
+      "data": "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",
+      "description": {
+        "en": "A star with five points",
+        "it": "Una stella a cinque punte"
+      },
+      "type": "image/png"
+    },
+    "triangle": {
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAPAAAADwBAMAAADMe/ShAAAAMFBMVEX////+///9/v78/f38/Pz7/PzR2NqTo6lheIErSlcoSFUnRlMmRlMlRlMcPkwWOEYHhppnAAAFFklEQVR42u2cv04bQRDGjfccu4zECyBboV5sWUp5XVorKBJ0EV0KEEWklEaK0joVkSJdyAsQ8gKGLoXxpkVCDi0BUqQEp0hibOM74P7szs7MUez3AiMYfZ9+39xCoeDk5OTk5OTk5OT0kFRcyG1yPmPF4qbMZ3DlWzWXwXLjp8hlwc2dLy/z+F2L8p+9rTwGV1cHh6d5/K79dnB4JvIw00lX7eWwZK8yVGpvu56DmbpK9S75f9eys6tU//g5d16LRxdqpM+bPvPg+ZXx4P2jGr+Zrgf3rjzuvPzUvR6sDpgNVSoPx3MVd2pWXw0mg7lT038fTAefLT9mNdMPNRWvoUTl4mbwPmtqyo3dm8G9yxLf3LlmZza4f7zGl5rejZnGS97iW3JtdRAOVkd8hmq1g3AuI4YUF6d5OQ0vttQcw0dk8LslLjOtR+eODOVxwkdkyefLC5zwETHUZosTPkLtb1c54SOyZB4MGZW13duD1XcWQ5XKwztzmTCkeisvGTFkBh/R1GywwkfUUD4nfERTs84JH6ypGYWPUAzlzbtvpsmSJTl8XMQN7pJjSKsdxA3uUWNI8ckt+ODDkDvwERn8VnLCB5+hZJyZpuVtgRM+Qn0lNdQ9+ODCED/eTORLLjaTVjxKzZM1yZ2X9OUtBj4iP/Ip3clLJq+YtLyN4KObPJgwNUXlXKUN3l7ihA8OQzU6qYP7x0SpmWomyvJWS87LaWp+qHLnJWl5S4QP6vImslZMVd7kej9rME15k50gczDFDTkFPmjLm3iqMZjiy1ummYhuyGnwQVrevGwz0WBIKnxQ3pC1VkyAIePP1DrCxpDEsnb/GoKLIfUNvR8YHUOkjpkIbshaeUmBIQmXD/ryJvXMNFmyYIWPMDUxMUQzLyfaQcSQ+vpAfzAmhsRcitNSs4GXl7+UgfAwJPZSnJaadZ6yRpaaMZ9deDBEmJgJc8m68BGmJtIDIL8dmA1GKm/a8BHqAOXkpQ0f2OUt8VJMnZra8IGMIQbwgftRZn4FMBgDQ4zNhFTeZm/klFlqWj8AKpWHCiD78jZ7I2co6/JmBB+I5S32MzVHeTOED7zyZggfaBgy1+wAB1tiiAczk315q60OoIPtUrPVDqCDrTDkzhs5M9mUNwB84GAIAD5wMERCzWR5QwbBBwbXg+AD44bsw81khSGmZQ0tNUvlobISFEOq8Ly0wxAgfEQMdSVY4cMWQ8DwYfsACAwflhgChw/LB0CerZmgqWlwKcbFkFY7sB8MuCGbXIpTUtP8AZAVfNikphV82DwAkvZmApU3S/iAp6YlfMAxxMcwE8BQxSbOio0xBCUvIalpDx/AG7LEWrFhect4I0dX3jLeyNGVNwT4gJW3RgdzsH55QzSTmaFqWHlp+kekPp6ZjMobDnwAbsgCd8X6GKLxRo6mvGm8kSPBEDT4MMUQrTdyFDdkZDNplzc8+DD88jb6Vy4KXTo3ZET4MCtvBCvWwhDAZ2ocDEEqa+YYov1GDhtDJL6ZtB4AEeSlHoagXD4gD4AkhZk0UhMbPrTLm1ceKkW1ZIn1Rs5M6X9Ean0pTllyGoYYvpHDwxCESzEsNVHLmkFq2n52AWOIoDNTuqFI4EMHQ1rtgHJwYmpafaa2uSETwUd2eUO6FKfdkAUnfGSWNzL4yErN+RX6wbHlzac1U6KhRvDxkVxxGOKV//4j1+841nz2hkGvCw9I3gsG+QUnJycnJycnJycnJycnpweo/y8TK0Wj230/AAAAAElFTkSuQmCC",
+      "description": {
+        "en": "A triangle",
+        "it": "Un triangolo"
+      },
+      "type": "image/png"
+    }
+  },
+  "reference": {
+    "attribute": "good",
+    "note": "A positive D means the reference target was paired more easily with the reference attribute (Round with Good, Angular with Bad): an automatic preference for round shapes.",
+    "target": "round"
+  },
+  "scoring": {
+    "dropAboveMs": 10000,
+    "fastBelowMs": 300,
+    "maxFastProportion": 0.1,
+    "method": "greenwald2003",
+    "pairs": [
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "standardDeviation": "sample",
+    "thresholds": [
+      0.15,
+      0.35,
+      0.65
+    ]
+  },
+  "sources": [
+    "Good and bad words, instructions and feedback wording adapted from Project Implicit's Minno IAT task scripts (https://github.com/baranan/minno-tasks), Apache License 2.0.",
+    "The ten shapes were drawn for Open-Tests-Project by scripts/draw-shapes-example.py of the iOS app's repository; nobody else has rights in them.",
+    "The contrast follows the preference for curved objects reported by Bar, M., & Neta, M. (2006). Humans prefer curved visual objects. Psychological Science, 17(8), 645-648.",
+    "Italian translation written for Open-Tests-Project."
+  ],
+  "texts": {
+    "en": {
+      "about": "An example of a test with pictures: round and angular shapes, sorted together with good and bad words.",
+      "continue": "Continue",
+      "enterParticipantName": "Enter the name of the participant:",
+      "instructions": [
+        "Pictures or words representing the categories at the top will appear one-by-one in the middle of the screen. When the item belongs to a category on the left, press the button on the left; when the item belongs to a category on the right, press the button on the right. Items belong to only one category. If you make an error, an X will appear - fix the error by hitting the other button.\n\nThis is a timed sorting task.\nGO AS FAST AS YOU CAN while making as few mistakes as possible. Going too slow or making too many errors will result in an uninterpretable score. This task will take about 5 minutes to complete.",
+        "See above, the categories have changed. The items for sorting have changed as well. The rules, however, are the same.\n\nWhen the item belongs to a category on the left, press the button on the left; when the item belongs to a category on the right, press the button on the right. Items belong to only one category. An X appears after an error - fix the error by hitting the other button. GO AS FAST AS YOU CAN.",
+        "See above, the four categories you saw separately now appear together.\nRemember, each item belongs to only one group. For example, if the categories round and good appeared on the separate sides above - round shapes would go in the round category, not the good category.\n\nThe green and white labels and items may help to identify the appropriate category. Use the left button and the right button to categorize items into four groups left and right, and correct errors by hitting the other button.",
+        "Sort the same four categories again. Remember to go as fast as you can while making as few mistakes as possible.\n\nThe green and white labels and items may help to identify the appropriate category. Use the left button and right button to categorize items into the four groups left and right, and correct errors by hitting the other button.",
+        "Notice above, there are only two categories and they have switched positions. The concept that was previously on the left is now on the right, and the concept that was on the right is now on the left. Practice this new configuration.\n\nUse the left button and right button to categorize items left and right,and correct errors by hitting the other button.",
+        "See above, the four categories now appear together in a new configuration. Remember, each item belongs to only one group.\n\nThe green and white labels and items may help to identify the appropriate category. Use the left button and right button to categorize items into the four groups left and right, and correct errors by hitting the other button.",
+        "Sort the same four categories again. Remember to go as fast as you can while making as few mistakes as possible.\n\nThe green and white labels and items may help to identify the appropriate category. Use the left button and right button to categorize items into the four groups left and right, and correct errors by hitting the other button."
+      ],
+      "interpretation": [
+        "a strong automatic preference for round shapes over angular shapes.",
+        "a moderate automatic preference for round shapes over angular shapes.",
+        "a slight automatic preference for round shapes over angular shapes.",
+        "little to no automatic preference between round shapes and angular shapes.",
+        "a slight automatic preference for angular shapes over round shapes.",
+        "a moderate automatic preference for angular shapes over round shapes.",
+        "a strong automatic preference for angular shapes over round shapes."
+      ],
+      "left": "left",
+      "moreInfo": "For further information, please visit the Project Implicit website:<br>https://implicit.harvard.edu/implicit/",
+      "notValid": "Test not valid: too many responses were faster than 300 ms to determine a result.",
+      "or": "or",
+      "participantName": "Participant's name:",
+      "right": "right",
+      "start": "Start",
+      "testType": "Implicit Association Test",
+      "title": "Round - Angular shapes IAT",
+      "unknownParticipant": "unknown",
+      "whichSuggests": "which suggests ",
+      "yourScore": "Your IAT score (D-score) is:"
+    },
+    "it": {
+      "about": "Un esempio di test con figure: forme tonde e forme spigolose, da classificare insieme a parole positive e negative.",
+      "continue": "Continua",
+      "enterParticipantName": "Inserire il nome del partecipante:",
+      "instructions": [
+        "Nella parte alta dello schermo sono indicate 2 categorie. Al centro dello schermo appariranno una serie di figure o di parole in successione appartenenti ad una delle 2 categorie. Quando l'elemento al centro appartiene alla categoria a sinistra, premete il bottone a sinistra; quando l'elemento al centro appartiene alla categoria a destra, premete il bottone a destra. Gli elementi al centro appartengono univocamente ad una categoria. Se commettete un errore, apparirà una X rossa: correggete l'errore premendo l'altro bottone.\n\nQuesto è un test a tempo: ESEGUITELO PIU' VELOCEMENTE CHE POTETE cercando di commmettere il minor numero di errori. Se andrete troppo lentamente o commeterete troppi errori, il test non sarà interpretabile.\nPer completare il test occorreranno circa 5 minuti.",
+        "Guardate la parte in alto dello schermo: le categorie sono cambiate. Allo stesso modo, anche gli elementi che appariranno al centro dello schermo sono cambiati. Tuttavia, le regole sono rimaste le stesse.\n\nQuando l'elemento al centro appartiene alla categoria a sinistra, premete il bottone a sinistra; quando l'elemento al centro appartiene alla categoria a destra, premete il bottone a destra. Gli elementi al centro appartengono univocamente ad una categoria. Se commettete un errore, apparirà una X rossa: correggete l'errore premendo l'altro bottone. ANDATE IL PIU' VELOCEMENTE POSSIBILE.",
+        "Guardate la parte alta dello schermo: le 4 categorie che avete visto separatamente, ora appaiono insieme.\nRicordate, gli elementi che appariranno al centro dello schermo appartengono ad una sola categoria. Per esempio, se le categorie tondo e positivo appaiono su lati diversi dello schermo, le forme tonde andranno nel lato della categoria tondo, non in quello della categoria positivo.\n\nIl colore verde e bianco delle categorie e delle parole vi aiuteranno ad identificare la giusta categoria. Usate il bottone a sinistra ed il bottone a destra per assegnare gli elementi che appariranno al centro alle 4 categorie, alla sinistra e alla destra dello schermo, e correggete gli eventuali errori premendo l'altro bottone.",
+        "Usate ancora le stesse 4 categorie. Ricordate di farlo il più velocemente possibile, commettendo il minor numero di errori.\n\nIl colore verde e bianco delle categorie e delle parole vi aiuteranno ad eseguire il compito. Usate il bottone a sinistra ed il bottone a destra per assegnare alle 4 categorie gli elementi che appariranno al centro dello schermo, e correggete gli eventuali errori premendo l'altro bottone.",
+        "Notate ora che ci sono solo 2 categorie e che hanno invertito la loro posizione. La categoria che era precedentemente a sinistra ora è a destra e la categoria che era a destra ora è a sinistra. Fate pratica con questa nuova configurazione.\n\nUtilizzate il bottone sinistro ed il bottone destro per categorizzare gli elementi a sinistra e a destra, e correggete gli errori con l'altro bottone.",
+        "Ora, le 4 categorie compaiono assieme in una nuova configurazione. Ricordate, ogni elemento appartiene solo ad una categoria.\n\nIl colore verde e bianco delle categorie e delle parole vi aiuteranno ad identificare la giusta categoria. Usate il bottone a sinistra ed il bottone a destra per assegnare gli elementi che appariranno al centro alle 4 categorie, alla sinistra e alla destra dello schermo, e correggete gli eventuali errori premendo l'altro bottone.",
+        "Usate ancora le stesse 4 categorie. Ricordate di farlo il più velocemente possibile, commettendo il minor numero di errori.\n\nIl colore verde e bianco delle categorie e delle parole vi aiuteranno ad identificare la giusta categoria. Usate il bottone a sinistra ed il bottone a destra per assegnare gli elementi che appariranno al centro alle 4 categorie, alla sinistra e alla destra dello schermo, e correggete gli eventuali errori premendo l'altro bottone."
+      ],
+      "interpretation": [
+        "una forte preferenza automatica per le forme tonde rispetto a quelle spigolose.",
+        "una moderata preferenza automatica per le forme tonde rispetto a quelle spigolose.",
+        "una leggera preferenza automatica per le forme tonde rispetto a quelle spigolose.",
+        "poca o nessuna preferenza automatica tra forme tonde e forme spigolose.",
+        "una leggera preferenza automatica per le forme spigolose rispetto a quelle tonde.",
+        "una moderata preferenza automatica per le forme spigolose rispetto a quelle tonde.",
+        "una forte preferenza automatica per le forme spigolose rispetto a quelle tonde."
+      ],
+      "left": "sinistra",
+      "moreInfo": "Per ulteriori informazioni potete visitare il sito del Project Implicit in lingua inglese:<br><br>https://implicit.harvard.edu/implicit<br><br>oppure il sito del progetto in italiano:<br><br>https://implicit.harvard.edu/implicit/italy",
+      "notValid": "Prova non valida: troppe risposte sono state più veloci di 300 ms per determinare un risultato.",
+      "or": "o",
+      "participantName": "Nome del partecipante:",
+      "right": "destra",
+      "start": "Inizio",
+      "testType": "Implicit Association Test",
+      "title": "IAT Forme tonde - Forme spigolose",
+      "unknownParticipant": "sconosciuto",
+      "whichSuggests": "che suggerisce ",
+      "yourScore": "Il punteggio che hai ottenuto (D-score) è:"
+    }
+  },
+  "version": "1.0.0"
+}

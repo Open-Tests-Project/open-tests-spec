@@ -72,7 +72,7 @@ IN_TRIALS = {
     "block_left": ("text", "Identifiers of the categories shown on the left in this block, joined by +."),
     "block_right": ("text", "Identifiers of the categories shown on the right in this block, joined by +."),
     "trial": ("integer", "Position of the trial in its block, from 1."),
-    "stimulus": ("text", "The word that was shown."),
+    "stimulus": ("text", "The word that was shown, or the name of the picture."),
     "category": ("text", "Identifier of the category the word belongs to."),
     "role": ("text", "Whether that category is a target or an attribute."),
     "correct_side": ("text", "The side of the correct response: left or right."),

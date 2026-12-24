@@ -7,6 +7,7 @@
     "\"steps\" are carried out in order; \"steps\" below says what each one is. A category and a block are given by their place in the file, counted from 1; a band is counted from 0, as in the description of the scoring. A step with \"gives\" answers yes or no, and the case says which.",
     "Afterwards: \"id\" is the test's id. \"issues\" is what is still to put right, in the order of the editor's fields: the language codes, by language the names, then the id, the version, and by language each category's label and words and then the buttons. \"ready\" says whether the test can be saved: there are no issues and the file passes every check of a test file.",
     "\"values\" are values of the file the test would be saved as, each at a JSON Pointer (RFC 6901); \"absent\" lists pointers at which the file has nothing; \"file\" is the whole file. The file is compared as JSON values, not as bytes: the order of its fields and the way it writes a number are the app's own.",
+    "A test with pictures keeps them through every step, and its file is of version 2; a test without pictures gives a file of version 1. A category that has pictures needs no words. No step adds or removes a picture yet.",
     "\"slugs\" gives, for a name or a label, the id made from it: lowercase letters without their accents, digits, and one hyphen for whatever lies between them, at most 56 characters. A letter that is not a plain letter with an accent (ø, ł, æ) is left out like any other sign. An empty one means the name gives no id, and the test is then \"new-test\" and a category \"target-1\" or \"attribute-2\" by its role and its place among those of its role. A taken id gets \"-2\", \"-3\" and so on.",
     "\"words\" gives, for a text typed or pasted into a list of words, the words it holds: one on each line, or separated by commas or semicolons, without the spaces around them.",
     "Not among the cases: names in other scripts than the Latin one, which the iOS app turns into Latin letters with the system's own rules; signs that stand for other characters, such as ² or ĳ; the sentence an app shows for an issue."
@@ -97,6 +98,7 @@
       ],
       "ready": false,
       "values": {
+        "/formatVersion": 1,
         "/name": {
           "en": ""
         },
@@ -3723,6 +3725,190 @@
         "/name/en": "Something else",
         "/texts/en/title": "Something else",
         "/version": "1.0.0"
+      }
+    },
+    {
+      "name": "A copy of a test with pictures keeps them",
+      "start": {
+        "copyOf": "examples/shapes-pictures"
+      },
+      "id": "round-angular-shapes-iat-pictures-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/formatVersion": 2,
+        "/name": {
+          "en": "Round – Angular shapes IAT (pictures) (copy)",
+          "it": "IAT Forme tonde – Forme spigolose (figure) (copy)"
+        },
+        "/categories/0/pictures": [
+          "circle",
+          "oval",
+          "ring",
+          "cloud",
+          "pill"
+        ],
+        "/categories/0/stimuli": {
+          "en": [],
+          "it": []
+        },
+        "/pictures/circle/type": "image/png",
+        "/pictures/circle/description": {
+          "en": "A circle",
+          "it": "Un cerchio"
+        },
+        "/pictures/cross/data": "iVBORw0KGgoAAAANSUhEUgAAAPAAAADwBAMAAADMe/ShAAAAMFBMVEX////+/v78/f3y9PXx8/Tw8/PL1NZVbng0Ul4pSVYnR1QmRlMjRFEjQ1AiQ1AcPkslF7MQAAABO0lEQVR42u3csUlDURSA4ffUARJdIFrYCxYZIAEHsNBOLFwkClFEKwtFsJUnOIDBAWzMAG5gkQkEhdTecyFyeRK+vz/349QHblVJkiRJ8+puUGcZN94YBO2Uczv9cdCoLgfvfc2STU9Lwm9Nsvui8Ock2TMYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDAYXhruZNg8i+Gw9N7/4yv0IHi38bL07iNuPNx5mxoe9hLs6znUxCXrMTZ8f/S7Xa9fvs7iPCH7NDM+mSfjyrol7iuCXzHDzkISvwof/HBgMBoPBYDAYDAaDwWAwGAwGg8FgcLvHkLbOP20dvFo78bV31Py/Z1ynejAYDAaDwWAwGAwGg8FgMBgMBoPBYDAYDE78bXybrOjfxoffQTfl4Gr7JOi4WsJWtoJ6lSRJkjTvBz9pZteqUHp6AAAAAElFTkSuQmCC"
+      },
+      "absent": [
+        "/categories/2/pictures"
+      ]
+    },
+    {
+      "name": "A test with pictures that exists is saved with them",
+      "start": {
+        "editing": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "setLabel": "Curved",
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [
+            "Joy",
+            "Love"
+          ],
+          "category": 3,
+          "language": "en"
+        }
+      ],
+      "id": "shapes-pictures",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/formatVersion": 2,
+        "/categories/0/id": "curved",
+        "/reference": {
+          "attribute": "good",
+          "note": "A positive D means the reference target was paired more easily with the reference attribute (Round with Good, Angular with Bad): an automatic preference for round shapes.",
+          "target": "curved"
+        },
+        "/categories/0/pictures": [
+          "circle",
+          "oval",
+          "ring",
+          "cloud",
+          "pill"
+        ],
+        "/categories/1/pictures": [
+          "triangle",
+          "diamond",
+          "star",
+          "cross",
+          "bolt"
+        ],
+        "/categories/2/stimuli/en": [
+          "Joy",
+          "Love"
+        ],
+        "/pictures/circle/type": "image/png"
+      }
+    },
+    {
+      "name": "A category of pictures may also have words",
+      "start": {
+        "copyOf": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "setWords": [
+            "Ball",
+            "Wheel"
+          ],
+          "category": 1,
+          "language": "en"
+        },
+        {
+          "setWords": [],
+          "category": 1,
+          "language": "it"
+        }
+      ],
+      "id": "round-angular-shapes-iat-pictures-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/0/stimuli": {
+          "en": [
+            "Ball",
+            "Wheel"
+          ],
+          "it": []
+        },
+        "/categories/0/pictures": [
+          "circle",
+          "oval",
+          "ring",
+          "cloud",
+          "pill"
+        ]
+      }
+    },
+    {
+      "name": "A category without pictures still needs words",
+      "start": {
+        "copyOf": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "setWords": [],
+          "category": 3,
+          "language": "en"
+        }
+      ],
+      "id": "round-angular-shapes-iat-pictures-copy",
+      "issues": [
+        {
+          "category": 3,
+          "code": "noWords",
+          "language": "en"
+        }
+      ],
+      "ready": false,
+      "values": {
+        "/categories/2/stimuli/en": []
+      }
+    },
+    {
+      "name": "A language added to a test with pictures",
+      "start": {
+        "copyOf": "examples/shapes-pictures"
+      },
+      "steps": [
+        {
+          "addLanguage": "fr",
+          "gives": true
+        }
+      ],
+      "id": "round-angular-shapes-iat-pictures-copy",
+      "issues": [],
+      "ready": true,
+      "values": {
+        "/categories/0/stimuli": {
+          "en": [],
+          "fr": [],
+          "it": []
+        },
+        "/categories/0/label": {
+          "en": "Round",
+          "fr": "Round",
+          "it": "Tondo"
+        },
+        "/pictures/circle/description": {
+          "en": "A circle",
+          "it": "Un cerchio"
+        }
       }
     },
     {

@@ -15,7 +15,7 @@ iat/                  the Implicit Association Test
   spec.md             the test file, the study file, the procedure, the scoring, what is saved
   definitions/        the tests the apps ship with
   templates/          the files a researcher starts a new test from
-  examples/           tests and a study written by hand, all valid
+  examples/           tests and a study written by hand, and a test with pictures, all valid
   schema/             the JSON Schemas of the test file, of the study file and of a saved session
   cases/              test and study files an app must refuse, with the reason, and files it must accept;
                       tests being written in an editor, and what each must be afterwards;
@@ -66,10 +66,10 @@ copies, does the work:
 The app runs `check` with its tests. A change is made and committed here
 first, then taken into each app with `update`, and the app's tests are run.
 
-## State on 23 December 2026
+## State on 24 December 2026
 
 The files were copied from the two iOS apps: the IAT from `iat-ios` (the scenarios as they are at commit
-`52766fc` of the `swift-rewrite` branch), trail making from `tmt-ios`
+`3f0a30b` of the `swift-rewrite` branch), trail making from `tmt-ios`
 (commit `625edfa`). The IAT's schemas, cases, saved sessions and reference
 exporter were written here. So was its description, `iat/spec.md`: it began
 as the README of the Swift package `IATCore` and was rewritten for every
@@ -103,23 +103,37 @@ Checked: `trail-making/reference/reference_layout.py vectors` reproduces
 checks a test's schemas against its definitions, its examples and its cases.
 Trail making has 42 cases, 33 to refuse and 9 to accept; the Swift core of
 the iOS app finds exactly the listed problems in every one of them. The IAT
-has 91, 71 to refuse and 20 to accept, for test files and study files; the
+has 148, 113 to refuse and 35 to accept, for test files and study files; the
 Kotlin core finds exactly the listed problems in every one, in its own
-tests. So does the Swift core in its own (all 91 since `c41343d`; since
-`c3a3c81` it names each problem by its code and its place, where before it
-gave a sentence and a table in its tests gave each sentence its code).
+tests. The Swift core does so for the 91 that were there before pictures
+(since `c41343d`; since `c3a3c81` it names each problem by its code and its
+place), and for the rest when it has taken this file: all 148 were run
+through it from outside the app, at `3f0a30b`, and none differs.
 
-The same script checks `iat/cases/draft-cases.json`: 48 tests being written
+**Pictures as stimuli** came on 24 December 2026, from the iOS core
+(`365e67b`): a test file of version 2 carries its pictures inside it, PNG or
+JPEG in base64, and a category lists them by name beside its words. 57 of
+the cases are about them, with ten new codes; the schema reads versions 1
+and 2; `iat/examples/shapes-pictures.json` is a test with ten drawn shapes;
+a file may now be 10 MB. Two older cases that stood for "a later version"
+with version 2 now use version 3. A case can hold a picture of a megabyte
+without holding its bytes: a change `toBase64` writes them from a few
+bytes in hexadecimal and a count of zeros. In what is saved only one
+sentence changed: the codebook's line for the stimulus, "The word that was
+shown, or the name of the picture." One code no case asks for,
+`unreadablePicture`: whether a device can draw a picture is for the app.
+
+The same script checks `iat/cases/draft-cases.json`: 53 tests being written
 in an editor, each with where it starts, the steps, and the id, the issues
 and the file it must have afterwards; 17 names with the id each gives; 6
 typed lists of words. What each case expects was taken from the Swift
-editor core (`TestDraft` of `iat-ios` at `52766fc`), run from outside the
+editor core (`TestDraft` of `iat-ios` at `52766fc`, the five with pictures at `3f0a30b`), run from outside the
 app. The script holds the cases to their own description, has the schema
 accept every whole file they expect, and works the ids and the word lists
 out again from the rule in words, which agrees with the Swift core on all
-of them. The Kotlin core runs these cases in its own tests (`iat-android`
-`e4a10df`) and gives what every one of them says. So does the Swift core
-in its own (`iat-ios` `d8d6503`).
+of them. The Kotlin core runs these cases in its own tests and gives what
+every one of them says. So does the Swift core in its own for the 48 that
+were there before pictures (`iat-ios` `d8d6503`).
 
 And `iat/cases/session-cases.json`: 51 files made from the five saved
 sessions, 18 that an app must refuse and 33 that it must read; for 19 of
@@ -128,8 +142,8 @@ values the tables must hold. What each case expects was taken from the
 Swift core (`SessionRecord` and `DScore` of `iat-ios` at `d8d6503`), run
 from outside the app. The script holds the schema to each case, never lets
 it accept a file an app refuses, and works the scores, the reasons and the
-table values out again with the reference in Python. No app runs these
-cases in its own tests yet.
+table values out again with the reference in Python. Both cores run these
+cases in their own tests (`iat-android` `a8ee4f3`, `iat-ios` `3f0a30b`).
 
     python3 scripts/check_export.py
 
@@ -207,7 +221,13 @@ Copied as they are, to be sorted out when an app is connected:
 - Names in other scripts than the Latin one: the iOS app turns them into
   Latin letters with the system's rules, which another platform does not
   have as they are; on Android such a name gives `new-test`.
-- The session cases run by each app in its own tests.
+- Steps in the editor that add or remove a picture, and cases for them.
+- A test of version 2 whose lists of pictures are all empty, saved by the
+  editor: the Kotlin editor writes version 1 without the lists; the Swift
+  editor (at `3f0a30b`) writes version 1 and keeps them, which a file of
+  version 1 may not have. No case has such a test.
+- How large an app shows a picture. The description says in a frame of one
+  size, whole, with its proportions; the size is each app's.
 - A time saved with more than milliseconds that lies exactly halfway
   between two of them: the Swift core and the Kotlin core round it to
   different milliseconds. No app writes such a time.

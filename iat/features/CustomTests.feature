@@ -53,6 +53,29 @@ Feature: Tests a researcher adds from a file
     When I close the settings
     Then I see the text "Gender - Career IAT"
 
+  @pictures
+  Scenario: A test with pictures shows them one at a time
+    Given the app runs short sessions in English with the file "shapes-pictures.json" to import
+    When I open the settings
+    And I import the test file
+    Then I see an alert titled "Test imported"
+    When I dismiss the alert
+    And I turn on research mode
+    And I close the settings
+    Then I see the text "Round - Angular shapes IAT"
+    When I enter the participant name "P11"
+    And I start the test
+    And I continue
+    Then a picture is shown
+    And the trial screen passes the accessibility audit
+    When I complete every block, correcting my mistakes
+    Then I have answered 22 trials
+    And the result page shows "Thank you!"
+    When I close the results
+    And I open the settings
+    And I open the imported test "Round – Angular shapes IAT (pictures)"
+    Then the page says "A lightning bolt"
+
   @smoke
   Scenario: An imported test stays after a restart and can be removed
     Given the app runs short sessions in English with the file "coffee-tea.json" to import

@@ -3,18 +3,19 @@
   "formatVersion": 1,
   "description": [
     "Test files and study files that an app must refuse, each with what is wrong with it, and files that it must accept.",
-    "A case is made from a file of this folder's neighbours, \"base\": a test of ../definitions by its id, or an example by its place (\"examples/coffee-tea\"). \"changes\" are applied in order: {\"set\": pointer, \"to\": value} puts a value at a JSON Pointer (RFC 6901), creating the member or replacing what is there; {\"remove\": pointer} takes a member away; {\"copy\": pointer, \"to\": pointer} puts a copy of one member at another place. A case with \"text\" is that text, as the whole file.",
+    "A case is made from a file of this folder's neighbours, \"base\": a test of ../definitions by its id, or an example by its place (\"examples/coffee-tea\"). \"changes\" are applied in order: {\"set\": pointer, \"to\": value} puts a value at a JSON Pointer (RFC 6901), creating the member or replacing what is there; {\"remove\": pointer} takes a member away; {\"copy\": pointer, \"to\": pointer} puts a copy of one member at another place; {\"set\": pointer, \"toBase64\": {\"hex\": bytes, \"zeros\": count}} puts there, as a text, the base64 (RFC 4648, with its padding) of the bytes written in hexadecimal followed by that many bytes of zero, which is how a case holds a picture of a megabyte. A case with \"text\" is that text, as the whole file.",
     "\"problems\" is everything the app has to find, in any order; none means the file is accepted. A problem has a \"code\" and the values that say where it is. What an app shows the researcher for each code is its own text.",
     "\"reserved\" lists ids the app does not let a file take, as it does with the ids of the tests it comes with. Without it no id is reserved.",
     "\"schema\" says what the schema of the file's format alone makes of it (../schema/iat-definition.schema.json, or iat-study.schema.json for a study file): \"accepts\", \"refuses\", or \"not JSON\". The schema never refuses a file that an app accepts.",
     "For \"unreadable\" only the code counts: how the app words what it could not read is its own. A file that is unreadable, of another kind or of another version has that one problem and no other.",
-    "Not among the cases: an app refuses a file of more than 1 MB (1,048,576 bytes)."
+    "\"unreadablePicture\" is a code the apps share and no case asks for: the bytes of a picture follow every rule here, and the device still cannot draw it. That takes the platform, so a core is told by its app, and a core that is not told never gives this code.",
+    "Not among the cases: an app refuses a file of more than 10 MB (10,485,760 bytes), whatever it holds."
   ],
   "codes": {
     "unreadable": "Not JSON, not one JSON object, or a field is missing or holds the wrong kind of value.",
     "notATest": "\"format\" is neither open-tests/iat-definition nor open-tests/iat-study. Value: format, when the file has one.",
-    "unsupportedVersion": "\"formatVersion\" is not 1. Values: format, version.",
-    "studyDefinitionFormat": "The test inside a study file is not open-tests/iat-definition, version 1.",
+    "unsupportedVersion": "\"formatVersion\" is not one this format has: 1 or 2 for a test file, 1 for a study file. Values: format, version.",
+    "studyDefinitionFormat": "The test inside a study file is not open-tests/iat-definition, version 1 or 2.",
     "reservedID": "The id is one the app does not let a file take, such as that of a test it comes with. Value: id.",
     "invalidID": "\"id\" is not 1 to 64 lowercase letters, digits or hyphens, starting with a letter or digit.",
     "missingVersion": "\"version\" is empty or only spaces.",
@@ -24,12 +25,22 @@
     "noTexts": "\"texts\" is empty.",
     "defaultLanguageWithoutTexts": "\"defaultLanguage\" has no texts. Value: language.",
     "missingName": "The test has no name in the default language. Value: language.",
-    "invalidLanguage": "A language of \"texts\" is not two or three lowercase letters. Value: language.",
+    "invalidLanguage": "A language of \"texts\", or of the description of a picture, is not two or three lowercase letters. Values: language; for a picture also picture.",
     "missingLabel": "A category has no label in a language that has texts. Values: category, language.",
-    "noStimuli": "A category has no words in a language that has texts. Values: category, language.",
+    "noStimuli": "A category has no words in a language that has texts, and no pictures. Values: category, language.",
     "emptyStimulus": "A category has a word that is empty or only spaces. Values: category, language.",
     "repeatedStimulus": "A word is twice in one category. Values: category, language, stimulus.",
     "sharedStimulus": "A word is in two categories. Values: language, stimulus, categories (the two, in the order of the file).",
+    "picturesNeedVersion2": "A file of version 1 has \"pictures\", at the top or in a category, also when the list or the set is empty.",
+    "invalidPictureName": "A picture's name is not 1 to 64 lowercase letters, digits or hyphens, starting with a letter or digit. Value: picture.",
+    "invalidPicture": "The type of a picture is not image/png or image/jpeg; or its data is empty or not base64 as the format asks for it (the 64 characters only, in groups of four, the last one padded with =); or the bytes do not start as a file of the type does (PNG: 89 50 4E 47 0D 0A 1A 0A; JPEG: FF D8 FF). Value: picture.",
+    "pictureTooLarge": "A picture is more than 1 MB (1,048,576 bytes) once decoded. Value: picture.",
+    "unreadablePicture": "The device cannot draw a picture whose bytes follow the rules. No case asks for it. Value: picture.",
+    "unknownPicture": "A category lists a picture the file does not hold. Values: category, picture.",
+    "unusedPicture": "No category lists a picture the file holds. Value: picture.",
+    "repeatedPicture": "A category lists a picture twice. Values: category, picture.",
+    "sharedPicture": "A picture is in two categories. Values: picture, categories (the two, in the order of the file).",
+    "pictureNamedAsWord": "A picture's name is also a word of the test, letter for letter, in any category and any language. Value: picture.",
     "wrongInstructionCount": "A language does not have one instruction text for each block. Value: language.",
     "wrongInterpretationCount": "A language does not have 2 x thresholds + 1 result texts. Value: language.",
     "missingTitleOrButtons": "The title, or the text of the start or of the continue button, is empty or only spaces. Value: language.",
@@ -100,13 +111,13 @@
     },
     {
       "name": "A later version of the format",
-      "text": "{\"format\":\"open-tests/iat-definition\",\"formatVersion\":2}",
+      "text": "{\"format\":\"open-tests/iat-definition\",\"formatVersion\":3}",
       "schema": "refuses",
       "problems": [
         {
           "code": "unsupportedVersion",
           "format": "open-tests/iat-definition",
-          "version": 2
+          "version": 3
         }
       ]
     },
@@ -1639,7 +1650,7 @@
       "changes": [
         {
           "set": "/definition/formatVersion",
-          "to": 2
+          "to": 3
         }
       ],
       "schema": "refuses",
@@ -1678,6 +1689,1087 @@
         {
           "code": "reservedID",
           "id": "example-coffee-tea-study"
+        }
+      ]
+    },
+    {
+      "name": "A test with pictures",
+      "base": "examples/shapes-pictures",
+      "changes": [],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A file of version 2 without pictures",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/formatVersion",
+          "to": 2
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A file of version 2 with pictures that are null",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/formatVersion",
+          "to": 2
+        },
+        {
+          "set": "/pictures",
+          "to": null
+        },
+        {
+          "set": "/categories/0/pictures",
+          "to": null
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A file of version 1 with pictures that are null",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/pictures",
+          "to": null
+        },
+        {
+          "set": "/categories/0/pictures",
+          "to": null
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A category with words and pictures",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/en",
+          "to": [
+            "Ball",
+            "Wheel"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A category of pictures with words in one language only",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/it",
+          "to": [
+            "Palla"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A JPEG picture",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle",
+          "to": {
+            "type": "image/jpeg",
+            "data": "/9j/4A=="
+          }
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A picture without a description",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "remove": "/pictures/circle/description"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A picture with a description that is null",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/description",
+          "to": null
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A picture described in a language the test does not have",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/description/fr",
+          "to": "Un cercle"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A picture of exactly 1 MB",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "toBase64": {
+            "hex": "89504e470d0a1a0a",
+            "zeros": 1048568
+          }
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A word that is a picture's name with a capital",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/2/stimuli/en/0",
+          "to": "Circle"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A picture's name of 64 characters",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "copy": "/pictures/circle",
+          "to": "/pictures/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "set": "/categories/0/pictures/0",
+          "to": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "remove": "/pictures/circle"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A picture whose data ends in spare bits that are not zero",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "iVBORw0KGgp="
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "A study whose test has pictures",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "set": "/definition/formatVersion",
+          "to": 2
+        },
+        {
+          "set": "/definition/pictures",
+          "to": {
+            "cup": {
+              "type": "image/png",
+              "data": "iVBORw0KGgo="
+            }
+          }
+        },
+        {
+          "set": "/definition/categories/0/pictures",
+          "to": [
+            "cup"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
+      "name": "Pictures in a file of version 1",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/formatVersion",
+          "to": 1
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "picturesNeedVersion2"
+        }
+      ]
+    },
+    {
+      "name": "An empty set of pictures in a file of version 1",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/pictures",
+          "to": {}
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "picturesNeedVersion2"
+        }
+      ]
+    },
+    {
+      "name": "An empty list of pictures in a category of a file of version 1",
+      "base": "gender-career",
+      "changes": [
+        {
+          "set": "/categories/0/pictures",
+          "to": []
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "picturesNeedVersion2"
+        }
+      ]
+    },
+    {
+      "name": "A study whose test of version 1 has pictures",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "set": "/definition/pictures",
+          "to": {
+            "cup": {
+              "type": "image/png",
+              "data": "iVBORw0KGgo="
+            }
+          }
+        },
+        {
+          "set": "/definition/categories/0/pictures",
+          "to": [
+            "cup"
+          ]
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "picturesNeedVersion2"
+        }
+      ]
+    },
+    {
+      "name": "A picture's name with a capital and a space",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "copy": "/pictures/circle",
+          "to": "/pictures/Big circle"
+        },
+        {
+          "set": "/categories/0/pictures/0",
+          "to": "Big circle"
+        },
+        {
+          "remove": "/pictures/circle"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPictureName",
+          "picture": "Big circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture's name that starts with a hyphen",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "copy": "/pictures/circle",
+          "to": "/pictures/-circle"
+        },
+        {
+          "set": "/categories/0/pictures/0",
+          "to": "-circle"
+        },
+        {
+          "remove": "/pictures/circle"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPictureName",
+          "picture": "-circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture's name of 65 characters",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "copy": "/pictures/circle",
+          "to": "/pictures/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "set": "/categories/0/pictures/0",
+          "to": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "remove": "/pictures/circle"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPictureName",
+          "picture": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "name": "A picture of a type that is not PNG or JPEG",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/type",
+          "to": "image/gif"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose type is written with capitals",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/type",
+          "to": "image/PNG"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture with no data",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": ""
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose data lacks its padding",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "iVBORw0KGgo"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose data has a line break",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "iVBORw0K\nGgo="
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose data has a space",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "iVBORw0K Ggo="
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose data uses the alphabet for web addresses",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "_9j_4A=="
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose data is padded in the middle",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "iVBORw==iVBORw0KGgo="
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose data is a data address",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "data:image/png;base64,iVBORw0KGgo="
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose bytes are not a picture",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "aGVsbG8="
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A PNG file called a JPEG",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/type",
+          "to": "image/jpeg"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A JPEG file called a PNG",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": "/9j/4A=="
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A PNG file with its first bytes cut short",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "toBase64": {
+            "hex": "89504e470d0a1a",
+            "zeros": 0
+          }
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture of one byte more than 1 MB",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "toBase64": {
+            "hex": "89504e470d0a1a0a",
+            "zeros": 1048569
+          }
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "pictureTooLarge",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture of more than 1 MB that is not a picture",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "toBase64": {
+            "hex": "00",
+            "zeros": 1048576
+          }
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A category lists a picture the file does not hold",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/pictures/0",
+          "to": "wheel"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "category": "round",
+          "code": "unknownPicture",
+          "picture": "wheel"
+        },
+        {
+          "code": "unusedPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture no category lists",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "remove": "/categories/0/pictures/0"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "unusedPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A category lists a picture twice",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/pictures/5",
+          "to": "circle"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "category": "round",
+          "code": "repeatedPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture in two categories",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/1/pictures/5",
+          "to": "circle"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "categories": [
+            "round",
+            "angular"
+          ],
+          "code": "sharedPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture in two categories and twice in the second",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/1/pictures/5",
+          "to": "circle"
+        },
+        {
+          "set": "/categories/1/pictures/6",
+          "to": "circle"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "categories": [
+            "round",
+            "angular"
+          ],
+          "code": "sharedPicture",
+          "picture": "circle"
+        },
+        {
+          "category": "angular",
+          "code": "repeatedPicture",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture named as a word of another category",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/2/stimuli/en/0",
+          "to": "circle"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "pictureNamedAsWord",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A picture named as a word of its own category in one language",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/it",
+          "to": [
+            "circle"
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "code": "pictureNamedAsWord",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "A category with no words and no pictures",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/pictures",
+          "to": []
+        },
+        {
+          "remove": "/pictures/circle"
+        },
+        {
+          "remove": "/pictures/oval"
+        },
+        {
+          "remove": "/pictures/ring"
+        },
+        {
+          "remove": "/pictures/cloud"
+        },
+        {
+          "remove": "/pictures/pill"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "category": "round",
+          "code": "noStimuli",
+          "language": "en"
+        },
+        {
+          "category": "round",
+          "code": "noStimuli",
+          "language": "it"
+        }
+      ]
+    },
+    {
+      "name": "A category of pictures without its list",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "remove": "/categories/0/pictures"
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "category": "round",
+          "code": "noStimuli",
+          "language": "en"
+        },
+        {
+          "category": "round",
+          "code": "noStimuli",
+          "language": "it"
+        },
+        {
+          "code": "unusedPicture",
+          "picture": "circle"
+        },
+        {
+          "code": "unusedPicture",
+          "picture": "cloud"
+        },
+        {
+          "code": "unusedPicture",
+          "picture": "oval"
+        },
+        {
+          "code": "unusedPicture",
+          "picture": "pill"
+        },
+        {
+          "code": "unusedPicture",
+          "picture": "ring"
+        }
+      ]
+    },
+    {
+      "name": "An empty word in a category with pictures",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/stimuli/en",
+          "to": [
+            " "
+          ]
+        }
+      ],
+      "schema": "accepts",
+      "problems": [
+        {
+          "category": "round",
+          "code": "emptyStimulus",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "name": "A picture described in a language that is not a language code",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/description/EN",
+          "to": "A circle"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "invalidLanguage",
+          "language": "EN",
+          "picture": "circle"
+        }
+      ]
+    },
+    {
+      "name": "Several things wrong with the pictures",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/formatVersion",
+          "to": 1
+        },
+        {
+          "set": "/pictures/circle/type",
+          "to": "image/gif"
+        },
+        {
+          "set": "/categories/0/pictures/1",
+          "to": "wheel"
+        },
+        {
+          "set": "/pictures/Star",
+          "to": {
+            "type": "image/png",
+            "data": "iVBORw0KGgo="
+          }
+        },
+        {
+          "set": "/categories/2/stimuli/en/0",
+          "to": "ring"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "picturesNeedVersion2"
+        },
+        {
+          "category": "round",
+          "code": "unknownPicture",
+          "picture": "wheel"
+        },
+        {
+          "code": "invalidPictureName",
+          "picture": "Star"
+        },
+        {
+          "code": "unusedPicture",
+          "picture": "Star"
+        },
+        {
+          "code": "invalidPicture",
+          "picture": "circle"
+        },
+        {
+          "code": "unusedPicture",
+          "picture": "oval"
+        },
+        {
+          "code": "pictureNamedAsWord",
+          "picture": "ring"
+        }
+      ]
+    },
+    {
+      "name": "A picture without a type",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "remove": "/pictures/circle/type"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A picture without data",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "remove": "/pictures/circle/data"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A picture whose data is a number",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/data",
+          "to": 12
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "The pictures as a list",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures",
+          "to": [
+            {
+              "type": "image/png",
+              "data": "iVBORw0KGgo="
+            }
+          ]
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A category's pictures as one name",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/pictures",
+          "to": "circle"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A category's pictures with a number among them",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/categories/0/pictures/0",
+          "to": 1
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A description that is a text and not by language",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "set": "/pictures/circle/description",
+          "to": "A circle"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
+        }
+      ]
+    },
+    {
+      "name": "A category of pictures without its words",
+      "base": "examples/shapes-pictures",
+      "changes": [
+        {
+          "remove": "/categories/0/stimuli"
+        }
+      ],
+      "schema": "refuses",
+      "problems": [
+        {
+          "code": "unreadable"
         }
       ]
     }
