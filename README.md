@@ -76,7 +76,10 @@ first, then taken into each app with `update`, and the app's tests are run.
 ## State on 24 December 2026
 
 The files were copied from the two iOS apps: the IAT from `iat-ios` (the scenarios as they are at commit
-`1b43779` of the `swift-rewrite` branch), trail making from `tmt-ios`
+`1b43779` of the `swift-rewrite` branch; since 25 December 2026 at
+`168b17b`, where the Italian instructions of the three tests and of the
+example with pictures say "commettere" and not "commmettere", and the
+tests are version 1.1.1 and the example 1.0.1), trail making from `tmt-ios`
 (commit `625edfa`). The IAT's schemas, cases, saved sessions and reference
 exporter were written here. So was its description, `iat/spec.md`: it began
 as the README of the Swift package `IATCore` and was rewritten for every

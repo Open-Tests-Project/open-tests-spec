@@ -3835,7 +3835,7 @@
         "/sources": [
           "Stimuli, instructions and feedback wording adapted from Project Implicit's Minno IAT task scripts (https://github.com/baranan/minno-tasks), Apache License 2.0.",
           "Nosek, B. A., Banaji, M. R., & Greenwald, A. G. (2002). Harvesting implicit group attitudes and beliefs from a demonstration web site. Group Dynamics, 6(1), 101-115.",
-          "Based on “Gender – Career IAT” (gender-career, version 1.1.0)."
+          "Based on “Gender – Career IAT” (gender-career, version 1.1.1)."
         ],
         "/texts/en/title": "Gender - Career IAT",
         "/categories/0/id": "male",
