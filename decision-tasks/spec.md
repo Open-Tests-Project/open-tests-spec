@@ -1,8 +1,8 @@
 # Decision tasks: the test file, the choices, the scores, what is saved
 
-**A draft of 25 December 2026.** No app has it. "Decision Tasks" is a
-working name. The section "Not settled" at the end lists what can still
-change.
+**A draft of 25 December 2026.** A first app for iPhone and iPad follows it
+and is not published. "Decision Tasks" is a working name. The section "Not
+settled" at the end lists what can still change.
 
 All three procedures have schemas (`schema/`), cases (`cases/`, `vectors/`),
 saved sessions with their tables (`export/`) and references in Python
@@ -162,16 +162,33 @@ drawn at once. The same seed gives the same order and sides in every app.
 
 - The participant touches one of the two options. That is the answer: there
   is no "neither", no time limit and no way back to an earlier choice.
+- **A touch counts when the finger is lifted on the option it began on.** A
+  finger that slides off and is lifted anywhere else, also just beside the
+  option, chooses nothing, and the participant can touch again: an answer
+  cannot be taken back, so a slip must not become one. In the other tests a
+  touch counts as soon as it begins, because they measure speed. Two options
+  touched together are not two answers: only the first touch counts.
 - An answer cannot be left out. A session that is stopped has choices
   without one: the choice that was on the screen is saved without an answer,
   and those that were never shown are not saved. One stopped on a page of
   instructions has no choice on the screen, and an answer to every choice
   shown before.
-- `responseMs` is the time from the appearance of the pair to the touch, to a
-  tenth of a millisecond, rounded as in trail making. No answer is refused
-  for being fast; the time is saved, and a researcher can judge.
+- **After an answer no pair is on the screen for 0.4 seconds**, in the
+  practice too: the places of the two options stay empty, so that a second
+  touch does not answer the next pair. A touch that begins in the pause chooses
+  nothing, wherever it is lifted. The pause is not part of any time saved.
+  There is none before a page of instructions or before the end.
+- A session stopped during the pause is saved as one stopped at the choice
+  that was to come next: that choice is there, without an answer.
+- `responseMs` is the time from the appearance of the pair to the beginning of
+  the touch that gave the answer, not to the moment the finger was lifted. It
+  is to a tenth of a millisecond, rounded as in trail making. An option chosen
+  without a touch, as with a screen reader, has the time at which it was
+  chosen. No answer is refused for being fast; the time is saved, and a
+  researcher can judge.
 - When the app is out of sight during a choice, the interruption is saved
-  with the choice, as in trail making.
+  with the choice, as in trail making. One that lasts beyond the beginning of
+  the touch is saved up to that moment.
 
 ### `adjusting-delay`: which delay comes next
 
@@ -375,7 +392,14 @@ and its answers, and stops when an amount, a side, a point or a score does
 not fit. An app that reads a saved session does the same, and refuses one
 that does not fit. It also refuses a session with a part that no test file can
 have, such as one whose delays are not in order, or with more than 100,000
-practice choices in a part. A whole number may be written `53` or `53.0`.
+practice choices in a part. A whole number may be written `53` or `53.0`, and
+a field that is not described here is passed over, wherever it stands.
+
+`cases/session-cases.json` fixes this: 105 files made from the ten saved
+sessions of `export/sessions.json`, 80 to refuse and 25 to read, with what the
+tables then hold. Of the 80, 44 have every field as it should be and are
+refused because the choices, the order, the sides or the scores are not those
+that the parts, the seed and the answers give.
 
 ### The tables
 
@@ -435,6 +459,73 @@ why.
 | `interruptions`, `interrupted_ms` | How many, and for how long in all; time that two share is counted once | 1 decimal |
 | `indifference_point` | The point of the delay, at its last choice | 4 decimals |
 
+### The export
+
+A researcher takes the saved sessions off the device as one zip. The app
+hands it to the system's share sheet, and where it goes from there (mail, a
+cloud folder, a cable to a computer) is the researcher's choice. The app
+sends nothing by itself.
+
+**Which sessions.** All of them, or a selection: the sessions of some tests,
+those with some time points, those started within some days. A selection has a part for each of these, and a
+part that is left out limits nothing. `tests` holds ids of
+tests, `timePoints` time points (the empty text stands for a session that
+has none), and a session is held from the instant `from` up to, and not
+including, the instant `before`. What counts is the
+instant a session started, not the day written in it: the app turns the days
+a researcher picks into two instants, in the time zone of the device, the
+second one at the start of the day after the last day picked.
+`export/selection-cases.json` has the rule and 22 selections of the saved
+sessions of `export/sessions.json`, each with the sessions it holds. A
+selection that holds no session gives no export.
+
+**The zip** is named `decision-tasks-export-<stamp>.zip`. The stamp is the
+minute of the export in the time of the device, as `yyyyMMdd-HHmm`. It holds
+these files, in this order, and nothing else:
+
+| File | What it is |
+|---|---|
+| `decision-tasks-export-<stamp>.json` | What the export is: see below |
+| `decision-tasks-sessions-<stamp>.csv` | The sessions table |
+| `decision-tasks-scores-<stamp>.csv` | The scores table |
+| `decision-tasks-choices-<stamp>.csv` | The choices table |
+| `decision-tasks-sessions-<stamp>.json` | The sessions as they were saved, as one JSON array, oldest first |
+
+The tables are those of the sessions held, byte for byte as described
+above. The bytes of the two JSON files are not fixed, only what they say.
+
+**The first file** says what the export is, so that a part is never taken
+for the whole and a file that was cut short shows:
+
+| Member | What it is |
+|---|---|
+| `format`, `formatVersion` | `open-tests/decision-export`, `1` |
+| `app`, `appVersion`, `appBuild` | The app that made the export, as a saved session names it |
+| `exportedAt` | When, as a saved session writes a time |
+| `stamp` | The stamp of the names |
+| `selection` | The selection as it was given; `{}` when every session was asked for |
+| `sessions` | How many sessions this export holds: the rows of the sessions table |
+| `savedSessions` | How many sessions were saved on the device at that moment, whether the export holds them or not. The two are the same when nothing was left out |
+| `files` | For each of the other files, in the order they have in the zip: `name`, `bytes` and `sha256` (lowercase hexadecimal) |
+
+**What the zip must be.** Each platform writes it with tools of its own, so
+this is fixed: every file is stored as it is or deflated, and nothing else;
+no encryption; no zip64; the checksum and the sizes stand before each file's
+bytes, not after them; a name is plain ASCII with no folder and is there
+once; there is no entry for a folder, no extra field and no comment; the
+time of each file is the minute of the stamp; nothing stands before the
+first file or after the list of files. Which bytes a zip has beyond that is
+each platform's.
+
+`scripts/check_zip.py` works the selections out again, and reads a zip: is
+it such a zip, does its first file say truthfully what it holds, are its
+tables what the reference writes from the sessions in it. It reads
+`export/decision-tasks-export-20270119-0905.zip`, which the Swift core made
+from three of the ten saved sessions, and any zip it is given, such as one an
+app has just made.
+
+### No interpretation
+
 **There are no norms and no interpretation.** A rate says how someone answered
 these questions on this day. It is not a diagnosis, and it is not a measure
 of a person's self-control.
@@ -464,7 +555,7 @@ of a person's self-control.
 - **Languages with more than two forms** for a counted word, such as Polish:
   `one` and `other` are not enough for them. "½ days" does not read well in
   English or Italian either; no test file here uses it.
-- **A study file**, a test editor and the scenarios of the screens.
+- **A study file**, a test editor and shared scenarios of the screens.
 
 ## References
 

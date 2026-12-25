@@ -1,0 +1,279 @@
+{
+ "format": "open-tests/decision-selection-cases",
+ "formatVersion": 1,
+ "description": [
+  "A researcher may export some of the saved sessions and not all. A selection says which: {\"tests\": ids, \"from\": instant, \"before\": instant, \"timePoints\": texts}. Every part may be left out, and a part that is left out limits nothing.",
+  "A session is held when the id of its test is among \"tests\", its time point is among \"timePoints\", where the empty text stands for a session that has none, and its \"startedAt\" is at \"from\" or later and earlier than \"before\". Ids and time points are compared as they are written. What counts is the instant a session started, not the day written in it: an app turns the days a researcher picks into the two instants, in the time zone of the device, with \"before\" at the start of the day after the last one picked.",
+  "Each case is a selection and the sessions of sessions.json it holds, by their places in that file, counted from 0.",
+  "The tables of a selection are the tables of the sessions it holds, and nothing in them says there were others. What says so is the first file of the export; ../spec.md describes it. A selection that holds no session gives no export."
+ ],
+ "cases": [
+  {
+   "name": "No part: every session",
+   "selection": {},
+   "sessions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "One test",
+   "selection": {
+    "tests": [
+     "three-tasks"
+    ]
+   },
+   "sessions": [
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Two tests",
+   "selection": {
+    "tests": [
+     "two-amounts",
+     "example-fixed-choices"
+    ]
+   },
+   "sessions": [
+    3,
+    6
+   ]
+  },
+  {
+   "name": "A test no session is of",
+   "selection": {
+    "tests": [
+     "time-preferences"
+    ]
+   },
+   "sessions": []
+  },
+  {
+   "name": "An id is compared whole: the beginning of another id is not enough",
+   "selection": {
+    "tests": [
+     "example"
+    ]
+   },
+   "sessions": []
+  },
+  {
+   "name": "An empty list of tests holds no session",
+   "selection": {
+    "tests": []
+   },
+   "sessions": []
+  },
+  {
+   "name": "One time point",
+   "selection": {
+    "timePoints": [
+     "before"
+    ]
+   },
+   "sessions": [
+    0
+   ]
+  },
+  {
+   "name": "Two time points",
+   "selection": {
+    "timePoints": [
+     "before",
+     "2"
+    ]
+   },
+   "sessions": [
+    0,
+    3
+   ]
+  },
+  {
+   "name": "The sessions without a time point",
+   "selection": {
+    "timePoints": [
+     ""
+    ]
+   },
+   "sessions": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "A time point and the sessions without one",
+   "selection": {
+    "timePoints": [
+     "",
+     "2"
+    ]
+   },
+   "sessions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "A time point is compared as it is written",
+   "selection": {
+    "timePoints": [
+     "Before"
+    ]
+   },
+   "sessions": []
+  },
+  {
+   "name": "An empty list of time points holds no session",
+   "selection": {
+    "timePoints": []
+   },
+   "sessions": []
+  },
+  {
+   "name": "From the instant a session started: that session is in",
+   "selection": {
+    "from": "2027-01-15T09:30:00.250Z"
+   },
+   "sessions": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "From a millisecond later: it is out",
+   "selection": {
+    "from": "2027-01-15T09:30:00.251Z"
+   },
+   "sessions": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Before the instant a session started: that session is out",
+   "selection": {
+    "before": "2027-01-15T09:30:00.250Z"
+   },
+   "sessions": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "Before a millisecond later: it is in",
+   "selection": {
+    "before": "2027-01-15T09:30:00.251Z"
+   },
+   "sessions": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "15 January in Tokyo, nine hours ahead of the sessions' clock",
+   "selection": {
+    "from": "2027-01-14T15:00:00.000Z",
+    "before": "2027-01-15T15:00:00.000Z"
+   },
+   "sessions": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "14 January in Los Angeles, eight hours behind",
+   "selection": {
+    "from": "2027-01-14T08:00:00.000Z",
+    "before": "2027-01-15T08:00:00.000Z"
+   },
+   "sessions": [
+    2
+   ]
+  },
+  {
+   "name": "Instants written without a fraction of a second",
+   "selection": {
+    "from": "2027-01-16T10:00:00Z",
+    "before": "2027-01-17T09:00:00Z"
+   },
+   "sessions": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "An end that is not after the beginning holds no session",
+   "selection": {
+    "from": "2027-01-16T00:00:00.000Z",
+    "before": "2027-01-16T00:00:00.000Z"
+   },
+   "sessions": []
+  },
+  {
+   "name": "Every part at once",
+   "selection": {
+    "tests": [
+     "time-preferences-adjusting-amount"
+    ],
+    "timePoints": [
+     ""
+    ],
+    "from": "2027-01-15T00:00:00.000Z",
+    "before": "2027-01-16T12:00:00.000Z"
+   },
+   "sessions": [
+    1,
+    4
+   ]
+  },
+  {
+   "name": "Parts that leave no session",
+   "selection": {
+    "tests": [
+     "three-tasks"
+    ],
+    "timePoints": [
+     "2"
+    ]
+   },
+   "sessions": []
+  }
+ ]
+}

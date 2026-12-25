@@ -37,7 +37,10 @@ KINDS = {
                               ("trials.csv", "sessions.csv", "sessions.json", "codebook.csv")),
     "open-tests/trail-export": ("trail-making", "tmt", ("tests", "from", "before"),
                                 ("sessions.csv", "targets.csv", "sessions.json")),
+    "open-tests/decision-export": ("decision-tasks", "decision-tasks", ("tests", "timePoints", "from", "before"),
+                                   ("sessions.csv", "scores.csv", "choices.csv", "sessions.json")),
 }
+PREFIXES = "|".join(prefix for _, prefix, _, _ in KINDS.values())
 INSTANT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z")
 
 
@@ -145,7 +148,7 @@ def zip_faults(path):
         return faults
 
     # What the export says of itself.
-    first = re.fullmatch(r"(iat|tmt)-export-(\d{8}-\d{4})\.json", names[0]) if names else None
+    first = re.fullmatch(rf"({PREFIXES})-export-(\d{{8}}-\d{{4}})\.json", names[0]) if names else None
     if not first:
         return ["the first file is not <prefix>-export-<stamp>.json"]
     prefix, stamp = first.groups()
@@ -160,7 +163,7 @@ def zip_faults(path):
                                                     for table in tables]
     if prefix != expected_prefix or names != expected:
         say(f"the files are {names}, not {expected}")
-    if re.fullmatch(r"(iat|tmt)-export-\d{8}-\d{4}\.zip", path.name) and path.name != f"{prefix}-export-{stamp}.zip":
+    if re.fullmatch(rf"({PREFIXES})-export-\d{{8}}-\d{{4}}\.zip", path.name) and path.name != f"{prefix}-export-{stamp}.zip":
         say(f"the zip is named {path.name} and holds an export stamped {stamp}")
     when = (int(stamp[0:4]), int(stamp[4:6]), int(stamp[6:8]), int(stamp[9:11]), int(stamp[11:13]))
     if any(entry.date_time[:5] != when for entry in entries):

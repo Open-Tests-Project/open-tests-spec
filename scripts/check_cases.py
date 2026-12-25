@@ -17,7 +17,9 @@ For every test folder that has schema/ and cases/:
   by changes this script knows, the schema must make of it what the case
   says, and must not accept a file the case says an app refuses. What
   the trials give when scored again, and the values of the sessions table,
-  are worked out again here with reference/reference_export.py.
+  are worked out again here with reference/reference_export.py. For
+  decision tasks that reference also says whether the session fits together:
+  a file the schema accepts and the reference does not must be refused.
 - when there is cases/touch-cases.json, the cases of touches on a sheet:
   what each touch gives and what the sheet saves are worked out again here
   with reference/reference_touches.py, and a few things that hold for every
@@ -339,6 +341,8 @@ def check_sessions(folder, by_format):
     module = importlib.util.spec_from_file_location("reference_export", folder / "reference" / "reference_export.py")
     reference = importlib.util.module_from_spec(module)
     module.loader.exec_module(reference)
+    if cases["format"] == "open-tests/decision-session-cases":
+        return check_decision_sessions(folder, cases, schema, sessions, reference)
 
     wrong = 0
 
@@ -403,6 +407,70 @@ def check_sessions(folder, by_format):
     scored = sum(1 for case in cases["cases"] if "rescored" in case)
     print(f"{folder.name}: {len(cases['cases'])} cases of a saved session being read "
           f"({refused} to refuse, {scored} scored again), {wrong} wrong")
+    return wrong
+
+
+def check_decision_sessions(folder, cases, schema, sessions, reference):
+    """The cases of a saved decision session being read. The schema looks at each
+    field, and the reference at whether the whole fits together: an app reads
+    what passes both."""
+    wrong = 0
+
+    def say(case, text):
+        nonlocal wrong
+        wrong += 1
+        print(f"{folder.name}: session case \"{case['name']}\": {text}")
+
+    names = set()
+    unfit = 0
+    for case in cases["cases"]:
+        if case["name"] in names:
+            say(case, "two cases have this name")
+        names.add(case["name"])
+        if "text" not in case and not 1 <= case.get("session", 0) <= len(sessions):
+            say(case, "there is no such saved session")
+            continue
+        if any(set(change) not in ({"set", "to"}, {"remove"}) for change in case.get("changes", [])):
+            say(case, "a change this script does not know")
+            continue
+        document = session_file(case, sessions)
+        verdict = "not JSON" if document is None else ("refuses" if list(schema.iter_errors(document)) else "accepts")
+        if verdict != case["schema"]:
+            say(case, f"the schema {verdict}, the case says {case['schema']}")
+        if case["read"] not in ("accepts", "unsupportedFormat", "unreadable"):
+            say(case, f"\"{case['read']}\" is not something an app makes of a file")
+        if verdict == "accepts" or case["read"] == "accepts":
+            try:
+                reference.check(document)
+                fault = None
+            except reference.DoesNotFit as problem:
+                fault = str(problem)
+            if fault and case["read"] == "accepts":
+                say(case, f"the reference refuses it: {fault}")
+            if not fault and case["read"] != "accepts":
+                say(case, f"the schema and the reference accept the file, and the case says an app gives {case['read']}")
+            unfit += bool(fault)
+        if case["read"] == "unsupportedFormat":
+            named = (case.get("format"), case.get("version"))
+            if (document.get("format"), document.get("formatVersion")) != named:
+                say(case, "the format and the version it names are not those of the file")
+            if named == (schema.schema["properties"]["format"]["const"], 1):
+                say(case, "the file is of this format and this version")
+        if case["read"] != "accepts" and "rows" in case:
+            say(case, "a file no app reads has no row")
+            continue
+        for wanted in case.get("rows", []):
+            write = {"sessions": reference.session_rows, "scores": reference.score_rows, "choices": reference.choice_rows}
+            rows = write[wanted["table"]]([reference.whole_numbers(document)])
+            values = dict(zip(rows[0], rows[wanted["row"]]))
+            for column, value in wanted["values"].items():
+                if values.get(column) != value:
+                    say(case, f"the column {column} of the {wanted['table']} table holds \"{values.get(column)}\", "
+                              f"the case says \"{value}\"")
+
+    refused = sum(1 for case in cases["cases"] if case["read"] != "accepts")
+    print(f"{folder.name}: {len(cases['cases'])} cases of a saved session being read "
+          f"({refused} to refuse, {unfit} of them because they do not fit together), {wrong} wrong")
     return wrong
 
 

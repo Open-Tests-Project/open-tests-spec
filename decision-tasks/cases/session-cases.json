@@ -1,0 +1,1809 @@
+{
+ "format": "open-tests/decision-session-cases",
+ "formatVersion": 1,
+ "description": [
+  "Saved sessions an app must refuse to read, and saved sessions it must read, with what it then writes about them in the tables.",
+  "A case is made from one of the ten saved sessions of ../export/sessions.json, \"session\", counted from 1 in the order of that file. \"changes\" are applied in order: {\"set\": pointer, \"to\": value} and {\"remove\": pointer} are those of definition-cases.json, with the places in a list counted from 0; the place after the last one adds to the list. \"asList\" puts the session in a list, as a file of several sessions has them. A case with \"text\" is that text, as the whole file. A number is written into the file as the case writes it: 1000.0 stays 1000.0 and is not turned into 1000, or \"Whole numbers written with a fraction of zero\" shows nothing.",
+  "\"read\" is what an app makes of the file when it reads it as one saved session: \"accepts\"; \"unsupportedFormat\", when the file says it is of another format or of another version than this one, with the \"format\" and the \"version\" it says; \"unreadable\" for anything else that is refused. A file an app does not read is left where it is, and does not appear among the saved sessions.",
+  "\"schema\" says what ../schema/decision-session.schema.json alone makes of the file: \"accepts\", \"refuses\" or \"not JSON\". A file the schema accepts can still be refused: every field is as it should be, and the choices, the order, the sides or the scores are not those that the parts, the seed and the answers give. An app reads a little more than the schema allows: a time written with an offset from UTC, which no app writes, is read as the same moment.",
+  "\"rows\" gives, for some columns of a table, what a row holds when the session is exported alone: \"table\" is sessions, scores or choices, and \"row\" is counted from 1 after the line of the column names.",
+  "Not among the cases: a file that is not text in UTF-8; numbers no clock and no screen could give, such as a time of 1e300 milliseconds."
+ ],
+ "cases": [
+  {
+   "name": "A saved session as it is",
+   "session": 1,
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "session_id": "00000000-0000-4000-8000-000000000001",
+      "time_point": "before",
+      "completed": "1",
+      "choices": "45",
+      "answered": "45",
+      "interruptions": "1",
+      "duration_s": "205.7"
+     }
+    },
+    {
+     "table": "scores",
+     "row": 1,
+     "values": {
+      "score": "curve",
+      "ln_k": "-5.281992",
+      "reason": ""
+     }
+    },
+    {
+     "table": "choices",
+     "row": 9,
+     "values": {
+      "interruptions": "1",
+      "interrupted_ms": "4000.5"
+     }
+    }
+   ]
+  },
+  {
+   "name": "A session with three parts and all three procedures",
+   "session": 9,
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "completed": "1",
+      "choices": "51"
+     }
+    },
+    {
+     "table": "scores",
+     "row": 4,
+     "values": {
+      "part": "list",
+      "score": "composite"
+     }
+    },
+    {
+     "table": "scores",
+     "row": 5,
+     "values": {
+      "part": "wait",
+      "score": "rate"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stopped at a choice: the choice is there without an answer",
+   "session": 3,
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "completed": "0",
+      "choices": "45",
+      "answered": "18"
+     }
+    },
+    {
+     "table": "scores",
+     "row": 1,
+     "values": {
+      "k": "",
+      "reason": "unanswered"
+     }
+    },
+    {
+     "table": "choices",
+     "row": 19,
+     "values": {
+      "answer": "",
+      "response_ms": ""
+     }
+    },
+    {
+     "table": "choices",
+     "row": 9,
+     "values": {
+      "indifference_point": "789.0625"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stopped in the practice",
+   "session": 5,
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "completed": "0",
+      "choices": "45",
+      "answered": "2"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stopped on the instructions of the last part: every choice shown has its answer",
+   "session": 10,
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "completed": "0",
+      "choices": "51",
+      "answered": "48"
+     }
+    },
+    {
+     "table": "scores",
+     "row": 5,
+     "values": {
+      "part": "wait",
+      "reason": "unanswered"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stopped on the first page of instructions: no choice at all",
+   "session": 5,
+   "changes": [
+    {
+     "set": "/choices",
+     "to": []
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "completed": "0",
+      "choices": "45",
+      "answered": "0",
+      "interruptions": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stopped on the instructions after the practice",
+   "session": 5,
+   "changes": [
+    {
+     "set": "/choices/2/answer",
+     "to": "sooner"
+    },
+    {
+     "set": "/choices/2/responseMs",
+     "to": 700.5
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "answered": "3"
+     }
+    }
+   ]
+  },
+  {
+   "name": "No participant code",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/participant",
+     "to": ""
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "participant": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "A time point left out",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/timePoint"
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "time_point": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "A time point that is null",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/timePoint",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "time_point": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "An answer and a time that are null are the same as left out",
+   "session": 3,
+   "changes": [
+    {
+     "set": "/choices/18/answer",
+     "to": null
+    },
+    {
+     "set": "/choices/18/responseMs",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "choices",
+     "row": 19,
+     "values": {
+      "answer": "",
+      "response_ms": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Fields that do not belong to the choice are null",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/0/delayPlace",
+     "to": null
+    },
+    {
+     "set": "/choices/0/trial",
+     "to": null
+    },
+    {
+     "set": "/choices/44/item",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts"
+  },
+  {
+   "name": "Whole numbers written with a fraction of zero",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/later",
+     "to": 1000.0
+    },
+    {
+     "set": "/choices/8/number",
+     "to": 9.0
+    },
+    {
+     "set": "/settings/seed",
+     "to": 2026.0
+    },
+    {
+     "set": "/parts/0/practice",
+     "to": 3.0
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "seed": "2026"
+     }
+    },
+    {
+     "table": "choices",
+     "row": 9,
+     "values": {
+      "number": "9",
+      "later": "1000"
+     }
+    }
+   ]
+  },
+  {
+   "name": "A field the format does not name, at every depth, is passed over",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/later",
+     "to": "x"
+    },
+    {
+     "set": "/test/author",
+     "to": "x"
+    },
+    {
+     "set": "/settings/speed",
+     "to": 2
+    },
+    {
+     "set": "/parts/0/colour",
+     "to": "x"
+    },
+    {
+     "set": "/parts/0/delays/0/words",
+     "to": "x"
+    },
+    {
+     "set": "/choices/3/mood",
+     "to": "x"
+    },
+    {
+     "set": "/choices/3/delay/words",
+     "to": "x"
+    },
+    {
+     "set": "/results/0/note",
+     "to": "x"
+    },
+    {
+     "set": "/environment/battery",
+     "to": 0.5
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts"
+  },
+  {
+   "name": "A field the format does not name in the score of a group",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/results/0/groups/0/note",
+     "to": "x"
+    },
+    {
+     "set": "/results/0/composite/note",
+     "to": "x"
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts"
+  },
+  {
+   "name": "An identifier in small letters: the tables have it in capitals",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/id",
+     "to": "abcdef00-0000-4000-8000-00000000000a"
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "session_id": "ABCDEF00-0000-4000-8000-00000000000A"
+     }
+    },
+    {
+     "table": "choices",
+     "row": 1,
+     "values": {
+      "session_id": "ABCDEF00-0000-4000-8000-00000000000A"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Times without milliseconds",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/startedAt",
+     "to": "2027-01-15T08:00:00Z"
+    },
+    {
+     "set": "/finishedAt",
+     "to": "2027-01-15T08:03:25Z"
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "started_at": "2027-01-15T08:00:00.000Z",
+      "finished_at": "2027-01-15T08:03:25.000Z",
+      "duration_s": "205.0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "A time with an offset from UTC, which no app writes",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/startedAt",
+     "to": "2027-01-15T09:00:00.000+01:00"
+    }
+   ],
+   "schema": "refuses",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "started_at": "2027-01-15T08:00:00.000Z",
+      "duration_s": "205.7"
+     }
+    }
+   ]
+  },
+  {
+   "name": "The end before the beginning, as when the clock of the device is set back",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/finishedAt",
+     "to": "2027-01-15T07:59:59.000Z"
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "duration_s": "-1.0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "An answer a little before the pair, by the clock of the screen",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/3/responseMs",
+     "to": -4.2
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "choices",
+     "row": 4,
+     "values": {
+      "response_ms": "-4.2"
+     }
+    }
+   ]
+  },
+  {
+   "name": "An interruption that ends with the answer",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/choices/2/interruptions/0/toMs",
+     "to": 4852.4
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "choices",
+     "row": 3,
+     "values": {
+      "interruptions": "1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "A kind of interruption for another: nothing else depends on it",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/choices/2/interruptions/0/kind",
+     "to": "stop-question"
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts"
+  },
+  {
+   "name": "No size of the window, of the text, and no refresh rate",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/environment/windowWidth"
+    },
+    {
+     "remove": "/environment/windowHeight"
+    },
+    {
+     "remove": "/environment/textScale"
+    },
+    {
+     "remove": "/environment/displayHz"
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "window_width": "",
+      "window_height": "",
+      "text_scale": "",
+      "display_hz": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "A rate that differs in the twelfth digit, as another device may work it out",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/results/0/k",
+     "to": 0.005082298371728
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "scores",
+     "row": 1,
+     "values": {
+      "k": "0.005082298"
+     }
+    }
+   ]
+  },
+  {
+   "name": "As many as 100,000 practice choices",
+   "session": 5,
+   "changes": [
+    {
+     "set": "/parts/0/practice",
+     "to": 100000
+    }
+   ],
+   "schema": "accepts",
+   "read": "accepts",
+   "rows": [
+    {
+     "table": "sessions",
+     "row": 1,
+     "values": {
+      "choices": "100042",
+      "answered": "2"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Another version of the format",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/formatVersion",
+     "to": 2
+    }
+   ],
+   "format": "open-tests/decision-session",
+   "version": 2,
+   "schema": "refuses",
+   "read": "unsupportedFormat"
+  },
+  {
+   "name": "Another version whose other fields cannot be read",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/formatVersion",
+     "to": 2
+    },
+    {
+     "remove": "/parts"
+    },
+    {
+     "set": "/choices",
+     "to": "x"
+    }
+   ],
+   "format": "open-tests/decision-session",
+   "version": 2,
+   "schema": "refuses",
+   "read": "unsupportedFormat"
+  },
+  {
+   "name": "A session of the IAT",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/format",
+     "to": "open-tests/iat-session"
+    }
+   ],
+   "format": "open-tests/iat-session",
+   "version": 1,
+   "schema": "refuses",
+   "read": "unsupportedFormat"
+  },
+  {
+   "name": "Not JSON",
+   "text": "hello",
+   "schema": "not JSON",
+   "read": "unreadable"
+  },
+  {
+   "name": "An empty file",
+   "text": "",
+   "schema": "not JSON",
+   "read": "unreadable"
+  },
+  {
+   "name": "A file cut short",
+   "text": "{\"format\": \"open-tests/decision-session\", \"formatVersion\": 1, \"id\": \"0000",
+   "schema": "not JSON",
+   "read": "unreadable"
+  },
+  {
+   "name": "An object with nothing in it",
+   "text": "{}",
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "A list where one session is expected",
+   "session": 1,
+   "asList": true,
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No format",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/format"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "The version is text",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/formatVersion",
+     "to": "1"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No id",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/id"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No participant",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/participant"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No startedAt",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/startedAt"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No test",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/test"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No settings",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/settings"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No parts",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/parts"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No choices",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/choices"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No results",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/results"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No environment",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/environment"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "An identifier that is not a UUID",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/id",
+     "to": "1"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "A time that is only a day",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/startedAt",
+     "to": "2027-01-15"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "A seed below zero",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/settings/seed",
+     "to": -1
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "A seed one too high",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/settings/seed",
+     "to": 4294967296
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "Rewards that are paid",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/rewards",
+     "to": "real"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "No part",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/parts",
+     "to": []
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "A procedure that does not exist",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/parts/0/procedure",
+     "to": "adjusting-both"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "An answer that is neither of the two",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/answer",
+     "to": "neither"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "A side that is neither of the two",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/soonerSide",
+     "to": "top"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "An answer without its time",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/choices/8/responseMs"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "A time without an answer",
+   "session": 3,
+   "changes": [
+    {
+     "set": "/choices/18/responseMs",
+     "to": 800.0
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "A choice without its list of interruptions",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/choices/8/interruptions"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "An interruption of a kind that does not exist",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/interruptions/0/kind",
+     "to": "call"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "An interruption that begins before the pair",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/interruptions/0/fromMs",
+     "to": -1
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "Three choices for each delay",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/parts/0/trials",
+     "to": 3
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "An amount that is not whole",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/parts/0/laterAmount",
+     "to": 1000.5
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "Eight delays for the adjusting delay",
+   "session": 8,
+   "changes": [
+    {
+     "remove": "/parts/0/delays/0"
+    },
+    {
+     "remove": "/parts/0/delays/0"
+    },
+    {
+     "remove": "/parts/0/delays/0"
+    },
+    {
+     "remove": "/parts/0/delays/0"
+    },
+    {
+     "remove": "/parts/0/delays/0"
+    },
+    {
+     "remove": "/parts/0/delays/0"
+    },
+    {
+     "remove": "/parts/0/delays/0"
+    }
+   ],
+   "schema": "refuses",
+   "read": "unreadable"
+  },
+  {
+   "name": "Another seed",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/settings/seed",
+     "to": 2027
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Another order",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/parts/0/order",
+     "to": [
+      5,
+      1,
+      6,
+      2,
+      4,
+      3,
+      7
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A place twice in the order",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/parts/0/order",
+     "to": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The order said to be fixed, and it is not",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/parts/0/orderSetting",
+     "to": "fixed"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The sides said to be fixed, and they are not",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/parts/0/sides",
+     "to": "sooner-left"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A sooner amount that the answers do not lead to",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/9/sooner",
+     "to": 251
+    },
+    {
+     "set": "/choices/9/soonerShown",
+     "to": 251
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The amount on the screen is not the exact one rounded",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/44/soonerShown",
+     "to": 15
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Another later amount",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/later",
+     "to": 2000
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The delay of another place",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/44/delay",
+     "to": {
+      "count": 5,
+      "unit": "years"
+     }
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The same length of time in another unit",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/3/delay",
+     "to": {
+      "count": 24,
+      "unit": "hours"
+     }
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The other side",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/44/soonerSide",
+     "to": "left"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The other answer to the last choice, with the scores as they were",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/44/answer",
+     "to": "sooner"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The other answer in the middle, with the choices after it as they were",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/answer",
+     "to": "sooner"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A choice taken away in the middle",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/choices/20"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The last choice taken away from a finished session",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/choices/44"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Two choices with the same number",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/number",
+     "to": 10
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A choice more than the test has",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/choices/10",
+     "to": {
+      "number": 10,
+      "part": "choices",
+      "practice": false,
+      "item": 10,
+      "sooner": 390,
+      "soonerShown": 390,
+      "later": 400,
+      "delay": {
+       "count": 2,
+       "unit": "years"
+      },
+      "soonerSide": "left",
+      "answer": "sooner",
+      "responseMs": 643.0,
+      "interruptions": []
+     }
+    },
+    {
+     "set": "/choices/10/number",
+     "to": 11
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A choice before the last without an answer",
+   "session": 1,
+   "changes": [
+    {
+     "remove": "/choices/20/answer"
+    },
+    {
+     "remove": "/choices/20/responseMs"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The choice the session was stopped at is not there",
+   "session": 3,
+   "changes": [
+    {
+     "remove": "/choices/18"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A practice choice that is not marked as one",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/choices/9/practice",
+     "to": true
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A place in the list and a place among the delays do not go together: a practice choice becomes a scored one",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/2/practice",
+     "to": false
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "More practice choices than the part says",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/parts/0/practice",
+     "to": 2
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "More than 100,000 practice choices",
+   "session": 5,
+   "changes": [
+    {
+     "set": "/parts/0/practice",
+     "to": 100001
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A choice of a part the session does not have",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/part",
+     "to": "other"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Two parts with the same id",
+   "session": 4,
+   "changes": [
+    {
+     "set": "/parts/1/id",
+     "to": "money"
+    },
+    {
+     "set": "/choices",
+     "to": []
+    },
+    {
+     "set": "/results",
+     "to": [
+      {
+       "part": "money",
+       "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "reason": "unanswered"
+      },
+      {
+       "part": "money",
+       "points": [
+        null,
+        null,
+        null
+       ],
+       "reason": "unanswered"
+      }
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Two parts whose ids differ only in how an accent is typed",
+   "session": 4,
+   "changes": [
+    {
+     "set": "/parts/0/id",
+     "to": "été"
+    },
+    {
+     "set": "/parts/1/id",
+     "to": "été"
+    },
+    {
+     "set": "/choices",
+     "to": []
+    },
+    {
+     "set": "/results",
+     "to": [
+      {
+       "part": "été",
+       "points": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "reason": "unanswered"
+      },
+      {
+       "part": "été",
+       "points": [
+        null,
+        null,
+        null
+       ],
+       "reason": "unanswered"
+      }
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Delays that are not in order",
+   "session": 3,
+   "changes": [
+    {
+     "set": "/parts/0/delays/5",
+     "to": {
+      "count": 25,
+      "unit": "years"
+     }
+    },
+    {
+     "set": "/parts/0/delays/6",
+     "to": {
+      "count": 5,
+      "unit": "years"
+     }
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A list in which a choice is not worth waiting for: later is not more than sooner",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/parts/0/choices/9/sooner",
+     "to": 400
+    },
+    {
+     "set": "/choices/9/sooner",
+     "to": 400
+    },
+    {
+     "set": "/choices/9/soonerShown",
+     "to": 400
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Another point",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/results/0/points/0",
+     "to": 990.0
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A point for a delay that was not finished",
+   "session": 3,
+   "changes": [
+    {
+     "set": "/results/0/points/1",
+     "to": 700
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Another rate",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/results/0/k",
+     "to": 0.0050823
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Another area",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/results/0/area",
+     "to": 0.11
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Points that are said to rise and do not",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/results/0/rises",
+     "to": true
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A limit that is not there",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/results/0/limit",
+     "to": "lowest"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The other limit",
+   "session": 8,
+   "changes": [
+    {
+     "set": "/results/0/limit",
+     "to": "highest"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A score for a part without all its answers",
+   "session": 3,
+   "changes": [
+    {
+     "set": "/results/0",
+     "to": {
+      "part": "money",
+      "points": [
+       992.1875,
+       960.9375,
+       867.1875,
+       679.6875,
+       351.5625,
+       101.5625,
+       23.4375
+      ],
+      "k": 0.005082298371723366,
+      "ed50Days": 196.7613718949972,
+      "area": 0.10997192633470226,
+      "rises": false,
+      "flat": false
+     }
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Another consistency",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/results/0/groups/0/consistency",
+     "to": 0.8
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The groups in another order",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/results/0/groups",
+     "to": [
+      {
+       "group": "large",
+       "k": 0.15,
+       "ed50Days": 6.666666666666667,
+       "limit": "highest",
+       "consistency": 1.0,
+       "laterShare": 0.0
+      },
+      {
+       "group": "small",
+       "k": 0.000608411286029356,
+       "ed50Days": 1643.6249999999995,
+       "consistency": 0.6,
+       "laterShare": 0.6
+      }
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "A group that is missing",
+   "session": 7,
+   "changes": [
+    {
+     "remove": "/results/0/groups/1"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "Another composite",
+   "session": 7,
+   "changes": [
+    {
+     "set": "/results/0/composite/k",
+     "to": 0.01
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The result of a part that is missing",
+   "session": 9,
+   "changes": [
+    {
+     "remove": "/results/2"
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "The results in another order",
+   "session": 9,
+   "changes": [
+    {
+     "set": "/results",
+     "to": [
+      {
+       "part": "wait",
+       "k": 0.4082482904638631,
+       "ed50Days": 2.449489742783178
+      },
+      {
+       "part": "list",
+       "groups": [
+        {
+         "group": "near, small",
+         "k": 1.0,
+         "ed50Days": 1.0,
+         "limit": "lowest",
+         "consistency": 1.0,
+         "laterShare": 1.0
+        },
+        {
+         "group": "far",
+         "k": 0.03826248077769053,
+         "ed50Days": 26.135263048157185,
+         "consistency": 0.6666666666666666,
+         "laterShare": 0.3333333333333333
+        }
+       ],
+       "composite": {
+        "k": 0.1956079772854127,
+        "ed50Days": 5.112265940672216
+       }
+      },
+      {
+       "part": "money",
+       "points": [
+        992.1875,
+        976.5625,
+        898.4375,
+        726.5625,
+        414.0625,
+        117.1875,
+        23.4375
+       ],
+       "k": 0.003964999485154275,
+       "ed50Days": 252.2068423323114,
+       "area": 0.12443825932580424,
+       "rises": false,
+       "flat": false
+      }
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "An interruption that ends before it begins",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/interruptions/0/toMs",
+     "to": 1000
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  },
+  {
+   "name": "An interruption that ends after the answer",
+   "session": 1,
+   "changes": [
+    {
+     "set": "/choices/8/interruptions/0/toMs",
+     "to": 600000
+    }
+   ],
+   "schema": "accepts",
+   "read": "unreadable"
+  }
+ ]
+}

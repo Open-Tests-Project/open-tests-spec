@@ -21,7 +21,7 @@ import json
 import math
 import sys
 from datetime import datetime, timezone
-from decimal import ROUND_HALF_EVEN, Decimal
+from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # nothing is left beside the reference
@@ -70,10 +70,23 @@ def flag(value):
 
 
 def milliseconds(stamp):
-    """Whole milliseconds since 1970 of a time like 2027-01-15T08:00:00.000Z."""
+    """Whole milliseconds since 1970 of a time like 2027-01-15T08:00:00.000Z.
+    An app writes Z; a time with an offset, like +01:00, is read as the same moment."""
+    offset = 0
+    if stamp[-6:-5] in ("+", "-") and stamp[-3] == ":":
+        offset = (int(stamp[-5:-3]) * 3600 + int(stamp[-2:]) * 60) * (-1 if stamp[-6] == "-" else 1)
+        stamp = stamp[:-6]
     whole, _, fraction = stamp.rstrip("Z").partition(".")
-    seconds = int(datetime.strptime(whole, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp())
-    return seconds * 1000 + int((fraction + "000")[:3])
+    seconds = int(datetime.strptime(whole, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()) - offset
+    part = Decimal("0." + fraction) if fraction else Decimal(0)
+    return seconds * 1000 + int((part * 1000).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+
+def timestamp(stamp):
+    """ISO 8601 in UTC with milliseconds, whatever precision the record has."""
+    total = milliseconds(stamp)
+    whole = datetime.fromtimestamp(total // 1000, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    return "%s.%03dZ" % (whole, total % 1000)
 
 
 def duration(started, finished):
@@ -108,6 +121,25 @@ def without_nulls(value):
     return [without_nulls(item) for item in value] if isinstance(value, list) else value
 
 
+# The fields the format names. Any other is passed over wherever it stands, as spec.md says.
+DELAY = {"count": {}, "unit": {}}
+CHOICE = dict.fromkeys(["number", "part", "practice", "item", "delayPlace", "trial", "sooner", "soonerShown", "later",
+                        "soonerSide", "answer", "responseMs", "interruptions"], {}) | {"delay": DELAY}
+SCORE = dict.fromkeys(["k", "ed50Days", "limit", "consistency", "laterShare", "area", "rises", "flat", "reason"], {})
+RESULT = SCORE | {"part": {}, "points": {}, "composite": SCORE, "groups": SCORE | {"group": {}}}
+PART = dict.fromkeys(["id", "procedure", "laterAmount", "trials", "orderSetting", "order", "sides", "practice"], {}) | {
+    "delays": DELAY, "choices": dict.fromkeys(["sooner", "later", "group"], {}) | {"delay": DELAY}}
+
+
+def named(value, fields):
+    """The value with nothing but the fields the format names."""
+    if isinstance(value, list):
+        return [named(item, fields) for item in value]
+    if isinstance(value, dict) and fields:
+        return {key: named(item, fields[key]) for key, item in value.items() if key in fields}
+    return value
+
+
 def whole_numbers(value):
     """The same JSON value with 53 where it has 53.0: both are the same whole number."""
     if isinstance(value, dict):
@@ -120,6 +152,8 @@ def whole_numbers(value):
 def check(record):
     """Stop when what is saved is not what the seed and the answers give."""
     record = whole_numbers(record)
+    record.update(parts=named(record["parts"], PART), choices=named(record["choices"], CHOICE),
+                  results=named(record["results"], RESULT))
 
     def wrong(text):
         raise DoesNotFit(f"session {record['id']}: {text}")
@@ -191,8 +225,8 @@ def oldest_first(records):
 
 def in_every_table(record):
     test = record["test"]
-    return [record["id"], record["participant"], record.get("timePoint") or "", test["id"], test["version"],
-            test["language"], record["startedAt"]]
+    return [record["id"].upper(), record["participant"], record.get("timePoint") or "", test["id"], test["version"],
+            test["language"], timestamp(record["startedAt"])]
 
 
 def session_rows(records):
@@ -202,7 +236,7 @@ def session_rows(records):
         answered = sum(1 for choice in record["choices"] if choice.get("answer"))
         expected = expected_choices(record)
         rows.append(in_every_table(record) + [
-            record["finishedAt"], duration(record["startedAt"], record["finishedAt"]), record["rewards"],
+            timestamp(record["finishedAt"]), duration(record["startedAt"], record["finishedAt"]), record["rewards"],
             flag(answered == expected), str(expected), str(answered),
             str(sum(len(choice["interruptions"]) for choice in record["choices"])),
             str(settings["seed"]), flag(settings["seedFixed"]),

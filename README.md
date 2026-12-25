@@ -37,15 +37,17 @@ trail-making/         the trail making test
   reference/          the sheet generator, the touches and the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
   sounds/             the two sounds an app may play, and the script that wrote them
-decision-tasks/       choices between money sooner and money later; a working name, no app has it yet
+decision-tasks/       choices between money sooner and money later; a working name, no published app has it yet
   spec.md             a draft of the test file, the procedures, the scoring and what is saved
   definitions/        the adjusting-amount test, a first proposal (0.1.0)
   examples/           a list of fixed choices and an adjusting delay, with made-up amounts and delays
   schema/             the JSON Schemas of the test file and of a saved session
   cases/              test files an app must refuse, with the reason, and files it must accept;
-                      answers, every choice they lead to and what they give
+                      answers, every choice they lead to and what they give;
+                      saved sessions an app must read or refuse
   vectors/            sets of points with the rate, the area and the checks each must give
-  export/             saved sessions, and the three tables every app must write from them
+  export/             saved sessions, and the three tables every app must write from them;
+                      selections of them, and a zip as a researcher takes it away
   reference/          the check of a test file, the choices, the scoring and the export in Python, written apart from any app
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:
@@ -200,7 +202,7 @@ touches exactly on an edge, a time exactly half way between two tenths of a
 millisecond, one interruption inside another, the order tools were first
 used in.
 
-Decision tasks, a draft that no app has, has 172 cases of test files, 124 to
+Decision tasks, a draft that no published app has, has 172 cases of test files, 124 to
 refuse and 48 to accept, 61 cases of answers with every choice they lead to,
 and 54 sets of points. The script works everything out again with the
 references in Python. The Swift core of the iOS app, which is not published
@@ -208,8 +210,18 @@ yet, gives what all of them say and writes the same three tables;
 `decision-tasks/spec.md` says what the scoring was compared with. Ten saved
 sessions give a sessions table, a scores table of 21 rows and a choices table
 of 341; the reference works each session out again from its seed and its
-answers before it writes. There are no cases yet of a saved session an app
-must refuse, and no selections or zip. Of 123 faults put into the check of a
+answers before it writes. `decision-tasks/cases/session-cases.json` has 105
+files made from the ten saved sessions, 80 to refuse and 25 to read; 44 of
+those to refuse have every field as it should be and do not fit together. To
+find them, 19,245 broken copies of the ten sessions were made and read by the
+Swift core and by the schema with the reference. That run found three faults
+in the reference, now corrected: it refused a field the format does not name
+inside a choice or a result, and it did not write a time without milliseconds
+or an identifier in small letters as the tables have them. The Swift core
+refuses what the two refuse, and reads 139 copies more: a size or a refresh
+rate that is not above zero, a window's width without its height, a file's
+hash that is not one, a time with an offset or a space after it. The broken copies are not
+kept here. Of 123 faults put into the check of a
 file, the choices and the scoring, one at a time, the cases notice 120; the
 other three change nothing that can be met (a draw of exactly a half, and two
 places the adjusting delay cannot end next to). All 27 put into the export
@@ -310,17 +322,18 @@ and in [`trail-making/spec.md`](trail-making/spec.md):
 checks what a researcher takes away when the sessions are exported: one zip,
 of all the saved sessions or of a selection. It works out again which
 sessions each selection of `export/selection-cases.json` holds (21 for the
-IAT, 12 for trail making), and it reads the example zip of each test: is it
+IAT, 12 for trail making, 22 for decision tasks), and it reads the example zip of each test: is it
 a zip any reader opens, does its first file say truthfully what it holds,
 are its tables what the reference writes from the sessions in it. Given the
 name of a zip, it reads that one instead, so an app's own export can be
-held to the same. The two example zips were made by the Kotlin cores, which
-write the zip themselves, byte by byte; Python's reader, Java's and the
+held to the same. The example zips of the IAT and of trail making were made by
+the Kotlin cores, which write the zip themselves, byte by byte, and the one of
+decision tasks by the Swift core; Python's reader, Java's and the
 `unzip` of macOS read them. Fourteen ways of spoiling one (the sizes after
 the data, a folder, a comment, a count that is not true, a selection that
 does not hold the sessions, a table cut short with its checksum put right)
-are each noticed. The iOS apps do not make this zip yet: today they hand
-over the files loose and always all the sessions.
+are each noticed. The iOS apps make the zip too, with one piece of Swift that
+is the same in all three.
 
 ## The checks on GitHub
 
