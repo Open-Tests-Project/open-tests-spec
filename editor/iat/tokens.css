@@ -24,6 +24,10 @@
   --project-trail-making-icon-band: #1a3c12;
   --project-trail-making-icon-field: #1c2454;
   --project-trail-making-icon-trail: #c3c8ea;
+  --project-decision-tasks-mark: #433600;
+  --project-decision-tasks-accent: #655401;
+  --project-decision-tasks-icon-band: #a8800a;
+  --project-decision-tasks-icon-field: #02032f;
   --interface-on-accent: #ffffff;
   --interface-page: #ffffff;
   --interface-grouped: #f2f2f7;
@@ -47,6 +51,7 @@
     --project-hub-accent: #f7a598;
     --project-iat-accent: #4dc5d9;
     --project-trail-making-accent: #96d184;
+    --project-decision-tasks-accent: #d2bd70;
     --interface-on-accent: #000000;
     --interface-page: #000000;
     --interface-grouped: #000000;

@@ -31,7 +31,7 @@ each role has one value.
 | `line` | trail making: the line drawn so far |
 | `return` | trail making: the outline of the circle to come back to |
 | `outline` | the edge of the sheet, the dashed edge of the IAT's answer areas |
-| `answer`, `on-answer` | IAT: the fill of the two answer areas, and the words on them |
+| `answer`, `on-answer` | IAT: the fill of the two answer areas, and the words on them; Decision Tasks: the two options of a choice |
 
 **mark**: the three bands every project carries: the project's own colour
 above, a white band, navy below. They come from the organisation's picture.
@@ -42,7 +42,7 @@ above, a white band, navy below. They come from the organisation's picture.
 | `band` | the white band between the two; in an app's icon, the white line and the sign |
 
 **project**: one group a project: `hub` (the project's own pages, which are
-about all of it), `iat`, `trail-making`. A page made for one test, such as
+about all of it), `iat`, `trail-making`, `decision-tasks`. A page made for one test, such as
 the IAT's editor on the web, has that test's colour. A later project gets a group of
 its own. The colours of the projects are one colour turned to other hues,
 so that they read as a family.
@@ -63,6 +63,7 @@ colour, a white line, a field, and the test's sign in white on the field.
 | --- | --- |
 | [`icons/project.svg`](icons/project.svg) | the project: maroon, the white band, navy; no sign |
 | [`icons/iat.svg`](icons/iat.svg) | the IAT: a teal band, a grey field, three white dots, evenly spaced about the middle (180 of 1024 from one centre to the next); until December 2026 they sat a little left and unevenly |
+| [`icons/decision-tasks.svg`](icons/decision-tasks.svg) | Decision Tasks (chosen on 25 December 2026): an ochre band, the navy field of the mark, and two white cards of the same size, the two options of a choice, one filled and one empty. The band is brighter than the `accent`, because the plain ochre looks brown on a small icon |
 | [`icons/trail-making.svg`](icons/trail-making.svg) | trail making: a green band, a navy field (the colours of its Android icon of 2011), and the white circles 1, A and 2 joined by the trail |
 
     python3 design/icons/make_icons.py --png

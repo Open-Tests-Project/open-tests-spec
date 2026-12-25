@@ -32,6 +32,9 @@ IAT_DOTS, IAT_RADIUS = [(332, 590.5), (512, 590.5), (692, 590.5)], 62
 # Trail making: the circles in the order of the trail, and their labels.
 TRAIL_CIRCLES, TRAIL_RADIUS, TRAIL_WIDTH = [("1", 313, 807), ("A", 485, 495), ("2", 711, 697)], 102, 30
 
+# Decision Tasks: two cards of the same size about the middle of the field, the first filled.
+CARDS, CARD_TOP, CARD_BOTTOM, CARD_RADIUS, CARD_EDGE = [(215, 485), (539, 809)], 445, 855, 50, 30
+
 
 def stroke_outline(points, weight):
     """The outline of a line of the given weight along the points, with flat ends."""
@@ -101,7 +104,11 @@ def shapes():
         for kind, outline in GLYPHS[label]:
             fill = c("project.trail-making.icon.field") if kind == "fill" else white
             trail.append(("shape", [(x + dx, y + dy) for dx, dy in outline], fill))
-    return {"project": project, "iat": iat, "trail-making": trail}
+    decision = app("decision-tasks")
+    (chosen, other), height = CARDS, CARD_BOTTOM - CARD_TOP
+    decision.append(("card", chosen[0], CARD_TOP, chosen[1] - chosen[0], height, CARD_RADIUS, None, white))
+    decision.append(("card", other[0], CARD_TOP, other[1] - other[0], height, CARD_RADIUS, CARD_EDGE, white))
+    return {"project": project, "iat": iat, "trail-making": trail, "decision-tasks": decision}
 
 
 def number(value):
@@ -114,6 +121,12 @@ def svg(picture, title):
         if shape[0] == "rect":
             _, x, y, w, h, fill = shape
             rows.append(f'<rect x="{number(x)}" y="{number(y)}" width="{number(w)}" height="{number(h)}" fill="{fill}"/>')
+        elif shape[0] == "card":       # with an edge only its outline is drawn, inside its measures
+            _, x, y, w, h, r, edge, colour = shape
+            inset = edge / 2 if edge else 0
+            paint = f'fill="none" stroke="{colour}" stroke-width="{edge}"' if edge else f'fill="{colour}"'
+            rows.append(f'<rect x="{number(x + inset)}" y="{number(y + inset)}" width="{number(w - 2 * inset)}" '
+                        f'height="{number(h - 2 * inset)}" rx="{number(r - inset)}" {paint}/>')
         elif shape[0] == "circle":
             _, x, y, r, fill = shape
             rows.append(f'<circle cx="{number(x)}" cy="{number(y)}" r="{number(r)}" fill="{fill}"/>')
@@ -140,6 +153,10 @@ def png(picture, path, scale=2):
         if shape[0] == "rect":
             _, x, y, w, h, fill = shape
             d.rectangle((x * s, y * s, (x + w) * s - 1, (y + h) * s - 1), fill=fill)
+        elif shape[0] == "card":
+            _, x, y, w, h, r, edge, colour = shape
+            paint = {"outline": colour, "width": edge * s} if edge else {"fill": colour}
+            d.rounded_rectangle((x * s, y * s, (x + w) * s - 1, (y + h) * s - 1), r * s, **paint)
         elif shape[0] == "circle":
             _, x, y, r, fill = shape
             d.ellipse(((x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s), fill=fill)
@@ -157,7 +174,8 @@ def png(picture, path, scale=2):
     image.resize((N, N), Image.LANCZOS).save(path)
 
 
-TITLES = {"project": "Open Tests Project", "iat": "Implicit Association Test", "trail-making": "Trail making"}
+TITLES = {"project": "Open Tests Project", "iat": "Implicit Association Test", "trail-making": "Trail making",
+          "decision-tasks": "Decision Tasks"}
 
 if __name__ == "__main__":
     for name, picture in shapes().items():
