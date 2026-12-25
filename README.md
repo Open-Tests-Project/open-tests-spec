@@ -40,7 +40,8 @@ trail-making/         the trail making test
 decision-tasks/       choices between money sooner and money later; a working name, no app has it yet
   spec.md             a draft of the test file, the procedures, the scoring and what is saved
   definitions/        the adjusting-amount test, a first proposal (0.1.0)
-  schema/             the JSON Schemas of the test file and of a saved session, for that procedure
+  examples/           a list of fixed choices and an adjusting delay, with made-up amounts and delays
+  schema/             the JSON Schemas of the test file and of a saved session
   cases/              test files an app must refuse, with the reason, and files it must accept;
                       answers, every choice they lead to and what they give
   vectors/            sets of points with the rate, the area and the checks each must give
@@ -199,16 +200,19 @@ touches exactly on an edge, a time exactly half way between two tenths of a
 millisecond, one interruption inside another, the order tools were first
 used in.
 
-Decision tasks, a draft that no app has, has 104 cases of test files, 79 to
-refuse and 25 to accept, 23 cases of answers with the 918 choices they lead
-to, and 54 sets of points, all for the adjusting amount. The script works
-everything out again with the references in Python. No second implementation
-has run them yet; `decision-tasks/spec.md` says what the scoring was compared
-with. Six saved sessions give a sessions table, a scores table and a choices
-table of 228 rows; the reference works each session out again from its seed
-and its answers before it writes. There are no cases yet of a saved session
-an app must refuse, and no selections or zip. Of 78 faults put into the check of a file, the choices and the scoring, one at a time, the cases notice
-77; the other needs a draw of exactly a half.
+Decision tasks, a draft that no app has, has 168 cases of test files, 122 to
+refuse and 46 to accept, 60 cases of answers with every choice they lead to,
+and 54 sets of points. The script works everything out again with the
+references in Python. No second implementation has run them yet;
+`decision-tasks/spec.md` says what the scoring was compared with. Ten saved
+sessions give a sessions table, a scores table of 21 rows and a choices table
+of 341; the reference works each session out again from its seed and its
+answers before it writes. There are no cases yet of a saved session an app
+must refuse, and no selections or zip. Of 123 faults put into the check of a
+file, the choices and the scoring, one at a time, the cases notice 120; the
+other three change nothing that can be met (a draw of exactly a half, and two
+places the adjusting delay cannot end next to). All 27 put into the export
+change a table.
 
     python3 scripts/check_export.py
 

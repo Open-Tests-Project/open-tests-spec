@@ -14,8 +14,6 @@ and for the sets of points in vectors/curve-vectors.json.
 Whole numbers, sides, texts and indifference points are the same on every
 platform to the last digit. A rate, its ED50 and an area go through exp, ln
 and a sum, and are compared as spec.md says.
-
-A draft: it knows the procedure adjusting-amount only.
 """
 import copy
 import json
@@ -51,17 +49,30 @@ class SplitMix64:
 
 # Order and sides
 
+def length(part):
+    """How many choices of a part are scored."""
+    if part["procedure"] == "fixed-choices":
+        return len(part["choices"])
+    if part["procedure"] == "adjusting-delay":
+        return (len(part["delays"]) + 1).bit_length() - 1
+    return len(part["delays"]) * part["trials"]
+
+
 def draws(parts, seed):
-    """For each part: the places of its delays in the order asked, and a side for every choice."""
+    """For each part: the places of its choices or of its delays in the order asked (nothing for
+    adjusting-delay, where the answers decide), and a side for every choice."""
     generator = SplitMix64(seed)
     made = []
     for part in parts:
-        order = list(range(1, len(part["delays"]) + 1))
-        if part["order"] == "random":
-            for i in range(len(order) - 1, 0, -1):
-                j = math.floor(generator.unit() * (i + 1))
-                order[i], order[j] = order[j], order[i]
-        count = len(part["practice"]) + len(order) * part["trials"]
+        order = None
+        if part["procedure"] != "adjusting-delay":
+            asked = part["choices"] if part["procedure"] == "fixed-choices" else part["delays"]
+            order = list(range(1, len(asked) + 1))
+            if part["order"] == "random":
+                for i in range(len(order) - 1, 0, -1):
+                    j = math.floor(generator.unit() * (i + 1))
+                    order[i], order[j] = order[j], order[i]
+        count = len(part["practice"]) + length(part)
         if part["sides"] == "random":
             sides = ["left" if generator.unit() < 0.5 else "right" for _ in range(count)]
         else:
@@ -112,59 +123,149 @@ def plain(value):
     return int(value) if value == int(value) else value
 
 
-def session(test, seed, answers, language):
-    """Every choice that is shown, given the answers in order, and what each part gives."""
-    texts = test["texts"][language]
+class Stopped(Exception):
+    pass
+
+
+def walk(parts, seed, answers):
+    """Every choice that is shown, given the answers in order, and what each part gives. When the
+    answers end before the choices do, the last choice is the one the session was stopped at."""
     waiting = list(answers)
     choices, results, stopped = [], [], False
 
-    def ask(part, side, sooner, later, delay, **place):
-        """Show one choice. Returns the answer, or nothing when the session was stopped at it."""
-        nonlocal stopped
-        words = option_texts(shown(sooner), later, delay, texts)
-        choice = {"number": len(choices) + 1, "part": part["id"], **place,
-                  "sooner": plain(sooner), "soonerShown": shown(sooner), "later": later, "soonerSide": side,
-                  "soonerText": words[0], "laterText": words[1]}
-        choices.append(choice)
-        if not waiting:
-            stopped = True
-            return None
-        choice["answer"] = waiting.pop(0)
-        return choice["answer"]
-
-    for part, (order, sides) in zip(test["parts"], draws(test["parts"], seed)):
+    for part, (order, sides) in zip(parts, draws(parts, seed)):
         sides = iter(sides)
-        points = [None] * len(order)
-        for item, choice in enumerate(part["practice"], start=1):
-            if not stopped:
-                ask(part, next(sides), choice["sooner"], choice["later"], choice["delay"], practice=True, item=item)
-        for place in order:
-            amount, change = part["laterAmount"] / 2, part["laterAmount"] / 4
-            for trial in range(1, part["trials"] + 1):
-                if stopped:
-                    break
-                answer = ask(part, next(sides), amount, part["laterAmount"], part["delays"][place - 1],
-                             practice=False, delayPlace=place, trial=trial)
-                if answer is None:
-                    break
-                amount += change if answer == "later" else -change
-                change /= 2
-            else:
-                points[place - 1] = plain(amount)
-        results.append({"part": part["id"], "order": order, "points": points, **score(part, points)})
+
+        def ask(sooner, later, delay, **place):
+            choice = {"number": len(choices) + 1, "part": part["id"], **place, "sooner": plain(sooner),
+                      "soonerShown": shown(sooner), "later": later, "delay": delay, "soonerSide": next(sides)}
+            choices.append(choice)
+            if not waiting:
+                raise Stopped
+            choice["answer"] = waiting.pop(0)
+            return choice["answer"]
+
+        given = {}  # what the answers of this part have given so far
+        try:
+            if stopped:
+                raise Stopped
+            for item, choice in enumerate(part["practice"], start=1):
+                ask(choice["sooner"], choice["later"], choice["delay"], practice=True, item=item)
+            ASK[part["procedure"]](part, order, ask, given)
+        except Stopped:
+            stopped = True
+        results.append({"part": part["id"], **({"order": order} if order else {}), **SCORE[part["procedure"]](part, given)})
     if waiting:
         raise ValueError(f"{len(waiting)} answers more than there are choices")
     return choices, results
 
 
+def ask_fixed(part, order, ask, given):
+    for item in order:
+        choice = part["choices"][item - 1]
+        given[item] = ask(choice["sooner"], choice["later"], choice["delay"], practice=False, item=item)
+
+
+def ask_adjusting_delay(part, order, ask, given):
+    count = len(part["delays"])
+    place, step = (count + 1) // 2, (count + 1) // 4
+    for trial in range(1, length(part) + 1):
+        answer = ask(part["laterAmount"] // 2, part["laterAmount"], part["delays"][place - 1],
+                     practice=False, delayPlace=place, trial=trial)
+        if step:
+            place += step if answer == "later" else -step
+            step //= 2
+    given["last"] = place, answer
+
+
+def ask_adjusting_amount(part, order, ask, given):
+    for place in order:
+        amount, change = part["laterAmount"] / 2, part["laterAmount"] / 4
+        for trial in range(1, part["trials"] + 1):
+            answer = ask(amount, part["laterAmount"], part["delays"][place - 1],
+                         practice=False, delayPlace=place, trial=trial)
+            amount += change if answer == "later" else -change
+            change /= 2
+        given[place] = plain(amount)
+
+
+def session(test, seed, answers, language):
+    """What walk() gives, with what the participant reads on the two options."""
+    texts = test["texts"][language]
+    choices, results = walk(test["parts"], seed, answers)
+    for choice in choices:
+        words = option_texts(choice["soonerShown"], choice["later"], choice["delay"], texts)
+        choice["soonerText"], choice["laterText"] = words
+    return choices, results
+
+
 # Scoring
 
-def score(part, points):
+UNANSWERED = {"reason": "unanswered"}
+
+
+def in_days(delay):
+    return definition.quarters(delay) / 96
+
+
+def geometric_mean(values):
+    return math.exp(sum(math.log(value) for value in values) / len(values))
+
+
+def score_fixed(part, given):
+    groups = {}
+    for item, choice in enumerate(part["choices"], start=1):
+        groups.setdefault(choice["group"], []).append(
+            ((choice["later"] / choice["sooner"] - 1) / in_days(choice["delay"]), given.get(item)))
+    scored = [{"group": group, **score_group(members)} for group, members in groups.items()]
+    if any("reason" in group for group in scored):
+        composite = UNANSWERED
+    else:
+        k = geometric_mean([group["k"] for group in scored])
+        composite = {"k": k, "ed50Days": 1 / k}
+    return {"groups": scored, "composite": composite}
+
+
+def score_group(members):
+    """The score of one group, from the rate and the answer of each of its choices."""
+    if any(answer is None for _, answer in members):
+        return UNANSWERED
+    members = sorted(members)
+    rates = [rate for rate, _ in members]
+    later = [answer == "later" for _, answer in members]
+    count = len(members)
+    # Place p lies after the first p choices: "sooner" on those, "later" on the others.
+    agreement = [sum(not answer for answer in later[:p]) + sum(later[p:]) for p in range(count + 1)]
+    at = [rates[0]] + [math.sqrt(rates[p - 1] * rates[p]) for p in range(1, count)] + [rates[-1]]
+    best = max(agreement)
+    k = geometric_mean([rate for rate, agrees in zip(at, agreement) if agrees == best])
+    limit = {"limit": "lowest"} if all(later) else {"limit": "highest"} if not any(later) else {}
+    return {"k": k, "ed50Days": 1 / k, **limit, "consistency": best / count, "laterShare": sum(later) / count}
+
+
+def score_adjusting_delay(part, given):
+    if "last" not in given:
+        return UNANSWERED
+    place, answer = given["last"]
+    next_to = place + 1 if answer == "later" else place - 1
+    last = in_days(part["delays"][place - 1])
+    if 1 <= next_to <= len(part["delays"]):
+        ed50, limit = math.sqrt(last * in_days(part["delays"][next_to - 1])), {}
+    else:
+        ed50, limit = last, {"limit": "lowest" if answer == "later" else "highest"}
+    return {"k": 1 / ed50, "ed50Days": ed50, **limit}
+
+
+def score_adjusting_amount(part, given):
+    points = [given.get(place) for place in range(1, len(part["delays"]) + 1)]
     if None in points:
-        return {"reason": "unanswered"}
-    values = [point / part["laterAmount"] for point in points]
-    days = [definition.quarters(delay) / 96 for delay in part["delays"]]
-    return curve(values, days)
+        return {"points": points, **UNANSWERED}
+    return {"points": points, **curve([point / part["laterAmount"] for point in points],
+                                      [in_days(delay) for delay in part["delays"]])}
+
+
+ASK = {"fixed-choices": ask_fixed, "adjusting-delay": ask_adjusting_delay, "adjusting-amount": ask_adjusting_amount}
+SCORE = {"fixed-choices": score_fixed, "adjusting-delay": score_adjusting_delay, "adjusting-amount": score_adjusting_amount}
 
 
 def curve(values, days):
@@ -252,8 +353,12 @@ def play(case, definitions):
 
 
 def definitions():
-    return {document["id"]: document for document in
-            (json.loads(path.read_text(encoding="utf-8")) for path in sorted((HERE / "definitions").glob("*.json")))}
+    """The test files a case can start from: those of definitions/ by their id, the examples by their place."""
+    found = {}
+    for path in sorted((HERE / "definitions").glob("*.json")) + sorted((HERE / "examples").glob("*.json")):
+        document = json.loads(path.read_text(encoding="utf-8"))
+        found[document["id"] if path.parent.name == "definitions" else f"examples/{path.stem}"] = document
+    return found
 
 
 def written(value, level=0):

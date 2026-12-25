@@ -4,10 +4,11 @@
 working name. The section "Not settled" at the end lists what can still
 change.
 
-Of the three procedures described here, `adjusting-amount` also has a test
-file (`definitions/`), a schema for it (`schema/`), cases (`cases/`,
-`vectors/`) and a reference in Python (`reference/`). The other two are
-described only: the schemas and the references refuse them for now.
+All three procedures have schemas (`schema/`), cases (`cases/`, `vectors/`),
+saved sessions with their tables (`export/`) and references in Python
+(`reference/`). Only `adjusting-amount` has a test (`definitions/`). The other
+two have an example each (`examples/`), whose amounts and delays are made up:
+see "Not settled".
 
 Decision tasks ask a person to choose, many times, between two options. This
 first version is about **time preferences**: a smaller amount of money sooner
@@ -86,13 +87,16 @@ the 5-trial task does not say what lengths it used; with these, its table of
 | `order` | `fixed` (when left out) or `random` |
 
 In a group no two choices may have the same rate (see Scoring), and there
-are at least two.
+are at least two. Rates are compared exactly: `(later − sooner) / (sooner ×
+delay)`, with the delay in quarters of an hour, is brought to its lowest
+terms, and two rates are the same when both numbers are. A group cannot be
+named `composite`, which is the name of a score.
 
 ### `adjusting-delay`
 
 | Field | Meaning |
 |---|---|
-| `laterAmount` | An even number. The sooner amount is always half of it |
+| `laterAmount` | An even number, at least 2. The sooner amount is always half of it |
 | `delays` | From the shortest to the longest, no two alike. Their number is 3, 7, 15, 31 or 63, which makes 2, 3, 4, 5 or 6 choices |
 
 ### `adjusting-amount`
@@ -168,7 +172,7 @@ drawn at once. The same seed gives the same order and sides in every app.
 With `n` delays, counted from 1, the first choice is at place `(n + 1) / 2`.
 After "later" the place goes up, after "sooner" it goes down: by
 `(n + 1) / 4` after the first choice, then by half the step before, down to
-1. With 31 delays: place 16, then steps of 8, 4, 2 and 1. The last choice is
+1; the last answer moves nothing. With 31 delays: place 16, then steps of 8, 4, 2 and 1. The last choice is
 always at an odd place.
 
 ### `adjusting-amount`: which amount comes next
@@ -241,6 +245,13 @@ published tools use the exact ones, as here. In 100 made-up sets of answers
 the two never differed by more than 1.7% on a group, or 1.2% on the
 composite.
 
+**How this was checked.** The reference here and the R package
+`beezdiscounting` 0.3.2 were given the same 100 sets of answers to the
+questionnaire. That package cuts each choice's rate to nine decimals: with
+the same cut, all 300 group rates and all 100 composites agree to one part in
+10⁷, and without it to 1.5 parts in a million. Consistency and the share of
+"later" are the same in all 300.
+
 ### `adjusting-delay`
 
 1. After "later" on the last choice, take the last delay and the next longer
@@ -252,7 +263,9 @@ composite.
 3. `k = 1 / ED50`.
 
 With 31 delays there are 32 results. The five answers cannot show whether a
-person answered with care: any five answers give a rate.
+person answered with care: any five answers give a rate. The 32 results were
+compared with the table printed in the paper; no published tool that scores
+the task from its answers was found to compare with.
 
 ### `adjusting-amount`
 
@@ -298,11 +311,11 @@ sets of plausible ones. So the whole range is looked at:
    is `ln k`.
 
 **How this was checked.** `vectors/curve-vectors.json` holds 54 sets of
-points. For these, and for 11 sets of answers in `cases/answer-cases.json`,
+points. For these, and for 12 sets of answers in `cases/answer-cases.json`,
 the same rate was found with 60 digits by a search over a wider range
 (differences below one part in 10¹³) and by a search in R (below one in 10⁶,
 the precision of that search); the area agrees with the same formula in R,
-and the two checks with the R package `tempodisco` 2.1.0 in all 65.
+and the two checks with the R package `tempodisco` 2.1.0 in all 66.
 
 ## What is saved (`open-tests/decision-session`, version 1)
 
@@ -317,15 +330,23 @@ measured, the size of the window and of the text). Besides these:
   place, when there is one, as in the IAT;
 - `settings`: the `seed`, and whether the researcher set it (`seedFixed`);
 - `parts`, what the test asked, so that a session can be scored without the
-  test file: for each part its `id`, `procedure`, `laterAmount`, `delays` and
-  `trials`, how many `practice` choices it has, its `sides` and its order as
-  the test file gives them (`sides`, `orderSetting`), and the order drawn
-  (`order`: the places of the delays, from 1);
+  test file: for each part its `id`, its `procedure` and that procedure's
+  fields (`choices`; or `laterAmount` and `delays`, with `trials` for
+  `adjusting-amount`), how many `practice` choices it has, its `sides` and
+  its order as the test file gives them (`sides`, `orderSetting`), and the
+  order drawn (`order`: the places of the choices or of the delays, from 1).
+  `adjusting-delay` has no order;
 - `choices`, every choice in the order shown;
-- `results`, one entry for each part, in the same order: the indifference
-  `points` in the order of the part's delays, `null` for a delay without all
-  its answers, and either `k`, `ed50Days`, `area`, `rises` and `flat`, or the
-  `reason` why there are none.
+- `results`, one entry for each part, in the same order.
+
+What a result holds, besides its `part`. Where a score cannot be given, its
+`reason` stands in place of the numbers:
+
+| Procedure | Fields |
+|---|---|
+| `fixed-choices` | `groups`, in the order in which they first come in the list: each has its name (`group`), `k`, `ed50Days`, `limit` when there is one, `consistency` and `laterShare`. `composite`: `k` and `ed50Days` |
+| `adjusting-delay` | `k`, `ed50Days`, and `limit` when there is one |
+| `adjusting-amount` | `points`, the indifference points in the order of the part's delays, `null` for a delay without all its answers; `k`, `ed50Days`, `area`, `rises` and `flat` |
 
 A choice holds:
 
@@ -334,7 +355,7 @@ A choice holds:
 | `part`, `practice`, `number` | The part's id; whether it is practice; its place in the session, from 1 |
 | `item` | For `fixed-choices` and practice, the place of the choice in the file's list, from 1 |
 | `trial` | For the two adjusting procedures, the number of the choice within its part or its delay, from 1 |
-| `delayPlace` | For `adjusting-amount`, the place of the delay in the part's list, from 1 |
+| `delayPlace` | For the two adjusting procedures, the place of the delay in the part's list, from 1 |
 | `sooner`, `soonerShown` | The exact sooner amount and the one on the screen |
 | `later`, `delay` | The later amount and its delay, as in the test file |
 | `soonerSide` | `left` or `right` |
@@ -354,11 +375,13 @@ same three, byte for byte, from the same sessions. They are written by the
 rules of `trail-making/spec.md`, "How the files are written": UTF-8, line
 feeds, sessions oldest first, a fixed count of decimals rounded from the
 shortest text and an exact half to the even digit, `1` or `0` for a yes or no,
-empty for what is not known. `export/` holds six sessions as examples, with
+empty for what is not known. `export/` holds ten sessions as examples, with
 their tables: a complete one with an interruption; one in Italian with a rise;
 one stopped in the third delay, with two interruptions that overlap; one with
 two parts, of eight and of four choices for each delay; one stopped in the
-practice; one that always takes the later amount.
+practice; one that always takes the later amount; one of each example; and
+two of a test with all three procedures, one complete and one stopped on the
+instructions of its last part.
 
 Each table starts with `session_id`, `participant`, `time_point`, `test_id`,
 `test_version`, `language` and `started_at`.
@@ -382,7 +405,7 @@ why.
 |---|---|---|
 | `part`, `procedure` | | as in the test file |
 | `score` | The group's name or `composite` for `fixed-choices`; `rate` for `adjusting-delay`; `curve` for `adjusting-amount` | |
-| `k`, `ln_k` | The rate per day, and its natural logarithm. For a very low rate the logarithm keeps more digits | 9 decimals; 6 decimals |
+| `k`, `ln_k` | The rate per day, and its natural logarithm. For a very low rate the logarithm keeps more digits | 9 decimals; 6 decimals, and no sign when it rounds to zero |
 | `ed50_days` | `1 / k` | 4 decimals |
 | `limit` | `lowest`, `highest`, or empty | |
 | `consistency`, `later_share` | For a group | 4 decimals |
@@ -395,7 +418,7 @@ why.
 | Column | What it holds | Written as |
 |---|---|---|
 | `number`, `part`, `procedure`, `practice` | As saved | |
-| `item`, `delay_place`, `trial` | As saved; empty where they do not apply | |
+| `item`, `group`, `delay_place`, `trial` | As saved, and the group of the choice; empty where they do not apply | |
 | `sooner`, `sooner_shown`, `later` | The exact sooner amount, the one on the screen, the later amount | `sooner` with 4 decimals; with more than six choices for a delay the JSON file has more |
 | `delay_count`, `delay_unit`, `delay_days` | The delay as in the test file, and in days | 1 decimal for the count, 4 for the days |
 | `sooner_side`, `answer` | `answer` is empty when the session was stopped at this choice | |
@@ -413,7 +436,8 @@ of a person's self-control.
   of the questionnaire and the 31 delays of the 5-trial task. A research
   catalogue, PhenX, says of the questionnaire "This protocol is freely
   available; permission not required for use"; for the delays no such statement
-  was found. Neither list is written out in this description.
+  was found. Neither list is written out in this folder. The two examples
+  were made up to show the format, and have not been used in a study.
 - **Three papers have not been read** in the original: Kirby, Petry and Bickel
   (1999), Myerson, Green and Warusawitharana (2001), and Du, Green and Myerson
   (2002), on the adjusting amount. What is said here of the first two comes

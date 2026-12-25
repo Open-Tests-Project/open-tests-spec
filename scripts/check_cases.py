@@ -575,10 +575,13 @@ def check_answers(folder, definitions):
             if not 1 <= choice["soonerShown"] < choice["later"] or abs(choice["soonerShown"] - choice["sooner"]) > 0.5:
                 say(case, f"choice {choice['number']} shows {choice['soonerShown']} for {choice['sooner']}")
         for result in results:
-            if sorted(result["order"]) != list(range(1, len(result["points"]) + 1)):
-                say(case, "the order does not hold every delay once")
-            if (None in result["points"]) != (result.get("reason") == "unanswered") or ("k" in result) == ("reason" in result):
-                say(case, "a part has its scores, or a reason why not, and never both")
+            if "order" in result and sorted(result["order"]) != list(range(1, len(result["order"]) + 1)):
+                say(case, "the order does not hold every place once")
+            for score in result["groups"] + [result["composite"]] if "groups" in result else [result]:
+                if ("k" in score) == ("reason" in score):
+                    say(case, "a score has a rate, or a reason why not, and never both")
+            if "points" in result and (None in result["points"]) != ("reason" in result):
+                say(case, "a part lacks its scores when it lacks a point, and only then")
     for vector in vectors:
         if vector["name"] in names:
             say(vector, "another case or set of points has the same name")

@@ -15,8 +15,6 @@ export/choices.csv.
 Before it writes a table it works every session out again from its parts, its
 seed and its answers, and stops when an amount, a side, a point or a score
 that was saved is not the one they give.
-
-A draft: it knows the procedure adjusting-amount only.
 """
 import json
 import math
@@ -45,7 +43,7 @@ SCORE_COLUMNS = EVERY_TABLE + [
 ]
 
 CHOICE_COLUMNS = EVERY_TABLE + [
-    "number", "part", "procedure", "practice", "item", "delay_place", "trial",
+    "number", "part", "procedure", "practice", "item", "group", "delay_place", "trial",
     "sooner", "sooner_shown", "later", "delay_count", "delay_unit", "delay_days", "sooner_side",
     "answer", "response_ms", "interruptions", "interrupted_ms", "indifference_point",
 ]
@@ -91,68 +89,74 @@ def interrupted(interruptions):
 
 # A session worked out again
 
+MEASURED = ("k", "ed50Days", "area")  # compared as spec.md says
+
+
 def expected_choices(record):
     """How many choices the session has when nobody stops it, practice included."""
-    return sum(part["practice"] + len(part["delays"]) * part["trials"] for part in record["parts"])
+    return sum(part["practice"] + choices_of.length(part) for part in record["parts"])
+
+
+def without_nulls(value):
+    """A field that is null is the same as one left out; a point that is null stays."""
+    if isinstance(value, dict):
+        return {key: without_nulls(item) for key, item in value.items() if item is not None}
+    return [without_nulls(item) for item in value] if isinstance(value, list) else value
 
 
 def check(record):
     """Stop when what is saved is not what the seed and the answers give."""
 
+    def wrong(text):
+        raise DoesNotFit(f"session {record['id']}: {text}")
+
     def same(what, saved, given):
-        if saved != given:
-            raise DoesNotFit(f"session {record['id']}: {what} is {saved}, the seed and the answers give {given}")
+        if isinstance(given, dict) and isinstance(saved, dict):
+            if sorted(saved) != sorted(given):
+                wrong(f"{what} has {sorted(saved)}, the seed and the answers give {sorted(given)}")
+            for key in given:
+                if key in MEASURED:
+                    if abs(saved[key] - given[key]) > 1e-9 * given[key]:
+                        wrong(f"{key} of {what} is {saved[key]}, the answers give {given[key]}")
+                else:
+                    same(f"{key} of {what}", saved[key], given[key])
+        elif isinstance(given, list) and isinstance(saved, list) and len(given) == len(saved):
+            for place, pair in enumerate(zip(saved, given), start=1):
+                same(f"{what}, {place}", *pair)
+        elif saved != given:
+            wrong(f"{what} is {saved}, the seed and the answers give {given}")
 
     saved = record["choices"]
-    drawn = choices_of.draws([dict(part, practice=range(part["practice"]), order=part["orderSetting"])
-                              for part in record["parts"]], record["settings"]["seed"])
-    place, results, stopped = 0, [], False
-    for part, (order, sides) in zip(record["parts"], drawn):
-        same(f"the order of part {part['id']}", part["order"], order)
-        points, sides = [None] * len(order), iter(sides)
-
-        def take(**expected):
-            """The next saved choice, which has to hold what is expected. Its answer, or nothing at the end."""
-            nonlocal place, stopped
-            if stopped or place == len(saved):
-                stopped = True
-                return None
-            choice = saved[place]
-            place += 1
-            for name, value in {"number": place, "part": part["id"], "soonerSide": next(sides), **expected}.items():
-                same(f"{name} of choice {place}", choice.get(name), value)
-            for one in choice["interruptions"]:
-                if one["fromMs"] >= one["toMs"] or one["toMs"] > choice.get("responseMs", math.inf):
-                    raise DoesNotFit(f"session {record['id']}: an interruption of choice {place} does not lie inside its time")
-            same(f"soonerShown of choice {place}", choice["soonerShown"], choices_of.shown(choice["sooner"]))
-            if choice.get("answer") is None:
-                stopped = True
-            return choice.get("answer")
-
-        for item in range(1, part["practice"] + 1):
-            take(practice=True, item=item)
-        for at in order:
-            amount, change = part["laterAmount"] / 2, part["laterAmount"] / 4
-            for trial in range(1, part["trials"] + 1):
-                answer = take(practice=False, delayPlace=at, trial=trial, sooner=amount, soonerShown=choices_of.shown(amount),
-                              later=part["laterAmount"], delay=part["delays"][at - 1])
-                if answer is None:
-                    break
-                amount += change if answer == "later" else -change
-                change /= 2
-            else:
-                points[at - 1] = amount
-        results.append({"part": part["id"], "points": points, **choices_of.score(part, points)})
-    same("the number of choices", len(saved), place)
-    same("the number of results", len(record["results"]), len(results))
-    for one, given in zip(record["results"], results):
-        same("the fields of a result", sorted(key for key in one if one[key] is not None), sorted(given))
-        for name, value in given.items():
-            if name in ("k", "ed50Days", "area"):
-                if abs(one[name] - value) > 1e-9 * value:
-                    same(f"{name} of part {given['part']}", one[name], value)
-            else:
-                same(f"{name} of part {given['part']}", one[name], value)
+    unknown = {"sooner": 1, "later": 2, "delay": {"count": 1, "unit": "days"}}  # a practice choice never shown
+    parts = []
+    for part in record["parts"]:
+        practice = [choice for choice in saved if choice["part"] == part["id"] and choice["practice"]]
+        parts.append(dict(part, order=part.get("orderSetting"),
+                          practice=(practice + [unknown] * part["practice"])[:part["practice"]]))
+    if any(choice.get("answer") is None for choice in saved[:-1]):
+        wrong("a choice before the last has no answer")
+    try:
+        choices, results = choices_of.walk(parts, record["settings"]["seed"],
+                                           [choice["answer"] for choice in saved if choice.get("answer")])
+    except ValueError as problem:
+        wrong(problem)
+    if len(choices) == len(saved) + 1:
+        # Stopped before the next choice was on the screen: on the instructions of a part, or on those after its practice.
+        first = choices.pop()
+        if first.get("trial", first["item"] if "item" in first else 0) != 1 or (
+                len(saved) and saved[-1]["part"] == first["part"] and saved[-1]["practice"] == first["practice"]):
+            wrong("the choice the session was stopped at is not saved")
+    if len(choices) != len(saved):
+        wrong(f"{len(saved)} choices are saved, the answers lead to {len(choices)}")
+    for choice, given in zip(saved, choices):
+        for one in choice["interruptions"]:
+            if one["fromMs"] >= one["toMs"] or one["toMs"] > (choice.get("responseMs") or math.inf):
+                wrong(f"an interruption of choice {given['number']} does not lie inside its time")
+        same(f"choice {given['number']}", {key: value for key, value in without_nulls(choice).items()
+                                           if key not in ("responseMs", "interruptions")}, given)
+    for part, result in zip(record["parts"], results):
+        same(f"the order of part {part['id']}", part.get("order"), result.pop("order", None))
+    same("the results", without_nulls(record["results"]), results)
 
 
 # The tables
@@ -186,38 +190,60 @@ def session_rows(records):
     return rows
 
 
+def scores(result):
+    """The scores of one part, each with its name."""
+    if "groups" in result:
+        return [(group["group"], group) for group in result["groups"]] + [("composite", result["composite"])]
+    return [("curve" if "points" in result else "rate", result)]
+
+
 def score_rows(records):
     rows = [SCORE_COLUMNS]
     for record in oldest_first(records):
         for part, result in zip(record["parts"], record["results"]):
-            k = result.get("k")
-            scored = k is not None
-            rows.append(in_every_table(record) + [
-                part["id"], part["procedure"], "curve",
-                number(k, 9), number(math.log(k) if scored else None, 6), number(result.get("ed50Days"), 4),
-                "", "", "",
-                number(result.get("area"), 6), flag(result["rises"]) if scored else "", flag(result["flat"]) if scored else "",
-                result.get("reason") or "",
-            ])
+            for name, score in scores(result):
+                k = score.get("k")
+                rows.append(in_every_table(record) + [
+                    part["id"], part["procedure"], name,
+                    number(k, 9), logarithm(k), number(score.get("ed50Days"), 4),
+                    score.get("limit") or "", number(score.get("consistency"), 4), number(score.get("laterShare"), 4),
+                    number(score.get("area"), 6), flag_or_empty(score.get("rises")), flag_or_empty(score.get("flat")),
+                    score.get("reason") or "",
+                ])
     return rows
+
+
+def logarithm(k):
+    """Without a sign when it rounds to zero: a rate of 1 may come out a last digit above or below it."""
+    if k is None:
+        return ""
+    text = number(math.log(k), 6)
+    return text.removeprefix("-") if float(text) == 0 else text
+
+
+def flag_or_empty(value):
+    return "" if value is None else flag(value)
 
 
 def choice_rows(records):
     rows = [CHOICE_COLUMNS]
     for record in oldest_first(records):
         parts = {part["id"]: part for part in record["parts"]}
-        points = {result["part"]: result["points"] for result in record["results"]}
+        points = {result["part"]: result.get("points") for result in record["results"]}
         for choice in record["choices"]:
             part, delay = parts[choice["part"]], choice["delay"]
-            last = not choice["practice"] and choice["trial"] == part["trials"]
+            group, point = "", None
+            if not choice["practice"] and part["procedure"] == "fixed-choices":
+                group = part["choices"][choice["item"] - 1]["group"]
+            if not choice["practice"] and part["procedure"] == "adjusting-amount" and choice["trial"] == part["trials"]:
+                point = points[choice["part"]][choice["delayPlace"] - 1]
             rows.append(in_every_table(record) + [
                 str(choice["number"]), choice["part"], part["procedure"], flag(choice["practice"]),
-                str(choice.get("item") or ""), str(choice.get("delayPlace") or ""), str(choice.get("trial") or ""),
+                str(choice.get("item") or ""), group, str(choice.get("delayPlace") or ""), str(choice.get("trial") or ""),
                 number(choice["sooner"], 4), str(int(choice["soonerShown"])), str(int(choice["later"])),
                 number(delay["count"], 1), delay["unit"], number(definition.quarters(delay) / 96, 4),
                 choice["soonerSide"], choice.get("answer") or "", number(choice.get("responseMs"), 1),
-                str(len(choice["interruptions"])), number(interrupted(choice["interruptions"]), 1),
-                number(points[choice["part"]][choice["delayPlace"] - 1], 4) if last else "",
+                str(len(choice["interruptions"])), number(interrupted(choice["interruptions"]), 1), number(point, 4),
             ])
     return rows
 

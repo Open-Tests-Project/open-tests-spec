@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "Decision tasks saved session (open-tests/decision-session, version 1)",
- "description": "One session as research data: who took which test, with which settings and on what device, every choice that was shown with its answer and its time, and what the answers give. An exported file holds an array of these. A draft: it knows the procedure adjusting-amount only. An optional field may be left out or be null. Fields this schema does not name are allowed and ignored. A whole number may be written with a fraction of zero (3.0). The schema says how a session is built and which values a field can hold; it does not check that they agree with one another. ../reference/reference_export.py does: it works the session out again from its parts, its seed and its answers.",
+ "description": "One session as research data: who took which test, with which settings and on what device, every choice that was shown with its answer and its time, and what the answers give. An exported file holds an array of these. An optional field may be left out or be null. Fields this schema does not name are allowed and ignored. A whole number may be written with a fraction of zero (3.0). The schema says how a session is built and which values a field can hold; it does not check that they agree with one another. ../reference/reference_export.py does: it works the session out again from its parts, its seed and its answers.",
  "type": "object",
  "required": [
   "format",
@@ -257,11 +257,6 @@
    "required": [
     "id",
     "procedure",
-    "laterAmount",
-    "delays",
-    "trials",
-    "orderSetting",
-    "order",
     "sides",
     "practice"
    ],
@@ -271,43 +266,32 @@
      "minLength": 1
     },
     "procedure": {
-     "const": "adjusting-amount"
-    },
-    "laterAmount": {
-     "type": "integer",
-     "minimum": 16,
-     "maximum": 1000000000
-    },
-    "delays": {
-     "type": "array",
-     "minItems": 3,
-     "items": {
-      "$ref": "#/$defs/delay"
-     },
-     "description": "From the shortest to the longest, as in the test file."
-    },
-    "trials": {
-     "type": "integer",
-     "minimum": 4,
-     "maximum": 8,
-     "description": "Choices for each delay."
+     "enum": [
+      "fixed-choices",
+      "adjusting-delay",
+      "adjusting-amount"
+     ]
     },
     "orderSetting": {
      "enum": [
       "random",
-      "fixed"
+      "fixed",
+      null
      ],
-     "description": "The test file's order; random when the file leaves it out."
+     "description": "The test file's order, or the one that is meant when the file leaves it out. Not for adjusting-delay."
     },
     "order": {
-     "type": "array",
-     "minItems": 3,
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 2,
      "uniqueItems": true,
      "items": {
       "type": "integer",
       "minimum": 1
      },
-     "description": "The places of the delays, from 1, in the order asked."
+     "description": "The places of the choices or of the delays, from 1, in the order asked. Not for adjusting-delay."
     },
     "sides": {
      "enum": [
@@ -323,7 +307,166 @@
      "maximum": 2147483647,
      "description": "How many practice choices the part has."
     }
-   }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "procedure": {
+        "const": "fixed-choices"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "choices",
+       "orderSetting",
+       "order"
+      ],
+      "properties": {
+       "choices": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "type": "object",
+         "required": [
+          "sooner",
+          "later",
+          "delay",
+          "group"
+         ],
+         "properties": {
+          "sooner": {
+           "$ref": "#/$defs/amount"
+          },
+          "later": {
+           "$ref": "#/$defs/amount"
+          },
+          "delay": {
+           "$ref": "#/$defs/delay"
+          },
+          "group": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        },
+        "description": "As in the test file."
+       },
+       "orderSetting": {
+        "type": "string"
+       },
+       "order": {
+        "type": "array"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "procedure": {
+        "const": "adjusting-delay"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "laterAmount",
+       "delays"
+      ],
+      "properties": {
+       "laterAmount": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 1000000000,
+        "multipleOf": 2,
+        "description": "The sooner amount is half of it."
+       },
+       "delays": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/delay"
+        },
+        "description": "From the shortest to the longest, no two alike: 3, 7, 15, 31 or 63, for 2, 3, 4, 5 or 6 choices.",
+        "anyOf": [
+         {
+          "minItems": 3,
+          "maxItems": 3
+         },
+         {
+          "minItems": 7,
+          "maxItems": 7
+         },
+         {
+          "minItems": 15,
+          "maxItems": 15
+         },
+         {
+          "minItems": 31,
+          "maxItems": 31
+         },
+         {
+          "minItems": 63,
+          "maxItems": 63
+         }
+        ]
+       },
+       "orderSetting": {
+        "type": "null"
+       },
+       "order": {
+        "type": "null"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "procedure": {
+        "const": "adjusting-amount"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "laterAmount",
+       "delays",
+       "trials",
+       "orderSetting",
+       "order"
+      ],
+      "properties": {
+       "laterAmount": {
+        "type": "integer",
+        "minimum": 16,
+        "maximum": 1000000000
+       },
+       "delays": {
+        "type": "array",
+        "minItems": 3,
+        "items": {
+         "$ref": "#/$defs/delay"
+        },
+        "description": "From the shortest to the longest, as in the test file."
+       },
+       "trials": {
+        "type": "integer",
+        "minimum": 4,
+        "maximum": 8,
+        "description": "Choices for each delay."
+       },
+       "orderSetting": {
+        "type": "string"
+       },
+       "order": {
+        "type": "array"
+       }
+      }
+     }
+    }
+   ]
   },
   "choice": {
    "type": "object",
@@ -357,7 +500,7 @@
       "null"
      ],
      "minimum": 1,
-     "description": "For a practice choice, its place in the test file's list."
+     "description": "The place of the choice in the test file's list: of the practice choices, or of the choices of fixed-choices."
     },
     "delayPlace": {
      "type": [
@@ -365,7 +508,7 @@
       "null"
      ],
      "minimum": 1,
-     "description": "The place of its delay in the part's list. Not for a practice choice."
+     "description": "For the two adjusting procedures, the place of the delay in the part's list, from 1."
     },
     "trial": {
      "type": [
@@ -374,7 +517,7 @@
      ],
      "minimum": 1,
      "maximum": 8,
-     "description": "The number of the choice within its delay. Not for a practice choice."
+     "description": "For the two adjusting procedures, the number of the choice within the part or within its delay, from 1."
     },
     "sooner": {
      "type": "number",
@@ -473,21 +616,41 @@
       }
      },
      "else": {
-      "required": [
-       "delayPlace",
-       "trial"
-      ],
-      "properties": {
-       "item": {
-        "type": "null"
+      "oneOf": [
+       {
+        "required": [
+         "item"
+        ],
+        "properties": {
+         "item": {
+          "type": "integer"
+         },
+         "delayPlace": {
+          "type": "null"
+         },
+         "trial": {
+          "type": "null"
+         }
+        }
        },
-       "delayPlace": {
-        "type": "integer"
-       },
-       "trial": {
-        "type": "integer"
+       {
+        "required": [
+         "delayPlace",
+         "trial"
+        ],
+        "properties": {
+         "item": {
+          "type": "null"
+         },
+         "delayPlace": {
+          "type": "integer"
+         },
+         "trial": {
+          "type": "integer"
+         }
+        }
        }
-      }
+      ]
      }
     },
     {
@@ -524,128 +687,364 @@
   "result": {
    "type": "object",
    "required": [
-    "part",
-    "points"
+    "part"
    ],
    "properties": {
     "part": {
      "type": "string",
      "minLength": 1
-    },
-    "points": {
-     "type": "array",
-     "minItems": 3,
-     "items": {
-      "type": [
-       "number",
-       "null"
-      ],
-      "exclusiveMinimum": 0
-     },
-     "description": "The indifference points, in the order of the part's delays; null for a delay without all its answers."
-    },
-    "k": {
-     "type": [
-      "number",
-      "null"
-     ],
-     "exclusiveMinimum": 0,
-     "description": "The rate per day."
-    },
-    "ed50Days": {
-     "type": [
-      "number",
-      "null"
-     ],
-     "exclusiveMinimum": 0
-    },
-    "area": {
-     "type": [
-      "number",
-      "null"
-     ],
-     "minimum": 0,
-     "maximum": 1
-    },
-    "rises": {
-     "type": [
-      "boolean",
-      "null"
-     ]
-    },
-    "flat": {
-     "type": [
-      "boolean",
-      "null"
-     ]
-    },
-    "reason": {
-     "enum": [
-      "unanswered",
-      null
-     ],
-     "description": "Why there are no scores."
     }
    },
    "oneOf": [
     {
+     "description": "fixed-choices",
      "required": [
-      "k",
-      "ed50Days",
-      "area",
-      "rises",
-      "flat"
+      "groups",
+      "composite"
      ],
      "properties": {
-      "k": {
-       "type": "number"
-      },
-      "ed50Days": {
-       "type": "number"
-      },
-      "area": {
-       "type": "number"
-      },
-      "rises": {
-       "type": "boolean"
-      },
-      "flat": {
-       "type": "boolean"
-      },
-      "reason": {
+      "points": {
        "type": "null"
       },
-      "points": {
+      "groups": {
+       "type": "array",
+       "minItems": 1,
+       "description": "In the order in which the groups first come in the list.",
        "items": {
-        "type": "number"
+        "type": "object",
+        "required": [
+         "group"
+        ],
+        "properties": {
+         "group": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "oneOf": [
+         {
+          "required": [
+           "k",
+           "ed50Days",
+           "consistency",
+           "laterShare"
+          ],
+          "properties": {
+           "k": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "The rate per day."
+           },
+           "ed50Days": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "limit": {
+            "enum": [
+             "lowest",
+             "highest",
+             null
+            ],
+            "description": "The rate is somewhere beyond the choices asked, and this is only the end of the range."
+           },
+           "consistency": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "laterShare": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "reason": {
+            "type": "null"
+           }
+          }
+         },
+         {
+          "required": [
+           "reason"
+          ],
+          "properties": {
+           "reason": {
+            "const": "unanswered",
+            "description": "Why there is no score."
+           },
+           "k": {
+            "type": "null"
+           },
+           "ed50Days": {
+            "type": "null"
+           },
+           "limit": {
+            "type": "null"
+           },
+           "consistency": {
+            "type": "null"
+           },
+           "laterShare": {
+            "type": "null"
+           },
+           "area": {
+            "type": "null"
+           },
+           "rises": {
+            "type": "null"
+           },
+           "flat": {
+            "type": "null"
+           }
+          }
+         }
+        ]
        }
+      },
+      "composite": {
+       "type": "object",
+       "oneOf": [
+        {
+         "required": [
+          "k",
+          "ed50Days"
+         ],
+         "properties": {
+          "k": {
+           "type": "number",
+           "exclusiveMinimum": 0,
+           "description": "The rate per day."
+          },
+          "ed50Days": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "reason": {
+           "type": "null"
+          }
+         }
+        },
+        {
+         "required": [
+          "reason"
+         ],
+         "properties": {
+          "reason": {
+           "const": "unanswered",
+           "description": "Why there is no score."
+          },
+          "k": {
+           "type": "null"
+          },
+          "ed50Days": {
+           "type": "null"
+          },
+          "limit": {
+           "type": "null"
+          },
+          "consistency": {
+           "type": "null"
+          },
+          "laterShare": {
+           "type": "null"
+          },
+          "area": {
+           "type": "null"
+          },
+          "rises": {
+           "type": "null"
+          },
+          "flat": {
+           "type": "null"
+          }
+         }
+        }
+       ]
       }
      }
     },
     {
-     "required": [
-      "reason"
-     ],
+     "description": "adjusting-delay",
      "properties": {
-      "reason": {
-       "type": "string"
-      },
-      "k": {
+      "points": {
        "type": "null"
       },
-      "ed50Days": {
+      "groups": {
+       "type": "null"
+      },
+      "composite": {
        "type": "null"
       },
       "area": {
        "type": "null"
-      },
-      "rises": {
-       "type": "null"
-      },
-      "flat": {
-       "type": "null"
       }
-     }
+     },
+     "oneOf": [
+      {
+       "required": [
+        "k",
+        "ed50Days"
+       ],
+       "properties": {
+        "k": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "The rate per day."
+        },
+        "ed50Days": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "limit": {
+         "enum": [
+          "lowest",
+          "highest",
+          null
+         ],
+         "description": "The rate is somewhere beyond the choices asked, and this is only the end of the range."
+        },
+        "reason": {
+         "type": "null"
+        }
+       }
+      },
+      {
+       "required": [
+        "reason"
+       ],
+       "properties": {
+        "reason": {
+         "const": "unanswered",
+         "description": "Why there is no score."
+        },
+        "k": {
+         "type": "null"
+        },
+        "ed50Days": {
+         "type": "null"
+        },
+        "limit": {
+         "type": "null"
+        },
+        "consistency": {
+         "type": "null"
+        },
+        "laterShare": {
+         "type": "null"
+        },
+        "area": {
+         "type": "null"
+        },
+        "rises": {
+         "type": "null"
+        },
+        "flat": {
+         "type": "null"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "description": "adjusting-amount",
+     "required": [
+      "points"
+     ],
+     "properties": {
+      "groups": {
+       "type": "null"
+      },
+      "composite": {
+       "type": "null"
+      },
+      "points": {
+       "type": "array",
+       "minItems": 3,
+       "items": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "exclusiveMinimum": 0
+       },
+       "description": "The indifference points, in the order of the part's delays; null for a delay without all its answers."
+      }
+     },
+     "oneOf": [
+      {
+       "required": [
+        "k",
+        "ed50Days",
+        "area",
+        "rises",
+        "flat"
+       ],
+       "properties": {
+        "k": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "The rate per day."
+        },
+        "ed50Days": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "area": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "rises": {
+         "type": "boolean"
+        },
+        "flat": {
+         "type": "boolean"
+        },
+        "points": {
+         "items": {
+          "type": "number"
+         }
+        },
+        "reason": {
+         "type": "null"
+        }
+       }
+      },
+      {
+       "required": [
+        "reason"
+       ],
+       "properties": {
+        "reason": {
+         "const": "unanswered",
+         "description": "Why there is no score."
+        },
+        "k": {
+         "type": "null"
+        },
+        "ed50Days": {
+         "type": "null"
+        },
+        "limit": {
+         "type": "null"
+        },
+        "consistency": {
+         "type": "null"
+        },
+        "laterShare": {
+         "type": "null"
+        },
+        "area": {
+         "type": "null"
+        },
+        "rises": {
+         "type": "null"
+        },
+        "flat": {
+         "type": "null"
+        }
+       }
+      }
+     ]
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Decision tasks test file (open-tests/decision-definition, version 1)",
-  "description": "The shape of a test file: which fields there are, of which kind, and the limits of single values. A draft: it knows the procedure adjusting-amount only; fixed-choices and adjusting-delay are described in ../spec.md and are still to be added. A file that this schema refuses is refused by every app. A file that it accepts can still be refused by an app, for what a schema cannot say: delays that are not in order, a later amount too small for the number of choices, a language without a name or without the words for a unit. Those are listed in ../cases/definition-cases.json. An optional field may be left out or be null. Fields this schema does not name are allowed and ignored.",
+  "description": "The shape of a test file: which fields there are, of which kind, and the limits of single values. A file that this schema refuses is refused by every app. A file that it accepts can still be refused by an app, for what a schema cannot say: delays that are not in order, two choices of a group with the same rate, a later amount too small for the number of choices, a language without a name or without the words for a unit. Those are listed in ../cases/definition-cases.json. An optional field may be left out or be null. Fields this schema does not name are allowed and ignored.",
   "type": "object",
   "required": ["format", "formatVersion", "id", "version", "name", "license", "sources", "defaultLanguage", "rewards", "parts", "texts"],
   "properties": {
@@ -46,19 +46,59 @@
         "delay": { "$ref": "#/$defs/delay" }
       }
     },
+    "groupedChoice": {
+      "allOf": [{ "$ref": "#/$defs/choice" }],
+      "required": ["group"],
+      "properties": { "group": { "type": "string", "minLength": 1, "not": { "const": "composite" }, "description": "The group it is scored in." } }
+    },
     "part": {
       "type": "object",
-      "required": ["id", "procedure", "laterAmount", "delays"],
+      "required": ["id", "procedure"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
-        "procedure": { "const": "adjusting-amount" },
-        "laterAmount": { "type": "integer", "minimum": 16, "maximum": 1000000000, "description": "At least 2 multiplied by itself as many times as there are choices for each delay." },
-        "delays": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/delay" }, "description": "From the shortest to the longest, no two alike." },
-        "trials": { "description": "Choices for each delay; 6 when left out.", "oneOf": [{ "type": "null" }, { "type": "integer", "minimum": 4, "maximum": 8 }] },
-        "order": { "enum": ["random", "fixed", null], "description": "The order in which the delays are asked; random when left out." },
+        "procedure": { "enum": ["fixed-choices", "adjusting-delay", "adjusting-amount"] },
         "sides": { "enum": ["random", "sooner-left", "sooner-right", null], "description": "Where the sooner option stands; random when left out." },
         "practice": { "description": "Choices shown first, saved and never scored.", "oneOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/choice" } }] }
-      }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "procedure": { "const": "fixed-choices" } } },
+          "then": {
+            "required": ["choices"],
+            "properties": {
+              "choices": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/groupedChoice" }, "description": "In order. In a group there are at least two, and no two have the same rate." },
+              "order": { "enum": ["random", "fixed", null], "description": "The order of the choices; fixed when left out." }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "procedure": { "const": "adjusting-delay" } } },
+          "then": {
+            "required": ["laterAmount", "delays"],
+            "properties": {
+              "laterAmount": { "type": "integer", "minimum": 2, "maximum": 1000000000, "multipleOf": 2, "description": "The sooner amount is half of it." },
+              "delays": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/delay" },
+                "description": "From the shortest to the longest, no two alike: 3, 7, 15, 31 or 63, for 2, 3, 4, 5 or 6 choices.",
+                "anyOf": [{ "minItems": 3, "maxItems": 3 }, { "minItems": 7, "maxItems": 7 }, { "minItems": 15, "maxItems": 15 }, { "minItems": 31, "maxItems": 31 }, { "minItems": 63, "maxItems": 63 }]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "procedure": { "const": "adjusting-amount" } } },
+          "then": {
+            "required": ["laterAmount", "delays"],
+            "properties": {
+              "laterAmount": { "type": "integer", "minimum": 16, "maximum": 1000000000, "description": "At least 2 multiplied by itself as many times as there are choices for each delay." },
+              "delays": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/delay" }, "description": "From the shortest to the longest, no two alike." },
+              "trials": { "description": "Choices for each delay; 6 when left out.", "oneOf": [{ "type": "null" }, { "type": "integer", "minimum": 4, "maximum": 8 }] },
+              "order": { "enum": ["random", "fixed", null], "description": "The order in which the delays are asked; random when left out." }
+            }
+          }
+        }
+      ]
     },
     "unitWords": {
       "type": "object",

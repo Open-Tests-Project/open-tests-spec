@@ -1,0 +1,80 @@
+{
+  "format": "open-tests/decision-definition",
+  "formatVersion": 1,
+  "id": "example-fixed-choices",
+  "version": "0.1.0",
+  "name": {
+    "en": "Example: a list of fixed choices",
+    "it": "Esempio: un elenco di scelte fisse"
+  },
+  "license": "MIT",
+  "sources": [
+    "An example of the format. Its amounts and delays were made up for it, are not those of any published list, and have not been used in a study."
+  ],
+  "defaultLanguage": "en",
+  "rewards": "hypothetical",
+  "parts": [
+    {
+      "id": "choices",
+      "procedure": "fixed-choices",
+      "choices": [
+        {"sooner": 15, "later": 20, "delay": {"count": 2, "unit": "months"}, "group": "small"},
+        {"sooner": 360, "later": 400, "delay": {"count": 1, "unit": "years"}, "group": "large"},
+        {"sooner": 10, "later": 20, "delay": {"count": 5, "unit": "days"}, "group": "small"},
+        {"sooner": 250, "later": 400, "delay": {"count": 5, "unit": "weeks"}, "group": "large"},
+        {"sooner": 18, "later": 20, "delay": {"count": 6, "unit": "months"}, "group": "small"},
+        {"sooner": 160, "later": 400, "delay": {"count": 10, "unit": "days"}, "group": "large"},
+        {"sooner": 12, "later": 20, "delay": {"count": 3, "unit": "weeks"}, "group": "small"},
+        {"sooner": 320, "later": 400, "delay": {"count": 4, "unit": "months"}, "group": "large"},
+        {"sooner": 5, "later": 20, "delay": {"count": 2, "unit": "days"}, "group": "small"},
+        {"sooner": 390, "later": 400, "delay": {"count": 2, "unit": "years"}, "group": "large"}
+      ],
+      "order": "fixed",
+      "sides": "random"
+    }
+  ],
+  "texts": {
+    "en": {
+      "about": "An example of the format: ten made-up choices in two groups of five.",
+      "thousands": ",",
+      "amount": "${amount}",
+      "sooner": "{amount} now",
+      "later": "{amount} in {delay}",
+      "delays": {
+        "days": {"one": "1 day", "other": "{count} days"},
+        "weeks": {"one": "1 week", "other": "{count} weeks"},
+        "months": {"one": "1 month", "other": "{count} months"},
+        "years": {"one": "1 year", "other": "{count} years"}
+      },
+      "question": "Which would you prefer?",
+      "parts": {
+        "choices": {
+          "title": "Money now or later",
+          "instructions": "You will see two amounts of money: a smaller one that you could have now, and a larger one that you would have to wait for. Choose the one you would prefer. There are {choices} choices.\n\nThe money is imaginary: you will not receive any of it. Please choose as you would if it were real.\n\nThere are no right or wrong answers. Take the time you need: you cannot go back to an earlier choice."
+        }
+      },
+      "finished": "You have finished. Thank you.\n\nPlease hand the device back."
+    },
+    "it": {
+      "about": "Un esempio del formato: dieci scelte inventate in due gruppi di cinque.",
+      "thousands": ".",
+      "amount": "{amount} €",
+      "sooner": "{amount} subito",
+      "later": "{amount} tra {delay}",
+      "delays": {
+        "days": {"one": "1 giorno", "other": "{count} giorni"},
+        "weeks": {"one": "1 settimana", "other": "{count} settimane"},
+        "months": {"one": "1 mese", "other": "{count} mesi"},
+        "years": {"one": "1 anno", "other": "{count} anni"}
+      },
+      "question": "Che cosa preferiresti?",
+      "parts": {
+        "choices": {
+          "title": "Denaro subito o più avanti",
+          "instructions": "Vedrai due somme di denaro: una più piccola che potresti avere subito e una più grande che dovresti aspettare. Scegli quella che preferiresti. Le scelte sono {choices}.\n\nIl denaro è immaginario: non ne riceverai. Scegli come faresti se fosse vero.\n\nNon ci sono risposte giuste o sbagliate. Prenditi il tempo che ti serve: non si può tornare a una scelta precedente."
+        }
+      },
+      "finished": "Hai finito. Grazie.\n\nPer favore riconsegna il dispositivo."
+    }
+  }
+}

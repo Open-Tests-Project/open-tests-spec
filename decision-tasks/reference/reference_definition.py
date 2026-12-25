@@ -6,10 +6,9 @@ everything an app has to find wrong in a test file. The codes, and what each
 one means, are listed in cases/definition-cases.json.
 
     python3 reference_definition.py FILE
-
-A draft: it knows the procedure adjusting-amount only.
 """
 import json
+import math
 import sys
 import unicodedata
 
@@ -18,6 +17,8 @@ QUARTERS = {"hours": 4, "days": 96, "weeks": 672, "months": 2922, "years": 35064
 LARGEST_AMOUNT = 1_000_000_000
 LONGEST_COUNT = 1000
 TRIALS = 6
+PROCEDURES = ("fixed-choices", "adjusting-delay", "adjusting-amount")
+DELAYS_TO_ADJUST = (3, 7, 15, 31, 63)  # which make 2, 3, 4, 5 or 6 choices
 LINE_BREAKS = "\n\x0b\x0c\r\x85\u2028\u2029"
 
 
@@ -90,19 +91,31 @@ def optional(document, name, otherwise):
     return otherwise if value is None else value
 
 
+def read_choice(value, grouped):
+    table(value)
+    choice = {"sooner": whole(field(value, "sooner")), "later": whole(field(value, "later")),
+              "delay": read_delay(field(value, "delay"))}
+    if grouped:
+        choice["group"] = text(field(value, "group"))
+    return choice
+
+
 def read_part(value):
     table(value)
     part = {"id": text(field(value, "id")), "procedure": text(field(value, "procedure"))}
-    if part["procedure"] != "adjusting-amount":
+    if part["procedure"] not in PROCEDURES:
         return part
-    part.update(
-        laterAmount=whole(field(value, "laterAmount")),
-        delays=[read_delay(delay) for delay in rows(field(value, "delays"))],
-        trials=whole(optional(value, "trials", TRIALS)),
-        order=one_of(optional(value, "order", "random"), ("random", "fixed")),
-        sides=one_of(optional(value, "sides", "random"), ("random", "sooner-left", "sooner-right")),
-        practice=[{"sooner": whole(field(table(choice), "sooner")), "later": whole(field(choice, "later")),
-                   "delay": read_delay(field(choice, "delay"))} for choice in rows(optional(value, "practice", []))])
+    part["sides"] = one_of(optional(value, "sides", "random"), ("random", "sooner-left", "sooner-right"))
+    part["practice"] = [read_choice(choice, False) for choice in rows(optional(value, "practice", []))]
+    if part["procedure"] == "fixed-choices":
+        part["choices"] = [read_choice(choice, True) for choice in rows(field(value, "choices"))]
+        part["order"] = one_of(optional(value, "order", "fixed"), ("random", "fixed"))
+        return part
+    part["laterAmount"] = whole(field(value, "laterAmount"))
+    part["delays"] = [read_delay(delay) for delay in rows(field(value, "delays"))]
+    if part["procedure"] == "adjusting-amount":
+        part["trials"] = whole(optional(value, "trials", TRIALS))
+        part["order"] = one_of(optional(value, "order", "random"), ("random", "fixed"))
     return part
 
 
@@ -137,30 +150,83 @@ def right_count(delay):
     return 0.5 <= delay["count"] <= LONGEST_COUNT and delay["count"] * 2 == delay["count"] * 2 // 1
 
 
-def part_problems(part):
-    found, name = [], part["id"]
-    trials_right = 4 <= part["trials"] <= 8
-    if not trials_right:
-        found.append({"code": "trialsOutOfRange", "part": name})
-    smallest = 2 ** part["trials"] if trials_right else 1
-    if not smallest <= part["laterAmount"] <= LARGEST_AMOUNT:
-        found.append({"code": "laterAmountOutOfRange", "part": name})
-    if len(part["delays"]) < 3:
-        found.append({"code": "tooFewDelays", "part": name})
-    before = None
-    for place, delay in enumerate(part["delays"], start=1):
+def exact_rate(choice):
+    """The rate at which the two options are worth the same, as a fraction in its lowest terms:
+    two choices have the same rate when these are equal. Per quarter of an hour."""
+    above, below = choice["later"] - choice["sooner"], choice["sooner"] * quarters(choice["delay"])
+    common = math.gcd(above, below)
+    return above // common, below // common
+
+
+def list_problems(name, choices, kind):
+    """What is wrong with single choices, of the practice or of a list. `kind` names the place."""
+    found = []
+    for place, choice in enumerate(choices, start=1):
+        if not 1 <= choice["sooner"] < choice["later"] <= LARGEST_AMOUNT:
+            found.append({"code": "amountsOutOfRange", "part": name, kind: place})
+        if not right_count(choice["delay"]):
+            found.append({"code": "delayOutOfRange", "part": name, kind: place})
+    return found
+
+
+def group_problems(name, choices):
+    found, groups = [], {}
+    if not choices:
+        found.append({"code": "noChoices", "part": name})
+    for place, choice in enumerate(choices, start=1):
+        if blank(choice["group"]):
+            found.append({"code": "missingGroup", "part": name, "choice": place})
+        else:
+            groups.setdefault(choice["group"], []).append((place, choice))
+    for group, members in groups.items():
+        if group == "composite":
+            found.append({"code": "reservedGroup", "part": name})
+        if len(members) < 2:
+            found.append({"code": "groupTooSmall", "part": name, "group": group})
+        rates = set()
+        for place, choice in members:
+            if list_problems(name, [choice], "choice"):
+                continue
+            rate = exact_rate(choice)
+            if rate in rates:
+                found.append({"code": "repeatedRate", "part": name, "choice": place})
+            rates.add(rate)
+    return found
+
+
+def delay_problems(name, delays):
+    found, before = [], None
+    for place, delay in enumerate(delays, start=1):
         if not right_count(delay):
             found.append({"code": "delayOutOfRange", "part": name, "delay": place})
             continue
         if before is not None and quarters(delay) <= before:
             found.append({"code": "delaysOutOfOrder", "part": name, "delay": place})
         before = quarters(delay)
-    for place, choice in enumerate(part["practice"], start=1):
-        if not 1 <= choice["sooner"] < choice["later"] <= LARGEST_AMOUNT:
-            found.append({"code": "practiceAmountsOutOfRange", "part": name, "practice": place})
-        if not right_count(choice["delay"]):
-            found.append({"code": "delayOutOfRange", "part": name, "practice": place})
     return found
+
+
+def part_problems(part):
+    found, name = [], part["id"]
+    if part["procedure"] == "fixed-choices":
+        found += list_problems(name, part["choices"], "choice") + group_problems(name, part["choices"])
+    elif part["procedure"] == "adjusting-delay":
+        if not 2 <= part["laterAmount"] <= LARGEST_AMOUNT or part["laterAmount"] % 2:
+            found.append({"code": "laterAmountOutOfRange", "part": name})
+        if len(part["delays"]) not in DELAYS_TO_ADJUST:
+            found.append({"code": "wrongNumberOfDelays", "part": name})
+        found += delay_problems(name, part["delays"])
+    else:
+        trials_right = 4 <= part["trials"] <= 8
+        if not trials_right:
+            found.append({"code": "trialsOutOfRange", "part": name})
+        smallest = 2 ** part["trials"] if trials_right else 1
+        if not smallest <= part["laterAmount"] <= LARGEST_AMOUNT:
+            found.append({"code": "laterAmountOutOfRange", "part": name})
+        if len(part["delays"]) < 3:
+            found.append({"code": "tooFewDelays", "part": name})
+        found += delay_problems(name, part["delays"])
+    return found + list_problems(name, part["practice"], "practice")
 
 
 def text_problems(language, texts, parts):
@@ -181,8 +247,8 @@ def text_problems(language, texts, parts):
     words("later", texts["later"], "amount", "delay")
     words("question", texts["question"])
     words("finished", texts["finished"])
-    used = {delay["unit"] for part in parts if part["procedure"] == "adjusting-amount"
-            for delay in part["delays"] + [choice["delay"] for choice in part["practice"]]}
+    used = {delay["unit"] for part in parts for delay in part.get("delays", [])
+            + [choice["delay"] for choice in part.get("choices", []) + part.get("practice", [])]}
     for unit in QUARTERS:
         if unit in texts["delays"]:
             words(f"delays.{unit}.one", texts["delays"][unit]["one"])
@@ -230,7 +296,7 @@ def problems(document):
             repeated.add(part["id"])
             found.append({"code": "repeatedPart", "part": part["id"]})
         seen.add(part["id"])
-        if part["procedure"] != "adjusting-amount":
+        if part["procedure"] not in PROCEDURES:
             found.append({"code": "unknownProcedure", "part": part["id"], "procedure": part["procedure"]})
         else:
             found += part_problems(part)
