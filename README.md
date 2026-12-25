@@ -40,11 +40,12 @@ trail-making/         the trail making test
 decision-tasks/       choices between money sooner and money later; a working name, no app has it yet
   spec.md             a draft of the test file, the procedures, the scoring and what is saved
   definitions/        the adjusting-amount test, a first proposal (0.1.0)
-  schema/             the JSON Schema of the test file, for that procedure
+  schema/             the JSON Schemas of the test file and of a saved session, for that procedure
   cases/              test files an app must refuse, with the reason, and files it must accept;
                       answers, every choice they lead to and what they give
   vectors/            sets of points with the rate, the area and the checks each must give
-  reference/          the check of a test file, the choices and the scoring in Python, written apart from any app
+  export/             saved sessions, and the three tables every app must write from them
+  reference/          the check of a test file, the choices, the scoring and the export in Python, written apart from any app
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
@@ -203,7 +204,10 @@ refuse and 25 to accept, 23 cases of answers with the 918 choices they lead
 to, and 54 sets of points, all for the adjusting amount. The script works
 everything out again with the references in Python. No second implementation
 has run them yet; `decision-tasks/spec.md` says what the scoring was compared
-with. Of 78 faults put into the references, one at a time, the cases notice
+with. Six saved sessions give a sessions table, a scores table and a choices
+table of 228 rows; the reference works each session out again from its seed
+and its answers before it writes. There are no cases yet of a saved session
+an app must refuse, and no selections or zip. Of 78 faults put into the check of a file, the choices and the scoring, one at a time, the cases notice
 77; the other needs a draw of exactly a half.
 
     python3 scripts/check_export.py

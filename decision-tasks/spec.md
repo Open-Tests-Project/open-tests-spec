@@ -7,8 +7,7 @@ change.
 Of the three procedures described here, `adjusting-amount` also has a test
 file (`definitions/`), a schema for it (`schema/`), cases (`cases/`,
 `vectors/`) and a reference in Python (`reference/`). The other two are
-described only: the schema and the reference refuse them for now. Nothing
-that is saved has a schema yet, and there are no example tables.
+described only: the schemas and the references refuse them for now.
 
 Decision tasks ask a person to choose, many times, between two options. This
 first version is about **time preferences**: a smaller amount of money sooner
@@ -155,7 +154,9 @@ drawn at once. The same seed gives the same order and sides in every app.
   is no "neither", no time limit and no way back to an earlier choice.
 - An answer cannot be left out. A session that is stopped has choices
   without one: the choice that was on the screen is saved without an answer,
-  and those that were never shown are not saved.
+  and those that were never shown are not saved. One stopped on a page of
+  instructions has no choice on the screen, and an answer to every choice
+  shown before.
 - `responseMs` is the time from the appearance of the pair to the touch, to a
   tenth of a millisecond, rounded as in trail making. No answer is refused
   for being fast; the time is saved, and a researcher can judge.
@@ -312,9 +313,19 @@ one) and `environment` (the app, the device, the system, how time was
 measured, the size of the window and of the text). Besides these:
 
 - `rewards`, as in the test file;
-- `settings`: the `seed`, and whether the study fixed it;
+- `timePoint`, the researcher's label for when in a study the session took
+  place, when there is one, as in the IAT;
+- `settings`: the `seed`, and whether the researcher set it (`seedFixed`);
+- `parts`, what the test asked, so that a session can be scored without the
+  test file: for each part its `id`, `procedure`, `laterAmount`, `delays` and
+  `trials`, how many `practice` choices it has, its `sides` and its order as
+  the test file gives them (`sides`, `orderSetting`), and the order drawn
+  (`order`: the places of the delays, from 1);
 - `choices`, every choice in the order shown;
-- `results`, one entry for each part.
+- `results`, one entry for each part, in the same order: the indifference
+  `points` in the order of the part's delays, `null` for a delay without all
+  its answers, and either `k`, `ed50Days`, `area`, `rises` and `flat`, or the
+  `reason` why there are none.
 
 A choice holds:
 
@@ -323,6 +334,7 @@ A choice holds:
 | `part`, `practice`, `number` | The part's id; whether it is practice; its place in the session, from 1 |
 | `item` | For `fixed-choices` and practice, the place of the choice in the file's list, from 1 |
 | `trial` | For the two adjusting procedures, the number of the choice within its part or its delay, from 1 |
+| `delayPlace` | For `adjusting-amount`, the place of the delay in the part's list, from 1 |
 | `sooner`, `soonerShown` | The exact sooner amount and the one on the screen |
 | `later`, `delay` | The later amount and its delay, as in the test file |
 | `soonerSide` | `left` or `right` |
@@ -330,26 +342,47 @@ A choice holds:
 | `responseMs`, `interruptions` | As above |
 
 With the choices saved whole, every score can be calculated again, by another
-rule too.
+rule too. `schema/decision-session.schema.json` says how a session is built.
+`reference/reference_export.py` works it out again from its parts, its seed
+and its answers, and stops when an amount, a side, a point or a score does
+not fit.
 
 ### The tables
 
-An app exports the saved sessions as three CSV files, written by the rules of
-the other tests (UTF-8, line feeds, fixed decimals, empty for what is not
-known):
+An app exports the saved sessions as three CSV files, and every app writes the
+same three, byte for byte, from the same sessions. They are written by the
+rules of `trail-making/spec.md`, "How the files are written": UTF-8, line
+feeds, sessions oldest first, a fixed count of decimals rounded from the
+shortest text and an exact half to the even digit, `1` or `0` for a yes or no,
+empty for what is not known. `export/` holds six sessions as examples, with
+their tables: a complete one with an interruption; one in Italian with a rise;
+one stopped in the third delay, with two interruptions that overlap; one with
+two parts, of eight and of four choices for each delay; one stopped in the
+practice; one that always takes the later amount.
 
-- **sessions**: one row for each session, with the test, the times of day, the
-  seed and the environment.
-- **scores**: one row for each score.
-- **choices**: one row for each choice, practice included.
+Each table starts with `session_id`, `participant`, `time_point`, `test_id`,
+`test_version`, `language` and `started_at`.
 
-The columns of **scores**, after those that name the session:
+**sessions**: one row for each session.
+
+| Column | What it holds | Written as |
+|---|---|---|
+| `finished_at`, `duration_s` | When it ended; its length in seconds | 1 decimal, half a tenth rounds up |
+| `rewards` | `hypothetical` | |
+| `completed` | Whether every choice has an answer | `1` or `0` |
+| `choices`, `answered` | How many choices the whole session has, and how many have an answer, practice included in both | |
+| `interruptions` | How many in all | |
+| `seed`, `seed_fixed` | The seed; whether the researcher set it | |
+| `device_model`, `system`, `system_version`, `display_hz`, `app_version`, `app_build`, `window_width`, `window_height`, `text_scale`, `test_file_sha256` | As in the other tests | As in the other tests |
+
+**scores**: one row for each score, also when there is none and `reason` says
+why.
 
 | Column | What it holds | Written as |
 |---|---|---|
 | `part`, `procedure` | | as in the test file |
 | `score` | The group's name or `composite` for `fixed-choices`; `rate` for `adjusting-delay`; `curve` for `adjusting-amount` | |
-| `k`, `ln_k` | The rate per day, and its natural logarithm | 9 decimals; 6 decimals |
+| `k`, `ln_k` | The rate per day, and its natural logarithm. For a very low rate the logarithm keeps more digits | 9 decimals; 6 decimals |
 | `ed50_days` | `1 / k` | 4 decimals |
 | `limit` | `lowest`, `highest`, or empty | |
 | `consistency`, `later_share` | For a group | 4 decimals |
@@ -357,8 +390,18 @@ The columns of **scores**, after those that name the session:
 | `rises`, `flat` | For a curve | `1` or `0` |
 | `reason` | `unanswered` when there is no score | |
 
-The indifference points are in the choices table, at the last choice of each
-delay.
+**choices**: one row for each choice shown, practice included.
+
+| Column | What it holds | Written as |
+|---|---|---|
+| `number`, `part`, `procedure`, `practice` | As saved | |
+| `item`, `delay_place`, `trial` | As saved; empty where they do not apply | |
+| `sooner`, `sooner_shown`, `later` | The exact sooner amount, the one on the screen, the later amount | `sooner` with 4 decimals; with more than six choices for a delay the JSON file has more |
+| `delay_count`, `delay_unit`, `delay_days` | The delay as in the test file, and in days | 1 decimal for the count, 4 for the days |
+| `sooner_side`, `answer` | `answer` is empty when the session was stopped at this choice | |
+| `response_ms` | | 1 decimal |
+| `interruptions`, `interrupted_ms` | How many, and for how long in all; time that two share is counted once | 1 decimal |
+| `indifference_point` | The point of the delay, at its last choice | 4 decimals |
 
 **There are no norms and no interpretation.** A rate says how someone answered
 these questions on this day. It is not a diagnosis, and it is not a measure

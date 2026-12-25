@@ -1,0 +1,653 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Decision tasks saved session (open-tests/decision-session, version 1)",
+ "description": "One session as research data: who took which test, with which settings and on what device, every choice that was shown with its answer and its time, and what the answers give. An exported file holds an array of these. A draft: it knows the procedure adjusting-amount only. An optional field may be left out or be null. Fields this schema does not name are allowed and ignored. A whole number may be written with a fraction of zero (3.0). The schema says how a session is built and which values a field can hold; it does not check that they agree with one another. ../reference/reference_export.py does: it works the session out again from its parts, its seed and its answers.",
+ "type": "object",
+ "required": [
+  "format",
+  "formatVersion",
+  "id",
+  "participant",
+  "startedAt",
+  "finishedAt",
+  "test",
+  "rewards",
+  "settings",
+  "parts",
+  "choices",
+  "results",
+  "environment"
+ ],
+ "properties": {
+  "format": {
+   "const": "open-tests/decision-session"
+  },
+  "formatVersion": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$",
+   "description": "The session's identifier, a UUID. The apps write it in capitals and read either case; the tables have it in capitals."
+  },
+  "participant": {
+   "type": "string",
+   "description": "The participant code the researcher typed. May be empty."
+  },
+  "timePoint": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "The researcher's label for when in a study the session took place (before, after, 2). Left out when none was set; never empty and without spaces around it."
+  },
+  "startedAt": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+   "description": "When the session started: ISO 8601, UTC. The apps write milliseconds (2027-01-15T08:00:00.000Z)."
+  },
+  "finishedAt": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+   "description": "When the session ended, in the same form."
+  },
+  "test": {
+   "type": "object",
+   "description": "The test that was given.",
+   "required": [
+    "id",
+    "version",
+    "name",
+    "language"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The test's id."
+    },
+    "version": {
+     "type": "string",
+     "description": "The test's version."
+    },
+    "name": {
+     "type": "string",
+     "description": "The test's name in the session's language."
+    },
+    "language": {
+     "type": "string",
+     "description": "The language the test was given in."
+    },
+    "fileSHA256": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "SHA-256 of the test file the test was loaded from, in lowercase hexadecimal. Left out for a test that comes with the app."
+    }
+   }
+  },
+  "rewards": {
+   "const": "hypothetical",
+   "description": "As in the test file."
+  },
+  "settings": {
+   "type": "object",
+   "required": [
+    "seed",
+    "seedFixed"
+   ],
+   "properties": {
+    "seed": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 4294967295,
+     "description": "The seed the order and the sides were drawn from."
+    },
+    "seedFixed": {
+     "type": "boolean",
+     "description": "Whether the researcher set the seed; otherwise the app drew it."
+    }
+   }
+  },
+  "parts": {
+   "type": "array",
+   "minItems": 1,
+   "description": "What the test asked, part by part, so that a session can be scored without the test file.",
+   "items": {
+    "$ref": "#/$defs/part"
+   }
+  },
+  "choices": {
+   "type": "array",
+   "description": "Every choice that was shown, in order, practice included. Only the last can be without an answer: the session was stopped at it. A session stopped on a page of instructions has an answer to every choice shown, and none at all when it was stopped on the first.",
+   "items": {
+    "$ref": "#/$defs/choice"
+   }
+  },
+  "results": {
+   "type": "array",
+   "minItems": 1,
+   "description": "One for each part, in the order of the parts.",
+   "items": {
+    "$ref": "#/$defs/result"
+   }
+  },
+  "environment": {
+   "type": "object",
+   "description": "Where the session ran and how its times were taken.",
+   "required": [
+    "app",
+    "appVersion",
+    "appBuild",
+    "deviceModel",
+    "system",
+    "systemVersion",
+    "onsetClock",
+    "responseClock"
+   ],
+   "properties": {
+    "app": {
+     "type": "string",
+     "description": "The app's identifier."
+    },
+    "appVersion": {
+     "type": "string",
+     "description": "The app's version."
+    },
+    "appBuild": {
+     "type": "string",
+     "description": "The app's build number."
+    },
+    "deviceModel": {
+     "type": "string",
+     "description": "The device's model."
+    },
+    "system": {
+     "type": "string",
+     "description": "The operating system."
+    },
+    "systemVersion": {
+     "type": "string",
+     "description": "Its version."
+    },
+    "displayHz": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "description": "The display's highest refresh rate, when known. One frame at this rate is the resolution of the time a pair of options appeared."
+    },
+    "onsetClock": {
+     "type": "string",
+     "description": "How the appearance of a pair of options was timed, in words."
+    },
+    "responseClock": {
+     "type": "string",
+     "description": "How a touch was timed, in words."
+    },
+    "windowWidth": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "description": "The width of the app's window when the session started, in points on iOS and in dp on Android: a size of the layout, not millimetres. Left out when it is not known. An app writes the width and the height together or neither."
+    },
+    "windowHeight": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "description": "The height of that window, in the same unit."
+    },
+    "textScale": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "description": "The system's text size setting when the session started, as the factor it applies to ordinary body text: 1 when untouched, to two decimals. The amounts follow it as every other text does. Left out when it is not known."
+    }
+   },
+   "dependentRequired": {
+    "windowWidth": [
+     "windowHeight"
+    ],
+    "windowHeight": [
+     "windowWidth"
+    ]
+   }
+  }
+ },
+ "$defs": {
+  "amount": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 1000000000
+  },
+  "delay": {
+   "type": "object",
+   "required": [
+    "count",
+    "unit"
+   ],
+   "properties": {
+    "count": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1000,
+     "multipleOf": 0.5
+    },
+    "unit": {
+     "enum": [
+      "hours",
+      "days",
+      "weeks",
+      "months",
+      "years"
+     ]
+    }
+   }
+  },
+  "part": {
+   "type": "object",
+   "required": [
+    "id",
+    "procedure",
+    "laterAmount",
+    "delays",
+    "trials",
+    "orderSetting",
+    "order",
+    "sides",
+    "practice"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "procedure": {
+     "const": "adjusting-amount"
+    },
+    "laterAmount": {
+     "type": "integer",
+     "minimum": 16,
+     "maximum": 1000000000
+    },
+    "delays": {
+     "type": "array",
+     "minItems": 3,
+     "items": {
+      "$ref": "#/$defs/delay"
+     },
+     "description": "From the shortest to the longest, as in the test file."
+    },
+    "trials": {
+     "type": "integer",
+     "minimum": 4,
+     "maximum": 8,
+     "description": "Choices for each delay."
+    },
+    "orderSetting": {
+     "enum": [
+      "random",
+      "fixed"
+     ],
+     "description": "The test file's order; random when the file leaves it out."
+    },
+    "order": {
+     "type": "array",
+     "minItems": 3,
+     "uniqueItems": true,
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "description": "The places of the delays, from 1, in the order asked."
+    },
+    "sides": {
+     "enum": [
+      "random",
+      "sooner-left",
+      "sooner-right"
+     ],
+     "description": "The test file's sides; random when the file leaves them out."
+    },
+    "practice": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2147483647,
+     "description": "How many practice choices the part has."
+    }
+   }
+  },
+  "choice": {
+   "type": "object",
+   "required": [
+    "number",
+    "part",
+    "practice",
+    "sooner",
+    "soonerShown",
+    "later",
+    "delay",
+    "soonerSide",
+    "interruptions"
+   ],
+   "properties": {
+    "number": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "The place of the choice in the session."
+    },
+    "part": {
+     "type": "string",
+     "minLength": 1
+    },
+    "practice": {
+     "type": "boolean"
+    },
+    "item": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "description": "For a practice choice, its place in the test file's list."
+    },
+    "delayPlace": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "description": "The place of its delay in the part's list. Not for a practice choice."
+    },
+    "trial": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "maximum": 8,
+     "description": "The number of the choice within its delay. Not for a practice choice."
+    },
+    "sooner": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 1000000000,
+     "description": "The exact sooner amount."
+    },
+    "soonerShown": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000000000,
+     "description": "The one on the screen: the nearest whole number, a half going up."
+    },
+    "later": {
+     "$ref": "#/$defs/amount"
+    },
+    "delay": {
+     "$ref": "#/$defs/delay"
+    },
+    "soonerSide": {
+     "enum": [
+      "left",
+      "right"
+     ]
+    },
+    "answer": {
+     "enum": [
+      "sooner",
+      "later",
+      null
+     ],
+     "description": "Left out when the session was stopped at this choice."
+    },
+    "responseMs": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "From the appearance of the pair to the touch, to a tenth of a millisecond. Left out when there is no answer. It is the touch's own time stamp minus the one of the screen, and can be a little below zero."
+    },
+    "interruptions": {
+     "type": "array",
+     "description": "Every stretch of time in which the pair was taken from the participant while its clock ran on.",
+     "items": {
+      "type": "object",
+      "required": [
+       "kind",
+       "fromMs",
+       "toMs"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "stop-question",
+         "app-inactive"
+        ],
+        "description": "The question about stopping the test was open and the answer was to go on, or the app was not in front."
+       },
+       "fromMs": {
+        "type": "number",
+        "minimum": 0,
+        "description": "When it began, in milliseconds since the pair appeared."
+       },
+       "toMs": {
+        "type": "number",
+        "minimum": 0,
+        "description": "When it ended."
+       }
+      }
+     }
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "practice": {
+        "const": true
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "item"
+      ],
+      "properties": {
+       "item": {
+        "type": "integer"
+       },
+       "delayPlace": {
+        "type": "null"
+       },
+       "trial": {
+        "type": "null"
+       }
+      }
+     },
+     "else": {
+      "required": [
+       "delayPlace",
+       "trial"
+      ],
+      "properties": {
+       "item": {
+        "type": "null"
+       },
+       "delayPlace": {
+        "type": "integer"
+       },
+       "trial": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "required": [
+       "answer"
+      ],
+      "properties": {
+       "answer": {
+        "type": "string"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "responseMs"
+      ],
+      "properties": {
+       "responseMs": {
+        "type": "number"
+       }
+      }
+     },
+     "else": {
+      "properties": {
+       "responseMs": {
+        "type": "null"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "result": {
+   "type": "object",
+   "required": [
+    "part",
+    "points"
+   ],
+   "properties": {
+    "part": {
+     "type": "string",
+     "minLength": 1
+    },
+    "points": {
+     "type": "array",
+     "minItems": 3,
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "exclusiveMinimum": 0
+     },
+     "description": "The indifference points, in the order of the part's delays; null for a delay without all its answers."
+    },
+    "k": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "description": "The rate per day."
+    },
+    "ed50Days": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    },
+    "area": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1
+    },
+    "rises": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "flat": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "reason": {
+     "enum": [
+      "unanswered",
+      null
+     ],
+     "description": "Why there are no scores."
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "k",
+      "ed50Days",
+      "area",
+      "rises",
+      "flat"
+     ],
+     "properties": {
+      "k": {
+       "type": "number"
+      },
+      "ed50Days": {
+       "type": "number"
+      },
+      "area": {
+       "type": "number"
+      },
+      "rises": {
+       "type": "boolean"
+      },
+      "flat": {
+       "type": "boolean"
+      },
+      "reason": {
+       "type": "null"
+      },
+      "points": {
+       "items": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    {
+     "required": [
+      "reason"
+     ],
+     "properties": {
+      "reason": {
+       "type": "string"
+      },
+      "k": {
+       "type": "null"
+      },
+      "ed50Days": {
+       "type": "null"
+      },
+      "area": {
+       "type": "null"
+      },
+      "rises": {
+       "type": "null"
+      },
+      "flat": {
+       "type": "null"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

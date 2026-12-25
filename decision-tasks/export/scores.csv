@@ -1,0 +1,8 @@
+session_id,participant,time_point,test_id,test_version,language,started_at,part,procedure,score,k,ln_k,ed50_days,limit,consistency,later_share,area,rises,flat,reason
+00000000-0000-4000-8000-000000000003,,,time-preferences-adjusting-amount,0.1.0,en,2027-01-14T17:00:00.000Z,money,adjusting-amount,curve,,,,,,,,,,unanswered
+00000000-0000-4000-8000-000000000001,P01,before,time-preferences-adjusting-amount,0.1.0,en,2027-01-15T08:00:00.000Z,money,adjusting-amount,curve,0.005082298,-5.281992,196.7614,,,,0.109972,0,0,
+00000000-0000-4000-8000-000000000002,"K-07, ""pilot""",,time-preferences-adjusting-amount,0.1.0,it,2027-01-15T09:30:00.250Z,money,adjusting-amount,curve,0.000456213,-7.692552,2191.9602,,,,0.459823,1,0,
+00000000-0000-4000-8000-000000000004,Čapek 7,2,two-amounts,1.0,it,2027-01-16T10:00:00.000Z,money,adjusting-amount,curve,0.005982886,-5.118852,167.1434,,,,0.094955,0,0,
+00000000-0000-4000-8000-000000000004,Čapek 7,2,two-amounts,1.0,it,2027-01-16T10:00:00.000Z,piccola,adjusting-amount,curve,0.005130277,-5.272596,194.9212,,,,0.665235,0,0,
+00000000-0000-4000-8000-000000000005,P02,,time-preferences-adjusting-amount,0.1.0,en,2027-01-16T11:00:00.000Z,money,adjusting-amount,curve,,,,,,,,,,unanswered
+00000000-0000-4000-8000-000000000006,P03,,time-preferences-adjusting-amount,0.1.0,en,2027-01-16T12:00:00.000Z,money,adjusting-amount,curve,0.000001042,-13.774075,959410.8619,,,,0.992188,0,1,

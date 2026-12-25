@@ -51,11 +51,11 @@ class SplitMix64:
 
 # Order and sides
 
-def draws(test, seed):
+def draws(parts, seed):
     """For each part: the places of its delays in the order asked, and a side for every choice."""
     generator = SplitMix64(seed)
     made = []
-    for part in test["parts"]:
+    for part in parts:
         order = list(range(1, len(part["delays"]) + 1))
         if part["order"] == "random":
             for i in range(len(order) - 1, 0, -1):
@@ -132,7 +132,7 @@ def session(test, seed, answers, language):
         choice["answer"] = waiting.pop(0)
         return choice["answer"]
 
-    for part, (order, sides) in zip(test["parts"], draws(test, seed)):
+    for part, (order, sides) in zip(test["parts"], draws(test["parts"], seed)):
         sides = iter(sides)
         points = [None] * len(order)
         for item, choice in enumerate(part["practice"], start=1):
