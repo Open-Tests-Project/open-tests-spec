@@ -37,6 +37,8 @@ trail-making/         the trail making test
   reference/          the sheet generator, the touches and the export in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
   sounds/             the two sounds an app may play, and the script that wrote them
+decision-tasks/       choices between money sooner and money later; a working name, no app has it yet
+  spec.md             a draft of the test file, the procedures, the scoring and what is saved
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
