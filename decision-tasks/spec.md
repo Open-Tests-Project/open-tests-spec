@@ -1,8 +1,14 @@
 # Decision tasks: the test file, the choices, the scores, what is saved
 
-**A draft of 25 December 2026.** No app has it, and there are no schema,
-cases or test files yet. "Decision Tasks" is a working name. The section "Not
-settled" at the end lists what can still change.
+**A draft of 25 December 2026.** No app has it. "Decision Tasks" is a
+working name. The section "Not settled" at the end lists what can still
+change.
+
+Of the three procedures described here, `adjusting-amount` also has a test
+file (`definitions/`), a schema for it (`schema/`), cases (`cases/`,
+`vectors/`) and a reference in Python (`reference/`). The other two are
+described only: the schema and the reference refuse them for now. Nothing
+that is saved has a schema yet, and there are no example tables.
 
 Decision tasks ask a person to choose, many times, between two options. This
 first version is about **time preferences**: a smaller amount of money sooner
@@ -58,7 +64,7 @@ is "$55" in one and "55 €" in another. It is not converted.
 
 **Delays** are written `{"count": 3, "unit": "weeks"}`. The unit is `hours`,
 `days`, `weeks`, `months` or `years`; the count is a whole number or a whole
-number and a half. To compare and to calculate, each unit is a fixed length:
+number and a half, from 0.5 to 1,000. To compare and to calculate, each unit is a fixed length:
 
 | Unit | Quarters of an hour | Days |
 |---|---|---|
@@ -109,14 +115,18 @@ year, 5 years, 25 years.
 | Field | Meaning |
 |---|---|
 | `about` | What the test is, for the researcher |
-| `amount` | How an amount is written: `"${amount}"`, `"{amount} €"`. The number takes the language's own separators |
+| `thousands` | The sign between groups of three digits: `","` gives 1,000 and `"."` gives 1.000. One character, or nothing. It is written in the file because devices do not agree on it for the same language |
+| `amount` | How an amount is written: `"${amount}"`, `"{amount} €"` |
 | `sooner`, `later` | The two options: `"{amount} now"`, `"{amount} in {delay}"` |
-| `delays` | For each unit the file uses, `one` and `other`: `{"weeks": {"one": "1 week", "other": "{count} weeks"}}`. `one` serves a count of exactly 1. A half is written with the sign ½: "1½ weeks" |
+| `delays` | For each unit the file uses, `one` and `other`: `{"weeks": {"one": "1 week", "other": "{count} weeks"}}`. `one` serves a count of exactly 1. A half is written with the sign ½: "1½ weeks", and "½ days" for a half alone |
 | `question` | The words above every pair, such as "Which would you prefer?" |
-| `parts` | For each part a `title`, the `instructions`, and `practice` when it has practice choices |
+| `parts` | For each part a `title`, the `instructions`, shown before the choices that are scored, and `practice`, shown before the practice choices when there are some. In both, `{choices}` is replaced by the number of choices that are scored |
 | `finished` | Shown at the end |
 
 An app shows no rate, area or check to the participant.
+
+What an app has to find wrong in a test file is in
+`cases/definition-cases.json`, with a code for each problem.
 
 ## A session
 
@@ -144,7 +154,8 @@ drawn at once. The same seed gives the same order and sides in every app.
 - The participant touches one of the two options. That is the answer: there
   is no "neither", no time limit and no way back to an earlier choice.
 - An answer cannot be left out. A session that is stopped has choices
-  without one.
+  without one: the choice that was on the screen is saved without an answer,
+  and those that were never shown are not saved.
 - `responseMs` is the time from the appearance of the pair to the touch, to a
   tenth of a millisecond, rounded as in trail making. No answer is refused
   for being fast; the time is saved, and a researcher can judge.
@@ -275,12 +286,22 @@ sets of plausible ones. So the whole range is looked at:
 1. Each value `v` at delay `D` has a rate of its own, `(1 / v − 1) / D`. The
    best rate is never below the smallest of these or above the largest. When
    they are all equal, that is `k`.
-2. Divide the range between the two into 1,000 equal steps of `ln k`, and
-   take the point with the smallest sum of squares (the lowest rate, when
-   several are equal).
-3. Between the point before it and the point after it, halve the interval
-   100 times, each time keeping the half in which the sum of squares stops
-   falling. The middle of what is left is `ln k`.
+2. Divide the range between the two into 1,000 equal steps of `ln k`, which
+   makes 1,001 points with both ends, and take the point with the smallest
+   sum of squares (the lowest rate, when several are equal).
+3. Take the interval from the point before it to the point after it, or to
+   the point itself where there is none. Halve it 100 times: in the middle,
+   work out the sum over the delays of `(v − 1 / (1 + x)) × x / (1 + x)²`,
+   with `x = k × D`. Below 0 the sum of squares is still falling, and the
+   upper half is kept; otherwise the lower one. The middle of what is left
+   is `ln k`.
+
+**How this was checked.** `vectors/curve-vectors.json` holds 54 sets of
+points. For these, and for 11 sets of answers in `cases/answer-cases.json`,
+the same rate was found with 60 digits by a search over a wider range
+(differences below one part in 10¹³) and by a search in R (below one in 10⁶,
+the precision of that search); the area agrees with the same formula in R,
+and the two checks with the R package `tempodisco` 2.1.0 in all 65.
 
 ## What is saved (`open-tests/decision-session`, version 1)
 
@@ -356,14 +377,23 @@ of a person's self-control.
   from papers that cite them.
 - **From what consistency a group's rate is doubtful.** The papers name 70%,
   75% and 80%. For now the figure is reported without a mark.
-- **All the wording** of the instructions, in English and Italian. It is to be
-  the project's own.
+- **All the wording** of the instructions, in English and Italian. The one in
+  `definitions/` is the project's own and a first proposal: the test is at
+  version 0.1.0 until it is approved.
+- **The practice choices.** Two of the published procedures have some and two
+  do not say. The three in `definitions/` use another amount (50) and another
+  delay (2 weeks) than the test.
 - **How each option is read out** by a screen reader, and whether the amounts
   need another size for large text.
+- **Languages with more than two forms** for a counted word, such as Polish:
+  `one` and `other` are not enough for them. "½ days" does not read well in
+  English or Italian either; no test file here uses it.
 - **A study file**, a test editor and the scenarios of the screens.
 
 ## References
 
+- Frye, C. C. J., Galizio, A., Friedel, J. E., DeHart, W. B., & Odum, A. L.
+  (2016). *Journal of Visualized Experiments*, 107, e53584.
 - Du, W., Green, L., & Myerson, J. (2002). Cross-cultural comparisons of
   discounting delayed and probabilistic rewards. *The Psychological Record*,
   52, 479–492. (not read)

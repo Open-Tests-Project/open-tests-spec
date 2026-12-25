@@ -1,0 +1,150 @@
+{
+ "format": "open-tests/decision-curve-vectors",
+ "formatVersion": 1,
+ "description": [
+  "Sets of indifference points, each a fraction of the later amount, at delays in days: what each gives by the rules in ../spec.md (\"adjusting-amount\", Scoring).",
+  "\"k\", \"ed50Days\" and \"area\" may differ by one part in a thousand million; the two checks may not differ.",
+  "Worked out by ../reference/reference_choices.py."
+ ],
+ "vectors": [
+  {"name": "7 delays, 4 choices each, answers that follow a rate", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.96875, 0.96875, 0.90625, 0.71875, 0.40625, 0.09375, 0.03125], "gives": {"k": 0.004141722009424852, "ed50Days": 241.44546585319156, "area": 0.11544233401779604, "rises": false, "flat": false}},
+  {
+   "name": "7 delays, 4 choices each, answers that follow a rate loosely",
+   "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25],
+   "values": [0.96875, 0.71875, 0.96875, 0.59375, 0.46875, 0.09375, 0.03125],
+   "gives": {"k": 0.0045771323557238395, "ed50Days": 218.47740512669913, "area": 0.11897373374401095, "rises": true, "flat": false}
+  },
+  {"name": "7 delays, 4 choices each, answers without a rule", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.96875, 0.34375, 0.21875, 0.28125, 0.09375, 0.15625, 0.59375], "gives": {"k": 0.15515779558905007, "ed50Days": 6.445051608290398, "area": 0.3285525752908967, "rises": true, "flat": false}},
+  {
+   "name": "7 delays, 6 choices each, answers that follow a rate",
+   "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25],
+   "values": [0.9921875, 0.9765625, 0.9296875, 0.8046875, 0.5078125, 0.1796875, 0.0390625],
+   "gives": {"k": 0.0026218749107315316, "ed50Days": 381.40644921957363, "area": 0.17117107289527722, "rises": false, "flat": false}
+  },
+  {
+   "name": "7 delays, 6 choices each, answers that follow a rate loosely",
+   "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25],
+   "values": [0.8359375, 0.8828125, 0.7109375, 0.9921875, 0.8984375, 0.3671875, 0.1484375],
+   "gives": {"k": 0.000717487991369499, "ed50Days": 1393.7515498918087, "area": 0.3442470375598905, "rises": true, "flat": false}
+  },
+  {
+   "name": "7 delays, 6 choices each, answers without a rule",
+   "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25],
+   "values": [0.3828125, 0.3046875, 0.2578125, 0.4140625, 0.7109375, 0.1640625, 0.7421875],
+   "gives": {"k": 0.9247244297511504, "ed50Days": 1.0814032460125518, "area": 0.4526380689596168, "rises": true, "flat": true}
+  },
+  {
+   "name": "7 delays, 8 choices each, answers that follow a rate",
+   "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25],
+   "values": [0.677734375, 0.232421875, 0.064453125, 0.021484375, 0.005859375, 0.001953125, 0.001953125],
+   "gives": {"k": 0.47426796520628345, "ed50Days": 2.108512641297729, "area": 0.003656006694900753, "rises": false, "flat": false}
+  },
+  {
+   "name": "7 delays, 8 choices each, answers that follow a rate loosely",
+   "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25],
+   "values": [0.994140625, 0.427734375, 0.197265625, 0.056640625, 0.025390625, 0.001953125, 0.001953125],
+   "gives": {"k": 0.14849954657597686, "ed50Days": 6.73402729541918, "area": 0.007205266619609857, "rises": false, "flat": false}
+  },
+  {
+   "name": "7 delays, 8 choices each, answers without a rule",
+   "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25],
+   "values": [0.712890625, 0.724609375, 0.517578125, 0.810546875, 0.189453125, 0.310546875, 0.341796875],
+   "gives": {"k": 0.007546337960481405, "ed50Days": 132.5146057911521, "area": 0.32252483850958247, "rises": true, "flat": false}
+  },
+  {"name": "5 delays, 4 choices each, answers that follow a rate", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.96875, 0.78125, 0.46875, 0.15625, 0.09375], "gives": {"k": 0.036176045975102995, "ed50Days": 27.642600871533002, "area": 0.24988235797399042, "rises": false, "flat": false}},
+  {"name": "5 delays, 4 choices each, answers that follow a rate loosely", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.96875, 0.90625, 0.46875, 0.28125, 0.09375], "gives": {"k": 0.02576025857300261, "ed50Days": 38.81948611525293, "area": 0.3122112422997947, "rises": false, "flat": false}},
+  {"name": "5 delays, 4 choices each, answers without a rule", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.40625, 0.21875, 0.59375, 0.65625, 0.71875], "gives": {"k": 0.002318605247782422, "ed50Days": 431.2937706651133, "area": 0.6372935917180014, "rises": true, "flat": true}},
+  {"name": "5 delays, 6 choices each, answers that follow a rate", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.9765625, 0.8828125, 0.6171875, 0.2109375, 0.1171875], "gives": {"k": 0.020284688544573933, "ed50Days": 49.29826740019115, "area": 0.3206614155544148, "rises": false, "flat": false}},
+  {"name": "5 delays, 6 choices each, answers that follow a rate loosely", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.9921875, 0.9921875, 0.7890625, 0.8046875, 0.7578125], "gives": {"k": 0.0011080086642748796, "ed50Days": 902.5200183379754, "area": 0.798832135523614, "rises": false, "flat": false}},
+  {"name": "5 delays, 6 choices each, answers without a rule", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.7265625, 0.7265625, 0.9296875, 0.9140625, 0.2578125], "gives": {"k": 0.0029629783153920677, "ed50Days": 337.4982512714332, "area": 0.7445216247433265, "rises": true, "flat": false}},
+  {"name": "5 delays, 8 choices each, answers that follow a rate", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.666015625, 0.220703125, 0.060546875, 0.009765625, 0.005859375], "gives": {"k": 0.5029080682019555, "ed50Days": 1.988434990862832, "area": 0.03714212760951403, "rises": false, "flat": false}},
+  {"name": "5 delays, 8 choices each, answers that follow a rate loosely", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.837890625, 0.619140625, 0.134765625, 0.025390625, 0.017578125], "gives": {"k": 0.12098691526871905, "ed50Days": 8.26535661132397, "area": 0.08277988107460643, "rises": false, "flat": false}},
+  {"name": "5 delays, 8 choices each, answers without a rule", "days": [1, 7, 30.4375, 182.625, 365.25], "values": [0.013671875, 0.271484375, 0.986328125, 0.697265625, 0.474609375], "gives": {"k": 0.003020112818952739, "ed50Days": 331.1134583199982, "area": 0.6878031287431554, "rises": true, "flat": true}},
+  {"name": "4 delays, 4 choices each, answers that follow a rate", "days": [0.0625, 1, 7, 30.4375], "values": [0.96875, 0.96875, 0.90625, 0.65625], "gives": {"k": 0.016913439018644134, "ed50Days": 59.12458128105546, "area": 0.818243069815195, "rises": false, "flat": false}},
+  {"name": "4 delays, 4 choices each, answers that follow a rate loosely", "days": [0.0625, 1, 7, 30.4375], "values": [0.96875, 0.71875, 0.78125, 0.96875], "gives": {"k": 0.0034340946626261653, "ed50Days": 291.19756391201724, "area": 0.8496214065708418, "rises": false, "flat": true}},
+  {"name": "4 delays, 4 choices each, answers without a rule", "days": [0.0625, 1, 7, 30.4375], "values": [0.40625, 0.21875, 0.46875, 0.46875], "gives": {"k": 19.139734493788104, "ed50Days": 0.05224732873512718, "area": 0.43977797741273106, "rises": true, "flat": true}},
+  {"name": "4 delays, 6 choices each, answers that follow a rate", "days": [0.0625, 1, 7, 30.4375], "values": [0.9921875, 0.9921875, 0.9453125, 0.8046875], "gives": {"k": 0.008001829093003702, "ed50Days": 124.97142695466182, "area": 0.8973386165297741, "rises": false, "flat": false}},
+  {"name": "4 delays, 6 choices each, answers that follow a rate loosely", "days": [0.0625, 1, 7, 30.4375], "values": [0.9140625, 0.9921875, 0.9921875, 0.8515625], "gives": {"k": 0.005373259730136914, "ed50Days": 186.10676762772445, "area": 0.9367700847022586, "rises": false, "flat": true}},
+  {"name": "4 delays, 6 choices each, answers without a rule", "days": [0.0625, 1, 7, 30.4375], "values": [0.3828125, 0.4296875, 0.8203125, 0.5859375], "gives": {"k": 0.030689542227009668, "ed50Days": 32.584389581409475, "area": 0.6785565323408624, "rises": true, "flat": true}},
+  {"name": "4 delays, 8 choices each, answers that follow a rate", "days": [0.0625, 1, 7, 30.4375], "values": [0.998046875, 0.998046875, 0.998046875, 0.986328125], "gives": {"k": 0.0004479579770429773, "ed50Days": 2232.3522545599394, "area": 0.9935370411960985, "rises": false, "flat": true}},
+  {"name": "4 delays, 8 choices each, answers that follow a rate loosely", "days": [0.0625, 1, 7, 30.4375], "values": [0.998046875, 0.978515625, 0.998046875, 0.998046875], "gives": {"k": 9.745669584903826e-05, "ed50Days": 10260.967615288471, "area": 0.9958230396560576, "rises": false, "flat": true}},
+  {"name": "4 delays, 8 choices each, answers without a rule", "days": [0.0625, 1, 7, 30.4375], "values": [0.396484375, 0.720703125, 0.927734375, 0.396484375], "gives": {"k": 0.039532542192570075, "ed50Days": 25.29561582781146, "area": 0.6909510555698153, "rises": true, "flat": true}},
+  {"name": "3 delays, 4 choices each, answers that follow a rate", "days": [7, 30.4375, 365.25], "values": [0.84375, 0.53125, 0.09375], "gives": {"k": 0.028231403126406318, "ed50Days": 35.4215479663725, "area": 0.3482417864476386, "rises": false, "flat": false}},
+  {"name": "3 delays, 4 choices each, answers that follow a rate loosely", "days": [7, 30.4375, 365.25], "values": [0.78125, 0.96875, 0.84375], "gives": {"k": 0.0005365096982421675, "ed50Days": 1863.8992049471287, "area": 0.9039452857631759, "rises": false, "flat": true}},
+  {"name": "3 delays, 4 choices each, answers without a rule", "days": [7, 30.4375, 365.25], "values": [0.40625, 0.15625, 0.21875], "gives": {"k": 0.19435287765173975, "ed50Days": 5.1452801321105035, "area": 0.20339771560574949, "rises": false, "flat": false}},
+  {"name": "3 delays, 6 choices each, answers that follow a rate", "days": [7, 30.4375, 365.25], "values": [0.7421875, 0.3984375, 0.0546875], "gives": {"k": 0.049550568826259016, "ed50Days": 20.18140303305774, "area": 0.2609727926078029, "rises": false, "flat": false}},
+  {"name": "3 delays, 6 choices each, answers that follow a rate loosely", "days": [7, 30.4375, 365.25], "values": [0.8515625, 0.3515625, 0.0546875], "gives": {"k": 0.045306778768573586, "ed50Days": 22.07175233330947, "area": 0.2425417629192334, "rises": false, "flat": false}},
+  {"name": "3 delays, 6 choices each, answers without a rule", "days": [7, 30.4375, 365.25], "values": [0.9609375, 0.7421875, 0.4921875], "gives": {"k": 0.0035824738940177588, "ed50Days": 279.1367165772968, "area": 0.6391892325462012, "rises": false, "flat": false}},
+  {"name": "3 delays, 8 choices each, answers that follow a rate", "days": [7, 30.4375, 365.25], "values": [0.990234375, 0.962890625, 0.689453125], "gives": {"k": 0.0012343153611451235, "ed50Days": 810.1657254530643, "area": 0.8390600268437713, "rises": false, "flat": false}},
+  {"name": "3 delays, 8 choices each, answers that follow a rate loosely", "days": [7, 30.4375, 365.25], "values": [0.998046875, 0.697265625, 0.443359375], "gives": {"k": 0.004799545301203946, "ed50Days": 208.35307039380461, "area": 0.5963254245807665, "rises": false, "flat": false}},
+  {"name": "3 delays, 8 choices each, answers without a rule", "days": [7, 30.4375, 365.25], "values": [0.490234375, 0.955078125, 0.568359375], "gives": {"k": 0.0023104014237513757, "ed50Days": 432.8252180421141, "area": 0.7588940045345653, "rises": true, "flat": true}},
+  {
+   "name": "12 delays, 4 choices each, answers that follow a rate",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.96875, 0.96875, 0.96875, 0.90625, 0.84375, 0.71875, 0.53125, 0.34375, 0.21875, 0.09375, 0.03125, 0.03125],
+   "gives": {"k": 0.004968254439605994, "ed50Days": 201.27793617576975, "area": 0.08449649212867899, "rises": false, "flat": false}
+  },
+  {
+   "name": "12 delays, 4 choices each, answers that follow a rate loosely",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.96875, 0.71875, 0.90625, 0.71875, 0.34375, 0.21875, 0.15625, 0.09375, 0.03125, 0.03125, 0.03125, 0.03125],
+   "gives": {"k": 0.03891621358826277, "ed50Days": 25.696230640012793, "area": 0.03972428986995209, "rises": false, "flat": false}
+  },
+  {
+   "name": "12 delays, 4 choices each, answers without a rule",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.84375, 0.71875, 0.03125, 0.65625, 0.03125, 0.03125, 0.53125, 0.78125, 0.34375, 0.78125, 0.09375, 0.84375],
+   "gives": {"k": 0.20161888512542314, "ed50Days": 4.959852840064658, "area": 0.4761700034223135, "rises": true, "flat": true}
+  },
+  {
+   "name": "12 delays, 6 choices each, answers that follow a rate",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.9921875, 0.9921875, 0.9921875, 0.9921875, 0.9765625, 0.9453125, 0.8984375, 0.8203125, 0.7109375, 0.4921875, 0.3203125, 0.1640625],
+   "gives": {"k": 0.0005728304737093017, "ed50Days": 1745.71718142823, "area": 0.3654811558863792, "rises": false, "flat": false}
+  },
+  {
+   "name": "12 delays, 6 choices each, answers that follow a rate loosely",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.7421875, 0.8984375, 0.8515625, 0.6484375, 0.5234375, 0.5859375, 0.2890625, 0.1484375, 0.1171875, 0.0390625, 0.0234375, 0.0078125],
+   "gives": {"k": 0.01775803558155782, "ed50Days": 56.312534987739625, "area": 0.045054489647501715, "rises": false, "flat": false}
+  },
+  {
+   "name": "12 delays, 6 choices each, answers without a rule",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.8671875, 0.7109375, 0.6953125, 0.5234375, 0.8203125, 0.6484375, 0.1484375, 0.3671875, 0.9296875, 0.0859375, 0.7734375, 0.7578125],
+   "gives": {"k": 0.002603788894888475, "ed50Days": 384.05571279726644, "area": 0.6484742363963039, "rises": true, "flat": false}
+  },
+  {
+   "name": "12 delays, 8 choices each, answers that follow a rate",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.888671875, 0.802734375, 0.533203125, 0.365234375, 0.208984375, 0.080078125, 0.041015625, 0.021484375, 0.009765625, 0.005859375, 0.001953125, 0.001953125],
+   "gives": {"k": 0.12445159368907745, "ed50Days": 8.035252666175905, "area": 0.007132636036960986, "rises": false, "flat": false}
+  },
+  {
+   "name": "12 delays, 8 choices each, answers that follow a rate loosely",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.982421875, 0.697265625, 0.744140625, 0.814453125, 0.630859375, 0.357421875, 0.173828125, 0.142578125, 0.068359375, 0.021484375, 0.009765625, 0.005859375],
+   "gives": {"k": 0.022355758357366657, "ed50Days": 44.73120455206927, "area": 0.029029907811430528, "rises": false, "flat": false}
+  },
+  {
+   "name": "12 delays, 8 choices each, answers without a rule",
+   "days": [1, 2, 7, 14, 30.4375, 91.3125, 182.625, 365.25, 730.5, 1826.25, 3652.5, 9131.25],
+   "values": [0.568359375, 0.591796875, 0.212890625, 0.330078125, 0.509765625, 0.095703125, 0.779296875, 0.654296875, 0.458984375, 0.255859375, 0.517578125, 0.923828125],
+   "gives": {"k": 0.25180993754868575, "ed50Days": 3.9712491482059034, "area": 0.5969847947681383, "rises": true, "flat": true}
+  },
+  {"name": "Every value the highest of six choices", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.9921875, 0.9921875, 0.9921875, 0.9921875, 0.9921875, 0.9921875, 0.9921875], "gives": {"k": 1.0423063149351532e-06, "ed50Days": 959410.8619232675, "area": 0.9921879277891856, "rises": false, "flat": true}},
+  {"name": "Every value the lowest of six choices", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125, 0.0078125], "gives": {"k": 108.65193876702301, "ed50Days": 0.009203701391323081, "area": 0.007866829226557154, "rises": false, "flat": true}},
+  {"name": "Every value a half", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], "gives": {"k": 0.014271596751012262, "ed50Days": 70.0692443492051, "area": 0.5000273785078714, "rises": false, "flat": true}},
+  {"name": "A rise just above a fifth", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.703125], "gives": {"k": 0.013480147914954745, "ed50Days": 74.18316225526054, "area": 0.5812773785078713, "rises": true, "flat": true}},
+  {"name": "A rise just below a fifth", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.5, 0.5, 0.5, 0.5, 0.5, 0.25, 0.4375], "gives": {"k": 0.018308419670222023, "ed50Days": 54.61967870588326, "area": 0.35502737850787136, "rises": false, "flat": true}},
+  {"name": "A fall just below a tenth", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.59375, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], "gives": {"k": 0.013661677349467214, "ed50Days": 73.19745404754406, "area": 0.5000633127994525, "rises": false, "flat": true}},
+  {"name": "A fall just above a tenth", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.609375, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], "gives": {"k": 0.013566289777429309, "ed50Days": 73.71212147213113, "area": 0.5000693018480493, "rises": false, "flat": false}},
+  {"name": "A value that rises in two steps, neither above a fifth", "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25], "values": [0.25, 0.40625, 0.5625, 0.25, 0.25, 0.25, 0.125], "gives": {"k": 1.3857797439854502, "ed50Days": 0.7216153969201756, "area": 0.20173564767282687, "rises": false, "flat": false}},
+  {
+   "name": "Two rates each the best near itself, which a coarse search confuses",
+   "days": [1, 7, 30.4375, 91.3125, 365.25, 1826.25, 9131.25],
+   "values": [0.7421875, 0.9140625, 0.9453125, 0.1484375, 0.0703125, 0.7421875, 0.9921875],
+   "gives": {"k": 0.01432302049631039, "ed50Days": 69.81767569610055, "area": 0.768702889715948, "rises": true, "flat": true}
+  }
+ ]
+}

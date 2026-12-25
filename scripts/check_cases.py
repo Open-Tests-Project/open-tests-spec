@@ -22,6 +22,13 @@ For every test folder that has schema/ and cases/:
   what each touch gives and what the sheet saves are worked out again here
   with reference/reference_touches.py, and a few things that hold for every
   saved sheet are looked at without it.
+- when there is reference/reference_definition.py, the problems of every case
+  in cases/definition-cases.json are found again with it, and a definition
+  must have none;
+- when there is cases/answer-cases.json, the cases of answers to choices:
+  every choice shown and what the answers give are worked out again with
+  reference/reference_choices.py, and so are the sets of points in
+  vectors/curve-vectors.json.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -488,6 +495,101 @@ def check_touches(folder):
     return wrong
 
 
+def reference_module(folder, name):
+    """A script of the folder's reference/, or nothing when it is not there."""
+    path = folder / "reference" / f"{name}.py"
+    if not path.is_file():
+        return None
+    sys.dont_write_bytecode = True  # the reference is read here, and nothing is left beside it
+    module = importlib.util.spec_from_file_location(name, path)
+    reference = importlib.util.module_from_spec(module)
+    module.loader.exec_module(reference)
+    return reference
+
+
+MEASURED = ("k", "ed50Days", "area")  # they go through exp, ln and a sum: one part in a thousand million
+
+
+def difference(expected, found, where=""):
+    """The first place where two JSON values differ, or nothing."""
+    if isinstance(expected, dict) and isinstance(found, dict):
+        for key in list(expected) + [key for key in found if key not in expected]:
+            if key not in expected or key not in found:
+                return f"{where}/{key} is only in {'what is worked out' if key in found else 'the file'}"
+            if key in MEASURED and all(type(side[key]) in (int, float) for side in (expected, found)):
+                if abs(expected[key] - found[key]) > 1e-9 * abs(found[key]):
+                    return f"{where}/{key} is {expected[key]}, worked out {found[key]}"
+            else:
+                inside = difference(expected[key], found[key], f"{where}/{key}")
+                if inside:
+                    return inside
+        return None
+    if isinstance(expected, list) and isinstance(found, list):
+        if len(expected) != len(found):
+            return f"{where} has {len(expected)} entries, worked out {len(found)}"
+        for index, pair in enumerate(zip(expected, found)):
+            inside = difference(*pair, f"{where}/{index}")
+            if inside:
+                return inside
+        return None
+    if type(expected) is bool or type(found) is bool:
+        same = expected is found
+    else:
+        same = expected == found
+    return None if same else f"{where} is {json.dumps(expected)}, worked out {json.dumps(found)}"
+
+
+def check_answers(folder, definitions):
+    """The cases of answers to choices and the sets of points, when the folder has them."""
+    path = folder / "cases" / "answer-cases.json"
+    if not path.exists():
+        return 0
+    reference = reference_module(folder, "reference_choices")
+    cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
+    vectors = json.loads((folder / "vectors" / "curve-vectors.json").read_text(encoding="utf-8"))["vectors"]
+    wrong, names, count = 0, set(), 0
+
+    def say(entry, text):
+        nonlocal wrong
+        wrong += 1
+        print(f"{folder.name}: \"{entry['name']}\": {text}")
+
+    for case in cases:
+        if case["name"] in names:
+            say(case, "another case has the same name")
+        names.add(case["name"])
+        found = difference(case["gives"], reference.play(case, definitions))
+        if found:
+            say(case, found)
+        # What holds for every session, whatever worked it out.
+        choices, results = case["gives"]["choices"], case["gives"]["results"]
+        count += len(choices)
+        answered = [choice["answer"] for choice in choices if "answer" in choice]
+        if [answer[0].upper() for answer in answered] != list(case["answers"].replace(" ", "")):
+            say(case, "the answers of the choices are not those of the case")
+        if len(answered) < len(choices) - 1 or ("answer" not in choices[-1]) != (len(answered) < len(choices)):
+            say(case, "only the last choice shown can be without an answer")
+        if [choice["number"] for choice in choices] != list(range(1, len(choices) + 1)):
+            say(case, "the choices are not numbered from 1")
+        for choice in choices:
+            if not 1 <= choice["soonerShown"] < choice["later"] or abs(choice["soonerShown"] - choice["sooner"]) > 0.5:
+                say(case, f"choice {choice['number']} shows {choice['soonerShown']} for {choice['sooner']}")
+        for result in results:
+            if sorted(result["order"]) != list(range(1, len(result["points"]) + 1)):
+                say(case, "the order does not hold every delay once")
+            if (None in result["points"]) != (result.get("reason") == "unanswered") or ("k" in result) == ("reason" in result):
+                say(case, "a part has its scores, or a reason why not, and never both")
+    for vector in vectors:
+        if vector["name"] in names:
+            say(vector, "another case or set of points has the same name")
+        names.add(vector["name"])
+        found = difference(vector["gives"], reference.curve(vector["values"], vector["days"]))
+        if found:
+            say(vector, found)
+    print(f"{folder.name}: {len(cases)} cases of answers ({count} choices), {len(vectors)} sets of points, {wrong} wrong")
+    return wrong
+
+
 def validators(folder):
     """The folder's schemas: the first one, and each by the "format" it is for.
     One schema may point to another by its file name."""
@@ -528,6 +630,13 @@ def check(folder):
             wrong += 1
             print(f"{folder.name}: the schema refuses {path.parent.name}/{path.name}: {errors[0].message}")
 
+    finder = reference_module(folder, "reference_definition")
+    if finder:
+        for name, document in definitions.items():
+            if finder.problems(document):
+                wrong += 1
+                print(f"{folder.name}: the reference finds {finder.problems(document)} in {name}")
+
     cases = json.loads((folder / "cases" / "definition-cases.json").read_text(encoding="utf-8"))
     names = set()
     for case in cases["cases"]:
@@ -547,6 +656,11 @@ def check(folder):
         if verdict != case["schema"]:
             wrong += 1
             print(f"{folder.name}: \"{case['name']}\": the schema {verdict}, the case says {case['schema']}")
+        if finder:
+            found = [{"code": "unreadable"}] if unreadable else finder.problems(document)
+            if sorted(map(json.dumps, found)) != sorted(map(json.dumps, case["problems"])):
+                wrong += 1
+                print(f"{folder.name}: \"{case['name']}\": the reference finds {found}")
         if verdict != "accepts" and not case["problems"]:
             wrong += 1
             print(f"{folder.name}: \"{case['name']}\" has no problems, and the schema does not accept it")
@@ -555,7 +669,7 @@ def check(folder):
     print(f"{folder.name}: {len(definitions)} definitions and examples, {len(cases['cases'])} cases "
           f"({refused} to refuse, {len(cases['cases']) - refused} to accept), {wrong} wrong")
     return (wrong + check_drafts(folder, definitions, errors_in) + check_sessions(folder, by_format)
-            + check_touches(folder))
+            + check_touches(folder) + check_answers(folder, definitions))
 
 
 def main():

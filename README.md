@@ -39,6 +39,12 @@ trail-making/         the trail making test
   sounds/             the two sounds an app may play, and the script that wrote them
 decision-tasks/       choices between money sooner and money later; a working name, no app has it yet
   spec.md             a draft of the test file, the procedures, the scoring and what is saved
+  definitions/        the adjusting-amount test, a first proposal (0.1.0)
+  schema/             the JSON Schema of the test file, for that procedure
+  cases/              test files an app must refuse, with the reason, and files it must accept;
+                      answers, every choice they lead to and what they give
+  vectors/            sets of points with the rate, the area and the checks each must give
+  reference/          the check of a test file, the choices and the scoring in Python, written apart from any app
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
@@ -191,6 +197,14 @@ overlap). Ten of those were noticed only after cases were written for them:
 touches exactly on an edge, a time exactly half way between two tenths of a
 millisecond, one interruption inside another, the order tools were first
 used in.
+
+Decision tasks, a draft that no app has, has 104 cases of test files, 79 to
+refuse and 25 to accept, 23 cases of answers with the 918 choices they lead
+to, and 54 sets of points, all for the adjusting amount. The script works
+everything out again with the references in Python. No second implementation
+has run them yet; `decision-tasks/spec.md` says what the scoring was compared
+with. Of 78 faults put into the references, one at a time, the cases notice
+77; the other needs a draw of exactly a half.
 
     python3 scripts/check_export.py
 

@@ -1,0 +1,88 @@
+{
+  "format": "open-tests/decision-definition",
+  "formatVersion": 1,
+  "id": "time-preferences-adjusting-amount",
+  "version": "0.1.0",
+  "name": {
+    "en": "Time preferences, adjusting amount",
+    "it": "Preferenze temporali, importo che si adatta"
+  },
+  "license": "MIT",
+  "sources": [
+    "The procedure (a smaller amount now against a larger one later, the smaller one adjusted after each answer by half the change before) is the adjusting-amount procedure as described by Koffarnus and Bickel (2014), Frye and colleagues (2016) and Dwyer and colleagues (2023).",
+    "The later amount of 1,000, the seven delays and the six choices for each delay are those of Dwyer and colleagues (2023), https://doi.org/10.1037/pha0000623.",
+    "The instructions, the practice choices and all other texts were written for this project. No text of a published version is used."
+  ],
+  "defaultLanguage": "en",
+  "rewards": "hypothetical",
+  "parts": [
+    {
+      "id": "money",
+      "procedure": "adjusting-amount",
+      "laterAmount": 1000,
+      "delays": [
+        { "count": 1, "unit": "days" },
+        { "count": 1, "unit": "weeks" },
+        { "count": 1, "unit": "months" },
+        { "count": 3, "unit": "months" },
+        { "count": 1, "unit": "years" },
+        { "count": 5, "unit": "years" },
+        { "count": 25, "unit": "years" }
+      ],
+      "trials": 6,
+      "order": "random",
+      "sides": "random",
+      "practice": [
+        { "sooner": 10, "later": 50, "delay": { "count": 2, "unit": "weeks" } },
+        { "sooner": 40, "later": 50, "delay": { "count": 2, "unit": "weeks" } },
+        { "sooner": 25, "later": 50, "delay": { "count": 2, "unit": "weeks" } }
+      ]
+    }
+  ],
+  "texts": {
+    "en": {
+      "about": "Choices between an imaginary amount of money now and 1,000 dollars later, for seven waits from one day to 25 years. The amount offered now follows the answers, until it is worth as much to the participant as the later one. For adults.",
+      "thousands": ",",
+      "amount": "${amount}",
+      "sooner": "{amount} now",
+      "later": "{amount} in {delay}",
+      "delays": {
+        "days": { "one": "1 day", "other": "{count} days" },
+        "weeks": { "one": "1 week", "other": "{count} weeks" },
+        "months": { "one": "1 month", "other": "{count} months" },
+        "years": { "one": "1 year", "other": "{count} years" }
+      },
+      "question": "Which would you prefer?",
+      "parts": {
+        "money": {
+          "title": "Money now or later",
+          "practice": "You will see two amounts of money: a smaller one that you could have now, and a larger one that you would have to wait for. Choose the one you would prefer.\n\nThe money is imaginary: you will not receive any of it. Please choose as you would if it were real.\n\nThere are no right or wrong answers. The first choices are for practice.",
+          "instructions": "Now the choices that count: there are {choices}. The amount you could have now and the time you would have to wait will change.\n\nThe money is still imaginary. Please look at both the amount and the wait each time, and choose as you would if the money were real. Take the time you need: you cannot go back to an earlier choice."
+        }
+      },
+      "finished": "You have finished. Thank you.\n\nPlease hand the device back."
+    },
+    "it": {
+      "about": "Scelte tra una somma di denaro immaginaria subito e 1.000 euro più avanti, per sette attese da un giorno a 25 anni. La somma offerta subito segue le risposte, finché per il partecipante vale quanto quella futura. Per adulti.",
+      "thousands": ".",
+      "amount": "{amount} €",
+      "sooner": "{amount} subito",
+      "later": "{amount} tra {delay}",
+      "delays": {
+        "days": { "one": "1 giorno", "other": "{count} giorni" },
+        "weeks": { "one": "1 settimana", "other": "{count} settimane" },
+        "months": { "one": "1 mese", "other": "{count} mesi" },
+        "years": { "one": "1 anno", "other": "{count} anni" }
+      },
+      "question": "Che cosa preferiresti?",
+      "parts": {
+        "money": {
+          "title": "Denaro subito o più avanti",
+          "practice": "Vedrai due somme di denaro: una più piccola che potresti avere subito e una più grande che dovresti aspettare. Scegli quella che preferiresti.\n\nIl denaro è immaginario: non ne riceverai. Scegli come faresti se fosse vero.\n\nNon ci sono risposte giuste o sbagliate. Le prime scelte sono di prova.",
+          "instructions": "Ora le scelte che contano: sono {choices}. Cambieranno la somma che potresti avere subito e il tempo che dovresti aspettare.\n\nIl denaro è sempre immaginario. Ogni volta guarda sia la somma sia l'attesa, e scegli come faresti se il denaro fosse vero. Prenditi il tempo che ti serve: non si può tornare a una scelta precedente."
+        }
+      },
+      "finished": "Hai finito. Grazie.\n\nPer favore riconsegna il dispositivo."
+    }
+  }
+}

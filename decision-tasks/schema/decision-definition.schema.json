@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decision tasks test file (open-tests/decision-definition, version 1)",
+  "description": "The shape of a test file: which fields there are, of which kind, and the limits of single values. A draft: it knows the procedure adjusting-amount only; fixed-choices and adjusting-delay are described in ../spec.md and are still to be added. A file that this schema refuses is refused by every app. A file that it accepts can still be refused by an app, for what a schema cannot say: delays that are not in order, a later amount too small for the number of choices, a language without a name or without the words for a unit. Those are listed in ../cases/definition-cases.json. An optional field may be left out or be null. Fields this schema does not name are allowed and ignored.",
+  "type": "object",
+  "required": ["format", "formatVersion", "id", "version", "name", "license", "sources", "defaultLanguage", "rewards", "parts", "texts"],
+  "properties": {
+    "format": { "const": "open-tests/decision-definition" },
+    "formatVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1, "description": "The same on every platform; saved with every session." },
+    "version": { "type": "string", "minLength": 1, "description": "Changes whenever a test that has collected data changes." },
+    "name": {
+      "type": "object",
+      "description": "The test's name, by language. Every language that has texts needs one.",
+      "additionalProperties": { "type": "string" }
+    },
+    "license": { "type": "string", "description": "The licence of the texts in the file." },
+    "sources": { "type": "array", "items": { "type": "string" }, "description": "Where the content comes from." },
+    "defaultLanguage": { "type": "string", "description": "Used when none of the participant's languages has texts. It must have texts itself." },
+    "rewards": { "const": "hypothetical", "description": "Nobody is paid for a choice. The only value of this version." },
+    "parts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/part" } },
+    "texts": {
+      "type": "object",
+      "description": "What the participant reads, by language.",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/texts" }
+    }
+  },
+  "$defs": {
+    "amount": { "type": "integer", "minimum": 1, "maximum": 1000000000, "description": "A whole number, without a currency." },
+    "delay": {
+      "type": "object",
+      "required": ["count", "unit"],
+      "properties": {
+        "count": { "type": "number", "minimum": 0.5, "maximum": 1000, "multipleOf": 0.5, "description": "A whole number, or a whole number and a half." },
+        "unit": { "enum": ["hours", "days", "weeks", "months", "years"] }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "description": "A smaller amount now against a larger one after a delay.",
+      "required": ["sooner", "later", "delay"],
+      "properties": {
+        "sooner": { "$ref": "#/$defs/amount" },
+        "later": { "$ref": "#/$defs/amount" },
+        "delay": { "$ref": "#/$defs/delay" }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["id", "procedure", "laterAmount", "delays"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "procedure": { "const": "adjusting-amount" },
+        "laterAmount": { "type": "integer", "minimum": 16, "maximum": 1000000000, "description": "At least 2 multiplied by itself as many times as there are choices for each delay." },
+        "delays": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/delay" }, "description": "From the shortest to the longest, no two alike." },
+        "trials": { "description": "Choices for each delay; 6 when left out.", "oneOf": [{ "type": "null" }, { "type": "integer", "minimum": 4, "maximum": 8 }] },
+        "order": { "enum": ["random", "fixed", null], "description": "The order in which the delays are asked; random when left out." },
+        "sides": { "enum": ["random", "sooner-left", "sooner-right", null], "description": "Where the sooner option stands; random when left out." },
+        "practice": { "description": "Choices shown first, saved and never scored.", "oneOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/choice" } }] }
+      }
+    },
+    "unitWords": {
+      "type": "object",
+      "required": ["one", "other"],
+      "properties": {
+        "one": { "type": "string", "minLength": 1, "description": "For a count of exactly 1." },
+        "other": { "type": "string", "pattern": "\\{count\\}", "description": "For every other count, which replaces {count}." }
+      }
+    },
+    "texts": {
+      "type": "object",
+      "required": ["thousands", "amount", "sooner", "later", "delays", "question", "parts", "finished"],
+      "properties": {
+        "about": { "type": ["string", "null"], "description": "What the test is, for the researcher." },
+        "thousands": { "type": "string", "pattern": "^[^0-9]?$", "description": "The sign between groups of three digits, or nothing." },
+        "amount": { "type": "string", "pattern": "\\{amount\\}" },
+        "sooner": { "type": "string", "pattern": "\\{amount\\}" },
+        "later": { "type": "string", "allOf": [{ "pattern": "\\{amount\\}" }, { "pattern": "\\{delay\\}" }] },
+        "delays": {
+          "type": "object",
+          "description": "The words for each unit the file uses.",
+          "properties": {
+            "hours": { "$ref": "#/$defs/unitWords" },
+            "days": { "$ref": "#/$defs/unitWords" },
+            "weeks": { "$ref": "#/$defs/unitWords" },
+            "months": { "$ref": "#/$defs/unitWords" },
+            "years": { "$ref": "#/$defs/unitWords" }
+          }
+        },
+        "question": { "type": "string", "minLength": 1 },
+        "parts": {
+          "type": "object",
+          "description": "By part id. Every part needs an entry in every language.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["title", "instructions"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "practice": { "type": ["string", "null"], "description": "Before the practice choices; needed when the part has some." },
+              "instructions": { "type": "string", "minLength": 1, "description": "Before the choices that are scored. {choices} is replaced by their number." }
+            }
+          }
+        },
+        "finished": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
