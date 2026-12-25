@@ -215,9 +215,9 @@ def geometric_mean(values):
 def score_fixed(part, given):
     groups = {}
     for item, choice in enumerate(part["choices"], start=1):
-        groups.setdefault(choice["group"], []).append(
-            ((choice["later"] / choice["sooner"] - 1) / in_days(choice["delay"]), given.get(item)))
-    scored = [{"group": group, **score_group(members)} for group, members in groups.items()]
+        _, members = groups.setdefault(definition.same_name(choice["group"]), (choice["group"], []))
+        members.append(((choice["later"] / choice["sooner"] - 1) / in_days(choice["delay"]), given.get(item)))
+    scored = [{"group": group, **score_group(members)} for group, members in groups.values()]
     if any("reason" in group for group in scored):
         composite = UNANSWERED
     else:

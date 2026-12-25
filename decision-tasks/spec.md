@@ -51,6 +51,12 @@ which the amount is worth half.
 | `parts` | In order. Each has an `id`, a `procedure` and the fields of that procedure, below |
 | `texts` | Per language, below |
 
+**Names that look alike.** An accented letter can be stored as one character
+or as a letter followed by its accent, and nobody sees the difference. The
+ids of two parts, or the names of two groups, that differ only in that are
+the same name (they are compared in the Unicode form NFC). In the results and
+in the tables a group has its name as the file writes it first.
+
 Every part can also have:
 
 - `practice`: a list of choices shown first, written like those of
@@ -366,7 +372,10 @@ With the choices saved whole, every score can be calculated again, by another
 rule too. `schema/decision-session.schema.json` says how a session is built.
 `reference/reference_export.py` works it out again from its parts, its seed
 and its answers, and stops when an amount, a side, a point or a score does
-not fit.
+not fit. An app that reads a saved session does the same, and refuses one
+that does not fit. It also refuses a session with a part that no test file can
+have, such as one whose delays are not in order, or with more than 100,000
+practice choices in a part. A whole number may be written `53` or `53.0`.
 
 ### The tables
 
@@ -418,7 +427,7 @@ why.
 | Column | What it holds | Written as |
 |---|---|---|
 | `number`, `part`, `procedure`, `practice` | As saved | |
-| `item`, `group`, `delay_place`, `trial` | As saved, and the group of the choice; empty where they do not apply | |
+| `item`, `group`, `delay_place`, `trial` | As saved, and the name of the choice's group; empty where they do not apply | |
 | `sooner`, `sooner_shown`, `later` | The exact sooner amount, the one on the screen, the later amount | `sooner` with 4 decimals; with more than six choices for a delay the JSON file has more |
 | `delay_count`, `delay_unit`, `delay_days` | The delay as in the test file, and in days | 1 decimal for the count, 4 for the days |
 | `sooner_side`, `answer` | `answer` is empty when the session was stopped at this choice | |

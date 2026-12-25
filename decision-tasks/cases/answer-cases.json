@@ -7,7 +7,7 @@
   "\"choices\": \"item\" is the place in the file's list of a practice choice or of one of fixed-choices, \"delayPlace\" that of the delay in the part's list, \"trial\" the number of the choice within the part or its delay, all from 1; \"soonerText\" and \"laterText\" are what the participant reads.",
   "\"results\", one for each part: \"order\" holds the places of the choices or of the delays in the order asked (adjusting-delay has none); for adjusting-amount \"points\" holds the indifference points in the order of the file, null for a delay without all its answers; then the scores, or the reason why there are none. For fixed-choices there is a score for each group, and the composite.",
   "Everything is the same to the last digit but \"k\", \"ed50Days\" and \"area\", which may differ by one part in a thousand million.",
-  "What each case gives is worked out by ../reference/reference_choices.py. No app has run these cases yet."
+  "What each case gives is worked out by ../reference/reference_choices.py. The Swift core of the iOS app, which is not published yet, gives the same."
  ],
  "cases": [
   {
@@ -3613,6 +3613,166 @@
       "order": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       "groups": [{"group": "small", "k": 0.013184528660835299, "ed50Days": 75.84647322057894, "consistency": 1.0, "laterShare": 0.6}, {"group": "large", "k": 0.005933037897375887, "ed50Days": 168.54771826795314, "consistency": 1.0, "laterShare": 0.4}],
       "composite": {"k": 0.008844450701076605, "ed50Days": 113.06524664988787}
+     }
+    ]
+   }
+  },
+  {
+   "name": "Fixed choices: a group whose accented name is typed in two ways has one score",
+   "base": "examples/fixed-choices",
+   "changes": [{"set": "/parts/0/choices/0/group", "to": "été"}, {"set": "/parts/0/choices/2/group", "to": "été"}, {"set": "/parts/0/choices/4/group", "to": "été"}, {"set": "/parts/0/choices/6/group", "to": "été"}, {"set": "/parts/0/choices/8/group", "to": "été"}],
+   "seed": 77,
+   "language": "en",
+   "answers": "SLSSL LSLLL",
+   "gives": {
+    "choices": [
+     {
+      "number": 1,
+      "part": "choices",
+      "practice": false,
+      "item": 1,
+      "sooner": 15,
+      "soonerShown": 15,
+      "later": 20,
+      "delay": {"count": 2, "unit": "months"},
+      "soonerSide": "left",
+      "answer": "sooner",
+      "soonerText": "$15 now",
+      "laterText": "$20 in 2 months"
+     },
+     {
+      "number": 2,
+      "part": "choices",
+      "practice": false,
+      "item": 2,
+      "sooner": 360,
+      "soonerShown": 360,
+      "later": 400,
+      "delay": {"count": 1, "unit": "years"},
+      "soonerSide": "left",
+      "answer": "later",
+      "soonerText": "$360 now",
+      "laterText": "$400 in 1 year"
+     },
+     {
+      "number": 3,
+      "part": "choices",
+      "practice": false,
+      "item": 3,
+      "sooner": 10,
+      "soonerShown": 10,
+      "later": 20,
+      "delay": {"count": 5, "unit": "days"},
+      "soonerSide": "right",
+      "answer": "sooner",
+      "soonerText": "$10 now",
+      "laterText": "$20 in 5 days"
+     },
+     {
+      "number": 4,
+      "part": "choices",
+      "practice": false,
+      "item": 4,
+      "sooner": 250,
+      "soonerShown": 250,
+      "later": 400,
+      "delay": {"count": 5, "unit": "weeks"},
+      "soonerSide": "left",
+      "answer": "sooner",
+      "soonerText": "$250 now",
+      "laterText": "$400 in 5 weeks"
+     },
+     {
+      "number": 5,
+      "part": "choices",
+      "practice": false,
+      "item": 5,
+      "sooner": 18,
+      "soonerShown": 18,
+      "later": 20,
+      "delay": {"count": 6, "unit": "months"},
+      "soonerSide": "right",
+      "answer": "later",
+      "soonerText": "$18 now",
+      "laterText": "$20 in 6 months"
+     },
+     {
+      "number": 6,
+      "part": "choices",
+      "practice": false,
+      "item": 6,
+      "sooner": 160,
+      "soonerShown": 160,
+      "later": 400,
+      "delay": {"count": 10, "unit": "days"},
+      "soonerSide": "left",
+      "answer": "later",
+      "soonerText": "$160 now",
+      "laterText": "$400 in 10 days"
+     },
+     {
+      "number": 7,
+      "part": "choices",
+      "practice": false,
+      "item": 7,
+      "sooner": 12,
+      "soonerShown": 12,
+      "later": 20,
+      "delay": {"count": 3, "unit": "weeks"},
+      "soonerSide": "right",
+      "answer": "sooner",
+      "soonerText": "$12 now",
+      "laterText": "$20 in 3 weeks"
+     },
+     {
+      "number": 8,
+      "part": "choices",
+      "practice": false,
+      "item": 8,
+      "sooner": 320,
+      "soonerShown": 320,
+      "later": 400,
+      "delay": {"count": 4, "unit": "months"},
+      "soonerSide": "left",
+      "answer": "later",
+      "soonerText": "$320 now",
+      "laterText": "$400 in 4 months"
+     },
+     {
+      "number": 9,
+      "part": "choices",
+      "practice": false,
+      "item": 9,
+      "sooner": 5,
+      "soonerShown": 5,
+      "later": 20,
+      "delay": {"count": 2, "unit": "days"},
+      "soonerSide": "left",
+      "answer": "later",
+      "soonerText": "$5 now",
+      "laterText": "$20 in 2 days"
+     },
+     {
+      "number": 10,
+      "part": "choices",
+      "practice": false,
+      "item": 10,
+      "sooner": 390,
+      "soonerShown": 390,
+      "later": 400,
+      "delay": {"count": 2, "unit": "years"},
+      "soonerSide": "right",
+      "answer": "later",
+      "soonerText": "$390 now",
+      "laterText": "$400 in 2 years"
+     }
+    ],
+    "results": [
+     {
+      "part": "choices",
+      "order": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "groups": [{"group": "été", "k": 0.5477225575051662, "ed50Days": 1.8257418583505536, "consistency": 0.8, "laterShare": 0.4}, {"group": "large", "k": 3.51006511170781e-05, "ed50Days": 28489.5000000001, "consistency": 0.8, "laterShare": 0.8}],
+      "composite": {"k": 0.00438467996550975, "ed50Days": 228.0668162479546}
      }
     ]
    }

@@ -35,6 +35,12 @@ def blank(text, lines=False):
     return all(is_space(character) or (lines and character in LINE_BREAKS) for character in text)
 
 
+def same_name(name):
+    """What two names are compared by. An accented letter can be one character or a letter and an accent:
+    the ids of parts and the names of groups that differ only in that are the same name."""
+    return unicodedata.normalize("NFC", name)
+
+
 def need(condition):
     if not condition:
         raise Unreadable
@@ -131,7 +137,7 @@ def read_texts(value):
     texts["parts"] = {}
     for part, words in table(field(value, "parts")).items():
         table(words)
-        texts["parts"][part] = {"title": text(field(words, "title")), "practice": text(optional(words, "practice", "")),
+        texts["parts"][same_name(part)] = {"title": text(field(words, "title")), "practice": text(optional(words, "practice", "")),
                                 "instructions": text(field(words, "instructions"))}
     return texts
 
@@ -177,8 +183,9 @@ def group_problems(name, choices):
         if blank(choice["group"]):
             found.append({"code": "missingGroup", "part": name, "choice": place})
         else:
-            groups.setdefault(choice["group"], []).append((place, choice))
-    for group, members in groups.items():
+            groups.setdefault(same_name(choice["group"]), []).append((place, choice))
+    for members in groups.values():
+        group = members[0][1]["group"]  # as it is written first
         if group == "composite":
             found.append({"code": "reservedGroup", "part": name})
         if len(members) < 2:
@@ -255,8 +262,8 @@ def text_problems(language, texts, parts):
             words(f"delays.{unit}.other", texts["delays"][unit]["other"], "count")
         elif unit in used:
             found.append({"code": "missingDelayWords", "language": language, "unit": unit})
-    for part in {part["id"]: part for part in parts}.values():
-        own = texts["parts"].get(part["id"])
+    for part in {same_name(part["id"]): part for part in parts}.values():
+        own = texts["parts"].get(same_name(part["id"]))
         if own is None:
             found.append({"code": "missingPartTexts", "language": language, "part": part["id"]})
             continue
@@ -290,12 +297,13 @@ def problems(document):
         found.append({"code": "noParts"})
     seen, repeated = set(), set()
     for place, part in enumerate(test["parts"], start=1):
-        if blank(part["id"]):
+        name = same_name(part["id"])
+        if blank(name):
             found.append({"code": "missingPartID", "place": place})
-        elif part["id"] in seen and part["id"] not in repeated:
-            repeated.add(part["id"])
+        elif name in seen and name not in repeated:
+            repeated.add(name)
             found.append({"code": "repeatedPart", "part": part["id"]})
-        seen.add(part["id"])
+        seen.add(name)
         if part["procedure"] not in PROCEDURES:
             found.append({"code": "unknownProcedure", "part": part["id"], "procedure": part["procedure"]})
         else:

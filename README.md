@@ -200,10 +200,11 @@ touches exactly on an edge, a time exactly half way between two tenths of a
 millisecond, one interruption inside another, the order tools were first
 used in.
 
-Decision tasks, a draft that no app has, has 168 cases of test files, 122 to
-refuse and 46 to accept, 60 cases of answers with every choice they lead to,
+Decision tasks, a draft that no app has, has 172 cases of test files, 124 to
+refuse and 48 to accept, 61 cases of answers with every choice they lead to,
 and 54 sets of points. The script works everything out again with the
-references in Python. No second implementation has run them yet;
+references in Python. The Swift core of the iOS app, which is not published
+yet, gives what all of them say and writes the same three tables;
 `decision-tasks/spec.md` says what the scoring was compared with. Ten saved
 sessions give a sessions table, a scores table of 21 rows and a choices table
 of 341; the reference works each session out again from its seed and its

@@ -13,8 +13,9 @@ export/choices.csv.
     python3 reference_export.py choices sessions.json > choices.csv
 
 Before it writes a table it works every session out again from its parts, its
-seed and its answers, and stops when an amount, a side, a point or a score
-that was saved is not the one they give.
+seed and its answers, and stops when a part is not one that a test file can
+have, or when an amount, a side, a point or a score that was saved is not the
+one they give.
 """
 import json
 import math
@@ -47,6 +48,9 @@ CHOICE_COLUMNS = EVERY_TABLE + [
     "sooner", "sooner_shown", "later", "delay_count", "delay_unit", "delay_days", "sooner_side",
     "answer", "response_ms", "interruptions", "interrupted_ms", "indifference_point",
 ]
+
+
+MOST_PRACTICE = 100_000  # choices in a part: more is a damaged session
 
 
 class DoesNotFit(Exception):
@@ -104,8 +108,18 @@ def without_nulls(value):
     return [without_nulls(item) for item in value] if isinstance(value, list) else value
 
 
+def whole_numbers(value):
+    """The same JSON value with 53 where it has 53.0: both are the same whole number."""
+    if isinstance(value, dict):
+        return {key: whole_numbers(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [whole_numbers(item) for item in value]
+    return int(value) if isinstance(value, float) and value.is_integer() else value
+
+
 def check(record):
     """Stop when what is saved is not what the seed and the answers give."""
+    record = whole_numbers(record)
 
     def wrong(text):
         raise DoesNotFit(f"session {record['id']}: {text}")
@@ -123,6 +137,9 @@ def check(record):
         elif isinstance(given, list) and isinstance(saved, list) and len(given) == len(saved):
             for place, pair in enumerate(zip(saved, given), start=1):
                 same(f"{what}, {place}", *pair)
+        elif isinstance(given, str) and isinstance(saved, str):
+            if definition.same_name(saved) != definition.same_name(given):
+                wrong(f"{what} is {saved}, the seed and the answers give {given}")
         elif saved != given:
             wrong(f"{what} is {saved}, the seed and the answers give {given}")
 
@@ -130,9 +147,16 @@ def check(record):
     unknown = {"sooner": 1, "later": 2, "delay": {"count": 1, "unit": "days"}}  # a practice choice never shown
     parts = []
     for part in record["parts"]:
-        practice = [choice for choice in saved if choice["part"] == part["id"] and choice["practice"]]
+        practice = [choice for choice in saved if choice["practice"]
+                    and definition.same_name(choice["part"]) == definition.same_name(part["id"])]
+        if part["practice"] > MOST_PRACTICE:
+            wrong(f"part {part['id']} has {part['practice']} practice choices")
         parts.append(dict(part, order=part.get("orderSetting"),
                           practice=(practice + [unknown] * part["practice"])[:part["practice"]]))
+        for problem in definition.part_problems(parts[-1]):
+            wrong(f"part {part['id']} is not one a test file can have: {problem['code']}")
+    if len({definition.same_name(part["id"]) for part in parts}) < len(parts):
+        wrong("two parts have the same id")
     if any(choice.get("answer") is None for choice in saved[:-1]):
         wrong("a choice before the last has no answer")
     try:
@@ -228,15 +252,17 @@ def flag_or_empty(value):
 def choice_rows(records):
     rows = [CHOICE_COLUMNS]
     for record in oldest_first(records):
-        parts = {part["id"]: part for part in record["parts"]}
-        points = {result["part"]: result.get("points") for result in record["results"]}
+        parts = {definition.same_name(part["id"]): part for part in record["parts"]}
+        points = {definition.same_name(result["part"]): result.get("points") for result in record["results"]}
         for choice in record["choices"]:
-            part, delay = parts[choice["part"]], choice["delay"]
+            name, delay = definition.same_name(choice["part"]), choice["delay"]
+            part = parts[name]
             group, point = "", None
             if not choice["practice"] and part["procedure"] == "fixed-choices":
-                group = part["choices"][choice["item"] - 1]["group"]
+                own = definition.same_name(part["choices"][choice["item"] - 1]["group"])
+                group = next(one["group"] for one in part["choices"] if definition.same_name(one["group"]) == own)
             if not choice["practice"] and part["procedure"] == "adjusting-amount" and choice["trial"] == part["trials"]:
-                point = points[choice["part"]][choice["delayPlace"] - 1]
+                point = points[name][choice["delayPlace"] - 1]
             rows.append(in_every_table(record) + [
                 str(choice["number"]), choice["part"], part["procedure"], flag(choice["practice"]),
                 str(choice.get("item") or ""), group, str(choice.get("delayPlace") or ""), str(choice.get("trial") or ""),
@@ -263,7 +289,7 @@ def main(argv):
         print(__doc__)
         return 2
     with open(argv[2], encoding="utf-8") as file:
-        records = json.load(file)
+        records = whole_numbers(json.load(file))
     try:
         for record in records:
             check(record)
