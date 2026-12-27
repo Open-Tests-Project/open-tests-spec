@@ -111,11 +111,16 @@
     "iat/schema/iat-definition.schema.json",
     "iat/schema/iat-session.schema.json",
     "iat/schema/iat-study.schema.json",
-    "iat/spec.md"
+    "iat/spec.md",
+    "iat/texts/app.md",
+    "iat/texts/flowers-insects.md",
+    "iat/texts/gender-career.md",
+    "iat/texts/gender-science.md",
+    "iat/texts/tests.md"
   ],
   "connected": {
     "tmt-ios": "takes trail-making/ and scripts/shared_files.py at a recorded commit; see shared.json in that repository",
-    "iat-android": "takes the description, the definitions, the blank tests, the examples, the vectors, the cases of test files and of the editor, and the saved sessions with their tables of iat/, and scripts/shared_files.py, at a recorded commit; see shared.json in that repository",
+    "iat-android": "takes the description, the definitions, the blank tests, the examples, the vectors, the cases of test files and of the editor, and the saved sessions with their tables of iat/, the texts the apps share, scripts/texts.py and scripts/shared_files.py, at a recorded commit; see shared.json in that repository",
     "iat-ios": "its tests hold copies of iat/cases/definition-cases.json and of iat/export/ (IATCore/Tests/IATCoreTests/Resources/), taken by hand and not at a recorded commit"
   }
 }

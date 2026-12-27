@@ -14,6 +14,7 @@ must not have of its own is a second opinion about what the test is.
 iat/                  the Implicit Association Test
   spec.md             the test file, the study file, the procedure, the scoring, what is saved
   definitions/        the tests the apps ship with
+  texts/              what those tests and the IAT's apps say, in Markdown; the tests' texts are written from here
   templates/          the files a researcher starts a new test from
   examples/           tests and a study written by hand, and a test with pictures, all valid
   schema/             the JSON Schemas of the test file, of the study file and of a saved session
@@ -49,6 +50,7 @@ decision-tasks/       choices between money sooner and money later; a working na
   export/             saved sessions, and the three tables every app must write from them;
                       selections of them, and a zip as a researcher takes it away
   reference/          the check of a test file, the choices, the scoring and the export in Python, written apart from any app
+texts/                what every app says alike, in Markdown
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
@@ -69,6 +71,33 @@ scripts/              what an app uses to take the files, and the check describe
 - **Scenarios say what a person does and sees,** not which control is used.
   The code behind each step is written once per platform, in the app. A
   scenario that only one platform can run stays in that app's repository.
+
+## The texts
+
+A sentence is written once, in English and Italian, in a Markdown file a
+person can read and correct. Each file says only what the one before it does
+not:
+
+| File | What it holds |
+|---|---|
+| `texts/common.md` | What every app says alike: Settings, Cancel, Export |
+| `iat/texts/app.md` | What the IAT's apps say outside a test, on every platform |
+| in the app | What only that app says, and any shared text it has to say in its own way, with the reason |
+| `iat/texts/tests.md` | What the three IAT tests say alike, instructions first |
+| `iat/texts/<test>.md` | What one test says of its own |
+
+[`scripts/texts.py`](scripts/texts.py) puts them where they are used, and its
+first lines describe the form of the files:
+
+    python3 scripts/texts.py tests            # here: write the texts into iat/definitions
+    python3 scripts/texts.py app              # in the app: write its file of texts
+    python3 scripts/test_texts.py             # the script's own tests
+
+With `--check` it writes nothing and says whether a file is the one its texts
+give. An app cannot replace a text of a test: a participant reads the same
+words on every device. The labels and the words to sort are in the test files.
+The IAT for Android takes its texts from here; the IAT for iOS and the two
+trail making apps do not yet.
 
 ## How an app takes the files
 
@@ -384,8 +413,9 @@ Copied as they are, to be sorted out when an app is connected:
 - What the tests have in common (participant code, saved sessions, archive,
   time stamps, the seeded generator), described apart from the Swift package
   `OpenTestsKit`.
-- The apps' own texts ("Start", "Settings"). The texts a participant reads
-  during a test are already in the test files.
+- The texts of the trail making apps, and those of the IAT for iOS and of its
+  editor, which are still in the apps. The words of the blank tests in
+  `iat/templates` are not written from `iat/texts` either.
 - The IAT for iOS connected to this repository, and any Android app.
 
 ## Licence
