@@ -109,8 +109,9 @@ class Texts(unittest.TestCase):
         with self.assertRaises(texts.Wrong):
             texts.test_file(path, words)
 
-    def test_kotlin_says_what_the_text_says(self):
+    def test_the_code_says_what_the_text_says(self):
         self.assertEqual(r'"a \"b\" \$c \\ d\ne"', texts.kotlin_string('a "b" $c \\ d\ne'))
+        self.assertEqual(r'"a \"b\" $c \\(d)\ne"', texts.swift_string('a "b" $c \\(d)\ne'))
 
 
 if __name__ == "__main__":

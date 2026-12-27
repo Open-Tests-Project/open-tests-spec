@@ -7,7 +7,7 @@ The form of this file is described at the top of `scripts/texts.py`.
 
 | name | English | Italiano |
 |---|---|---|
-| title | Gender - Science IAT | IAT Genere - Scienze |
+| title | Gender – Science IAT | IAT Genere – Scienze |
 
 ## about
 
@@ -27,7 +27,7 @@ For example, if the categories male and science appeared on the separate sides a
 
 ### it
 
-Per esempio, se le categorie maschi e scienze appaiono su lati diversi dello schermo, le parole che appartengono alla categoria maschi andranno nel lato della rispettiva categoria, non in quello della categoria scienze.
+Per esempio, se le categorie maschi e scienze appaiono su lati diversi, le parole che indicano un uomo vanno nella categoria maschi, non nella categoria scienze.
 
 ## interpretation
 
@@ -36,17 +36,17 @@ Per esempio, se le categorie maschi e scienze appaiono su lati diversi dello sch
 - a strong automatic association of Male with Science and Female with Liberal Arts.
 - a moderate automatic association of Male with Science and Female with Liberal Arts.
 - a slight automatic association of Male with Science and Female with Liberal Arts.
-- a little to no automatic association between gender and science or liberal arts.
+- little to no automatic association between gender and science or liberal arts.
 - a slight automatic association of Male with Liberal Arts and Female with Science.
 - a moderate automatic association of Male with Liberal Arts and Female with Science.
 - a strong automatic association of Male with Liberal Arts and Female with Science.
 
 ### it
 
-- una forte associazione automatica ed inconscia tra Uomini e Scienze e tra Donne e Materie umanistiche.
-- una moderata associazione automatica ed inconscia tra Uomini e Scienze e tra Donne e Materie umanistiche.
-- una leggera associazione automatica ed inconscia tra Uomini e Scienze e tra Donne e Materie umanistiche.
-- nessuna associazione automatica ed inconscia tra il genere (maschio o femmina) e le scienze o le materie umanistiche.
-- una leggera associazione automatica ed inconscia tra Uomini e Materie umanistiche e tra Donne e Scienze.
-- una moderata associazione automatica ed inconscia tra Uomini e Materie umanistiche e tra Donne e Scienze.
-- una forte associazione automatica ed inconscia tra Uomini e Materie umanistiche e tra Donne e Scienze.
+- una forte associazione automatica tra Maschi e Scienze e tra Femmine e Materie umanistiche.
+- una moderata associazione automatica tra Maschi e Scienze e tra Femmine e Materie umanistiche.
+- una leggera associazione automatica tra Maschi e Scienze e tra Femmine e Materie umanistiche.
+- poca o nessuna associazione automatica tra il genere (maschio o femmina) e le scienze o le materie umanistiche.
+- una leggera associazione automatica tra Maschi e Materie umanistiche e tra Femmine e Scienze.
+- una moderata associazione automatica tra Maschi e Materie umanistiche e tra Femmine e Scienze.
+- una forte associazione automatica tra Maschi e Materie umanistiche e tra Femmine e Scienze.

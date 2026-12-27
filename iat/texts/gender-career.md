@@ -7,7 +7,7 @@ The form of this file is described at the top of `scripts/texts.py`.
 
 | name | English | Italiano |
 |---|---|---|
-| title | Gender - Career IAT | IAT Genere - Lavoro |
+| title | Gender – Career IAT | IAT Genere – Lavoro |
 
 ## about
 
@@ -23,11 +23,11 @@ Misura quanto maschile e femminile sono associati al lavoro e alla famiglia.
 
 ### en
 
-For example, if the categories male and career appeared on the separate sides above - words meaning male would go in the male category, not the career category.
+For example, if the categories male and career appeared on the separate sides above - male names would go in the male category, not the career category.
 
 ### it
 
-Per esempio, se le categorie maschi e lavoro appaiono su lati diversi dello schermo, le parole che appartengono alla categoria maschi andranno nel lato della rispettiva categoria, non in quello della categoria lavoro.
+Per esempio, se le categorie maschi e lavoro appaiono su lati diversi, i nomi maschili vanno nella categoria maschi, non nella categoria lavoro.
 
 ## interpretation
 
@@ -36,17 +36,17 @@ Per esempio, se le categorie maschi e lavoro appaiono su lati diversi dello sche
 - a strong automatic association of Male with Career and Female with Family.
 - a moderate automatic association of Male with Career and Female with Family.
 - a slight automatic association of Male with Career and Female with Family.
-- a little to no automatic preference between gender and family or career.
+- little to no automatic association between gender and family or career.
 - a slight automatic association of Male with Family and Female with Career.
 - a moderate automatic association of Male with Family and Female with Career.
 - a strong automatic association of Male with Family and Female with Career.
 
 ### it
 
-- una forte associazione automatica ed inconscia tra Uomini e Lavoro e tra Donne e Famiglia.
-- una moderata associazione automatica ed inconscia tra Uomini e Lavoro e tra Donne e Famiglia.
-- una leggera associazione automatica ed inconscia tra Uomini e Lavoro e tra Donne e Famiglia.
-- nessuna associazione automatica ed inconscia tra il genere (maschio o femmina) e la famiglia o il lavoro.
-- una leggera associazione automatica ed inconscia tra Uomini e Famiglia e tra Donne e Lavoro.
-- una moderata associazione automatica ed inconscia tra Uomini e Famiglia e tra Donne e Lavoro.
-- una forte associazione automatica ed inconscia tra Uomini e Famiglia e tra Donne e Lavoro.
+- una forte associazione automatica tra Maschi e Lavoro e tra Femmine e Famiglia.
+- una moderata associazione automatica tra Maschi e Lavoro e tra Femmine e Famiglia.
+- una leggera associazione automatica tra Maschi e Lavoro e tra Femmine e Famiglia.
+- poca o nessuna associazione automatica tra il genere (maschio o femmina) e la famiglia o il lavoro.
+- una leggera associazione automatica tra Maschi e Famiglia e tra Femmine e Lavoro.
+- una moderata associazione automatica tra Maschi e Famiglia e tra Femmine e Lavoro.
+- una forte associazione automatica tra Maschi e Famiglia e tra Femmine e Lavoro.

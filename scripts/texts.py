@@ -54,7 +54,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Code, the name at the top of a table's column, the name in Kotlin. The first is what an app falls back to.
+# Code, the name at the top of a table's column, the name in the apps' code. The first is what an app falls back to.
 LANGUAGES = [("en", "English", "english"), ("it", "Italiano", "italian")]
 CODES = [code for code, _, _ in LANGUAGES]
 COLUMNS = ["name"] + [title for _, title, _ in LANGUAGES]
@@ -282,6 +282,16 @@ def tests():
 
 # An app
 
+def header(files, open_, each, close):
+    return [*open_, *(f"{each}{line}".rstrip() for line in (
+        "The texts of the app itself, in the languages of the tests that come with",
+        "it. The texts of a test (instructions, labels, results) are in its file,",
+        "so one choice of language drives both.",
+        "",
+        "Written by scripts/texts.py: do not edit it. The texts are in",
+        f"{', '.join(files[:-1])} and {files[-1]}.")), *close]
+
+
 def kotlin_string(text):
     for old, new in (("\\", "\\\\"), ('"', '\\"'), ("$", "\\$"), ("\n", "\\n")):
         text = text.replace(old, new)
@@ -294,14 +304,7 @@ def kotlin(texts, package, files):
             return "listOf(\n" + "".join(f"                {kotlin_string(part)},\n" for part in value) + "            )"
         return kotlin_string(value)
 
-    out = [f"package {package}", "", "/**",
-           " * The texts of the app itself, in the languages of the tests that come with",
-           " * it. The texts of a test (instructions, labels, results) are in its file,",
-           " * so one choice of language drives both.",
-           " *",
-           " * Written by scripts/texts.py: do not edit it. The texts are in",
-           f" * {', '.join(files[:-1])} and {files[-1]}.",
-           " */", "class Strings("]
+    out = [f"package {package}", "", *header(files, ["/**"], " * ", [" */"]), "class Strings("]
     first = CODES[0]
     out += [f"    val {name}: {'List<String>' if isinstance(text.values[first], list) else 'String'},"
             for name, text in texts.items()]
@@ -318,6 +321,36 @@ def kotlin(texts, package, files):
     return "\n".join(out + ["    }", "}", ""])
 
 
+def swift_string(text):
+    for old, new in (("\\", "\\\\"), ('"', '\\"'), ("\n", "\\n")):
+        text = text.replace(old, new)
+    return f'"{text}"'
+
+
+def swift(texts, files):
+    def value(value):
+        if isinstance(value, list):
+            return "[\n" + "".join(f"            {swift_string(part)},\n" for part in value) + "        ]"
+        return swift_string(value)
+
+    out = [*header(files, [], "// ", []), "", "import Foundation", "", "struct AppStrings {"]
+    first = CODES[0]
+    out += [f"    let {name}: {'[String]' if isinstance(text.values[first], list) else 'String'}"
+            for name, text in texts.items()]
+    out += ["", "    static func `for`(_ language: String) -> AppStrings {", "        switch language {"]
+    out += [f'        case "{code}": .{name}' for code, _, name in LANGUAGES[1:]]
+    out += [f"        default: .{LANGUAGES[0][2]}", "        }", "    }", "",
+            "    /// Fills the `{name}` places of `template`.",
+            "    static func fill(_ template: String, _ values: [String: String]) -> String {",
+            '        values.reduce(template) { $0.replacingOccurrences(of: "{\\($1.key)}", with: $1.value) }',
+            "    }"]
+    for code, _, name in LANGUAGES:
+        out += ["", f"    static let {name} = AppStrings("]
+        out += [",\n".join(f"        {field}: {value(text.values[code])}" for field, text in texts.items())]
+        out += ["    )"]
+    return "\n".join(out + ["}", ""])
+
+
 def app():
     path = ROOT / "texts.json"
     if not path.is_file():
@@ -325,6 +358,8 @@ def app():
     settings = json.loads(path.read_text(encoding="utf-8"))
     files = settings["shared"] + [settings["own"]]
     texts = together([(ROOT / name, name) for name in files])
+    if "swift" in settings:
+        return [(ROOT / settings["swift"]["file"], swift(texts, files))]
     return [(ROOT / settings["kotlin"]["file"], kotlin(texts, settings["kotlin"]["package"], files))]
 
 

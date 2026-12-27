@@ -7,7 +7,7 @@ The form of this file is described at the top of `scripts/texts.py`.
 
 | name | English | Italiano |
 |---|---|---|
-| title | Flowers - Insects IAT | IAT Fiori - Insetti |
+| title | Flowers – Insects IAT | IAT Fiori – Insetti |
 
 ## about
 
@@ -27,7 +27,7 @@ For example, if the categories flowers and good appeared on the separate sides a
 
 ### it
 
-Per esempio, se le categorie fiori e positivo appaiono su lati diversi dello schermo, i nomi di fiori andranno nel lato della categoria fiori, non in quello della categoria positivo.
+Per esempio, se le categorie fiori e positivo appaiono su lati diversi, i nomi di fiori vanno nella categoria fiori, non nella categoria positivo.
 
 ## interpretation
 

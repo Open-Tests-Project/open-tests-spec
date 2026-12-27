@@ -25,7 +25,7 @@ The form of this file is described at the top of `scripts/texts.py`.
 | name | English | Italiano |
 |---|---|---|
 | appVersion | App version | Versione dell'app |
-| licenceTitle | EULA | EULA |
+| licenceTitle | MIT License | Licenza MIT |
 
 ## openSource
 

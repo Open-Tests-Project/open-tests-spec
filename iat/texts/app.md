@@ -11,7 +11,7 @@ The form of this file is described at the top of `scripts/texts.py`.
 | wrongSide | Wrong side: press the other button | Lato sbagliato: premi l'altro pulsante |
 | scaleDescription | Score {score}, on a scale from {from} to {to}. | Punteggio {score}, su una scala da {from} a {to}. |
 | thankYou | Thank you! | Grazie! |
-| handBack | The test is finished. Please hand the device back. | Il test è terminato. Restituite il dispositivo, per favore. |
+| handBack | The test is finished. Please hand the device back. | Il test è terminato. Restituisci il dispositivo, per favore. |
 
 ## stopTestQuestion
 
@@ -55,13 +55,11 @@ Un punteggio IAT descrive solo questa sessione. I punteggi della stessa persona 
 
 ### en
 
-- The Implicit Association Test (IAT) is a procedure that detects automatic and unconscious associations between ideas, concepts and categories. It measures how strong and deep-rooted beliefs, attitudes and stereotypes may be.
-- The Gender-Career IAT often reveals a relative link between family and women and between career and men.
+The Implicit Association Test (IAT) measures how strongly ideas and categories are associated in a person's automatic responses, from how quickly they sort words.
 
 ### it
 
-- L'Implicit Association Test (IAT) è una procedura che rileva la forza associativa con la quale sono legati inconsciamente tra loro idee, concetti e categorie, fornendo una misura di quanto credenze, atteggiamenti e stereotipi possano essere più o meno forti e radicati.
-- In questo caso, il Gender-Career IAT (IAT Genere-Lavoro) può rilevare l'eventuale presenza di uno stereotipo che lega maggiormente gli uomini con il lavoro e le donne con la famiglia.
+L'Implicit Association Test (IAT) misura quanto idee e categorie sono associate nelle risposte automatiche di una persona, in base alla velocità con cui classifica le parole.
 
 ## howItWorks
 
@@ -72,7 +70,7 @@ Un punteggio IAT descrive solo questa sessione. I punteggi della stessa persona 
 
 ### it
 
-- Vengono presentate una serie di parole in sequenza che devono essere classificate in base al gruppo di appartenenza, il più velocemente possibile e cercando di non commettere errori. Si risponde con i due pulsanti nella parte bassa dello schermo.
+- Viene presentata una serie di parole in sequenza, che devono essere classificate in base al gruppo di appartenenza, il più velocemente possibile e cercando di non commettere errori. Si risponde con i due pulsanti nella parte bassa dello schermo.
 - Al termine del test, che dura circa 5 minuti, verrà fornita una breve interpretazione dei risultati basata sui tempi di risposta. Tale interpretazione è una semplice ipotesi e non ha alcuna pretesa di validità assoluta.
 
 ## moreInfo
@@ -116,7 +114,7 @@ For studies. Each finished session is saved on this device with every trial and 
 
 ### it
 
-Per gli studi. Ogni sessione completata viene salvata su questo dispositivo con tutte le prove e i tempi di risposta, pronta per l'esportazione. Nessun dato viene inviato. Identificate i partecipanti con un codice, non con il nome.
+Per gli studi. Ogni sessione completata viene salvata su questo dispositivo con tutte le prove e i tempi di risposta, pronta per l'esportazione. Nessun dato viene inviato. Identifica i partecipanti con un codice, non con il nome.
 
 ## showScoreFooter
 
@@ -132,11 +130,11 @@ Se disattivato, il test termina con una schermata di ringraziamento. Il punteggi
 
 ### en
 
-The pairing shown in the first combined blocks. Its order shifts the score a little: balance it across participants, or leave it random.
+The pairing shown in the first combined blocks. The order shifts the score a little: balance it across participants, or leave it random.
 
 ### it
 
-L'abbinamento mostrato nei primi blocchi combinati. L'ordine sposta leggermente il punteggio: bilanciatelo tra i partecipanti, oppure lasciatelo casuale.
+L'abbinamento mostrato nei primi blocchi combinati. L'ordine sposta leggermente il punteggio: bilancialo tra i partecipanti, oppure lascialo casuale.
 
 ## timePointFooter
 
@@ -146,7 +144,7 @@ A label saved with every session from now on, for example “before”, “after
 
 ### it
 
-Un'etichetta salvata con ogni sessione da ora in poi, per esempio “prima”, “dopo” o “2”. Lasciatela vuota per non usarla.
+Un'etichetta salvata con ogni sessione da ora in poi, per esempio “prima”, “dopo” o “2”. Lasciala vuota per non usarla.
 
 # Saved sessions
 
@@ -174,7 +172,7 @@ They will be removed from this device for good. Export them first if you need th
 
 ### it
 
-Verranno rimosse definitivamente da questo dispositivo. Esportatele prima, se i dati vi servono.
+Verranno rimosse definitivamente da questo dispositivo. Esportale prima, se i dati ti servono.
 
 ## reliabilityFooter
 
@@ -190,7 +188,7 @@ Per ogni sessione le prove dispari e le prove pari ricevono un punteggio ciascun
 
 | name | English | Italiano |
 |---|---|---|
-| timePoints | Time points | Momenti di rilevazione |
+| timePoints | Time points | Momenti della rilevazione |
 
 ## exportFooter
 
