@@ -5,21 +5,21 @@ Feature: Choosing the test and research mode
 
   Scenario: The start screen offers every bundled test
     Given the app is launched in English
-    Then I see the text "Gender - Career IAT"
+    Then I see the text "Gender – Career IAT"
     When I choose the test "Gender – Science IAT"
-    Then I see the text "Gender - Science IAT"
+    Then I see the text "Gender – Science IAT"
     When I choose the test "Flowers – Insects IAT"
-    Then I see the text "Flowers - Insects IAT"
+    Then I see the text "Flowers – Insects IAT"
 
   Scenario: The chosen test is remembered
     Given the app is launched in English
     When I choose the test "Flowers – Insects IAT"
     And I restart the app
-    Then I see the text "Flowers - Insects IAT"
+    Then I see the text "Flowers – Insects IAT"
 
   Scenario: Research mode is off until a researcher turns it on
     Given the app is launched in English
-    Then I see the text "Gender - Career IAT"
+    Then I see the text "Gender – Career IAT"
     And the start screen does not show research mode
     When I open the settings
     Then I do not see the text "Saved sessions"

@@ -18,7 +18,7 @@ Feature: Start screen and information
     When I open the info page
     Then the info page says "Implicit Association Test (IAT)"
     When I open the licence
-    Then I see an alert titled "EULA"
+    Then I see an alert titled "MIT License"
     When I close the alert
     Then no alert is shown
 

@@ -51,7 +51,7 @@ Feature: Tests a researcher adds from a file
     When I dismiss the alert
     Then the settings list no imported test
     When I close the settings
-    Then I see the text "Gender - Career IAT"
+    Then I see the text "Gender – Career IAT"
 
   @pictures
   Scenario: A test with pictures shows them one at a time
@@ -92,7 +92,7 @@ Feature: Tests a researcher adds from a file
     When I remove the imported test
     Then the settings list no imported test
     When I close the settings
-    Then I see the text "Gender - Career IAT"
+    Then I see the text "Gender – Career IAT"
 
   Scenario: A Single-Target IAT shows one category with two attributes
     Given the app runs short sessions in English with the file "coffee-single-target.json" to import

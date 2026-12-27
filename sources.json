@@ -3,8 +3,8 @@
   "apps": {
     "iat-ios": {
       "folder": "../iat-ios",
-      "branch": "swift-rewrite",
-      "commit": "2fd57679546b61e6bba7478c9eda457e1f739c9e"
+      "branch": "master",
+      "commit": "6bebde4e4f1b024664582a116823a8f23d3f6590"
     }
   },
   "folders": [
@@ -109,6 +109,6 @@
   "connected": {
     "tmt-ios": "takes trail-making/ and scripts/shared_files.py at a recorded commit; see shared.json in that repository",
     "iat-android": "takes the description, the definitions, the blank tests, the examples, the vectors, the cases of test files and of the editor, and the saved sessions with their tables of iat/, the texts the apps share, scripts/texts.py and scripts/shared_files.py, at a recorded commit; see shared.json in that repository",
-    "iat-ios": "its tests hold copies of iat/cases/definition-cases.json and of iat/export/ (IATCore/Tests/IATCoreTests/Resources/), taken by hand and not at a recorded commit"
+    "iat-ios": "takes the three definitions, the cases of the editor, the texts the apps share, scripts/texts.py and scripts/shared_files.py at a recorded commit; see shared.json in that repository. Its tests also hold copies of iat/cases/definition-cases.json and of iat/export/ (IATCore/Tests/IATCoreTests/Resources/), taken by hand"
   }
 }

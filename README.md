@@ -96,8 +96,8 @@ first lines describe the form of the files:
 With `--check` it writes nothing and says whether a file is the one its texts
 give. An app cannot replace a text of a test: a participant reads the same
 words on every device. The labels and the words to sort are in the test files.
-The IAT for Android takes its texts from here; the IAT for iOS and the two
-trail making apps do not yet.
+The two IAT apps take their texts from here; the two trail making apps do
+not yet.
 
 ## How an app takes the files
 
@@ -136,12 +136,14 @@ what a session was answered with).
   script at a recorded commit. `trail-making/spec.md` and the header of the
   reference script were rewritten here so that they no longer speak of the
   Swift package's folders.
-- **The IAT for iOS is not connected:** it still holds the originals of the
-  files in `iat/`. Until that changes,
+- **The IAT for iOS is connected in part:** it takes the three tests, the
+  cases of the editor, the texts and the two scripts at a recorded commit. It
+  still holds the originals of the scenarios, the examples, the blank tests
+  and the vectors in `iat/`. Until that changes,
 
       python3 scripts/check_sources.py
 
-  compares every file in `iat/` with the app's copy, looked for in the folder
+  compares each of those with the app's copy, looked for in the folder
   next to this one, and lists the ones that differ. The app's tests hold
   copies of the cases of test files and of the saved sessions with their
   tables, taken by hand.
@@ -414,10 +416,10 @@ Copied as they are, to be sorted out when an app is connected:
 - What the tests have in common (participant code, saved sessions, archive,
   time stamps, the seeded generator), described apart from the Swift package
   `OpenTestsKit`.
-- The texts of the trail making apps, and those of the IAT for iOS and of its
-  editor, which are still in the apps. The words of the blank tests in
+- The texts of the trail making apps, and those of the IAT's editor for iOS,
+  which are still in the apps. The words of the blank tests in
   `iat/templates` are not written from `iat/texts` either.
-- The IAT for iOS connected to this repository, and any Android app.
+- The IAT for iOS connected to this repository for every file it shares.
 
 ## Licence
 
