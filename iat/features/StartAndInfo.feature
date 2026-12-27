@@ -21,3 +21,14 @@ Feature: Start screen and information
     Then I see an alert titled "EULA"
     When I close the alert
     Then no alert is shown
+
+  Scenario Outline: The information page says whose app this is
+    Given the app is launched in <language>
+    When I open the info page
+    Then the info page says "<contact>"
+    And the info page ends with the line "<line>" above the app's version
+
+    Examples:
+      | language | contact                                               | line                           |
+      | English  | If you do not use GitHub, write to zsimolabs@gmail.com. | Part of the Open Tests Project |
+      | Italian  | Se non usi GitHub, scrivi a zsimolabs@gmail.com.        | Parte dell'Open Tests Project  |

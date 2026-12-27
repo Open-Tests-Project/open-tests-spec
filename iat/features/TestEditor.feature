@@ -149,6 +149,9 @@ Feature: Writing a test in the app
   # The screens of a category's pictures and of one picture are not audited:
   # there the audit reports the text size of rows and notes that do grow with
   # it, as pictures taken at a large accessibility size showed (24 December 2026).
+  # The audit's own check of the text size is left out of these steps: it does
+  # not give the same answer twice on these forms. The next scenario measures
+  # what it was there for.
   @accessibility
   Scenario: The editor's screens pass the accessibility audit on iPhone
     Given the app runs short sessions in English
@@ -161,3 +164,16 @@ Feature: Writing a test in the app
     When I go back
     And I open "Result" in the editor
     Then on iPhone the screen passes the accessibility audit
+
+  # A text of a fixed size would be as tall at the largest text size as at
+  # the default one. The app is started twice, once at each size.
+  @accessibility
+  Scenario: The editor's texts grow with the text size
+    Given the app runs short sessions in English
+    When I open the settings
+    And I start a new standard test
+    Then I note how tall the editor's texts are
+    Given the app runs short sessions in English at the largest text size
+    When I open the settings
+    And I start a new standard test
+    Then the editor's texts are taller than noted
