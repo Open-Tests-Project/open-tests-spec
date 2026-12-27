@@ -1,10 +1,10 @@
 {
-  "takenOn": "2026-12-25",
+  "takenOn": "2026-12-27",
   "apps": {
     "iat-ios": {
       "folder": "../iat-ios",
       "branch": "swift-rewrite",
-      "commit": "168b17b0fc6a84f70ded6fafddfef81192d4dcfa"
+      "commit": "2fd57679546b61e6bba7478c9eda457e1f739c9e"
     }
   },
   "folders": [
