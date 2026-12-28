@@ -1,5 +1,7 @@
 # Open Tests Project: what the apps share
 
+[![Checks](https://github.com/Open-Tests-Project/open-tests-spec/actions/workflows/checks.yml/badge.svg)](https://github.com/Open-Tests-Project/open-tests-spec/actions/workflows/checks.yml)
+
 Everything that makes a test the same test on every platform, kept in one
 place: the test files, the description of each format and procedure, the
 cases every implementation has to reproduce, and the scenarios every app has
