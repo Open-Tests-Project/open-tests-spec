@@ -481,11 +481,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.5882,
-              0.8196,
-              0.5176
+              0.3569,
+              0.6902,
+              0.251
             ],
-            "hex": "#96d184"
+            "hex": "#5bb040"
           },
           "$description": "On a dark screen.",
           "$extensions": {

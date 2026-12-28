@@ -76,6 +76,10 @@ drawn in the script, so every platform draws the same ones. The `.png` files
 are the same pictures at 1024 by 1024, for where an SVG cannot go. Trail
 making's `accent` is its icon's green, a step lighter, so that a button is
 not almost black.
+On a dark screen its large buttons keep the `light` accent, with the `light`
+`on-accent` for their words, so that they stay close to the icon; the `dark`
+accent is for links, small text and controls (chosen on 28 December 2026; on
+the iPhone from build 3, on Android not yet).
 
 A page of the project on the web carries the band and the white line of its
 icon across its top, as the IAT's editor does.
