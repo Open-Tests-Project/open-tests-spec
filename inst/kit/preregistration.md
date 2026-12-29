@@ -104,12 +104,12 @@ researcher types the same code at all four sessions.
 After each day of testing the sessions are exported from every device as
 one zip, and the zips are kept unchanged at [where].
 
-> The app sends the sessions nowhere, so a device that is lost or reset
-> before an export loses them: export every day. On an iPhone or iPad the
-> saved sessions are also part of the device's own backups, to iCloud or to
-> a computer, when the device makes them. Decide whether the devices of the
-> study make backups, and tell your ethics board which it is. The Android
-> apps keep their sessions out of the device's backup.
+> The app sends the sessions nowhere and, from version 2.1.1 of the IAT for
+> iOS, keeps them out of the device's backups as well. So a device that is
+> lost or reset before an export loses them: export every day. Version 2.1
+> left them in the device's backups, to iCloud or to a computer: with that
+> version, decide whether the devices of the study make backups, and tell
+> your ethics board which it is.
 
 ## 7. Measures
 
