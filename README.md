@@ -58,7 +58,8 @@ design/               the colours and sizes of the apps, each named by its role,
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
 sources.json          where each file of an app that is not connected was taken from
-scripts/              what an app uses to take the files and to keep its measurement version, and the checks described below
+scripts/              what an app uses to take the files, to keep its measurement version and to make its releases, and the checks described below
+workflows/            what an app asks GitHub to do, the same in every app: the releases
 ```
 
 ## Rules
@@ -122,6 +123,36 @@ not the one recorded, when one named is missing, or when the code's number
 is not the file's. Whoever changed the file then decides, and the decision is
 in the history of `measurement.json`. A session saved before an app had the
 number does not have it, and its column is empty.
+
+## The releases
+
+Every version of an app that is sent to a store has a **release** on
+GitHub, which says in plain words what the version brings and, for whoever
+runs a study, what it was built from. A release is a file in the app's
+folder `releases/`, named after the version (`releases/2.1.1.md`): a header
+with the title, the commit the version was built from, the store, the day
+it was submitted and the day from which the store has it, empty until
+then; and below it, in Markdown, what the version brings, where to get it
+and what was checked. The file is written once, when the version is sent,
+and changed once, when the store has it.
+
+[`scripts/release.py`](scripts/release.py), which the app copies, does the
+rest:
+
+    python3 scripts/release.py check          # in the app: do the files name commits whose code has their versions?
+    python3 scripts/release.py notes 2.1.1    # the text of the release on GitHub
+    python3 scripts/release.py tag 2.1.1      # the tag v2.1.1 on the release's commit, here; pushing it is a step of its own
+
+The text on GitHub begins with where the version stands with the store and
+ends with a table read from the code at the release's commit, not typed:
+the build, the commit, the measurement version and the commit of this
+repository the app's shared files were taken at. The app runs `check` with
+its tests. [`workflows/releases.yml`](workflows/releases.yml), which the
+app copies to `.github/workflows/`, asks GitHub to make the releases
+whenever a release file changes on the main branch: a version the store
+does not have yet is a pre-release, and when its file gets the day from
+which the store has it, the same release is brought up to date. The tag
+must be on GitHub before the file.
 
 ## The texts
 

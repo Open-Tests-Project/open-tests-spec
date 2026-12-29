@@ -49,6 +49,9 @@ jobs:
       - name: The script that keeps an app's measurement version
         run: python open-tests-spec/scripts/test_measurement.py
 
+      - name: The script that makes an app's releases
+        run: python open-tests-spec/scripts/test_release.py
+
       - name: The sounds are the ones their script writes
         run: python open-tests-spec/trail-making/sounds/make_sounds.py --check
 
