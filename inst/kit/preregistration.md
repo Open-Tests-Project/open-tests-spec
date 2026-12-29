@@ -11,7 +11,9 @@
 > study of retest reliability alone, or of another test, needs fewer parts.
 >
 > Nothing here is advice on ethics or data protection. The study needs the
-> approval of your ethics board like any other.
+> approval of your ethics board like any other; `data-protection.md`, in
+> this folder, is a sheet to fill in for it on what the apps do with the
+> data.
 
 ## 1. Status of the data
 

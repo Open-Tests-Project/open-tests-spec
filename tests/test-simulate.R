@@ -108,7 +108,7 @@ fails(simulate_iat_study(n = 10, missing = 1.5), "'missing' is one number")
 
 folder <- file.path(tempfile("study-"), "my study")
 written <- suppressMessages(study_kit(folder))
-stopifnot(identical(sort(basename(written)), c("analysis.R", "preregistration.md", "sample-size.R")))
+stopifnot(identical(sort(basename(written)), c("analysis.R", "data-protection.md", "preregistration.md", "sample-size.R")))
 stopifnot(all(file.exists(written)))
 # A file that is there is never written over.
 writeLines("mine", file.path(folder, "analysis.R"))

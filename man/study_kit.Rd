@@ -15,9 +15,10 @@ The paths of the files, invisibly.
 }
 \description{
 Copies the kit into a folder: a preregistration to fill in, the script of
-the analysis it describes, and a script that helps to choose the number
-of participants. The two scripts run as they are, on a simulated study,
-and the analysis runs on the real exports once one line is changed.
+the analysis it describes, a script that helps to choose the number of
+participants, and a sheet for an ethics board on what the apps do with
+the data. The two scripts run as they are, on a simulated study, and the
+analysis runs on the real exports once one line is changed.
 }
 \details{
 The kit is written for one study: the same people take an Implicit

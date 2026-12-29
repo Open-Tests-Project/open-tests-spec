@@ -15,9 +15,9 @@ what a validation study reports.
 - **It works out four figures** for two measurements of the same people:
   split-half reliability, the intraclass correlation, the limits of
   agreement and an equivalence test.
-- **It has a kit for a validation study**: a preregistration to fill in and
+- **It has a kit for a validation study**: a preregistration to fill in,
   the script of its analysis, which runs on a simulated study before any
-  participant is tested.
+  participant is tested, and a sheet for an ethics board.
 
 It computes no norms and no cut-offs, and it makes no diagnostic claim. Like
 the apps, it sends nothing anywhere.
@@ -145,11 +145,11 @@ the data are seen.
 
 ```r
 study_kit("my-study")
-#> Written to 'my-study': analysis.R, preregistration.md, sample-size.R.
+#> Written to 'my-study': analysis.R, data-protection.md, preregistration.md, sample-size.R.
 #> Start with preregistration.md.
 ```
 
-The kit is three files for one study: the same people take an Implicit
+The kit is four files for one study: the same people take an Implicit
 Association Test with a keyboard and on the touch screen, at two time points.
 
 | File | What it is |
@@ -157,6 +157,7 @@ Association Test with a keyboard and on the touch screen, at two time points.
 | `preregistration.md` | A draft to fill in and register before the first participant: the question, the design, who takes part and how many, which sessions count, the margin, the analyses. Its notes explain each choice |
 | `analysis.R` | The analysis the draft describes. It runs as it is on a simulated study, and on the real exports once one line is changed |
 | `sample-size.R` | For several sizes of the study, how often the equivalence test succeeds and how wide the interval of the retest agreement is |
+| `data-protection.md` | One page for an ethics board or a data-protection officer: what the apps save, where it is kept, how it leaves the device and how it is deleted, with the places to fill in for your study. It covers the IAT and trail making, on iPhone, iPad and Android |
 
 It is a starting point to change, not a rule, and it decides nothing that
 only the researcher can decide: the margin has to be chosen and argued for.
