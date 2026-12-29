@@ -53,6 +53,10 @@ decision-tasks/       choices between money sooner and money later; a working na
   export/             saved sessions, and the three tables every app must write from them;
                       selections of them, and a zip as a researcher takes it away
   reference/          the check of a test file, the choices, the scoring and the export in Python, written apart from any app
+biofeedback/          reading a heart-rate sensor; a draft, nothing published follows it yet
+  spec.md             how the packet of a heart-rate sensor is read
+  cases/              packets with what each gives, or why it is refused
+  reference/          the reading of a packet in Python, written apart from any app
 texts/                what every app says alike, in Markdown
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:

@@ -35,6 +35,11 @@ For every test folder that has schema/ and cases/:
   reference/reference_choices.py, and so are the sets of points in
   vectors/curve-vectors.json.
 
+A folder that has cases/heart-rate-packet-cases.json, the packets of a
+heart-rate sensor, is checked whether it has a schema or not: what each
+packet gives, or why it is refused, is worked out again here from the rule
+in words, and once more with reference/reference_heart_rate_packet.py.
+
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
 with the first schema when it has none of them.
@@ -612,6 +617,102 @@ def check_touches(folder):
     return wrong
 
 
+def check_heart_rate_packets(folder):
+    """The packets of a heart-rate sensor, when the folder has the cases."""
+    path = folder / "cases" / "heart-rate-packet-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    sys.dont_write_bytecode = True
+    module = importlib.util.spec_from_file_location(
+        "reference_heart_rate_packet", folder / "reference" / "reference_heart_rate_packet.py")
+    reference = importlib.util.module_from_spec(module)
+    module.loader.exec_module(reference)
+
+    def by_the_rule(written):
+        # The rule of spec.md, written a second time and another way: the
+        # bytes are taken off the front one after the other.
+        left = [int(pair, 16) for pair in written.split(" ")] if written else []
+        if not left:
+            return {"refused": "empty"}
+        flags = left.pop(0)
+        bit = [flags >> place & 1 == 1 for place in range(8)]
+        if bit[5] or bit[6] or bit[7]:
+            return {"refused": "reserved-flags"}
+
+        def number(count):
+            # Low byte first; None when the packet ends before it is complete.
+            if len(left) < count:
+                return None
+            taken = [left.pop(0) for _ in range(count)]
+            return sum(byte * 256 ** place for place, byte in enumerate(taken))
+
+        heart_rate = number(2 if bit[0] else 1)
+        if heart_rate is None:
+            return {"refused": "cut-short"}
+        energy = None
+        if bit[3]:
+            energy = number(2)
+            if energy is None:
+                return {"refused": "cut-short"}
+        intervals = []
+        if bit[4]:
+            while left:
+                interval = number(2)
+                if interval is None:
+                    return {"refused": "cut-short"}
+                intervals.append(interval)
+        elif left:
+            return {"refused": "unexpected-bytes"}
+        contact = ("detected" if bit[1] else "not-detected") if bit[2] else "not-supported"
+        return {"gives": {"heartRate": heart_rate, "contact": contact, "energyExpended": energy,
+                          "intervals": intervals,
+                          "intervalsMs": [interval * 1000 / 1024 for interval in intervals]}}
+
+    wrong, names, refused = 0, set(), 0
+    for case in cases["cases"]:
+        faults = []
+        if case["name"] in names:
+            faults.append("two cases have this name")
+        names.add(case["name"])
+        if not re.fullmatch(r"(?:[0-9A-F]{2}(?: [0-9A-F]{2})*)?", case["bytes"]):
+            faults.append("the bytes are not written as two capital hexadecimal digits each, one space apart")
+        else:
+            said = {key: case[key] for key in ("gives", "refused") if key in case}
+            if len(said) != 1 or set(case) != {"name", "bytes"} | set(said):
+                faults.append("a case has its name, its bytes and either what it gives or why it is refused")
+            if "refused" in said and said["refused"] not in reference.REASONS:
+                faults.append(f"the reason \"{said['refused']}\" is not one of the rule's")
+            for who, answer in (("the rule", by_the_rule(case["bytes"])),
+                                ("the reference", reference.read_packet(reference.from_hex(case["bytes"])))):
+                if answer != said:
+                    faults.append(f"{who} gives {json.dumps(answer)}")
+        refused += "refused" in case
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: heart-rate packet \"{case['name']}\": " + "; ".join(faults))
+
+    # Every reason and every word for the contact has a case.
+    for reason in reference.REASONS:
+        if not any(case.get("refused") == reason for case in cases["cases"]):
+            wrong += 1
+            print(f"{folder.name}: no heart-rate packet is refused as \"{reason}\"")
+    for contact in reference.CONTACTS:
+        if not any(case.get("gives", {}).get("contact") == contact for case in cases["cases"]):
+            wrong += 1
+            print(f"{folder.name}: no heart-rate packet gives the contact \"{contact}\"")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    cases["cases"] = [reference.read(case) for case in cases["cases"]]
+    if json.dumps(cases, indent=1, ensure_ascii=False) + "\n" != text:
+        wrong += 1
+        print(f"{folder.name}: cases/heart-rate-packet-cases.json is not as reference/reference_heart_rate_packet.py writes it")
+    print(f"{folder.name}: {len(cases['cases'])} heart-rate packets "
+          f"({len(cases['cases']) - refused} read, {refused} refused), {wrong} wrong")
+    return wrong
+
+
 def reference_module(folder, name):
     """A script of the folder's reference/, or nothing when it is not there."""
     path = folder / "reference" / f"{name}.py"
@@ -799,6 +900,8 @@ def main():
         if (folder / "schema").is_dir() and (folder / "cases").is_dir():
             found += 1
             wrong += check(folder)
+        if folder.is_dir():
+            wrong += check_heart_rate_packets(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")
         return 1

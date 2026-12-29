@@ -1,0 +1,388 @@
+{
+ "format": "open-tests/heart-rate-packet-cases",
+ "formatVersion": 1,
+ "description": [
+  "Packets of a heart-rate sensor, each with what it gives or why it is refused. They are the rule of ../spec.md, \"The heart-rate packet\", as cases.",
+  "A packet is written as its bytes in hexadecimal, two digits a byte, a space between bytes; a packet with no byte is the empty text. An interval is in units of 1/1024 of a second, as sent; \"intervalsMs\" is the same in milliseconds and is exact."
+ ],
+ "cases": [
+  {
+   "name": "The least a packet can be: one byte of flags and the heart rate",
+   "bytes": "00 48",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "One interval of exactly one second",
+   "bytes": "10 48 00 04",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [
+     1024
+    ],
+    "intervalsMs": [
+     1000.0
+    ]
+   }
+  },
+  {
+   "name": "Three intervals, the oldest first",
+   "bytes": "10 3C 00 04 01 04 FF 03",
+   "gives": {
+    "heartRate": 60,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [
+     1024,
+     1025,
+     1023
+    ],
+    "intervalsMs": [
+     1000.0,
+     1000.9765625,
+     999.0234375
+    ]
+   }
+  },
+  {
+   "name": "Two intervals that are not whole milliseconds",
+   "bytes": "10 3E B4 03 C6 03",
+   "gives": {
+    "heartRate": 62,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [
+     948,
+     966
+    ],
+    "intervalsMs": [
+     925.78125,
+     943.359375
+    ]
+   }
+  },
+  {
+   "name": "The bit for intervals is set and no interval is there",
+   "bytes": "10 48",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "Nine intervals, the most twenty bytes hold",
+   "bytes": "10 B4 4D 01 4E 01 4F 01 50 01 51 01 52 01 53 01 54 01 55 01",
+   "gives": {
+    "heartRate": 180,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [
+     333,
+     334,
+     335,
+     336,
+     337,
+     338,
+     339,
+     340,
+     341
+    ],
+    "intervalsMs": [
+     325.1953125,
+     326.171875,
+     327.1484375,
+     328.125,
+     329.1015625,
+     330.078125,
+     331.0546875,
+     332.03125,
+     333.0078125
+    ]
+   }
+  },
+  {
+   "name": "The shortest and the longest interval a packet can write",
+   "bytes": "10 48 00 00 01 00 FF FF",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [
+     0,
+     1,
+     65535
+    ],
+    "intervalsMs": [
+     0.0,
+     0.9765625,
+     63999.0234375
+    ]
+   }
+  },
+  {
+   "name": "The sensor cannot tell whether it touches the skin",
+   "bytes": "00 48",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "Bit 1 alone says nothing about contact",
+   "bytes": "02 48",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "The sensor can tell, and does not touch the skin",
+   "bytes": "04 00",
+   "gives": {
+    "heartRate": 0,
+    "contact": "not-detected",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "The sensor touches the skin",
+   "bytes": "06 48",
+   "gives": {
+    "heartRate": 72,
+    "contact": "detected",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "The sensor touches the skin and sends an interval",
+   "bytes": "16 48 00 04",
+   "gives": {
+    "heartRate": 72,
+    "contact": "detected",
+    "energyExpended": null,
+    "intervals": [
+     1024
+    ],
+    "intervalsMs": [
+     1000.0
+    ]
+   }
+  },
+  {
+   "name": "A heart rate of 255 in one byte",
+   "bytes": "00 FF",
+   "gives": {
+    "heartRate": 255,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "A heart rate in two bytes, the low byte first",
+   "bytes": "01 2C 01",
+   "gives": {
+    "heartRate": 300,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "A heart rate of 256, which one byte cannot hold",
+   "bytes": "01 00 01",
+   "gives": {
+    "heartRate": 256,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "A heart rate in two bytes that one would hold",
+   "bytes": "01 48 00",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": null,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "The energy spent, in kilojoules",
+   "bytes": "08 48 10 27",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": 10000,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "The energy spent is zero, which is not the same as none",
+   "bytes": "08 48 00 00",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": 0,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "The most energy a packet can write",
+   "bytes": "08 48 FF FF",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": 65535,
+    "intervals": [],
+    "intervalsMs": []
+   }
+  },
+  {
+   "name": "Energy, then intervals",
+   "bytes": "18 48 10 27 00 04 01 04",
+   "gives": {
+    "heartRate": 72,
+    "contact": "not-supported",
+    "energyExpended": 10000,
+    "intervals": [
+     1024,
+     1025
+    ],
+    "intervalsMs": [
+     1000.0,
+     1000.9765625
+    ]
+   }
+  },
+  {
+   "name": "Everything a packet can hold",
+   "bytes": "1F 48 00 10 27 00 04 FF 03",
+   "gives": {
+    "heartRate": 72,
+    "contact": "detected",
+    "energyExpended": 10000,
+    "intervals": [
+     1024,
+     1023
+    ],
+    "intervalsMs": [
+     1000.0,
+     999.0234375
+    ]
+   }
+  },
+  {
+   "name": "A heart rate of zero with intervals is given as sent",
+   "bytes": "16 00 00 04",
+   "gives": {
+    "heartRate": 0,
+    "contact": "detected",
+    "energyExpended": null,
+    "intervals": [
+     1024
+    ],
+    "intervalsMs": [
+     1000.0
+    ]
+   }
+  },
+  {
+   "name": "No byte at all",
+   "bytes": "",
+   "refused": "empty"
+  },
+  {
+   "name": "Only the flags",
+   "bytes": "00",
+   "refused": "cut-short"
+  },
+  {
+   "name": "A heart rate of two bytes with one byte there",
+   "bytes": "01 48",
+   "refused": "cut-short"
+  },
+  {
+   "name": "The energy is announced and missing",
+   "bytes": "08 48",
+   "refused": "cut-short"
+  },
+  {
+   "name": "The energy is announced and half there",
+   "bytes": "08 48 10",
+   "refused": "cut-short"
+  },
+  {
+   "name": "Half an interval",
+   "bytes": "10 48 00",
+   "refused": "cut-short"
+  },
+  {
+   "name": "One interval and a half",
+   "bytes": "10 48 00 04 01",
+   "refused": "cut-short"
+  },
+  {
+   "name": "A byte after the heart rate that nothing announces",
+   "bytes": "00 48 00",
+   "refused": "unexpected-bytes"
+  },
+  {
+   "name": "Intervals that the flags do not announce",
+   "bytes": "08 48 10 27 00 04",
+   "refused": "unexpected-bytes"
+  },
+  {
+   "name": "Bit 5 is set",
+   "bytes": "20 48",
+   "refused": "reserved-flags"
+  },
+  {
+   "name": "Bit 6 is set",
+   "bytes": "40 48",
+   "refused": "reserved-flags"
+  },
+  {
+   "name": "Bit 7 is set",
+   "bytes": "80 48",
+   "refused": "reserved-flags"
+  },
+  {
+   "name": "Bits not in use beside ones in use",
+   "bytes": "F0 48 00 04",
+   "refused": "reserved-flags"
+  },
+  {
+   "name": "Bits not in use are told before the packet's length",
+   "bytes": "20",
+   "refused": "reserved-flags"
+  }
+ ]
+}
