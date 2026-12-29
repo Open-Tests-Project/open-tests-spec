@@ -41,6 +41,9 @@ class Release(unittest.TestCase):
         (self.app / "app.xcodeproj").mkdir(parents=True)
         self.tools.mkdir()
         self.git("init", "-q", "-b", "main")
+        # The repository's own identity: a machine without one, as GitHub's are, could not make a tag.
+        self.git("config", "user.name", "A test")
+        self.git("config", "user.email", "test@example.org")
         self.first = self.commit("1.0", "3")
         (self.app / "measurement.json").write_text(json.dumps({"version": 2}), encoding="utf-8")
         (self.app / "shared.json").write_text(json.dumps({"repository": "open-tests-spec", "commit": SHARED}),
