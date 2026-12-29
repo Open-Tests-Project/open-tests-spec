@@ -104,6 +104,14 @@ near(equivalence_test(first, second, margin = c(-0.1, 0.1))$p, 0.007490508859)
 stopifnot(!equivalence_test(first, second + 0.3, margin = 0.1)$equivalent)
 stopifnot(equivalence_test(first, second + 0.3, margin = c(0.2, 0.4))$equivalent)
 
+# Every pair with the same difference: it is given as it is.
+same <- equivalence_test(c(0, 0, 0), c(0.1, 0.1, 0.1), margin = 0.15)
+stopifnot(same$n == 3, same$difference == 0.1, same$lower == 0.1, same$upper == 0.1, same$df == 2)
+stopifnot(same$p == 0, isTRUE(same$equivalent), is.na(same$t_low), is.na(same$t_high))
+outside <- equivalence_test(c(0, 0, 0), c(0.1, 0.1, 0.1), margin = 0.05)
+stopifnot(outside$p == 1, identical(outside$equivalent, FALSE), outside$difference == 0.1)
+on_the_edge <- equivalence_test(c(0, 0, 0), c(0.5, 0.5, 0.5), margin = 0.5)
+stopifnot(identical(on_the_edge$equivalent, FALSE))
 fails(equivalence_test(first, second), "Give the margin")
 fails(equivalence_test(first, second, margin = -0.1), "above zero")
 fails(equivalence_test(first, second, margin = c(0.1, -0.1)), "lower one first")
@@ -145,6 +153,17 @@ near(by_test$reliability[2], split_half(first[1:6], second[1:6])$reliability)
 near(by_test$reliability[1], split_half(first[7:12], second[7:12])$reliability)
 by_both <- iat_split_half(sessions, by = c("test_id", "response_input"))
 stopifnot(nrow(by_both) == 4, identical(names(by_both)[1:2], c("test_id", "response_input")))
+# Two groups whose values, written one after the other, read the same.
+run_together <- data.frame(
+  test_id = rep(c("a.b", "a"), each = 3), time_point = rep(c("c", "b.c"), each = 3),
+  d_odd = c(0.1, 0.5, 0.3, 0.2, 0.6, 0.4), d_even = c(0.2, 0.4, 0.3, 0.1, 0.7, 0.5)
+)
+apart <- iat_split_half(run_together, by = c("test_id", "time_point"))
+stopifnot(nrow(apart) == 2, all(apart$n == 3))
+stopifnot(identical(apart$test_id, c("a", "a.b")), identical(apart$time_point, c("b.c", "c")))
+# More than nine values in a column keep their order.
+many <- data.frame(test_id = rep(sprintf("t%02d", 1:11), each = 3), d_odd = runif(33), d_even = runif(33))
+stopifnot(identical(iat_split_half(many)$test_id, sprintf("t%02d", 1:11)))
 fails(iat_split_half(data.frame(test_id = "a")), "d_odd")
 fails(iat_split_half(sessions, by = "time_point"), "no column 'time_point'")
 

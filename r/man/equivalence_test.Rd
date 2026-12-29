@@ -24,7 +24,10 @@ limits \code{lower} and \code{upper} of its confidence interval of level
 and \code{margin_high}; the two statistics \code{t_low} and \code{t_high} with their
 degrees of freedom \code{df}; \code{p}, the larger of the two p-values; and
 \code{equivalent}, whether \code{p} is below \code{alpha}, which is the same as the
-interval lying inside the margin.
+interval lying inside the margin. When every pair has the same
+difference there is no spread to test with: the difference is given as
+it is, with both limits equal to it, \code{p} is 0 when it lies inside the
+margin and 1 when it does not, and the two statistics are \code{NA}.
 }
 \description{
 Two one-sided tests for paired measurements (Schuirmann, 1987): is the

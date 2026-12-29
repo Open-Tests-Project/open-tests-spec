@@ -268,6 +268,28 @@ folder <- opened(iat_zip)
 invisible(file.copy(iat_zip, folder))
 together <- read_exports(folder)
 stopifnot(nrow(together$exports) == 2, nrow(together$sessions) == 2)
+
+# A folder of a study: a zip, and exports opened in folders inside it, as a
+# double click leaves them, one of them two folders down. All are read.
+study <- tempfile("study-")
+dir.create(file.path(study, "tablet 2", "monday"), recursive = TRUE)
+invisible(file.copy(iat_zip, study))
+invisible(file.copy(list.files(opened(iat_zip), full.names = TRUE), file.path(study, "tablet 2")))
+later <- opened(iat_zip)
+for (table in list.files(later, pattern = "iat-(sessions|trials)-.*\\.csv$", full.names = TRUE)) {
+  writeLines(gsub("5B0C1E2A-000", "5B0C1E2A-200", readLines(table, encoding = "UTF-8"), fixed = TRUE),
+             table, useBytes = TRUE)
+}
+refresh_first_file(later)
+invisible(file.copy(list.files(later, full.names = TRUE), file.path(study, "tablet 2", "monday")))
+whole <- read_exports(study)
+stopifnot(nrow(whole$exports) == 3, nrow(whole$sessions) == 4, nrow(whole$trials) == 720)
+stopifnot(setequal(whole$exports$file, c("iat-export-20270119-0905.zip", "tablet 2", "monday")))
+# The same when the folder is one of several paths.
+stopifnot(nrow(read_exports(c(study, iat_zip))$exports) == 4)
+# A folder with nothing of an app in it, however deep, is said to be so.
+dir.create(file.path(empty <- tempfile("empty-"), "inside"), recursive = TRUE)
+fails(read_exports(empty), "No export of an Open Tests app was found")
 fails(read_export(tempdir()), "is not an export of an Open Tests app")
 
 # Two exports with different sessions: the second one made here from the
@@ -301,6 +323,27 @@ lines[2] <- sub("Pixel 9", "Pixel 8", lines[2], fixed = TRUE)
 writeLines(lines, table, useBytes = TRUE)
 refresh_first_file(folder)
 fails(read_exports(c(iat_zip, folder)), "do not say the same about it")
+
+# Two exports that agree about a session and not about one of its trials.
+folder <- opened(iat_zip)
+table <- list.files(folder, pattern = "iat-trials-.*\\.csv$", full.names = TRUE)
+lines <- readLines(table, encoding = "UTF-8")
+stopifnot(grepl(",1,", lines[2], fixed = TRUE))
+lines[2] <- sub(",1,", ",2,", lines[2], fixed = TRUE)
+writeLines(lines, table, useBytes = TRUE)
+refresh_first_file(folder)
+fails(read_exports(c(iat_zip, folder)), "do not say the same about it in the trials table")
+
+# A trials table with rows of a session the sessions table does not have.
+folder <- opened(iat_zip)
+table <- list.files(folder, pattern = "iat-sessions-.*\\.csv$", full.names = TRUE)
+lines <- readLines(table, encoding = "UTF-8")
+stopifnot(grepl("5B0C1E2A-000", lines[3], fixed = TRUE))
+lines[3] <- sub("5B0C1E2A-000", "5B0C1E2A-900", lines[3], fixed = TRUE)
+writeLines(lines, table, useBytes = TRUE)
+refresh_first_file(folder)
+fails(read_exports(folder), "which its sessions table does not have")
+fails(read_export(folder), "which its sessions table does not have")
 
 # Exports of two different tests.
 fails(read_exports(c(iat_zip, tmt_zip)), "are of different tests")

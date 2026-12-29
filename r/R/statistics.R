@@ -85,10 +85,13 @@ iat_split_half <- function(sessions, by = "test_id", conf_level = 0.95) {
   if (length(missing) > 0L) {
     stop(sprintf("The sessions table has no column '%s'.", missing[1]), call. = FALSE)
   }
+  # The groups go by the place of each value among its column's values, not
+  # by the values written one after the other: "a.b" with "c" is not "a"
+  # with "b.c".
   group <- interaction(lapply(sessions[by], function(column) {
     column <- as.character(column)
     column[is.na(column)] <- ""
-    column
+    as.integer(factor(column))
   }), drop = TRUE, lex.order = TRUE)
   rows <- lapply(split(seq_len(nrow(sessions)), group), function(here) {
     cbind(
@@ -305,7 +308,10 @@ limits_of_agreement <- function(first, second, conf_level = 0.95) {
 #'   and `margin_high`; the two statistics `t_low` and `t_high` with their
 #'   degrees of freedom `df`; `p`, the larger of the two p-values; and
 #'   `equivalent`, whether `p` is below `alpha`, which is the same as the
-#'   interval lying inside the margin.
+#'   interval lying inside the margin. When every pair has the same
+#'   difference there is no spread to test with: the difference is given as
+#'   it is, with both limits equal to it, `p` is 0 when it lies inside the
+#'   margin and 1 when it does not, and the two statistics are `NA`.
 #' @references
 #' Schuirmann, D. J. (1987). A comparison of the two one-sided tests
 #' procedure and the power approach for assessing the equivalence of average
@@ -349,11 +355,18 @@ equivalence_test <- function(first, second, margin, alpha = 0.05) {
   }
   difference <- pairs$second - pairs$first
   se <- stats::sd(difference) / sqrt(n)
-  if (se == 0) {
-    return(result)
-  }
   df <- n - 1
   mean_difference <- mean(difference)
+  if (se == 0) {
+    # Every pair has the same difference: there is no spread to test with,
+    # and the difference is known as it is.
+    inside <- mean_difference > margin[1] && mean_difference < margin[2]
+    result$difference <- result$lower <- result$upper <- mean_difference
+    result$df <- df
+    result$p <- if (inside) 0 else 1
+    result$equivalent <- inside
+    return(result)
+  }
   t_low <- (mean_difference - margin[1]) / se
   t_high <- (mean_difference - margin[2]) / se
   p <- max(

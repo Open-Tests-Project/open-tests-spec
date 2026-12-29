@@ -83,8 +83,12 @@ one for each day. Put them in one folder and read them together:
 study <- read_exports("exports/")
 ```
 
+The folder is searched through: an export that a double click opened into a
+folder of its own, inside the one you name, is read as well.
+
 A session that is in more than one export is kept once. If two exports
-disagree about a session, the reading stops and names it.
+disagree about a session, in its row or in any of its trials, the reading
+stops and names it.
 
 `read_export(file, json = TRUE)` also reads the sessions as the app saved
 them, which hold everything, such as the line drawn in a trail making test.

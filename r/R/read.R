@@ -65,8 +65,10 @@ read_export <- function(path, json = FALSE) {
 #'
 #' All the exports have to be of the same kind of test.
 #'
-#' @param paths Zips and folders as for [read_export()], or one folder that
-#'   holds any number of zips and of opened exports.
+#' @param paths Zips and folders as for [read_export()], or folders that
+#'   hold any number of zips and of opened exports. A folder is searched
+#'   through: an export in a folder inside it, as a zip opened by a double
+#'   click leaves it, is read as well.
 #' @inheritParams read_export
 #'
 #' @return As [read_export()], with one row in `exports` for each file read.
@@ -81,20 +83,16 @@ read_exports <- function(paths, json = FALSE) {
     stop("Give the paths of the exports to read.", call. = FALSE)
   }
   found <- list()
-  if (length(paths) == 1L && dir.exists(paths)) {
-    zips <- list.files(paths, pattern = "\\.zip$", ignore.case = TRUE, full.names = TRUE)
-    found <- c(locate_exports(paths), unlist(lapply(zips, locate_exports), recursive = FALSE))
-    if (length(found) == 0L) {
-      stop(sprintf("No export of an Open Tests app was found in '%s'.", paths), call. = FALSE)
+  for (path in paths) {
+    here <- if (length(path) == 1L && !is.na(path) && dir.exists(path)) exports_within(path) else locate_exports(path)
+    if (length(here) == 0L) {
+      stop(sprintf(
+        if (length(paths) == 1L && dir.exists(path)) "No export of an Open Tests app was found in '%s'."
+        else "'%s' is not an export of an Open Tests app.",
+        path
+      ), call. = FALSE)
     }
-  } else {
-    for (path in paths) {
-      here <- locate_exports(path)
-      if (length(here) == 0L) {
-        stop(sprintf("'%s' is not an export of an Open Tests app.", path), call. = FALSE)
-      }
-      found <- c(found, here)
-    }
+    found <- c(found, here)
   }
   combine_exports(lapply(found, read_one, json = json))
 }
@@ -165,6 +163,14 @@ locate_exports <- function(path) {
     manifests <- manifests[manifests == basename(manifests)]
   }
   lapply(manifests, function(manifest) list(type = type, path = path, manifest = manifest))
+}
+
+# Every export in a folder: the opened exports in it and in the folders
+# inside it, however deep, and the zips that lie there.
+exports_within <- function(folder) {
+  folders <- list.dirs(folder, full.names = TRUE, recursive = TRUE)
+  zips <- list.files(folder, pattern = "\\.zip$", ignore.case = TRUE, full.names = TRUE, recursive = TRUE)
+  unlist(lapply(c(folders, zips), locate_exports), recursive = FALSE)
 }
 
 zip_names <- function(path) {
@@ -391,14 +397,27 @@ combine_exports <- function(parts) {
     if (anyDuplicated(ids)) {
       stop(sprintf("'%s' has a session twice.", parts[[i]]$label), call. = FALSE)
     }
+    # Every row of another table belongs to a session of the same export.
+    for (table in setdiff(tables, "sessions")) {
+      stray <- setdiff(parts[[i]]$tables[[table]]$session_id, ids)
+      if (length(stray) > 0L) {
+        stop(sprintf(
+          "The %s table of '%s' has rows of the session %s, which its sessions table does not have.",
+          table, parts[[i]]$label, stray[1]
+        ), call. = FALSE)
+      }
+    }
     known <- ids[ids %in% names(owner)]
     for (id in known) {
       first <- parts[[as.integer(owner[[id]])]]
-      if (!same_session(first$tables$sessions, parts[[i]]$tables$sessions, id)) {
-        stop(sprintf(
-          "The session %s is in '%s' and in '%s', and the two do not say the same about it.",
-          id, first$label, parts[[i]]$label
-        ), call. = FALSE)
+      for (table in tables) {
+        if (!same_session(first$tables[[table]], parts[[i]]$tables[[table]], id)) {
+          stop(sprintf(
+            "The session %s is in '%s' and in '%s', and the two do not say the same about it%s.",
+            id, first$label, parts[[i]]$label,
+            if (table == "sessions") "" else sprintf(" in the %s table", table)
+          ), call. = FALSE)
+        }
       }
     }
     new <- setdiff(ids, names(owner))
@@ -455,8 +474,8 @@ combine_exports <- function(parts) {
   result
 }
 
-# Whether two sessions tables say the same about one session, in the columns
-# both have.
+# Whether two tables say the same about one session, in the columns both
+# have: the same rows in the same order.
 same_session <- function(one, other, id) {
   columns <- intersect(names(one), names(other))
   a <- one[one$session_id == id, columns, drop = FALSE]

@@ -7,8 +7,10 @@
 read_exports(paths, json = FALSE)
 }
 \arguments{
-\item{paths}{Zips and folders as for \code{\link[=read_export]{read_export()}}, or one folder that
-holds any number of zips and of opened exports.}
+\item{paths}{Zips and folders as for \code{\link[=read_export]{read_export()}}, or folders that
+hold any number of zips and of opened exports. A folder is searched
+through: an export in a folder inside it, as a zip opened by a double
+click leaves it, is read as well.}
 
 \item{json}{Whether to read the saved sessions as well, which hold
 everything the app recorded (for trail making, the line that was drawn).
