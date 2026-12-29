@@ -190,6 +190,49 @@ class Release(unittest.TestCase):
         self.write("1.0.2", commit=self.git("rev-parse", "HEAD"))
         self.refused("one Xcode project or one app/build.gradle.kts", release.check, self.app)
 
+    def test_a_link_into_the_shared_repository_must_be_at_the_commit_of_the_shared_files(self):
+        link = "See [the description](https://github.com/Open-Tests-Project/open-tests-spec/blob/{}/iat/spec.md).\n"
+        self.write("1.0.1", text=link.format(SHARED))
+        self.assertEqual(0, self.check())
+        self.write("1.0.1", text=link.format("main"))
+        self.assertEqual(1, self.check())
+        self.assertIn('a link into open-tests-spec is at "main"', self.said)
+        self.write("1.0.1", text=link.format("0" * 40))
+        self.assertEqual(1, self.check())
+        # A version from before the app took shared files has no commit to hold a link to.
+        self.write("1.0", text=link.format("main"), commit=self.first, submitted="2026-12-20")
+        self.write("1.0.1")
+        self.assertEqual(0, self.check())
+
+    def test_a_note_in_the_gradle_file_sets_no_version(self):
+        self.git("rm", "-q", "-r", "app.xcodeproj")
+        noted = ('// versionName = "9.9"\n/* versionCode = 99\n   versionName = "8.8" */\n'
+                 + GRADLE + '// see https://example.org for versionCode = 7\n')
+        android = self.commit("2.1.0", "11", text=noted, where="app/build.gradle.kts")
+        self.write("2.1.0", commit=android, title="An app for Android 2.1.0", store="Google Play")
+        self.assertEqual(0, self.check())
+        self.assertIn("| Version | 2.1.0, version code 11 |", self.notes("2.1.0"))
+        only_noted = self.commit("2.2.0", "12", text='// versionName = "2.2.0"\n// versionCode = 12\n',
+                                 where="app/build.gradle.kts")
+        self.write("2.2.0", commit=only_noted, title="An app for Android 2.2.0", store="Google Play")
+        self.refused("must have one value for versionName", release.check, self.app)
+
+    def test_records_that_are_not_what_they_should_be_are_refused(self):
+        for file, content, words in (
+                ("measurement.json", json.dumps({"version": {"major": 2}}), "is not a whole number from 1"),
+                ("measurement.json", json.dumps({"version": True}), "is not a whole number from 1"),
+                ("shared.json", json.dumps({"repository": "open-tests-spec", "commit": "27837bf"}),
+                 "is not a whole commit id"),
+                ("shared.json", json.dumps({"repository": "open-tests-spec"}), 'has no "commit" to read')):
+            before = (self.app / file).read_bytes()
+            (self.app / file).write_text(content, encoding="utf-8")
+            self.write("1.0.2", commit=self.commit("1.0.2", "8"))
+            self.refused(words, release.check, self.app)
+            (self.app / file).write_bytes(before)
+        (self.app / "measurement.json").write_bytes(bytes([0xff, 0xfe, 0x00]))
+        self.write("1.0.2", commit=self.commit("1.0.2", "9"))
+        self.refused("is not text in UTF-8", release.check, self.app)
+
     def test_a_clone_without_history_checks_the_form_only(self):
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "The releases")
