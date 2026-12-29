@@ -1,0 +1,61 @@
+{
+  "repository": "open-tests-spec",
+  "commit": "b576d60b2f4cfac40708bbd90134120ddd5a4296",
+  "files": [
+    {
+      "from": "scripts/shared_files.py",
+      "to": "scripts/shared_files.py",
+      "sha256": "15c5caec3f99a47cc3babf404d399125571ca8781d8929364bab8160d0f4a7a1"
+    },
+    {
+      "from": "iat/export/iat-export-20270119-0905.zip",
+      "to": "inst/extdata/iat-export-20270119-0905.zip",
+      "sha256": "0841389fff48e69f11fc4c9dac806e87b8253b2bd93741bedb10da9a7139134b"
+    },
+    {
+      "from": "trail-making/export/tmt-export-20270119-0905.zip",
+      "to": "inst/extdata/tmt-export-20270119-0905.zip",
+      "sha256": "2969f8c55c22ffa5c2b6a58fc16cf26836dea8b15325a139fb2a5e40c458802b"
+    },
+    {
+      "from": "decision-tasks/export/decision-tasks-export-20270119-0905.zip",
+      "to": "inst/extdata/decision-tasks-export-20270119-0905.zip",
+      "sha256": "db23f5d47fce2f244df459fc2ba8912d9f0efa368c6b1e28f085f69ca674817b"
+    },
+    {
+      "from": "iat/export/codebook.csv",
+      "to": "tests/shared/iat-codebook.csv",
+      "sha256": "10c9d09f2f13357ef0b35fde7a1204bd6f2c9cc3acb8bb71bfb5b57dfa118f4b"
+    },
+    {
+      "from": "iat/export/sessions.csv",
+      "to": "tests/shared/iat-sessions.csv",
+      "sha256": "40830f170ef50b3e610af1ba1cf51a2c9481bb7e3ff894d5b20f11e32443c1f6"
+    },
+    {
+      "from": "trail-making/export/sessions.csv",
+      "to": "tests/shared/tmt-sessions.csv",
+      "sha256": "a69c8fa05557950d736160a57fbd5f5ecf62468f1653d09cafda313b66d70cb4"
+    },
+    {
+      "from": "trail-making/export/targets.csv",
+      "to": "tests/shared/tmt-targets.csv",
+      "sha256": "dc6ff541e9882eb1aff0cd2ad959855ebe39c41058a936dda9ce07dd2506c902"
+    },
+    {
+      "from": "decision-tasks/export/sessions.csv",
+      "to": "tests/shared/decision-tasks-sessions.csv",
+      "sha256": "169a51e5450fdd618b9da6bea596fe6eec8b1b413663d3305249ddb9b233e21d"
+    },
+    {
+      "from": "decision-tasks/export/scores.csv",
+      "to": "tests/shared/decision-tasks-scores.csv",
+      "sha256": "70b20aa7b06ffec76ca63b7afc1bbad7b8e764b2cc071d33aea3e000b1fc5fe7"
+    },
+    {
+      "from": "decision-tasks/export/choices.csv",
+      "to": "tests/shared/decision-tasks-choices.csv",
+      "sha256": "4ddb2df5479948595f70cc84cdc19d3a2fba125b7db45edd6bb17ec9eb04151b"
+    }
+  ]
+}

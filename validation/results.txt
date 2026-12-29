@@ -1,0 +1,41 @@
+R version 4.6.2 (2026-10-29) 
+opentests 0.1.0, irr 0.85, psych 2.6.9, equivalence 0.8.2, BlandAltmanLeh 0.3.1 
+
+The twelve pairs of tests/test-statistics.R
+         type          icc        lower        upper  n
+1   agreement 0.9208559467 0.7484954240 0.9765892808 12
+2 consistency 0.9145781784 0.7316251587 0.9746375661 12
+icc, agreement, against irr                                largest difference 6.7e-16
+icc, consistency, against irr                              largest difference 7.8e-16
+   n            bias     bias_lower    bias_upper           sd  lower_limit
+1 12 -0.006666666667 -0.07800388762 0.06467055428 0.1122767144 -0.226729027
+  lower_limit_lower lower_limit_upper  upper_limit upper_limit_lower
+1     -0.3522383108     -0.1012197432 0.2133956936     0.08788640984
+  upper_limit_upper
+1      0.3389049774
+limits of agreement, against BlandAltmanLeh                largest difference 0.0e+00
+   n      difference          lower         upper margin_low margin_high
+1 12 -0.006666666667 -0.06487397966 0.05154064633       -0.1         0.1
+        t_low       t_high df              p equivalent
+1 2.879636729 -3.291013405 11 0.007490508859       TRUE
+equivalence test, against equivalence                      largest difference 1.4e-17
+   n            r reliability        lower        upper
+1 12 0.9215948376  0.95919787 0.8492870639 0.9889537431
+
+Shrout & Fleiss (1979), whose paper gives ICC(2,1) = .29 and ICC(3,1) = .71
+         type      icc     lower    upper n
+1   agreement 0.289764 0.0187865 0.761084 6
+2 consistency 0.714841 0.3424648 0.945858 6
+icc of four measurements, against psych                    largest difference 1.1e-15
+
+2,000 samples of 5 to 80 pairs, with a shift and noise drawn at random
+icc, agreement, against irr                                largest difference 5.1e-15
+icc, consistency, against irr                              largest difference 2.0e-15
+icc, both, against psych (the first 200 samples)           largest difference 4.1e-15
+limits of agreement, against BlandAltmanLeh                largest difference 0.0e+00
+equivalence test, against equivalence                      largest difference 2.2e-16
+
+How often the 95% interval of the upper limit holds the true limit, in 20,000 samples
+   10 pairs: 93.3%
+   30 pairs: 94.7%
+  100 pairs: 94.7%

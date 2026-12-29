@@ -1,0 +1,22 @@
+Package: opentests
+Title: Read and Analyse the Data of the Open Tests Project's Apps
+Version: 0.1.0
+Authors@R: c(
+    person("Simone", "Sacchi", email = "zsimolabs@gmail.com",
+           role = c("aut", "cre", "cph")),
+    person("Open-Tests-Project contributors", role = "ctb"))
+Description: Reads the zip a researcher exports from an app of the Open Tests
+    Project (the Implicit Association Test, the trail making test, Decision
+    Tasks), checks that its files are the ones the app wrote, and gives the
+    tables as data frames with the right types. Works out what a validation
+    study reports: split-half reliability, test-retest agreement, limits of
+    agreement and an equivalence test. It computes no norms and makes no
+    diagnostic claim.
+License: MIT + file LICENSE
+URL: https://github.com/Open-Tests-Project
+Depends: R (>= 3.6.0)
+Imports: jsonlite, stats, utils
+Suggests: digest
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
