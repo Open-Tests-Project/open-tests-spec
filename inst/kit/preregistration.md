@@ -53,7 +53,7 @@ apart (at least [number], at most [number]).
   of [number] minutes.
 - **Which pairing comes first** in the test. [The app takes it from the
   participant code (research settings, "First pairing": "From the
-  participant code"; from version 2.1.1 of the IAT for iOS). A participant
+  participant code"). A participant
   then has the same pairing first in all four sessions, and with codes
   numbered one after the other, `P01`, `P02`, ..., half the participants
   have each. / The app draws it in each session.]
@@ -124,12 +124,9 @@ researcher types the same code at all four sessions.
 After each day of testing the sessions are exported from every device as
 one zip, and the zips are kept unchanged at [where].
 
-> The app sends the sessions nowhere and, from version 2.1.1 of the IAT for
-> iOS, keeps them out of the device's backups as well. So a device that is
-> lost or reset before an export loses them: export every day. Version 2.1
-> left them in the device's backups, to iCloud or to a computer: with that
-> version, decide whether the devices of the study make backups, and tell
-> your ethics board which it is.
+> The app sends the sessions nowhere and keeps them out of the device's
+> backups as well. So a device that is lost or reset before an export loses
+> them: export every day.
 
 ## 7. Measures
 

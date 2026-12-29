@@ -35,7 +35,7 @@ and no identifier of the device or of its owner.
 |---|---|---|
 | Place | The app's own storage, which other apps cannot read | The same |
 | Encryption | The files are encrypted while the device is locked, when it has a passcode | That of the device |
-| Backups of the device | Not in them, from IAT 2.1.1 and trail making 1.0.1 | Not in them |
+| Backups of the device | Not in them | Not in them |
 
 [The devices of the study have a passcode and belong to the institution.]
 
@@ -63,13 +63,10 @@ the sessions with that code on the device and in the exported files.
   [We export at the end of every day.]
 - **The last exported file is in the app's temporary storage** until the
   next export. On iPhone and iPad the app removes it when sessions are
-  deleted and each time it starts (IAT from 2.1.1, trail making from 1.0.1);
-  on Android, each time it starts afresh. Earlier versions left it there
-  until the next export or until the app was removed. [At the end of the
-  study we remove the app from the devices.]
-- **Earlier versions for iPhone and iPad** (IAT 2.1, trail making 1.0) left
-  the saved sessions in the backups of the device. A backup made with them
-  holds those sessions until the device replaces it.
+  deleted and each time it starts; on Android, each time it starts afresh
+  (IAT from 2.1.0, trail making from 2.0.1; the versions for Android before
+  those left it there until the next export or until the app was removed).
+  [At the end of the study we remove the app from the devices.]
 
 *Note: this sheet says what the apps do, checked in their code on
 29 December 2026. It is not legal advice. Who is responsible for the data
