@@ -99,6 +99,16 @@ class Release(unittest.TestCase):
         before = os.environ["PATH"]
         os.environ["PATH"] = f"{self.tools}{os.pathsep}{before}"
         self.addCleanup(os.environ.__setitem__, "PATH", before)
+        self.on_github(True)
+
+    def on_github(self, there):
+        before = os.environ.get("GITHUB_ACTIONS")
+        if there:
+            os.environ["GITHUB_ACTIONS"] = "true"
+        else:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        self.addCleanup(lambda: os.environ.pop("GITHUB_ACTIONS", None) if before is None
+                        else os.environ.__setitem__("GITHUB_ACTIONS", before))
 
     def asked(self):
         path = self.tools / "asked"
@@ -196,7 +206,8 @@ class Release(unittest.TestCase):
     def test_the_notes_say_where_the_version_stands_and_what_the_code_says(self):
         notes = self.notes("1.0.1")
         self.assertTrue(notes.startswith(
-            "**In review at Apple since 29 December 2026: not in the App Store yet.**\n\nWhat the version brings.\n\n"))
+            "**Sent to Apple for review on 29 December 2026. Once the App Store has this version, this page says "
+            "since when.**\n\nWhat the version brings.\n\n"))
         self.assertIn("| Version | 1.0.1, build 6 |", notes)
         self.assertIn(f"| Built from | {self.second} |", notes)
         self.assertIn("| Measurement version | 2 |", notes)
@@ -217,11 +228,18 @@ class Release(unittest.TestCase):
         android = self.commit("2.1.0", "11", text=GRADLE, where="app/build.gradle.kts")
         self.write("2.1.0", commit=android, title="An app for Android 2.1.0", store="Google Play")
         notes = self.notes("2.1.0")
-        self.assertTrue(notes.startswith("**In review at Google since 29 December 2026: not on Google Play yet.**"))
+        self.assertTrue(notes.startswith("**Sent to Google for review on 29 December 2026. Once Google Play has this "
+                                         "version, this page says since when.**"))
         self.assertIn("| Version | 2.1.0, version code 11 |", notes)
         self.write("2.1.0", commit=android, title="An app for Android 2.1.0", store="Google Play",
                    inStore="2026-12-30")
         self.assertTrue(self.notes("2.1.0").startswith("**On Google Play since 30 December 2026.**"))
+
+    def test_shared_files_without_their_repository_are_refused(self):
+        (self.app / "shared.json").write_text(json.dumps({"commit": SHARED}), encoding="utf-8")
+        nameless = self.commit("1.0.2", "8")
+        self.write("1.0.2", commit=nameless)
+        self.refused('has no "repository" to read', release.check, self.app)
 
     def test_a_version_without_a_file_is_refused(self):
         self.refused("There is no releases/3.0.md", release.one, self.app, "3.0")
@@ -292,6 +310,15 @@ class Release(unittest.TestCase):
         self.with_gh()
         (self.tools / "refuse").write_text("", encoding="utf-8")
         self.refused("GitHub did not take the release", release.publish, self.app)
+
+    def test_publish_runs_on_github_only_and_a_dry_run_anywhere(self):
+        self.git("tag", "v1.0", self.first)
+        self.git("tag", "v1.0.1", self.second)
+        self.with_gh()
+        self.on_github(False)
+        self.refused("publish is for GitHub's own machines", release.publish, self.app)
+        self.assertEqual([], self.asked())
+        self.assertEqual(0, self.quietly(release.publish, self.app, dry_run=True))
 
     def test_a_dry_run_asks_nothing_and_prints_the_notes(self):
         self.git("tag", "v1.0", self.first)
