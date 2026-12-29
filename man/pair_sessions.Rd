@@ -47,6 +47,13 @@ Sessions without a participant code cannot be paired and are left out.
 So is a participant who has a score in only one of the two. A message
 says how many of each there were, so that the numbers can go into the
 report.
+
+An app raises its measurement version (the column \code{measurement_version})
+when it changes what it measures: the timing, what is shown, the
+procedure. A participant whose two sessions ran on the same system with
+two different numbers was not measured twice in the same way, and a
+warning names how many there are. They are kept: whether they count is
+the researcher's decision.
 }
 \examples{
 sessions <- data.frame(

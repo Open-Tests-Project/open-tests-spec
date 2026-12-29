@@ -97,10 +97,20 @@ systems are not the same measurement.
 
 ```r
 count_sessions(study)
-#>              test_id test_version response_input time_point  system app_version  n
-#> 1 example-coffee-tea        1.0.0       keyboard          1    iOS         2.1 48
-#> 2 example-coffee-tea        1.0.0          touch          1    iOS         2.1 48
+#>              test_id test_version response_input time_point system app_version measurement_version  n
+#> 1 example-coffee-tea        1.0.0       keyboard          1    iOS       2.1.1                   1 48
+#> 2 example-coffee-tea        1.0.0          touch          1    iOS       2.1.1                   1 48
 ```
+
+The app's version changes for many reasons that leave the measurement alone:
+a text, a page of the settings, the export. So the apps also save a
+**measurement version**, a whole number that an app raises only when a
+change touches what is measured: the timing, what is shown and where, the
+procedure, how an answer is taken. Sessions of one app with one number were
+measured in the same way, whatever the app's version, and a study that
+updated the app half-way can say so. The number is each app's own: 1 on iOS
+and 1 on Android are not the same measurement. Sessions saved before the
+apps had the number have none (`NA`).
 
 ## Two measurements of the same people
 
@@ -118,7 +128,10 @@ pairs <- pair_sessions(study$sessions, by = "response_input",
 It says how many participants were left out and why, for the report. When a
 participant has two sessions in one of the two, it stops and names them: which
 session counts is the researcher's decision, written down before the data are
-seen.
+seen. When a participant's two sessions were taken on the same system with
+two different measurement versions of the app, it warns and counts them: the
+difference between the two sessions is then also a difference between two
+ways of measuring.
 
 Then the figures, each as a data frame with one row or two:
 

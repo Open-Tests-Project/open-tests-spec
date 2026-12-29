@@ -10,8 +10,11 @@ count_sessions(export, by = NULL)
 \item{export}{What \code{\link[=read_export]{read_export()}} or \code{\link[=read_exports]{read_exports()}} gave.}
 
 \item{by}{The columns to count by. Left out, they are the test and its
-version, the way of answering, the time point, the system and the app's
-version, as far as the kind of export has them.}
+version, the way of answering, the time point, the system, the app's
+version and its measurement version, as far as the kind of export has
+them. The measurement version is the number an app raises when it
+changes what it measures: sessions of one system with one number were
+measured in the same way, whatever the app's version.}
 }
 \value{
 A data frame with one row for each group and its number of

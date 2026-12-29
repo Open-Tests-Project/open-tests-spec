@@ -51,6 +51,20 @@ apart (at least [number], at most [number]).
   participant is seen.
 - **Between the two ways of answering** at one time point there is a break
   of [number] minutes.
+- **Which pairing comes first** in the test. [The app takes it from the
+  participant code (research settings, "First pairing": "From the
+  participant code"; from version 2.1.1 of the IAT for iOS). A participant
+  then has the same pairing first in all four sessions, and with codes
+  numbered one after the other, `P01`, `P02`, ..., half the participants
+  have each. / The app draws it in each session.]
+
+> If the pairing comes from the code, do not also alternate the order of
+> the two ways of answering from one participant to the next: every
+> participant with the keyboard first would then have the same pairing
+> first, and the two could not be told apart. Assign the order of answering
+> two by two instead: `P01` and `P02` the keyboard first, `P03` and `P04`
+> the touch screen first, and so on. Each of the four combinations then has
+> a quarter of the participants.
 
 > Taking the same IAT twice in a row changes the second score. The
 > counterbalanced order keeps that from favouring one way of answering; it
@@ -78,7 +92,11 @@ apart (at least [number], at most [number]).
 > it: `analysis.R` prints these values at its end.
 
 - **App.** [Implicit Association Test (IAT) for iOS], version [number],
-  build [number], cited as [the citation of that version, with its DOI].
+  build [number], measurement version [number], cited as [the citation of
+  that version, with its DOI]. If the app is updated during the study, the
+  sessions are still one set as long as the measurement version stays the
+  same: the app raises that number only when it changes what it measures.
+  [Automatic updates are off on the devices of the study.]
 - **Test.** [name], id `[test id]`, version [number]. [It comes with the
   app. / It is a file of ours, with the SHA-256 `[fingerprint]`, shared at
   [where].] Its procedure and scoring are those of [the paper the test

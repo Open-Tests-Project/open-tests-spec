@@ -12,8 +12,9 @@ fails <- function(expression, with) {
     stop(sprintf("expected an error with '%s' and got: %s", with, message))
   }
 }
+# The message; "" when there was none, so that a search in it answers FALSE.
 said <- function(expression) {
-  text <- NULL
+  text <- ""
   withCallingHandlers(expression, message = function(m) {
     text <<- conditionMessage(m)
     invokeRestart("muffleMessage")
@@ -101,18 +102,69 @@ pairs <- suppressMessages(pair_sessions(study, by = "response_input"))
 stopifnot(nrow(pairs) == 12, equivalence_test(pairs$first, pairs$second, margin = 0.1)$equivalent)
 stopifnot(abs(icc(pairs$first, pairs$second)$icc[1] - 0.9208559467) < 1e-9)
 
+# --- The measurement version of the two sessions of a participant ----------
+
+# The text of the warning; "" when there was none, so that a search in it
+# answers FALSE and not nothing, which stopifnot() would let through.
+warned <- function(expression) {
+  text <- ""
+  value <- withCallingHandlers(suppressMessages(expression), warning = function(w) {
+    text <<- conditionMessage(w)
+    invokeRestart("muffleWarning")
+  })
+  list(value = value, text = text)
+}
+measured <- data.frame(
+  participant = rep(c("P01", "P02", "P03", "P04", "P05"), 2),
+  time_point = rep(c("before", "after"), each = 5),
+  d_score = c(0.4, 0.2, 0.7, 0.1, 0.3, 0.5, 0.1, 0.6, 0.2, 0.4),
+  system = c("iOS", "iOS", "iOS", "iOS", "iOS", "iOS", "iOS", "iOS", "Android", "iOS"),
+  # P01 the same number twice; P02 and P03 two numbers on one system; P04 two
+  # numbers on two systems, which say nothing about each other; P05 a session
+  # from before the apps wrote the number.
+  measurement_version = c(1L, 1L, 2L, 1L, NA, 1L, 2L, 3L, 2L, 2L),
+  started_at = as.POSIXct("2027-01-15", tz = "UTC") + 3600 * 1:10,
+  stringsAsFactors = FALSE
+)
+result <- warned(pair_sessions(measured, by = "time_point", levels = c("before", "after")))
+stopifnot(nrow(result$value) == 5)   # they are kept: the decision is the researcher's
+stopifnot(grepl("2 participants have the two sessions with different measurement versions of the app (P02, P03)",
+                result$text, fixed = TRUE))
+one <- measured[measured$participant != "P03", ]
+result <- warned(pair_sessions(one, by = "time_point", levels = c("before", "after")))
+stopifnot(grepl("1 participant has the two sessions", result$text, fixed = TRUE), grepl("(P02)", result$text, fixed = TRUE))
+# Without the system, the numbers are compared as they are.
+result <- warned(pair_sessions(measured[names(measured) != "system"], by = "time_point", levels = c("before", "after")))
+stopifnot(grepl("3 participants have", result$text, fixed = TRUE), grepl("(P02, P03, P04)", result$text, fixed = TRUE))
+# No warning when every pair was measured in one way, nor without the column.
+same <- measured[measured$participant %in% c("P01", "P04", "P05"), ]
+stopifnot(identical(warned(pair_sessions(same, by = "time_point", levels = c("before", "after")))$text, ""))
+stopifnot(identical(warned(pair_sessions(sessions, by = "time_point", levels = c("before", "after")))$text, ""))
+# The session that counts is the one that is paired: with two sessions of P02
+# "after", the last one decides.
+again <- rbind(measured, transform(measured[7, ], measurement_version = 1L, started_at = started_at + 86400))
+result <- warned(pair_sessions(again, by = "time_point", levels = c("before", "after"), duplicates = "last"))
+stopifnot(grepl("(P03)", result$text, fixed = TRUE))
+result <- warned(pair_sessions(again, by = "time_point", levels = c("before", "after"), duplicates = "first"))
+stopifnot(grepl("(P02, P03)", result$text, fixed = TRUE))
+
 # --- Counting the sessions that belong together ---------------------------
 
 file <- system.file("extdata", "tmt-export-20270119-0905.zip", package = "opentests")
 counted <- count_sessions(read_export(file))
-stopifnot(identical(names(counted), c("test_id", "test_version", "input", "system", "app_version", "n")))
+stopifnot(identical(names(counted), c("test_id", "test_version", "input", "time_point", "system",
+                                      "app_version", "measurement_version", "n")))
 stopifnot(nrow(counted) == 2, all(counted$n == 1L))
 stopifnot(identical(counted$test_id, c("trail-making-short", "trail-making-short-el")))
+# One session is from before the apps wrote the number, and one has it.
+stopifnot(identical(counted$measurement_version, c("", "2")), all(counted$time_point == ""))
 
 file <- system.file("extdata", "iat-export-20270119-0905.zip", package = "opentests")
 iat <- read_export(file)
 counted <- count_sessions(iat)
-stopifnot(nrow(counted) == 1, counted$n == 2L, counted$response_input == "touch", counted$time_point == "")
+stopifnot(nrow(counted) == 2, all(counted$n == 1L), all(counted$response_input == "touch"), all(counted$time_point == ""))
+stopifnot(identical(counted$measurement_version, c("", "1")))
+stopifnot(is.integer(iat$sessions$measurement_version), identical(is.na(iat$sessions$measurement_version), c(FALSE, TRUE)))
 by_valid <- count_sessions(iat, by = "valid")
 stopifnot(identical(by_valid$valid, c("FALSE", "TRUE")), identical(by_valid$n, c(1L, 1L)))
 fails(count_sessions(iat, by = "visit"), "no column 'visit'")

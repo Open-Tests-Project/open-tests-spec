@@ -1,6 +1,6 @@
 {
   "repository": "open-tests-spec",
-  "commit": "b576d60b2f4cfac40708bbd90134120ddd5a4296",
+  "commit": "27837bf7628397ec47395e2f664f98dcc7674442",
   "files": [
     {
       "from": "scripts/shared_files.py",
@@ -10,42 +10,42 @@
     {
       "from": "iat/export/iat-export-20270119-0905.zip",
       "to": "inst/extdata/iat-export-20270119-0905.zip",
-      "sha256": "0841389fff48e69f11fc4c9dac806e87b8253b2bd93741bedb10da9a7139134b"
+      "sha256": "ac38e83585ceb8ce2501d39dd23a27c10aab271d03b3bd7e9ab3ac98ee770744"
     },
     {
       "from": "trail-making/export/tmt-export-20270119-0905.zip",
       "to": "inst/extdata/tmt-export-20270119-0905.zip",
-      "sha256": "2969f8c55c22ffa5c2b6a58fc16cf26836dea8b15325a139fb2a5e40c458802b"
+      "sha256": "a562f5c2278c9f1d99810c6414f1ebd50a25570d2bc9f6e8fbc84ef727a8facb"
     },
     {
       "from": "decision-tasks/export/decision-tasks-export-20270119-0905.zip",
       "to": "inst/extdata/decision-tasks-export-20270119-0905.zip",
-      "sha256": "db23f5d47fce2f244df459fc2ba8912d9f0efa368c6b1e28f085f69ca674817b"
+      "sha256": "8c0923dc38b29b11e9d62440b0db5bb2de436c13debfd0dec9691b03e7e58f61"
     },
     {
       "from": "iat/export/codebook.csv",
       "to": "tests/shared/iat-codebook.csv",
-      "sha256": "10c9d09f2f13357ef0b35fde7a1204bd6f2c9cc3acb8bb71bfb5b57dfa118f4b"
+      "sha256": "72e76454689f90fef4789bfda0afc28836e844f3d6357fc8210a3c10fa217301"
     },
     {
       "from": "iat/export/sessions.csv",
       "to": "tests/shared/iat-sessions.csv",
-      "sha256": "40830f170ef50b3e610af1ba1cf51a2c9481bb7e3ff894d5b20f11e32443c1f6"
+      "sha256": "9e86eb7dfde4f3d518c3a8e6221a41f3ff7a5ac8c1924ea236e1f01ef17e79ef"
     },
     {
       "from": "trail-making/export/sessions.csv",
       "to": "tests/shared/tmt-sessions.csv",
-      "sha256": "a69c8fa05557950d736160a57fbd5f5ecf62468f1653d09cafda313b66d70cb4"
+      "sha256": "e5e25ed6dc9b42dc5bd548a2866c8cbacddd141a1a41b9b98e85425197b910f4"
     },
     {
       "from": "trail-making/export/targets.csv",
       "to": "tests/shared/tmt-targets.csv",
-      "sha256": "dc6ff541e9882eb1aff0cd2ad959855ebe39c41058a936dda9ce07dd2506c902"
+      "sha256": "48a7661c71f1077de26d0c5e912eccc2db7c877b61aeeb4a2a822da089c1f230"
     },
     {
       "from": "decision-tasks/export/sessions.csv",
       "to": "tests/shared/decision-tasks-sessions.csv",
-      "sha256": "169a51e5450fdd618b9da6bea596fe6eec8b1b413663d3305249ddb9b233e21d"
+      "sha256": "fb1a4b6e6b6e602dc887b464778bc2ffff5eb2c1b8a20eb85323433aacd7d8bd"
     },
     {
       "from": "decision-tasks/export/scores.csv",

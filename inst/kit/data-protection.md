@@ -24,7 +24,7 @@ attach it to your application.*
 | The session | The date and time it began and ended, the test and its language, the settings of the study, and a time point if the researcher sets one |
 | The answers, IAT | Every trial: the word or picture, the response time, the errors; the score |
 | The answers, trail making | The time of every circle, the mistakes, the interruptions, every touch and the line that was drawn; the hand used, only if the researcher records it |
-| The device | Its model, the version of its system and of the app, the size of the screen and of the text |
+| The device | Its model, the version of its system and of the app, the app's measurement version (a number that says whether the app measured in the same way), the size of the screen and of the text |
 
 Nothing else is recorded: no location, no contacts, no sound, no camera,
 and no identifier of the device or of its owner.
@@ -61,10 +61,12 @@ the sessions with that code on the device and in the exported files.
   it is destroyed.]
 - **A device that is lost or reset loses the sessions not yet exported.**
   [We export at the end of every day.]
-- **The last exported file stays in the app's temporary storage** until the
-  next export or until the app is removed; deleting sessions in the app does
-  not remove it. [At the end of the study we remove the app from the
-  devices.]
+- **The last exported file is in the app's temporary storage** until the
+  next export. On iPhone and iPad the app removes it when sessions are
+  deleted and each time it starts (IAT from 2.1.1, trail making from 1.0.1);
+  on Android, each time it starts afresh. Earlier versions left it there
+  until the next export or until the app was removed. [At the end of the
+  study we remove the app from the devices.]
 - **Earlier versions for iPhone and iPad** (IAT 2.1, trail making 1.0) left
   the saved sessions in the backups of the device. A backup made with them
   holds those sessions until the device replaces it.

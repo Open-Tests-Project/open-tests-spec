@@ -53,6 +53,7 @@ known_columns <- function() {
     )),
     of_type("integer", c(
       "band", "scored_trials", "fast_trials", "slow_trials", "errors",
+      "measurement_version",
       "block", "trial",
       "countdown_s", "sheet", "near_trail", "position", "mistakes_before",
       "choices", "answered", "interruptions", "number", "item", "delay_place"

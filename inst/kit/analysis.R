@@ -96,6 +96,6 @@ cat("\n")
 cat(sprintf("%s, opentests %s\n", R.version.string, utils::packageVersion("opentests")))
 if (!simulated) {
   print(study$exports, row.names = FALSE)
-  print(unique(sessions[c("app_version", "app_build", "system", "test_version", "test_file_sha256")]),
-        row.names = FALSE)
+  ran <- c("app_version", "app_build", "measurement_version", "system", "test_version", "test_file_sha256")
+  print(unique(sessions[intersect(ran, names(sessions))]), row.names = FALSE)
 }

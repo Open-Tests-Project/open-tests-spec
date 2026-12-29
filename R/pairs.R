@@ -10,6 +10,13 @@
 #' says how many of each there were, so that the numbers can go into the
 #' report.
 #'
+#' An app raises its measurement version (the column `measurement_version`)
+#' when it changes what it measures: the timing, what is shown, the
+#' procedure. A participant whose two sessions ran on the same system with
+#' two different numbers was not measured twice in the same way, and a
+#' warning names how many there are. They are kept: whether they count is
+#' the researcher's decision.
+#'
 #' @param sessions The sessions table of an export.
 #' @param by The column that tells the two measurements apart, such as
 #'   `"time_point"` or `"response_input"`.
@@ -88,10 +95,12 @@ pair_sessions <- function(sessions, by, score = "d_score", levels = NULL,
         rows[!duplicated(who[rows], fromLast = TRUE)]
       }
     }
-    stats::setNames(sessions[[score]][rows], who[rows])
+    rows
   }
-  first <- one_side(levels[1])
-  second <- one_side(levels[2])
+  first_rows <- one_side(levels[1])
+  second_rows <- one_side(levels[2])
+  first <- stats::setNames(sessions[[score]][first_rows], who[first_rows])
+  second <- stats::setNames(sessions[[score]][second_rows], who[second_rows])
 
   everyone <- union(names(first), names(second))
   pairs <- data.frame(
@@ -107,10 +116,42 @@ pair_sessions <- function(sessions, by, score = "d_score", levels = NULL,
     sum(complete), if (sum(complete) == 1L) " has" else "s have", levels[1], levels[2],
     sum(!complete), sum(no_code), if (sum(no_code) == 1L) "" else "s"
   ))
+  measured_apart <- measured_differently(
+    sessions,
+    first_rows[match(pairs[[id]][complete], who[first_rows])],
+    second_rows[match(pairs[[id]][complete], who[second_rows])]
+  )
+  if (sum(measured_apart) > 0L) {
+    warning(sprintf(
+      "%d participant%s the two sessions with different measurement versions of the app (%s): the app changed what it measures in between. count_sessions() shows which versions there are.",
+      sum(measured_apart), if (sum(measured_apart) == 1L) " has" else "s have",
+      paste(utils::head(pairs[[id]][complete][measured_apart], 5), collapse = ", ")
+    ), call. = FALSE)
+  }
   pairs <- pairs[complete, , drop = FALSE]
   rownames(pairs) <- NULL
   attr(pairs, "levels") <- levels
   pairs
+}
+
+# Whether the two sessions of each pair, given by their rows, were measured
+# with different measurement versions. The number is one app's on one system,
+# so it is compared only where both sessions name the same system; a session
+# from before the apps wrote the number does not say, and is not counted.
+measured_differently <- function(sessions, first_rows, second_rows) {
+  if (!"measurement_version" %in% names(sessions)) {
+    return(rep(FALSE, length(first_rows)))
+  }
+  version <- sessions$measurement_version
+  one <- version[first_rows]
+  other <- version[second_rows]
+  apart <- !is.na(one) & !is.na(other) & one != other
+  if ("system" %in% names(sessions)) {
+    system <- as.character(sessions$system)
+    apart <- apart & !is.na(system[first_rows]) & !is.na(system[second_rows]) &
+      system[first_rows] == system[second_rows]
+  }
+  apart
 }
 
 #' Count the sessions that belong together
@@ -122,8 +163,11 @@ pair_sessions <- function(sessions, by, score = "d_score", levels = NULL,
 #'
 #' @param export What [read_export()] or [read_exports()] gave.
 #' @param by The columns to count by. Left out, they are the test and its
-#'   version, the way of answering, the time point, the system and the app's
-#'   version, as far as the kind of export has them.
+#'   version, the way of answering, the time point, the system, the app's
+#'   version and its measurement version, as far as the kind of export has
+#'   them. The measurement version is the number an app raises when it
+#'   changes what it measures: sessions of one system with one number were
+#'   measured in the same way, whatever the app's version.
 #'
 #' @return A data frame with one row for each group and its number of
 #'   sessions, `n`.
@@ -140,7 +184,7 @@ count_sessions <- function(export, by = NULL) {
   if (is.null(by)) {
     by <- intersect(
       c("test_id", "test_version", "response_input", "input", "time_point",
-        "system", "app_version"),
+        "system", "app_version", "measurement_version"),
       names(sessions)
     )
   }

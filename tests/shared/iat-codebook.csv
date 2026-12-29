@@ -57,5 +57,6 @@ sessions,slow_trials,integer,"Trials of the scored blocks slower than the upper 
 sessions,mean_latency_ms,number,"Mean latency, in milliseconds, of the trials the score is computed from."
 sessions,d_odd,number,"D from the odd-numbered trials of each scored block, in the reference direction. With d_even, for the split-half reliability of a sample. Empty when the session is not valid."
 sessions,d_even,number,"D from the even-numbered trials of each scored block, in the reference direction. Empty when the session is not valid."
+sessions,measurement_version,integer,"The app's measurement version: a whole number the app raises only when a change touches what is measured (the timing, what is shown and where, the procedure, how an answer is taken). Sessions of one app with one number were measured in the same way, whatever the app's version. Empty when the session does not say."
 sessions,d_pair_1,number,"The ratio of pair 1 of the scored blocks on its own, in the reference direction. With per-pair scoring, d_score is the mean of these. Empty when the session is not valid or the test has fewer pairs."
 sessions,d_pair_2,number,"The ratio of pair 2 of the scored blocks on its own, in the reference direction. With per-pair scoring, d_score is the mean of these. Empty when the session is not valid or the test has fewer pairs."
