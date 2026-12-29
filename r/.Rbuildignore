@@ -1,0 +1,8 @@
+^LICENSE\.md$
+^shared\.json$
+^scripts$
+^validation$
+^\.github$
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.md$
