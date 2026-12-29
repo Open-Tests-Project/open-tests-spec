@@ -13,7 +13,8 @@ Description: Reads the zip a researcher exports from an app of the Open Tests
     agreement and an equivalence test. It computes no norms and makes no
     diagnostic claim.
 License: MIT + file LICENSE
-URL: https://github.com/Open-Tests-Project
+URL: https://github.com/Open-Tests-Project/open-tests-spec/tree/main/r
+BugReports: https://github.com/Open-Tests-Project/open-tests-spec/issues
 Depends: R (>= 3.6.0)
 Imports: jsonlite, stats, utils
 Suggests: digest

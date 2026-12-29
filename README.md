@@ -57,6 +57,7 @@ texts/                what every app says alike, in Markdown
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
+r/                    the R package `opentests`, which reads what the apps export and works out the figures of a validation study
 sources.json          where each file of an app that is not connected was taken from
 scripts/              what an app uses to take the files, to keep its measurement version and to make its releases, and the checks described below
 workflows/            what an app asks GitHub to do, the same in every app: the releases
@@ -123,6 +124,24 @@ not the one recorded, when one named is missing, or when the code's number
 is not the file's. Whoever changed the file then decides, and the decision is
 in the history of `measurement.json`. A session saved before an app had the
 number does not have it, and its column is empty.
+
+## The R package
+
+[`r/`](r/README.md) is `opentests`, an R package for whoever analyses the
+data: it reads the zip a researcher exports from an app, checks each file
+against the size and the SHA-256 the app wrote down, gives the tables with
+the right types, and works out what a validation study reports. It has a
+kit for such a study: a preregistration to fill in, the script of its
+analysis, a script for the sample size and a sheet for an ethics board.
+
+    remotes::install_github("Open-Tests-Project/open-tests-spec", subdir = "r")
+
+It lives here because it reads what this repository describes: a change to
+the export and the change to its reader are one commit. A package must
+hold its files inside its own folder, so `r/` has copies of the three
+example exports and of their tables; `r/copies.json` lists them, and
+[`scripts/check_r.py`](scripts/check_r.py) says whether each is still the
+file it comes from (`--update` writes them again).
 
 ## The releases
 
@@ -463,7 +482,9 @@ still the ones that script writes. For
 the last one it fetches the commit of `iat-ios` that `sources.json` records
 and puts it next to this repository. `.github/workflows/design.yml` runs the
 check of `design/`, which its README describes, and
-`.github/workflows/editor.yml` runs the tests of `editor/iat/`.
+`.github/workflows/editor.yml` runs the tests of `editor/iat/`, and
+`.github/workflows/r.yml` runs `scripts/check_r.py`, builds the R package
+and runs R's own check on it, with its tests.
 
 ## Known to be tied to one platform
 

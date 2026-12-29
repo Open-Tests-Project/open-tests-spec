@@ -26,12 +26,21 @@ Version 0.1.0. It is not on CRAN.
 
 ## Install
 
-The package needs R 3.6 or later and the package `jsonlite`. From a copy of
-this repository:
+The package needs R 3.6 or later and the package `jsonlite`. It is the
+folder `r/` of the project's shared repository,
+[`open-tests-spec`](https://github.com/Open-Tests-Project/open-tests-spec).
+From GitHub, with the package `remotes`:
+
+```r
+install.packages("remotes")
+remotes::install_github("Open-Tests-Project/open-tests-spec", subdir = "r")
+```
+
+Or from a copy of that repository:
 
 ```r
 install.packages("jsonlite")
-install.packages("path/to/opentests-r", repos = NULL, type = "source")
+install.packages("path/to/open-tests-spec/r", repos = NULL, type = "source")
 ```
 
 Checking the files' fingerprints needs R 4.5 or later, or the package
@@ -210,10 +219,10 @@ time with 10 pairs, and 94.7% with 30 and with 100. So with few pairs they
 are a little too narrow.
 
 **The reader is held to the shared examples.** The three zips in
-`inst/extdata` and the tables in `tests/shared` are copies of files of
-`open-tests-spec`, taken from one commit; `shared.json` records the commit
-and the SHA-256 of each, and `python3 scripts/shared_files.py check` says
-whether they are unchanged. A test fails when the apps write a column whose
+`inst/extdata` and the tables in `tests/shared` are copies of files of this
+repository, which a package must hold inside its own folder; `copies.json`
+lists them, and `python3 scripts/check_r.py`, run from the repository's top
+folder and on GitHub, says whether each is still the file it comes from. A test fails when the apps write a column whose
 type has not been decided here.
 
 **The simulated study gives what its model says.** In a simulated study of

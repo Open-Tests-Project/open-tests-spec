@@ -1,0 +1,44 @@
+{
+  "copies": [
+    {
+      "from": "iat/export/iat-export-20270119-0905.zip",
+      "to": "inst/extdata/iat-export-20270119-0905.zip"
+    },
+    {
+      "from": "trail-making/export/tmt-export-20270119-0905.zip",
+      "to": "inst/extdata/tmt-export-20270119-0905.zip"
+    },
+    {
+      "from": "decision-tasks/export/decision-tasks-export-20270119-0905.zip",
+      "to": "inst/extdata/decision-tasks-export-20270119-0905.zip"
+    },
+    {
+      "from": "iat/export/codebook.csv",
+      "to": "tests/shared/iat-codebook.csv"
+    },
+    {
+      "from": "iat/export/sessions.csv",
+      "to": "tests/shared/iat-sessions.csv"
+    },
+    {
+      "from": "trail-making/export/sessions.csv",
+      "to": "tests/shared/tmt-sessions.csv"
+    },
+    {
+      "from": "trail-making/export/targets.csv",
+      "to": "tests/shared/tmt-targets.csv"
+    },
+    {
+      "from": "decision-tasks/export/sessions.csv",
+      "to": "tests/shared/decision-tasks-sessions.csv"
+    },
+    {
+      "from": "decision-tasks/export/scores.csv",
+      "to": "tests/shared/decision-tasks-scores.csv"
+    },
+    {
+      "from": "decision-tasks/export/choices.csv",
+      "to": "tests/shared/decision-tasks-choices.csv"
+    }
+  ]
+}

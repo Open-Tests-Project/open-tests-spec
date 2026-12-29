@@ -1,0 +1,55 @@
+# Checks the R package in r/ on GitHub at every push and pull request: its
+# copies of this repository's example exports are those files, and the
+# package builds and passes R's own check with its tests. The package
+# reads what the apps export, so a change to an example export shows here
+# as well.
+name: R package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: r-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  r:
+    name: R package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The copies in r/ are the files they come from
+        run: python3 scripts/check_r.py
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      # jsonlite is what the package needs; digest lets its tests compare
+      # the fingerprints on an R before 4.5 too.
+      - name: Install what the package needs
+        run: install.packages(c("jsonlite", "digest"))
+        shell: Rscript {0}
+
+      - name: Build the package and run R's check, with the tests
+        run: |
+          R CMD build r
+          R CMD check --no-manual opentests_*.tar.gz
+
+      - name: The check found no error and no warning
+        run: |
+          tail -5 opentests.Rcheck/00check.log
+          ! grep -E "^Status:.*(ERROR|WARNING)" opentests.Rcheck/00check.log
+
+      - name: Show the tests' output when the check fails
+        if: failure()
+        run: cat opentests.Rcheck/tests/*.Rout* || true

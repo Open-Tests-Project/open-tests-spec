@@ -1,6 +1,5 @@
 ^LICENSE\.md$
-^shared\.json$
-^scripts$
+^copies\.json$
 ^validation$
 ^\.github$
 ^.*\.Rproj$
