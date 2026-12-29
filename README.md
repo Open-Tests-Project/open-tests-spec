@@ -15,6 +15,9 @@ what a validation study reports.
 - **It works out four figures** for two measurements of the same people:
   split-half reliability, the intraclass correlation, the limits of
   agreement and an equivalence test.
+- **It has a kit for a validation study**: a preregistration to fill in and
+  the script of its analysis, which runs on a simulated study before any
+  participant is tested.
 
 It computes no norms and no cut-offs, and it makes no diagnostic claim. Like
 the apps, it sends nothing anywhere.
@@ -138,6 +141,42 @@ The differences are always the second measurement minus the first.
 not matter is a decision about the test, to be made and preregistered before
 the data are seen.
 
+## A validation study, before any data exist
+
+```r
+study_kit("my-study")
+#> Written to 'my-study': analysis.R, preregistration.md, sample-size.R.
+#> Start with preregistration.md.
+```
+
+The kit is three files for one study: the same people take an Implicit
+Association Test with a keyboard and on the touch screen, at two time points.
+
+| File | What it is |
+|---|---|
+| `preregistration.md` | A draft to fill in and register before the first participant: the question, the design, who takes part and how many, which sessions count, the margin, the analyses. Its notes explain each choice |
+| `analysis.R` | The analysis the draft describes. It runs as it is on a simulated study, and on the real exports once one line is changed |
+| `sample-size.R` | For several sizes of the study, how often the equivalence test succeeds and how wide the interval of the retest agreement is |
+
+It is a starting point to change, not a rule, and it decides nothing that
+only the researcher can decide: the margin has to be chosen and argued for.
+
+The simulated study comes from `simulate_iat_study()`, which makes up a
+sessions table with the columns of a real export:
+
+```r
+sessions <- simulate_iat_study(n = 100, seed = 1)
+```
+
+It makes up scores, not trials: what stays the same for a person, what a
+person brings to one day, and the error of measurement, each with a standard
+deviation that can be set, plus a shift between the two ways of answering
+and between test and retest, sessions that are not valid and sessions that
+never took place. Its defaults give a reliability of 0.80 and a retest
+agreement of 0.53, round figures of the size reported for the IAT (Greenwald
+et al., 2022). **What it gives are not data**, and every session of it has
+the test id `simulated-iat`.
+
 ## What has been verified
 
 **The statistics give what other people's packages give.**
@@ -163,13 +202,20 @@ and the SHA-256 of each, and `python3 scripts/shared_files.py check` says
 whether they are unchanged. A test fails when the apps write a column whose
 type has not been decided here.
 
-**The tests notice faults.** 39 faults were put into the code, one at a time
+**The simulated study gives what its model says.** In a simulated study of
+20,000 participants the reliability, the retest agreement, the agreement of
+two conditions on one day, the two shifts and the shares of lost and invalid
+sessions each come out at the figure the model implies.
+
+**The tests notice faults.** 51 faults were put into the code, one at a time
 (a fingerprint not compared, a flag turned round, a formula changed, the
 difference taken the other way round, and so on): the tests failed for every
 one.
 
 **Not verified:** nothing here has been used on the data of a real study or
-read by a statistician outside the project. No export from a real device has
+read by a statistician outside the project. The preregistration draft has
+not been read by a researcher who has registered such a study, and nobody
+has filled it in. No export from a real device has
 been read with it, only the shared examples. It was run on R 4.6.2 on a Mac,
 and on no other version or system.
 
@@ -187,8 +233,9 @@ To repeat the comparison with the other packages, install `irr`, `psych`,
 
 ## Not there yet
 
-- A simulated study and a preregistration template, to try the whole
-  analysis before any data are collected.
+- Kits for other studies: retest alone, and trail making by drawing and by
+  tapping.
+- A simulation of trials, not only of scores.
 - A report that puts the figures of a validation study into its tables.
 - Split-half reliability from many random splits of the trials. It needs the
   IAT's scoring in R, held to the shared vectors like the apps' cores.
@@ -203,6 +250,10 @@ To repeat the comparison with the other packages, install `irr`, `psych`,
 - Bland, J. M., & Altman, D. G. (1999). Measuring agreement in method
   comparison studies. *Statistical Methods in Medical Research, 8*(2),
   135–160. <https://doi.org/10.1177/096228029900800204>
+- Greenwald, A. G., Brendl, M., Cai, H., Cvencek, D., Dovidio, J. F., Friese,
+  M., … Wiers, R. W. (2022). Best research practices for using the Implicit
+  Association Test. *Behavior Research Methods, 54*(3), 1161–1180.
+  <https://doi.org/10.3758/s13428-021-01624-3>
 - Lakens, D. (2017). Equivalence tests: A practical primer for t tests,
   correlations, and meta-analyses. *Social Psychological and Personality
   Science, 8*(4), 355–362. <https://doi.org/10.1177/1948550617697177>
