@@ -345,8 +345,9 @@ and the two checks with the R package `tempodisco` 2.1.0 in all 66.
 Each session is one JSON file, with the fields the other tests have for the
 same things: `id`, `startedAt`, `finishedAt`, `participant`, `test` (id,
 version, name, language, and the file's SHA-256 when it was loaded from
-one) and `environment` (the app, the device, the system, how time was
-measured, the size of the window and of the text). Besides these:
+one) and `environment` (the app, its measurement version, the device, the
+system, how time was measured, the size of the window and of the text).
+Besides these:
 
 - `rewards`, as in the test file;
 - `timePoint`, the researcher's label for when in a study the session took
@@ -430,6 +431,7 @@ Each table starts with `session_id`, `participant`, `time_point`, `test_id`,
 | `interruptions` | How many in all | |
 | `seed`, `seed_fixed` | The seed; whether the researcher set it | |
 | `device_model`, `system`, `system_version`, `display_hz`, `app_version`, `app_build`, `window_width`, `window_height`, `text_scale`, `test_file_sha256` | As in the other tests | As in the other tests |
+| `measurement_version` | The app's measurement version (see the README, "The measurement version"); empty when the session does not have it | whole number |
 
 **scores**: one row for each score, also when there is none and `reason` says
 why.

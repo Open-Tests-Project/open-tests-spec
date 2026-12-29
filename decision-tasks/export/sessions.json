@@ -71,7 +71,7 @@
    {"number": 45, "part": "money", "practice": false, "delayPlace": 7, "trial": 6, "sooner": 15.625, "soonerShown": 16, "later": 1000, "delay": {"count": 25, "unit": "years"}, "soonerSide": "right", "answer": "later", "responseMs": 668.3, "interruptions": []}
   ],
   "results": [{"part": "money", "points": [992.1875, 960.9375, 867.1875, 679.6875, 351.5625, 101.5625, 23.4375], "k": 0.005082298371723366, "ed50Days": 196.7613718949972, "area": 0.10997192633470226, "rises": false, "flat": false}],
-  "environment": {"app": "decision-tasks", "appVersion": "0.1", "appBuild": "1", "onsetClock": "frame", "responseClock": "touch", "deviceModel": "iPhone17,1", "system": "iOS", "systemVersion": "27.0", "displayHz": 120, "windowWidth": 402, "windowHeight": 874, "textScale": 1}
+  "environment": {"app": "decision-tasks", "appVersion": "0.1", "appBuild": "1", "measurementVersion": 1, "onsetClock": "frame", "responseClock": "touch", "deviceModel": "iPhone17,1", "system": "iOS", "systemVersion": "27.0", "displayHz": 120, "windowWidth": 402, "windowHeight": 874, "textScale": 1}
  },
  {
   "format": "open-tests/decision-session",
@@ -309,7 +309,7 @@
    {"part": "money", "points": [12272.666015625, 11838.662109375, 10440.205078125, 7980.849609375, 3881.923828125, 1036.787109375, 217.001953125], "k": 0.005982886197023994, "ed50Days": 167.14340989762096, "area": 0.09495497518822724, "rises": false, "flat": false},
    {"part": "piccola", "points": [96.875, 96.875, 34.375], "k": 0.005130277365144332, "ed50Days": 194.9212350182292, "area": 0.6652353553502167, "rises": false, "flat": false}
   ],
-  "environment": {"app": "decision-tasks", "appVersion": "0.1", "appBuild": "1", "onsetClock": "frame", "responseClock": "touch", "deviceModel": "Pixel 8", "system": "Android", "systemVersion": "15", "displayHz": 60, "windowWidth": 411.45, "windowHeight": 890.25, "textScale": 1.15}
+  "environment": {"app": "decision-tasks", "appVersion": "0.1", "appBuild": "1", "measurementVersion": 2, "onsetClock": "frame", "responseClock": "touch", "deviceModel": "Pixel 8", "system": "Android", "systemVersion": "15", "displayHz": 60, "windowWidth": 411.45, "windowHeight": 890.25, "textScale": 1.15}
  },
  {
   "format": "open-tests/decision-session",
@@ -641,7 +641,7 @@
    {"number": 4, "part": "delay", "practice": false, "delayPlace": 15, "trial": 4, "sooner": 100, "soonerShown": 100, "later": 200, "delay": {"count": 20, "unit": "years"}, "soonerSide": "right", "answer": "later", "responseMs": 1489.3, "interruptions": []}
   ],
   "results": [{"part": "delay", "k": 0.00013689253935660506, "ed50Days": 7305.0, "limit": "lowest"}],
-  "environment": {"app": "decision-tasks", "appVersion": "0.1", "appBuild": "1", "onsetClock": "frame", "responseClock": "touch", "deviceModel": "Pixel 8", "system": "Android", "systemVersion": "15", "displayHz": 60, "windowWidth": 411.45, "windowHeight": 890.25, "textScale": 1.15}
+  "environment": {"app": "decision-tasks", "appVersion": "0.1", "appBuild": "1", "measurementVersion": 1, "onsetClock": "frame", "responseClock": "touch", "deviceModel": "Pixel 8", "system": "Android", "systemVersion": "15", "displayHz": 60, "windowWidth": 411.45, "windowHeight": 890.25, "textScale": 1.15}
  },
  {
   "format": "open-tests/decision-session",

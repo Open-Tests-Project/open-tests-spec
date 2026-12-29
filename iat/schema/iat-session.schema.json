@@ -323,6 +323,14 @@
           "type": "string",
           "description": "The app's build number."
         },
+        "measurementVersion": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "The app's measurement version: a whole number from 1 that the app raises only when a change touches what is measured (the timing, what is shown and where, the procedure, how an answer is taken). Left out by a session saved before the apps wrote it."
+        },
         "deviceModel": {
           "type": "string",
           "description": "The device's model."

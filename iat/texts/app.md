@@ -101,6 +101,7 @@ Per informazioni dettagliate si rimanda al [sito del Project Implicit](https://i
 | firstPairing | First pairing | Primo abbinamento |
 | random | Random | Casuale |
 | pairingFirst | {pairing} first | Prima {pairing} |
+| pairingByParticipant | From the participant code | Dal codice partecipante |
 | timePoint | Time point | Momento della rilevazione |
 | timePointNone | None | Nessuno |
 | answers | Answers | Risposte |
@@ -130,11 +131,11 @@ Se disattivato, il test termina con una schermata di ringraziamento. Il punteggi
 
 ### en
 
-The pairing shown in the first combined blocks. The order shifts the score a little: balance it across participants, or leave it random.
+The pairing shown in the first combined blocks. The order shifts the score a little: balance it across participants, or leave it random. "From the participant code" balances it for you: a participant always has the same order, and codes that end in a number take turns.
 
 ### it
 
-L'abbinamento mostrato nei primi blocchi combinati. L'ordine sposta leggermente il punteggio: bilancialo tra i partecipanti, oppure lascialo casuale.
+L'abbinamento mostrato nei primi blocchi combinati. L'ordine sposta leggermente il punteggio: bilancialo tra i partecipanti, oppure lascialo casuale. "Dal codice partecipante" lo bilancia per te: un partecipante ha sempre lo stesso ordine, e i codici che finiscono con un numero si alternano.
 
 ## timePointFooter
 

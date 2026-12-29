@@ -33,6 +33,13 @@
       "type": "string",
       "description": "The participant code the researcher typed. May be empty."
     },
+    "timePoint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The researcher's label for when in a study the session took place (before, after, 2). Left out when none was set; never empty and without spaces around it."
+    },
     "handUsed": {
       "enum": [
         "left",
@@ -744,6 +751,14 @@
         "appBuild": {
           "type": "string",
           "description": "The app's build number."
+        },
+        "measurementVersion": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "The app's measurement version: a whole number from 1 that the app raises only when a change touches what is measured (the timing, what is shown and where, the procedure, how an answer is taken). Left out by a session saved before the apps wrote it."
         },
         "deviceModel": {
           "type": "string",

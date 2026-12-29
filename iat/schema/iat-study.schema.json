@@ -34,9 +34,10 @@
         "random",
         "referenceFirst",
         "referenceLast",
+        "byParticipant",
         null
       ],
-      "description": "Which pairing the first combined blocks show. random: as the test's counterbalancing decides."
+      "description": "Which pairing the first combined blocks show. random: as the test's counterbalancing decides. byParticipant: worked out from the participant code, the same for a participant every time."
     },
     "definition": {
       "$ref": "iat-definition.schema.json"

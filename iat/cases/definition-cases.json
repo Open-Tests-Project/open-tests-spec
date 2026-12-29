@@ -1669,6 +1669,18 @@
       "problems": []
     },
     {
+      "name": "A study that takes the order of pairings from the participant code",
+      "base": "examples/coffee-tea-study",
+      "changes": [
+        {
+          "set": "/pairingOrder",
+          "to": "byParticipant"
+        }
+      ],
+      "schema": "accepts",
+      "problems": []
+    },
+    {
       "name": "A study with an order of pairings that does not exist",
       "base": "examples/coffee-tea-study",
       "changes": [

@@ -1,0 +1,145 @@
+{
+  "format": "open-tests/iat-pairing-order-cases",
+  "formatVersion": 1,
+  "description": [
+    "The pairing order \"byParticipant\": which pairing a session shows first, from the participant code alone. ../spec.md, \"Sides and pairing order\", has the rule; ../reference/reference_pairing.py works it out.",
+    "Each case is a participant code as a researcher may type it, with the answer: true when the reference pairing comes first, false when it comes last, null when the code is empty and the order is drawn as with \"random\"."
+  ],
+  "cases": [
+    {
+      "name": "A code that ends in an odd digit: the reference pairing first",
+      "participant": "P01",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "The next code: the reference pairing last",
+      "participant": "P02",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "Only the last digit counts",
+      "participant": "P-10",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "A code that is a number",
+      "participant": "37",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "Zero is even",
+      "participant": "site-3/0",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "A long number is not read as a number: its last digit decides",
+      "participant": "123456789012345678901234567893",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "Digits inside the code do not count",
+      "participant": "P01a",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "A digit of another script is not one of the ten",
+      "participant": "P٣",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "A full-width digit is not one of the ten",
+      "participant": "P３",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "Spaces around the code are not part of it",
+      "participant": "  P01 ",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "A code without a digit at its end: the hash decides",
+      "participant": "anna",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "Another one",
+      "participant": "bruno",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "Small and capital letters are different codes",
+      "participant": "Anna",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "A space inside the code is part of it",
+      "participant": "an na",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "A code with a comma and quotes",
+      "participant": "K-07, \"pilot\"",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "A code in another alphabet",
+      "participant": "Π-α",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "An accented letter written as one character",
+      "participant": "José",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "The same letter written as a letter and an accent: the same code",
+      "participant": "José",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "A digit with a combining accent after it does not end the code",
+      "participant": "P1́",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "A code that is one emoji",
+      "participant": "🙂",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "A zero-width space after the code is a space",
+      "participant": "P02​",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "Line breaks after the code are not part of it",
+      "participant": "P06\n",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "A no-break space before the code is a space",
+      "participant": " luca",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "A zero-width space before the code and an em space after it are spaces",
+      "participant": "​fabio ",
+      "referencePairingFirst": true
+    },
+    {
+      "name": "A unit separator is not a space: it ends the code, which then has no digit at its end",
+      "participant": "P03\u001f",
+      "referencePairingFirst": false
+    },
+    {
+      "name": "An empty code: the order is drawn",
+      "participant": "",
+      "referencePairingFirst": null
+    },
+    {
+      "name": "Only spaces: an empty code",
+      "participant": "   ",
+      "referencePairingFirst": null
+    }
+  ]
+}

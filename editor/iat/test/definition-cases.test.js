@@ -47,7 +47,7 @@ describe("Shared cases of test files", () => {
   test("the file of cases is read", () => {
     assert.equal(shared.format, "open-tests/iat-definition-cases");
     assert.equal(shared.formatVersion, 1);
-    assert.equal(shared.cases.length, 152);
+    assert.equal(shared.cases.length, 153);
     const names = new Set(shared.cases.map((item) => item.name));
     assert.equal(names.size, shared.cases.length, "two cases have the same name");
   });

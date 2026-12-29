@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KINDS = {
     "open-tests/iat-export": ("iat", "iat", ("tests", "timePoints", "from", "before"),
                               ("trials.csv", "sessions.csv", "sessions.json", "codebook.csv")),
-    "open-tests/trail-export": ("trail-making", "tmt", ("tests", "from", "before"),
+    "open-tests/trail-export": ("trail-making", "tmt", ("tests", "timePoints", "from", "before"),
                                 ("sessions.csv", "targets.csv", "sessions.json")),
     "open-tests/decision-export": ("decision-tasks", "decision-tasks", ("tests", "timePoints", "from", "before"),
                                    ("sessions.csv", "scores.csv", "choices.csv", "sessions.json")),

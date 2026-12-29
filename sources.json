@@ -85,6 +85,7 @@
   "writtenHere": [
     "iat/cases/definition-cases.json",
     "iat/cases/draft-cases.json",
+    "iat/cases/pairing-order-cases.json",
     "iat/cases/session-cases.json",
     "iat/definitions/flowers-insects.json",
     "iat/definitions/gender-career.json",
@@ -96,6 +97,7 @@
     "iat/export/sessions.json",
     "iat/export/trials.csv",
     "iat/reference/reference_export.py",
+    "iat/reference/reference_pairing.py",
     "iat/schema/iat-definition.schema.json",
     "iat/schema/iat-session.schema.json",
     "iat/schema/iat-study.schema.json",

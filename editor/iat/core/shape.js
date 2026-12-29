@@ -189,7 +189,7 @@ const studyFile = record({
   formatVersion: wholeNumber,
   name: optional(text),
   showScoreToParticipant: optional(yesOrNo),
-  pairingOrder: optional(oneOf("random", "referenceFirst", "referenceLast")),
+  pairingOrder: optional(oneOf("random", "referenceFirst", "referenceLast", "byParticipant")),
   definition,
 });
 

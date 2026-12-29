@@ -22,11 +22,12 @@ iat/                  the Implicit Association Test
   schema/             the JSON Schemas of the test file, of the study file and of a saved session
   cases/              test and study files an app must refuse, with the reason, and files it must accept;
                       tests being written in an editor, and what each must be afterwards;
-                      saved sessions an app must read or refuse
+                      saved sessions an app must read or refuse;
+                      participant codes with the pairing order each gives
   vectors/            trial data with the score each one must give
   export/             saved sessions, and the three tables every app must write from them;
                       selections of them, and a zip as a researcher takes it away
-  reference/          the export in Python, written apart from any app
+  reference/          the export and the pairing order from a participant code in Python, written apart from any app
   features/           what the app does, as Gherkin scenarios
 trail-making/         the trail making test
   spec.md             the test file, how a sheet is generated, what a touch means, what is saved
@@ -57,7 +58,7 @@ design/               the colours and sizes of the apps, each named by its role,
 editor/               web pages that write and check a test file, one folder a test:
   iat/                the IAT's, held to the cases of iat/
 sources.json          where each file of an app that is not connected was taken from
-scripts/              what an app uses to take the files, and the check described below
+scripts/              what an app uses to take the files and to keep its measurement version, and the checks described below
 ```
 
 ## Rules
@@ -73,6 +74,54 @@ scripts/              what an app uses to take the files, and the check describe
 - **Scenarios say what a person does and sees,** not which control is used.
   The code behind each step is written once per platform, in the app. A
   scenario that only one platform can run stays in that app's repository.
+
+## The measurement version
+
+A saved session names the version and the build of the app that ran it. An
+app's version changes for many reasons that leave the measurement alone (a
+translation, a new screen in the settings, a fix to the export), so from the
+version a researcher cannot tell which sessions were measured in the same
+way, and a study that lasts months sees several.
+
+Each app therefore has a second number, its **measurement version**: a whole
+number that starts at 1, is saved in every session as
+`environment.measurementVersion`, and is exported as the column
+`measurement_version` of the sessions table. An app raises it by one with a
+change that touches what is measured, and with no other:
+
+- **the timing**: which clock gives the moment something appears and the
+  moment of an answer, when a stimulus or a sheet is shown, the pauses;
+- **what is shown during a trial or a sheet, and where**: the sizes, places,
+  fonts and colours of what the participant answers to and answers with;
+- **the procedure**: the order and count of what is shown, what happens on a
+  mistake, what counts as an answer;
+- **how an answer is taken**: the handling of a touch, a key or a pencil.
+
+Not with a change to a test file, which has its own `version`, nor to the
+scoring, which a session carries with it and which can be worked out again
+from what is saved.
+
+The number is one app's on one platform: 2 on iOS and 2 on Android say
+nothing about each other, and the session names the app and the system
+beside it. It says that the app's maintainer judged two sessions to be
+measured alike; it does not say that two devices measure alike.
+
+So that the judgment is not skipped by forgetting it, each app has
+`measurement.json` in its top folder: the number, the place in the code
+where the same number is written, the files of the app that measure, each
+with its SHA-256, and a log with one entry for each number, saying what
+changed. [`scripts/measurement.py`](scripts/measurement.py), which the app
+copies, does the work:
+
+    python3 scripts/measurement.py check                    # in the app: are the measuring files the ones recorded?
+    python3 scripts/measurement.py update                   # a measuring file changed, and what is measured did not
+    python3 scripts/measurement.py update --raise "what changed"    # it did: the next number, with its entry in the log
+
+The app runs `check` with its tests, and it fails when a measuring file is
+not the one recorded, when one named is missing, or when the code's number
+is not the file's. Whoever changed the file then decides, and the decision is
+in the history of `measurement.json`. A session saved before an app had the
+number does not have it, and its column is empty.
 
 ## The texts
 
@@ -170,7 +219,7 @@ text, a time limit of half a second and of one, a band for the trail's
 length that the first sheet meets and the second does not) were written
 with the Kotlin core, after faults put into it showed that no case noticed
 them. The IAT
-has 152, 116 to refuse and 36 to accept, for test files and study files; the
+has 153, 116 to refuse and 37 to accept, for test files and study files; the
 Kotlin core finds exactly the listed problems in every one, in its own
 tests. The Swift core does so for the 91 that were there before pictures
 (since `c41343d`; since `c3a3c81` it names each problem by its code and its
@@ -359,7 +408,7 @@ and in [`trail-making/spec.md`](trail-making/spec.md):
 checks what a researcher takes away when the sessions are exported: one zip,
 of all the saved sessions or of a selection. It works out again which
 sessions each selection of `export/selection-cases.json` holds (21 for the
-IAT, 12 for trail making, 22 for decision tasks), and it reads the example zip of each test: is it
+IAT, 19 for trail making, 22 for decision tasks), and it reads the example zip of each test: is it
 a zip any reader opens, does its first file say truthfully what it holds,
 are its tables what the reference writes from the sessions in it. Given the
 name of a zip, it reads that one instead, so an app's own export can be

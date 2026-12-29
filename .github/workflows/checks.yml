@@ -46,6 +46,9 @@ jobs:
           python open-tests-spec/scripts/test_texts.py
           python open-tests-spec/scripts/texts.py tests --check
 
+      - name: The script that keeps an app's measurement version
+        run: python open-tests-spec/scripts/test_measurement.py
+
       - name: The sounds are the ones their script writes
         run: python open-tests-spec/trail-making/sounds/make_sounds.py --check
 

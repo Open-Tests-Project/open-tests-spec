@@ -49,6 +49,7 @@ SESSION_COLUMNS = [
     "window_width", "window_height", "text_scale",
     "test_file_sha256", "time_point", "response_input",
     "error_rate", "slow_trials", "mean_latency_ms", "d_odd", "d_even",
+    "measurement_version",
 ]
 
 CODEBOOK_COLUMNS = ["file", "column", "type", "description"]
@@ -109,6 +110,7 @@ IN_SESSIONS = {
     "mean_latency_ms": ("number", "Mean latency, in milliseconds, of the trials the score is computed from."),
     "d_odd": ("number", "D from the odd-numbered trials of each scored block, in the reference direction. With d_even, for the split-half reliability of a sample. Empty when the session is not valid."),
     "d_even": ("number", "D from the even-numbered trials of each scored block, in the reference direction. Empty when the session is not valid."),
+    "measurement_version": ("integer", "The app's measurement version: a whole number the app raises only when a change touches what is measured (the timing, what is shown and where, the procedure, how an answer is taken). Sessions of one app with one number were measured in the same way, whatever the app's version. Empty when the session does not say."),
 }
 
 PAIR_DESCRIPTION = (
@@ -403,6 +405,7 @@ def session_rows(records):
             test.get("fileSHA256") or "", record.get("timePoint") or "", response_input(record),
             number(figures["errorRate"], 6), str(figures["slowTrials"]), number(figures["meanLatencyMs"], 1),
             number(figures["dOdd"], 6), number(figures["dEven"], 6),
+            whole(environment["measurementVersion"]) if environment.get("measurementVersion") is not None else "",
         ]
         ratios = figures["dPairs"]
         row += [number(ratios[index] if index < len(ratios) else None, 6) for index in range(pair_columns(records))]

@@ -20,6 +20,9 @@ For every test folder that has schema/ and cases/:
   are worked out again here with reference/reference_export.py. For
   decision tasks that reference also says whether the session fits together:
   a file the schema accepts and the reference does not must be refused.
+- when there is cases/pairing-order-cases.json, the pairing order a
+  participant code gives: each answer is worked out again here from the rule
+  in words, and once more with reference/reference_pairing.py.
 - when there is cases/touch-cases.json, the cases of touches on a sheet:
   what each touch gives and what the sheet saves are worked out again here
   with reference/reference_touches.py, and a few things that hold for every
@@ -43,6 +46,7 @@ each case is checked by the app's own tests, which read the same cases.
 """
 import base64
 import copy
+import hashlib
 import importlib.util
 import json
 import re
@@ -474,6 +478,51 @@ def check_decision_sessions(folder, cases, schema, sessions, reference):
     return wrong
 
 
+def check_pairing_orders(folder):
+    """The pairing order a participant code gives, when the folder has the cases."""
+    path = folder / "cases" / "pairing-order-cases.json"
+    if not path.exists():
+        return 0
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    sys.dont_write_bytecode = True
+    module = importlib.util.spec_from_file_location("reference_pairing", folder / "reference" / "reference_pairing.py")
+    reference = importlib.util.module_from_spec(module)
+    module.loader.exec_module(reference)
+
+    def by_the_rule(typed):
+        # The rule of spec.md, written a second time and another way.
+        # Without the spaces and line breaks around it, as this script knows them.
+        code = unicodedata.normalize("NFC", typed)
+        while code and (is_space(code[0]) or code[0] in LINE_BREAKS):
+            code = code[1:]
+        while code and (is_space(code[-1]) or code[-1] in LINE_BREAKS):
+            code = code[:-1]
+        if code == "":
+            return None
+        ends_in_digit = re.search(r"[0-9]\Z", code)
+        if ends_in_digit:
+            return ends_in_digit.group() in "13579"
+        return hashlib.sha256(code.encode("utf-8")).hexdigest()[1] in "02468ace"
+
+    wrong, names = 0, set()
+    for case in cases["cases"]:
+        expected = case["referencePairingFirst"]
+        answers = {"the rule": by_the_rule(case["participant"]),
+                   "the reference": reference.reference_first(case["participant"])}
+        faults = [f"{who} gives {answer}" for who, answer in answers.items() if answer is not expected]
+        if case["name"] in names:
+            faults.append("two cases have this name")
+        names.add(case["name"])
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: pairing order of \"{case['name']}\": the case says {expected}, " + "; ".join(faults))
+    first = sum(1 for case in cases["cases"] if case["referencePairingFirst"] is True)
+    last = sum(1 for case in cases["cases"] if case["referencePairingFirst"] is False)
+    print(f"{folder.name}: {len(cases['cases'])} pairing orders from a participant code "
+          f"({first} reference first, {last} last, {len(cases['cases']) - first - last} drawn), {wrong} wrong")
+    return wrong
+
+
 def check_touches(folder):
     """The cases of touches on a sheet, when the folder has them."""
     path = folder / "cases" / "touch-cases.json"
@@ -740,7 +789,7 @@ def check(folder):
     print(f"{folder.name}: {len(definitions)} definitions and examples, {len(cases['cases'])} cases "
           f"({refused} to refuse, {len(cases['cases']) - refused} to accept), {wrong} wrong")
     return (wrong + check_drafts(folder, definitions, errors_in) + check_sessions(folder, by_format)
-            + check_touches(folder) + check_answers(folder, definitions))
+            + check_touches(folder) + check_answers(folder, definitions) + check_pairing_orders(folder))
 
 
 def main():

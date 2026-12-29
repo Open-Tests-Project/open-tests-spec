@@ -215,7 +215,7 @@ is a unit separator (U+001F), which is a word. A number written with a fraction 
 number belongs (`20.5` trials) is refused, not rounded.
 
 Which files are refused, and for what, is fixed by the cases in
-`cases/definition-cases.json`: 152 files, 116 to refuse and 36 to accept. Each
+`cases/definition-cases.json`: 153 files, 116 to refuse and 37 to accept. Each
 case is one of the tests or examples of this folder with a few changes, or a
 text that is not a test at all, and the problems an app must find in it. A
 problem is named by a code (`unevenTrials`, `sharedStimulus`, …) and by where
@@ -239,8 +239,9 @@ A test together with the research settings of a study:
 ```
 
 `name`, `showScoreToParticipant` and `pairingOrder` (`random`,
-`referenceFirst`, `referenceLast`) are optional; a missing one leaves the
-device's setting as it is. The test inside may be of version 1 or 2.
+`referenceFirst`, `referenceLast`, `byParticipant`) are optional; a missing one leaves the
+device's setting as it is. An app from before `byParticipant` refuses a
+study file that asks for it, as it refuses any order it does not know. The test inside may be of version 1 or 2.
 `examples/coffee-tea-study.json` is one; the schema is
 `schema/iat-study.schema.json`.
 
@@ -347,6 +348,34 @@ balance it across participants. A session can therefore be asked for
 `counterbalancing` decides. The order is met by swapping two categories and
 leaving the rest to chance: the two targets when the file says
 `randomPairingOrder`, the two attributes otherwise.
+
+A researcher who balances the order by hand has to remember, for each
+participant, which one comes next, and a participant tested twice should
+have the same order both times. With `byParticipant` the app takes the
+order from the participant code, so neither has to be remembered:
+
+- the code is taken as it is saved, without the spaces and line breaks
+  around it (those of "Test file", and no others: a zero-width space goes, a
+  unit separator stays), in Unicode's normalization form C; small and
+  capital letters are different;
+- a code whose last character (its last Unicode code point) is one of the
+  digits `0` to `9` has the reference pairing first when that digit is odd,
+  and last when it is even: codes numbered one
+  after the other (`P01`, `P02`, …) take turns, and a sample numbered that
+  way is balanced to within one participant;
+- any other code is decided by the SHA-256 of its UTF-8 bytes: the reference
+  pairing is first when the first byte of the hash is even. That is a coin
+  the code tosses, the same every time; over a sample it comes close to
+  half and half and promises no more;
+- with an empty code there is nothing to go by, and the order is drawn as
+  with `random`.
+
+The same code gives the same order in every test and on every device, so
+the order of a session can be worked out again from its participant code.
+What was shown is saved as always, in `referencePairingFirst`.
+`cases/pairing-order-cases.json` has 27 codes with their order, and
+`reference/reference_pairing.py` works them out in Python, apart from any
+app.
 
 The pairing that comes first is the **reference pairing** when the first
 scored block (the first block of the first scoring pair) has the reference
@@ -485,7 +514,7 @@ session sends nothing anywhere.
 | `scoring` | The scoring rules of the test, as in its file |
 | `score` | `isValid`; `trialCount`, the trials the score is worked out from (so without those under `dropBelowMs`; for a session that is not valid, the count of step 2); `fastCount`; and for a valid session `rawD`, `d` and `band`. Left out when no score could be worked out |
 | `scoreError` | Then, the reason, as written under Scoring |
-| `environment` | `app`, `appVersion`, `appBuild`, `deviceModel`, `system`, `systemVersion`; `displayHz`, the highest refresh rate of the display, when known; `onsetClock` and `responseClock`, in words, how the two moments were taken; `responseInput`, `windowWidth`, `windowHeight` and `textScale`, see below |
+| `environment` | `app`, `appVersion`, `appBuild`, `deviceModel`, `system`, `systemVersion`; `displayHz`, the highest refresh rate of the display, when known; `onsetClock` and `responseClock`, in words, how the two moments were taken; `responseInput`, `windowWidth`, `windowHeight` and `textScale`, see below; `measurementVersion`, the app's measurement version, a whole number from 1 (see the README, "The measurement version"), left out by a session saved before the apps wrote it |
 
 A session stopped before its end is saved with the trials it has.
 
@@ -586,7 +615,9 @@ How the files are written:
 | `device_model`, `system`, `system_version`, `display_hz`, `app_version`, `app_build` | Where the session ran; the refresh rate without decimals |
 | `window_width`, `window_height`, `text_scale` | The size of the app's window with one decimal, and the text size setting with two; empty when the session does not have them |
 | `test_file_sha256`, `time_point`, `response_input` | As in the saved session |
-| `error_rate`, `slow_trials`, `mean_latency_ms`, `d_odd`, `d_even`, `d_pair_1`, `d_pair_2`, … | See Quality and reliability |
+| `error_rate`, `slow_trials`, `mean_latency_ms`, `d_odd`, `d_even` | See Quality and reliability |
+| `measurement_version` | The app's measurement version, as in the saved session; empty when the session does not have it |
+| `d_pair_1`, `d_pair_2`, … | See Quality and reliability |
 
 **codebook**: one row for every column of the two tables: `file` (`trials`
 or `sessions`), `column`, `type` (`text`, `integer`, `number`, `flag`,
