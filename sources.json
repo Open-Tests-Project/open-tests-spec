@@ -1,10 +1,10 @@
 {
-  "takenOn": "2026-12-27",
+  "takenOn": "2026-12-29",
   "apps": {
     "iat-ios": {
       "folder": "../iat-ios",
       "branch": "master",
-      "commit": "6bebde4e4f1b024664582a116823a8f23d3f6590"
+      "commit": "5c3909f3c90d4f2fc1f6611366192c79874a7819"
     }
   },
   "folders": [

@@ -50,6 +50,29 @@ Feature: Collecting data in research mode
     Then the session details show "Time point" as "before"
     And further down I see the text "D of odd and even trials"
 
+  Scenario: The first pairing follows the participant code
+    Given the app runs short sessions in English
+    When I open the settings
+    And I turn on research mode
+    And I set the first pairing to "From the participant code"
+    Then the first pairing is set to "From the participant code"
+    When I close the settings
+    And I enter the participant name "P01"
+    And I start the test
+    And I complete every block, correcting my mistakes
+    And I close the results
+    And I enter the participant name "P02"
+    And I start the test
+    And I complete every block, correcting my mistakes
+    And I close the results
+    And I open the settings
+    And I open the saved sessions
+    And I open the saved session of "P01"
+    Then the session details show "First pairing" as "Male + Career"
+    When I go back
+    And I open the saved session of "P02"
+    Then the session details show "First pairing" as "Male + Family"
+
   @keyboard
   Scenario: The participant answers with a keyboard
     Given the app runs short sessions in English with a keyboard

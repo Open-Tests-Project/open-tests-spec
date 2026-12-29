@@ -1,4 +1,4 @@
-@smoke
+@smoke @screens
 Feature: Start screen and information
   Before taking the test, a participant can read what the IAT is
   and the licence of the app.
