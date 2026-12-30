@@ -491,6 +491,13 @@ check of `design/`, which its README describes, and
 `.github/workflows/r.yml` runs `scripts/check_r.py`, builds the R package
 and runs R's own check on it, with its tests.
 
+`.github/workflows/code-scanning.yml` is a trial, begun on 30 December 2026.
+It asks GitHub to read the Python, the JavaScript and the workflows for
+likely faults and security weak points (GitHub's code scanning), at every
+push, at every pull request and once a week. What it finds is under the
+repository's "Security" tab; it stops nothing, and it says nothing on
+whether a score is right.
+
 ## Known to be tied to one platform
 
 Copied as they are, to be sorted out when an app is connected:
