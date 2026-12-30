@@ -498,6 +498,15 @@ push, at every pull request and once a week. What it finds is under the
 repository's "Security" tab; it stops nothing, and it says nothing on
 whether a score is right.
 
+`.github/workflows/sonarqube.yml` is a trial of the same kind, begun the
+same day. It sends the code to
+[SonarQube Cloud](https://sonarcloud.io/organizations/open-tests-project/projects),
+which reads it for likely faults, security weak points and repeated code,
+and it sends which lines the editor's tests and the Python checks reach.
+`sonar-project.properties` says what is read. No token is kept among the
+repository's secrets, and a pull request from a copy of the repository
+under another account is not sent.
+
 ## Known to be tied to one platform
 
 Copied as they are, to be sorted out when an app is connected:
