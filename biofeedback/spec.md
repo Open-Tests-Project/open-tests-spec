@@ -2,8 +2,11 @@
 
 **A draft, begun on 29 December 2026.** Two rules so far: how the packet of
 a heart-rate sensor is read (29 December), and three measures of the
-intervals it holds (30 December). Nothing that is published follows them
-yet. The section "Not settled" at the end lists what can still change.
+intervals it holds (30 December). A third marks the intervals that are
+faults (30 December); its two numbers were decided on a trial with made-up
+series and are still to be tried on recordings. Nothing that is published
+follows them yet. The section "Not settled" at the end lists what can still
+change.
 
 A chest strap that speaks Bluetooth's standard heart-rate service sends a
 small packet about once a second: the heart rate, and the time between one
@@ -186,8 +189,8 @@ runs that show each:
 It does not judge an interval. A missed beat or an extra one inside a run is
 measured like any other, and one is enough to move all three numbers a long
 way: in a run of seven intervals, one missed beat takes SDNN to 378 ms.
-Which intervals are faults is another rule, not written yet, and these
-measures are meant for a run that has been through it.
+Which intervals are faults is another rule, below, and these measures are
+meant for a run that has been through it.
 
 It does not join runs. Where a packet was lost or an interval was taken out,
 the run ends: the interval after the gap is not the neighbour of the one
@@ -227,6 +230,157 @@ gets its answer. `scripts/check_cases.py` works every case out a second
 time, from the words above and apart from the reference: in fractions that
 are exact, with every interval made milliseconds first and the 50 ms
 compared in milliseconds.
+
+## Intervals that are far from their neighbours
+
+**Decided on 30 December 2026, and still to be tried on recordings.** The
+rule was proposed that day with two things left to the project's owner, who
+decided both: the share is 25 percent, and a marked interval is left out of
+the measures with nothing put in its place. "What was decided" below says
+what else was weighed. The two numbers of the rule come from a trial on
+made-up series, not from recordings, and the section "Not settled" says
+what could still change them.
+
+A strap that misses a heartbeat sends one interval about twice as long as
+the others. One that counts a beat twice sends an interval in two parts. A
+heartbeat that comes early gives a short interval and then a long one. Each
+of these moves every measure, and none says of itself that it is a fault.
+This rule marks the intervals that lie far from the ones around them. It is
+the plainest of the ways in use, and it is meant to be followed by a finer
+one, which tells the kinds of fault apart.
+
+The rule takes a run, as the measures do: intervals as sent, whole numbers
+of 1/1024 of a second, the oldest first.
+
+1. **The neighbours** of an interval are the interval itself, the two
+   before it and the two after it: five in all. At either end of the run
+   they are those that are there, three or four of them. In a run of one
+   or two intervals they are the whole run.
+
+2. **The middle** is the median of the neighbours: they are put in order of
+   size and the one in the middle is taken. Where their number is even, the
+   middle is halfway between the two in the middle, and can end in a half.
+
+3. **An interval is marked** when it differs from the middle by more than a
+   share of the middle. The share is 25 percent, unless the protocol of the
+   study names another, which is a whole number of percent, 1 or more.
+   Exactly 25 percent is not more than 25 percent: the interval is kept. With *x* the interval, *m* the middle and both in the
+   units as sent, the interval is marked when
+
+       | 2x − 2m | × 100  >  share × 2m
+
+   which is whole numbers on both sides, so no rounding can move a mark.
+
+4. **Every interval is judged against the run as sent.** A mark does not
+   change the neighbours of the intervals after it.
+
+5. **Nothing is replaced and nothing is taken away.** A marked interval
+   stays in the recording with the value the sensor sent: the time it
+   lasted did pass. It is left out of the measures.
+
+**What the rule gives.** For each interval, whether it is marked. How many
+are marked, and that number as a percentage of the intervals of the run,
+which a report of the study has to state. And **the runs that are left**:
+the intervals between one mark and the next, in their order. A marked
+interval ends a run, and the interval after it begins another, so that no
+difference is ever taken across a fault. Where two marks follow one another
+there is no run between them.
+
+[`reference/reference_interval_marks.py`](reference/reference_interval_marks.py)
+is the rule as a program, and
+[`cases/interval-mark-cases.json`](cases/interval-mark-cases.json) holds 40
+runs with what the rule gives for each: "marked" for every interval,
+"markedCount", "markedPercent" and "runs". The marks, their number and the
+runs are exact; the percentage is right to one part in a thousand million.
+The repository's check works every case out a second time, in fractions,
+from the words above.
+
+### What was decided
+
+The project's owner decided on 30 December 2026, on the proposal and the
+trial below:
+
+- **The share is 25 percent.** Weighed against 20 and 30 with five
+  neighbours. In the trial 20 percent finds more faults (both parts of a
+  beat counted twice 97 times in 100, against 87) and marks real beats
+  sooner, from a swing of 30 beats a minute. 30 percent marks fewer real
+  beats at a swing of 40 (1.2 percent against 2.1) and finds fewer faults
+  (both parts 54 times in 100).
+- **A marked interval is left out, and nothing is put in its place.**
+  Weighed against putting a value worked out from the neighbours there, as
+  Kubios does. A value put in is a beat that nobody measured, and it would
+  enter SDNN, RMSSD and pNN50 as if it were one. Left out, the run ends at
+  the fault and no difference is taken across it. What this costs comes
+  with a measure that needs an unbroken series; such a measure will need a
+  rule of its own for the gap.
+- **The neighbours are five.** This was part of the proposal and was taken
+  with it: the trial's reasons are below.
+
+A study can name another share in its protocol. It cannot, under this rule,
+have a value put in the place of a marked interval.
+
+### Why five neighbours, and why a share
+
+During slow breathing the heart speeds up and slows down with every breath,
+and that swing is what the training is for. A rule that marks it as a fault
+would take out the very thing a study measures. The trial was made on
+series in which the heart rate rises and falls as a pure wave, at 6 and at
+4.5 breaths a minute, around 55, 65 and 80 beats a minute, with and without
+faults put in.
+[`reference/trial_interval_marks.py`](reference/trial_interval_marks.py)
+works the three tables out again.
+
+| Neighbours | Share | Real beats marked, with a swing of 10, 20, 30 and 40 beats a minute |
+|---|---|---|
+| 5 | 20 % | 0 %, 0 %, 0.6 %, 3.4 % |
+| **5** | **25 %** | **0 %, 0 %, 0 %, 2.1 %** |
+| 5 | 30 % | 0 %, 0 %, 0 %, 1.2 % |
+| 11 | 25 % | 0 %, 3.1 %, 11.2 %, 19.8 % |
+
+Eleven neighbours, the number the finer method takes for its median, last
+about as long as one slow breath. The middle of a whole breath is far from
+the breath's slowest beats, and real beats are marked from a swing of 20.
+Five follow the wave. Three are too few: the two parts of a beat that was
+counted twice are then never both found.
+
+A share, and not a length of time, because a heart at 100 beats a minute
+has shorter intervals and smaller changes than one at 50. One share serves
+both, and it is compared in the whole numbers as sent.
+
+With five neighbours and 25 percent, on the series of the same trial
+that swing by 10 and by 20 beats a minute:
+
+| Fault put in | Found |
+|---|---|
+| A missed beat: two intervals sent as one | Every time. |
+| A beat counted twice: one interval sent as two, cut in the middle or at 30 percent | Both parts 87 times in 100; otherwise the shorter part only, and the longer stays in a run as if it were a beat. |
+| A beat 25 or 35 percent early, the next interval longer by as much | Both intervals 60 times in 100, one of them 26, neither 14. |
+
+### What the rule does not do
+
+It does not find every fault, as the table shows, and it does not say which
+kind a fault is. A study that needs either waits for the finer method.
+
+It marks real beats where the swing is very wide and the heart is slow. In
+the trial the first real beat is marked at a swing of 26 beats a minute
+around a mean of 50, of 31 around 55 and of 37 around 60. A person who
+swings that far is among those the training works best in, and the
+percentage of marked intervals is how a study sees it happen.
+
+It needs most of the neighbours to be right. Where three of the five are
+faults the middle can be one of them. A strap that has come off the skin sends
+many faults one after another, and this rule does not find that.
+
+It does not judge an interval by its size alone. Five intervals of 0 one
+after another are all kept: each is its own middle.
+
+It does not work while the beats come in. An interval is judged when the
+two after it are known, about two seconds later. What a live display shows
+in the meantime is not written yet.
+
+It puts nothing in the place of a marked interval. A measure that needs an
+unbroken series, such as the power in a band of frequencies, needs
+something there; that belongs to the rule for such a measure.
 
 ## Where this comes from
 
@@ -269,6 +423,23 @@ compared in milliseconds.
 - Two cases, and the words on which way of adding is safe, come from a
   second reading of this rule by two other models (Mistral 5 Nano and
   DeepSeek V4.1), each finding checked before it was taken.
+- The rule on intervals far from their neighbours is of the family of
+  the "threshold" correction of Kubios, as
+  [Alcantara and others (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7074236/)
+  describe it: every interval is compared with a local average got by
+  median filtering, and one that differs by more than a limit is taken for a
+  fault. It is not that method. Kubios has five limits in seconds, from 0.45
+  down to 0.05, and puts a value worked out from the neighbours (a cubic
+  spline) in the place of the fault; this rule has a share and puts
+  nothing there. Over how many intervals Kubios takes its median was not
+  found, and its own guide was not read.
+- The finer method named above is that of Lipponen and Tarvainen (2019,
+  [doi:10.1080/03091902.2019.1640306](https://doi.org/10.1080/03091902.2019.1640306)),
+  of which only the abstract was read. Its median of eleven is as
+  [NeuroKit2](https://github.com/neuropsychology/NeuroKit/blob/master/neurokit2/signal/signal_fixpeaks.py)
+  writes it.
+- The numbers of the trial are those `reference/trial_interval_marks.py`
+  prints. Its series are made up: a heart rate that is a pure wave.
 
 ## Not settled
 
@@ -277,15 +448,31 @@ compared in milliseconds.
 - A packet with bit 4 set and no interval is accepted. The service says a
   sensor that sets the bit sends at least one; refusing such a packet would
   drop a heart rate that is right.
-- Which intervals are faults, and when each beat happened: the two rules
-  named above.
+- When each beat happened: the rule named above.
+- Whether five neighbours and 25 percent hold on recordings. They were
+  decided on made-up series whose heart rate is a pure wave. They have to
+  be tried on recordings in which every beat was checked by eye, and on a
+  recording of slow breathing; what is found there can change them.
+- Whether leaving a marked interval out, as decided, serves RMSSD and
+  pNN50 as well as it serves SDNN. A review of the ways of editing
+  ([Peltola 2012](https://doi.org/10.3389/fphys.2012.00148)) is reported to
+  say that leaving out suits SDNN and does not suit RMSSD and pNN50; the
+  part of it that says so was not read word for word. Whether that holds
+  when the run ends at the fault, so that no difference is taken across
+  it, is not known here.
+- How large a percentage of marked intervals makes a recording unfit. No
+  agreed number was found.
 - The 1996 standard itself has not been read: what pNN50 is divided by is
   taken from the paper of 2015 that gives its table again. Divided by the
   number of differences, the run of 340 beats among the cases would give
   8.26 and not 8.24.
 - Whether an interval that takes the place of a fault is a whole number.
-  This rule takes whole numbers, as a sensor sends them; the rule on faults
-  is to say what it hands on.
+  The measures take whole numbers, as a sensor sends them. Under the
+  rule nothing takes the place of a fault, and the question does not
+  come up; it comes back if a value is put there after all.
 - Whether a run that is too short for a measure gives it all the same, as
   now, or gives none.
-- How the runs of a recording are put together where a packet was lost.
+- How the runs of a recording are put together where a packet was lost or
+  an interval was marked: whether SDNN is taken over the intervals of all
+  the runs together, and RMSSD and the count over the differences inside
+  each run.

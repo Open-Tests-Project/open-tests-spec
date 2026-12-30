@@ -73,6 +73,7 @@ jobs:
         run: |
           run="python -m coverage run --append --branch"
           $run scripts/check_cases.py
+          $run biofeedback/reference/trial_interval_marks.py > /dev/null
           $run scripts/check_export.py
           $run scripts/check_zip.py
           $run scripts/test_texts.py

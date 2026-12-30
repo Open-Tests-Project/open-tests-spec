@@ -42,7 +42,11 @@ in words, and once more with reference/reference_heart_rate_packet.py.
 The same holds for cases/interval-measure-cases.json, the runs of intervals
 with their three measures: each is worked out again here from the rule in
 words, in fractions that are exact, and once more with
-reference/reference_interval_measures.py.
+reference/reference_interval_measures.py. And for
+cases/interval-mark-cases.json, the runs of intervals with the marks on
+those that lie far from their neighbours: the marks and the runs that are
+left are worked out again here, in fractions, and once more with
+reference/reference_interval_marks.py.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -59,8 +63,10 @@ import decimal
 import fractions
 import hashlib
 import importlib.util
+import itertools
 import json
 import re
+import statistics
 import sys
 import unicodedata
 from pathlib import Path
@@ -837,6 +843,127 @@ def check_interval_measures(folder):
     return wrong
 
 
+def check_interval_marks(folder):
+    """The marks on the intervals far from their neighbours, when the folder has the cases."""
+    path = folder / "cases" / "interval-mark-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_interval_marks")
+    largest = 65535  # two bytes, said here and not taken from the reference
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/interval-mark-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/interval-mark-cases.json is not a file of runs of intervals with their marks, "
+              "format \"open-tests/interval-mark-cases\", version 1")
+        return 1
+
+    def by_the_rule(intervals, share):
+        # The rule of spec.md, written a second time and another way: the
+        # neighbours are found by how far their place is from the interval's,
+        # the middle is an exact fraction, and so is the share of it.
+        marked = []
+        for place, interval in enumerate(intervals):
+            neighbours = [other for there, other in enumerate(intervals) if abs(there - place) <= 2]
+            middle = fractions.Fraction(statistics.median(fractions.Fraction(other) for other in neighbours))
+            marked.append(abs(interval - middle) > fractions.Fraction(share, 100) * middle)
+        # The runs: the intervals are grouped by whether they are marked, and
+        # the groups that are not are kept.
+        places = range(len(intervals))
+        runs = [[intervals[place] for place in group]
+                for is_marked, group in itertools.groupby(places, key=lambda place: marked[place]) if not is_marked]
+        return {
+            "marked": marked,
+            "markedCount": len([mark for mark in marked if mark]),
+            "markedPercent": float(fractions.Fraction(marked.count(True) * 100, len(intervals))) if intervals else None,
+            "runs": runs,
+        }
+
+    def apart(written, found):
+        # Where what is written is not what is found: the marks, their number
+        # and the runs exactly, the percentage to one part in a thousand million.
+        if set(written) != set(found):
+            return "it does not have the four answers"
+        for key in ("marked", "markedCount", "runs"):
+            same = written[key] == found[key] and type(written[key]) is type(found[key])
+            if key == "marked":
+                same = same and all(type(mark) is bool for mark in written[key])
+            if key == "runs":
+                same = same and all(type(interval) is int for run in written[key] for interval in run)
+            if not same:
+                return f"{key} is {json.dumps(written[key])}, worked out {json.dumps(found[key])}"
+        percent, worked_out = written["markedPercent"], found["markedPercent"]
+        if worked_out is None:
+            near = percent is None
+        else:
+            near = type(percent) in (int, float) and abs(percent - worked_out) <= 1e-9 * abs(worked_out)
+        if not near:
+            return f"markedPercent is {json.dumps(percent)}, worked out {json.dumps(worked_out)}"
+        return None
+
+    wrong, names = 0, set()
+    seen = {"no interval": 0, "a share of its own": 0, "two marks one after the other": 0,
+            "a mark at an end of the run": 0, "nothing marked": 0}
+    for case in cases["cases"]:
+        faults = []
+        if case.get("name") in names:
+            faults.append("two cases have this name")
+        names.add(case.get("name"))
+        intervals, share = case.get("intervals"), case.get("share", 25)
+        if set(case) - {"share"} != {"name", "intervals", "gives"} or not isinstance(case["gives"], dict):
+            faults.append("a case has its name, its intervals, what they give and, where it is not 25, its share")
+        elif not isinstance(intervals, list) or not all(
+                type(interval) is int and 0 <= interval <= largest for interval in intervals):
+            faults.append("an interval is a whole number from 0 to 65535, as a sensor sends it")
+        elif type(share) is not int or share < 1:
+            faults.append("a share is a whole number of percent, 1 or more")
+        else:
+            for who, answer in (("the rule", by_the_rule(intervals, share)), ("the reference", reference.judge(intervals, share))):
+                fault = apart(case["gives"], answer)
+                if fault:
+                    faults.append(f"by {who} {fault}")
+            marked = by_the_rule(intervals, share)["marked"]
+            seen["no interval"] += not intervals
+            seen["a share of its own"] += "share" in case
+            seen["two marks one after the other"] += any(one and next_one for one, next_one in zip(marked, marked[1:]))
+            seen["a mark at an end of the run"] += bool(marked) and (marked[0] or marked[-1])
+            seen["nothing marked"] += bool(marked) and not any(marked)
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: marks on a run of intervals \"{case.get('name')}\": " + "; ".join(faults))
+
+    # What the rule says in words has a case each.
+    for what, times in seen.items():
+        if not times:
+            wrong += 1
+            print(f"{folder.name}: no run of intervals with marks has {what}")
+
+    # A share that is not a whole number of percent from 1 is refused by the reference.
+    for share in (0, -25, 25.0, "25", True, None):
+        try:
+            reference.marks([1024, 1024, 1024], share)
+        except ValueError:
+            continue
+        wrong += 1
+        print(f"{folder.name}: reference/reference_interval_marks.py takes a share of {share!r}")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = reference.written(cases) == text
+    except (KeyError, TypeError, ValueError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/interval-mark-cases.json is not as reference/reference_interval_marks.py writes it")
+    marked_in_all = sum(case["gives"]["markedCount"] for case in cases["cases"]
+                        if isinstance(case.get("gives"), dict) and type(case["gives"].get("markedCount")) is int)
+    print(f"{folder.name}: {len(cases['cases'])} runs of intervals with their marks "
+          f"({marked_in_all} intervals marked in all), {wrong} wrong")
+    return wrong
+
+
 MEASURED = ("k", "ed50Days", "area")  # they go through exp, ln and a sum: one part in a thousand million
 
 
@@ -1015,6 +1142,7 @@ def main():
         if folder.is_dir():
             wrong += check_heart_rate_packets(folder)
             wrong += check_interval_measures(folder)
+            wrong += check_interval_marks(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")
         return 1

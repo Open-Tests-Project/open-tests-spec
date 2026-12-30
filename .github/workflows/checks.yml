@@ -40,6 +40,12 @@ jobs:
       - name: The cases
         run: python open-tests-spec/scripts/check_cases.py
 
+      # The trial behind two numbers of the rule that marks faulty intervals.
+      # It stops if its own rule is no longer the reference's; the numbers it
+      # prints are for a reader to hold against biofeedback/spec.md.
+      - name: The trial of the marks on intervals still runs
+        run: python open-tests-spec/biofeedback/reference/trial_interval_marks.py
+
       - name: The saved sessions and their tables
         run: python open-tests-spec/scripts/check_export.py
 
