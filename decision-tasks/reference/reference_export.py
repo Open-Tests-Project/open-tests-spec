@@ -122,14 +122,19 @@ def without_nulls(value):
     return [without_nulls(item) for item in value] if isinstance(value, list) else value
 
 
+def plain(*names):
+    """Fields that are kept as they are, each with nothing named inside it."""
+    return {name: {} for name in names}
+
+
 # The fields the format names. Any other is passed over wherever it stands, as spec.md says.
-DELAY = {"count": {}, "unit": {}}
-CHOICE = dict.fromkeys(["number", "part", "practice", "item", "delayPlace", "trial", "sooner", "soonerShown", "later",
-                        "soonerSide", "answer", "responseMs", "interruptions"], {}) | {"delay": DELAY}
-SCORE = dict.fromkeys(["k", "ed50Days", "limit", "consistency", "laterShare", "area", "rises", "flat", "reason"], {})
+DELAY = plain("count", "unit")
+CHOICE = plain("number", "part", "practice", "item", "delayPlace", "trial", "sooner", "soonerShown", "later",
+               "soonerSide", "answer", "responseMs", "interruptions") | {"delay": DELAY}
+SCORE = plain("k", "ed50Days", "limit", "consistency", "laterShare", "area", "rises", "flat", "reason")
 RESULT = SCORE | {"part": {}, "points": {}, "composite": SCORE, "groups": SCORE | {"group": {}}}
-PART = dict.fromkeys(["id", "procedure", "laterAmount", "trials", "orderSetting", "order", "sides", "practice"], {}) | {
-    "delays": DELAY, "choices": dict.fromkeys(["sooner", "later", "group"], {}) | {"delay": DELAY}}
+PART = plain("id", "procedure", "laterAmount", "trials", "orderSetting", "order", "sides", "practice") | {
+    "delays": DELAY, "choices": plain("sooner", "later", "group") | {"delay": DELAY}}
 
 
 def named(value, fields):

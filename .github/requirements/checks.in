@@ -1,0 +1,6 @@
+# What the checks need beyond Python itself. checks.txt is worked out from
+# this file, with every package's version and hash fixed:
+#
+#     uv pip compile .github/requirements/checks.in --generate-hashes \
+#         --python-version 3.13 -o .github/requirements/checks.txt
+jsonschema>=4,<5

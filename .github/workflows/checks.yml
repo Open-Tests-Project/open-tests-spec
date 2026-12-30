@@ -29,8 +29,13 @@ jobs:
         with:
           python-version: "3.13"
 
+      # The version of every package and its hash are fixed in the file, and
+      # nothing is built on the way: what is installed changes only when we
+      # change the file.
       - name: Install jsonschema
-        run: python -m pip install "jsonschema>=4,<5"
+        run: >-
+          python -m pip install --require-hashes --only-binary :all:
+          -r open-tests-spec/.github/requirements/checks.txt
 
       - name: The cases
         run: python open-tests-spec/scripts/check_cases.py

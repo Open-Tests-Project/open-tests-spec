@@ -491,6 +491,11 @@ check of `design/`, which its README describes, and
 `.github/workflows/r.yml` runs `scripts/check_r.py`, builds the R package
 and runs R's own check on it, with its tests.
 
+The Python packages the workflows install are listed in
+`.github/requirements/`, each with its version and its hash fixed, so that
+what is installed changes only when those files are changed. The command
+that writes them is at the top of each `.in` file.
+
 `.github/workflows/code-scanning.yml` is a trial, begun on 30 December 2026.
 It asks GitHub to read the Python, the JavaScript and the workflows for
 likely faults and security weak points (GitHub's code scanning), at every

@@ -352,7 +352,7 @@ function categoryCard(place) {
   section.addEventListener("drop", (event) => {
     event.preventDefault();
     section.classList.remove("is-dropping");
-    addPictures([...event.dataTransfer.files], place);
+    void addPictures([...event.dataTransfer.files], place);
   });
   return section;
 }
@@ -362,7 +362,7 @@ function drawPictures(container, place) {
   const names = definition().categories[place - 1].pictures ?? [];
   const picker = make("input", {
     type: "file", accept: "image/*", multiple: true, hidden: true,
-    onchange: () => { addPictures([...picker.files], place); picker.value = ""; },
+    onchange: () => { void addPictures([...picker.files], place); picker.value = ""; },
   });
   const notice = state.pictureNotices.get(place);
   const parts = [
@@ -387,19 +387,25 @@ function drawPictures(container, place) {
   container.replaceChildren(...parts.filter(Boolean));
 }
 
+/** Nothing waits for this: what goes wrong is said next to the pictures. */
 async function addPictures(files, place) {
   const draft = state.draft;
   const refused = [];
-  for (const file of files) {
-    const made = await pictureFromFile(file);
-    if (draft !== state.draft) return; // another test was started meanwhile
-    const why = made === null ? "unreadable" : draft.pictureRefusal(made.bytes);
-    if (why !== null) {
-      refused.push(pictureRefusalSentence(why, file.name));
-      continue;
+  try {
+    for (const file of files) {
+      const made = await pictureFromFile(file);
+      if (draft !== state.draft) return; // another test was started meanwhile
+      const why = made === null ? "unreadable" : draft.pictureRefusal(made.bytes);
+      if (why !== null) {
+        refused.push(pictureRefusalSentence(why, file.name));
+        continue;
+      }
+      draft.addPicture(made.bytes, file.name.replace(/\.[^.]*$/, ""), place);
+      state.changed = true;
     }
-    draft.addPicture(made.bytes, file.name.replace(/\.[^.]*$/, ""), place);
-    state.changed = true;
+  } catch (error) {
+    if (draft !== state.draft) return;
+    refused.push(`The pictures could not all be added: ${error.message}`);
   }
   if (refused.length > 0) state.pictureNotices.set(place, refused.join(" "));
   else state.pictureNotices.delete(place);
@@ -712,9 +718,16 @@ async function read(bytes, fileName) {
   return null;
 }
 
+/** Nothing waits for this: a file the browser cannot read is said on the page. */
 async function openFile(file) {
   if (!mayLeave()) return;
-  const result = await read(new Uint8Array(await file.arrayBuffer()), `“${file.name}”`);
+  let result;
+  try {
+    result = await read(new Uint8Array(await file.arrayBuffer()), `“${file.name}”`);
+  } catch (error) {
+    say(`“${file.name}” could not be read: ${error.message}`);
+    return;
+  }
   if (result === null) return;
   const { definition: read_, study } = result;
   const name = read_.name[read_.defaultLanguage] ?? read_.id;
@@ -760,13 +773,13 @@ byID("open-file").addEventListener("click", () => byID("file-input").click());
 byID("file-input").addEventListener("change", (event) => {
   const [file] = event.target.files;
   event.target.value = "";
-  if (file) openFile(file);
+  if (file) void openFile(file);
 });
 byID("examples").append(...examples.map(([place, name]) => make("option", { value: place, text: name })));
 byID("examples").addEventListener("change", (event) => {
   const place = event.target.value;
   event.target.value = "";
-  startFromExample(place);
+  void startFromExample(place);
 });
 byID("download").addEventListener("click", download);
 byID("trial-screen").addEventListener("click", () => { state.place += 1; drawSide(); });
@@ -783,7 +796,7 @@ document.addEventListener("drop", (event) => {
   if (event.defaultPrevented) return;
   event.preventDefault();
   const [file] = event.dataTransfer.files;
-  if (file && /\.json$/i.test(file.name)) openFile(file);
+  if (file && /\.json$/i.test(file.name)) void openFile(file);
 });
 
 async function begin() {
@@ -797,4 +810,4 @@ async function begin() {
   }
 }
 
-begin();
+void begin();

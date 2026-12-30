@@ -1,0 +1,6 @@
+# What says which lines the checks reach. coverage.txt is worked out from
+# this file, with the version and its hashes fixed:
+#
+#     uv pip compile .github/requirements/coverage.in --generate-hashes \
+#         --python-version 3.13 -o .github/requirements/coverage.txt
+coverage>=7,<8
