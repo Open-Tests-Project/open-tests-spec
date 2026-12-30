@@ -513,6 +513,21 @@ package's tests reach.
 repository's secrets, and a pull request from a copy of the repository
 under another account is not sent.
 
+The apps send their own code in the same way. Swift says which lines its
+tests reach in a form SonarQube does not read, and
+[`scripts/coverage_for_sonarqube.py`](scripts/coverage_for_sonarqube.py)
+writes it as the one it does:
+
+    swift test --package-path TMTCore --enable-code-coverage
+    python3 open-tests-spec/scripts/coverage_for_sonarqube.py "$(swift test --package-path TMTCore --show-codecov-path)" > coverage/swift.xml
+    python3 scripts/test_coverage_for_sonarqube.py        # here: the script's own tests
+
+An iOS app keeps no copy of it: the script is no part of the app. The app's
+SonarQube workflow fetches this repository at a commit it names and runs the
+script from there. `scripts/test-data/swift-coverage.json` holds one Swift
+file with the lines LLVM's own report gave for it, and the tests hold the
+script to them.
+
 ## Known to be tied to one platform
 
 Copied as they are, to be sorted out when an app is connected:

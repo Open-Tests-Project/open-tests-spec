@@ -57,6 +57,9 @@ jobs:
       - name: The script that makes an app's releases
         run: python open-tests-spec/scripts/test_release.py
 
+      - name: The script that tells SonarQube which lines a Swift package's tests reach
+        run: python open-tests-spec/scripts/test_coverage_for_sonarqube.py
+
       - name: The sounds are the ones their script writes
         run: python open-tests-spec/trail-making/sounds/make_sounds.py --check
 

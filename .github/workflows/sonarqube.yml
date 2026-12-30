@@ -79,6 +79,7 @@ jobs:
           $run scripts/texts.py tests --check
           $run scripts/test_measurement.py
           $run scripts/test_release.py
+          $run scripts/test_coverage_for_sonarqube.py
           $run trail-making/sounds/make_sounds.py --check
           python -m coverage xml --omit "scripts/test_*.py" -o coverage/python.xml
 
