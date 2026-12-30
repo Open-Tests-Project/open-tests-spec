@@ -143,14 +143,17 @@ a run of *n* intervals has *n* − 1 differences.
    exactly 50 ms, and a count taken on the whole numbers cannot be moved by
    rounding.
 
-4. **pNN50** (`pnn50`) is that count as a percentage of the differences:
-   the count × 100 / (*n* − 1).
+4. **pNN50** (`pnn50`) is that count as a percentage of the number of
+   intervals: the count × 100 / *n*. It is divided by the intervals and not
+   by the differences because the standard these measures go back to says
+   so. A run has one difference fewer than it has intervals, so pNN50 never
+   reaches 100: two intervals more than 50 ms apart give 50.
 
 With *x* an interval as sent, the same in signs:
 
     SDNN  = 125/128 × √( Σ (xᵢ − mean)² / (n − 1) )
     RMSSD = 125/128 × √( Σ (xᵢ₊₁ − xᵢ)² / (n − 1) )
-    pNN50 = 100 × (how many |xᵢ₊₁ − xᵢ| are 52 or more) / (n − 1)
+    pNN50 = 100 × (how many |xᵢ₊₁ − xᵢ| are 52 or more) / n
 
 **A run of fewer than two intervals** has no difference and nothing that
 spreads. Its three measures are none (`null`), which is not the same as 0,
@@ -160,10 +163,23 @@ and its count is 0. Two intervals or more that are all alike give 0.
 The three measures go through sums and a square root, and the order in which
 a sum is taken changes its last digits: a measure is right when it differs
 from the one in the cases by less than one part in a thousand million
-(10⁻⁹), and a measure written as 0 is 0. The reference adds whole numbers,
-in the units as sent, and makes milliseconds of the result at the end.
-Whoever does the same minds the size of the sums: the square of one
-interval can need 32 bits, and the sums more. The cases have runs for it.
+(10⁻⁹), and a measure written as 0 is 0.
+
+**Which way of adding is safe.** The way the words above give is safe in
+every language: the mean first, then each interval's squared distance from
+it. Two shorter ways give wrong numbers without a sign, and the cases have
+runs that show each:
+
+- Adding the squares of the intervals and taking the square of their sum
+  away, in floating point. Where the intervals are long and nearly alike,
+  the answer is what is left between two numbers that are almost the same,
+  and its digits are lost.
+- Doing the same in whole numbers, as the reference does. Python's whole
+  numbers have no largest size. Elsewhere the square of one interval can
+  need 32 bits, and the number of intervals times the sum of the squares
+  passes what a double holds exactly (2⁵³) from about 1,400 intervals of
+  the largest size, and what 64 bits hold from about 46,000. No case is
+  long enough for the last of these.
 
 ### What the rule does not do
 
@@ -199,7 +215,7 @@ the run it is given.
     "sdnnMs": 29.318568357285685,
     "rmssdMs": 50.78125,
     "differencesOver50": 2,
-    "pnn50": 100.0
+    "pnn50": 66.66666666666667
   }
 }
 ```
@@ -229,24 +245,30 @@ compared in milliseconds.
   works them out.
 - "More than 50 ms" is the wording of Kubios and of
   [Shaffer and Ginsberg (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5624990/).
-  What the count is divided by is not agreed. Kubios's formula divides by
-  N − 1, the number of differences, and the table on the same page says
-  "divided by the total number of RR intervals"; NeuroKit2 0.3.0 divides by
-  the number of intervals. The rule divides by the number of differences,
-  because differences are what is counted: when every one of them is over
-  50 ms the answer is 100.
-- The standard these measures go back to (Task Force of the European
-  Society of Cardiology and the North American Society of Pacing and
-  Electrophysiology, 1996,
+- pNN50 is divided by the number of intervals. The standard these measures
+  go back to (Task Force of the European Society of Cardiology and the
+  North American Society of Pacing and Electrophysiology, 1996,
   [doi:10.1161/01.CIR.93.5.1043](https://doi.org/10.1161/01.CIR.93.5.1043))
-  could not be opened for this draft, and was not read.
+  could not be opened for this draft. Its table of measures is given again,
+  "as defined by the 1996 Task Force document", in a position paper of 2015
+  ([Sassi and others](https://doi.org/10.1093/europace/euv015)), where pNN50
+  is the "NN50 count divided by the total number of all NN intervals" and
+  NN50 the "number of pairs of adjacent NN intervals differing by more than
+  50 ms". NeuroKit2 divides the same way. Kubios's page has both: its
+  formula divides by N − 1, the number of differences, and its table says
+  "divided by the total number of RR intervals".
 - The reference was put beside NeuroKit2 0.3.0 (with numpy 2.6.0, on Python
   3.13) on 30 December 2026, with `reference/compare_with_neurokit2.py`.
-  Of the 25 cases, 22 were compared: SDNN and RMSSD agree, and so does pNN50
-  once NeuroKit2's is multiplied by *n* / (*n* − 1); the furthest apart
-  differ by 2 parts in 10¹⁶. Two cases have fewer than two intervals, and on
-  one (forty intervals of 65535) NeuroKit2 stops with an error in another of
-  its measures. The comparison is not one of the repository's checks.
+  Of the 27 cases, 22 were compared: SDNN, RMSSD, pNN50 and the count of
+  differences over 50 ms agree, and the furthest apart differ by 2 parts in
+  10¹⁶. Two cases have fewer than two intervals. On three, whose first
+  interval is longer than a minute, NeuroKit2 stops with an error in another
+  of its measures; those three are checked by the reference and by the
+  repository's check only. The comparison is not one of the repository's
+  checks.
+- Two cases, and the words on which way of adding is safe, come from a
+  second reading of this rule by two other models (Mistral 5 Nano and
+  DeepSeek V4.1), each finding checked before it was taken.
 
 ## Not settled
 
@@ -257,9 +279,13 @@ compared in milliseconds.
   drop a heart rate that is right.
 - Which intervals are faults, and when each beat happened: the two rules
   named above.
-- What pNN50 is divided by. With the number of intervals in place of the
-  number of differences, the run of 340 beats among the cases gives 8.24 and
-  not 8.26. It is to be settled when the 1996 standard has been read.
+- The 1996 standard itself has not been read: what pNN50 is divided by is
+  taken from the paper of 2015 that gives its table again. Divided by the
+  number of differences, the run of 340 beats among the cases would give
+  8.26 and not 8.24.
+- Whether an interval that takes the place of a fault is a whole number.
+  This rule takes whole numbers, as a sensor sends them; the rule on faults
+  is to say what it hands on.
 - Whether a run that is too short for a measure gives it all the same, as
   now, or gives none.
 - How the runs of a recording are put together where a packet was lost.

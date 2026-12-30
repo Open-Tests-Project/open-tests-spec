@@ -740,6 +740,13 @@ def check_interval_measures(folder):
     cases = json.loads(text)
     reference = reference_module(folder, "reference_interval_measures")
     measures = ("sdnnMs", "rmssdMs", "pnn50")
+    largest = 65535  # two bytes, said here and not taken from the reference
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/interval-measure-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/interval-measure-cases.json is not a file of runs of intervals, "
+              "format \"open-tests/interval-measure-cases\", version 1")
+        return 1
 
     def root(fraction):
         # The square root of an exact fraction, to forty digits before it is
@@ -762,7 +769,7 @@ def check_interval_measures(folder):
             "sdnnMs": root(sum((interval - mean) ** 2 for interval in in_ms) / (len(in_ms) - 1)),
             "rmssdMs": root(sum(difference ** 2 for difference in differences) / len(differences)),
             "differencesOver50": over,
-            "pnn50": float(fractions.Fraction(over * 100, len(differences))),
+            "pnn50": float(fractions.Fraction(over * 100, len(in_ms))),
         }
 
     def apart(written, found):
@@ -771,9 +778,16 @@ def check_interval_measures(folder):
         if set(written) != set(found):
             return "it does not have the four answers"
         for key in found:
-            if key in measures and type(written[key]) in (int, float) and type(found[key]) is float:
-                if abs(written[key] - found[key]) > 1e-9 * abs(found[key]):
-                    return f"{key} is {written[key]}, worked out {found[key]}"
+            if key in measures and type(found[key]) is float:
+                # "not near" and not "far": a value that is not a number at
+                # all is near nothing.
+                try:
+                    near = (type(written[key]) in (int, float)
+                            and abs(written[key] - found[key]) <= 1e-9 * abs(found[key]))
+                except OverflowError:
+                    near = False
+                if not near:
+                    return f"{key} is {json.dumps(written[key])}, worked out {found[key]}"
             elif type(written[key]) is not type(found[key]) or written[key] != found[key]:
                 return f"{key} is {json.dumps(written[key])}, worked out {json.dumps(found[key])}"
         return None
@@ -788,7 +802,7 @@ def check_interval_measures(folder):
         if set(case) != {"name", "intervals", "gives"} or not isinstance(case["gives"], dict):
             faults.append("a case has its name, its intervals and what they give")
         elif not isinstance(intervals, list) or not all(
-                type(interval) is int and 0 <= interval <= reference.LARGEST_INTERVAL for interval in intervals):
+                type(interval) is int and 0 <= interval <= largest for interval in intervals):
             faults.append("an interval is a whole number from 0 to 65535, as a sensor sends it")
         else:
             for who, answer in (("the rule", by_the_rule(intervals)), ("the reference", reference.measure(intervals))):

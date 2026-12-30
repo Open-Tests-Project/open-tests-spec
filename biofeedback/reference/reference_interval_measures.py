@@ -5,7 +5,9 @@ It is written apart from any app, from the description in spec.md ("Three
 measures of a run of intervals"), and turns the times between heartbeats, as
 a heart-rate sensor sends them, into SDNN, RMSSD and pNN50. The sums are
 worked out in the units as sent, as whole numbers, so nothing is rounded
-before the last step. cases/interval-measure-cases.json holds runs and what
+before the last step. Python's whole numbers have no largest size: in
+another language these sums pass what a number holds, and spec.md says
+which way is safe there. cases/interval-measure-cases.json holds runs and what
 this reference makes of them; an implementation gives the same to within one
 part in a thousand million.
 
@@ -48,7 +50,7 @@ def measure(intervals):
         "sdnnMs": to_ms(sdnn),
         "rmssdMs": to_ms(rmssd),
         "differencesOver50": over,
-        "pnn50": over * 100 / (count - 1),
+        "pnn50": over * 100 / count,
     }
 
 

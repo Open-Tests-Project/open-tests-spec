@@ -7,10 +7,14 @@ in spec.md decides. Every case of cases/interval-measure-cases.json that has
 two intervals or more is given to NeuroKit2's hrv_time as intervals in
 milliseconds, and its SDNN, RMSSD and pNN50 are put beside the reference's.
 
-One difference is known and is allowed for here: NeuroKit2 divides the count
-of differences over 50 ms by the number of intervals, and the rule divides it
-by the number of differences, which is one fewer. NeuroKit2's pNN50 is
-therefore multiplied by intervals / (intervals − 1) before it is compared.
+NeuroKit2 does not give the count of differences over 50 ms. It is worked
+back from its pNN50 and the number of intervals, and must be the reference's
+count exactly.
+
+On a run whose first interval is a minute or longer NeuroKit2 0.3.0 is known
+to stop with an error in another of its measures (SDANN finds no beat in the
+first minute). A stop on any other run, or no run compared at all, makes the
+comparison fail: nothing was compared is not the same as nothing differs.
 
     pip install neurokit2
     python3 compare_with_neurokit2.py ../cases/interval-measure-cases.json
@@ -26,6 +30,8 @@ import warnings
 from pathlib import Path
 
 ALLOWED = 1e-9  # one part in a thousand million, as for the cases
+
+A_MINUTE_MS = 60000  # NeuroKit2's SDANN stops when the first interval is this long or longer
 
 
 def reference():
@@ -70,14 +76,23 @@ def main(arguments):
                 theirs = neurokit2.hrv_time({"RRI": numpy.array([ours_from.to_ms(value) for value in intervals])})
         except Exception as fault:  # its other measures stop on some runs, and take these three with them
             stopped += 1
-            print(f"\"{case['name']}\": NeuroKit2 stops ({type(fault).__name__}), nothing to compare")
+            known = ours_from.to_ms(intervals[0]) >= A_MINUTE_MS
+            wrong += not known
+            print(f"\"{case['name']}\": NeuroKit2 stops ({type(fault).__name__}), nothing to compare"
+                  + (": its first interval is a minute or longer" if known
+                     else "; this run is not one it is known to stop on"))
             continue
         pairs = (
             ("sdnnMs", ours["sdnnMs"], float(theirs["HRV_SDNN"].iloc[0])),
             ("rmssdMs", ours["rmssdMs"], float(theirs["HRV_RMSSD"].iloc[0])),
-            ("pnn50", ours["pnn50"], float(theirs["HRV_pNN50"].iloc[0]) * len(intervals) / (len(intervals) - 1)),
+            ("pnn50", ours["pnn50"], float(theirs["HRV_pNN50"].iloc[0])),
         )
         compared += 1
+        their_count = float(theirs["HRV_pNN50"].iloc[0]) * len(intervals) / 100
+        if round(their_count) != ours["differencesOver50"] or abs(their_count - round(their_count)) > 1e-6:
+            wrong += 1
+            print(f"\"{case['name']}\": {ours['differencesOver50']} differences over 50 ms here "
+                  f"and {their_count!r} in NeuroKit2")
         for name, mine, other in pairs:
             distance = apart(mine, other)
             furthest = max(furthest, distance)
@@ -88,8 +103,11 @@ def main(arguments):
     print(f"NeuroKit2 {neurokit2.__version__}, numpy {numpy.__version__}: {compared} cases compared, "
           f"{left_out} left out for having fewer than two intervals, {stopped} on which NeuroKit2 stops; "
           f"{wrong} numbers apart by more than "
-          f"one part in a thousand million; the furthest apart by {furthest:.1e} of its size")
-    return 1 if wrong else 0
+          f"one part in a thousand million, counts that differ or stops that are not known; "
+          f"the furthest apart by {furthest:.1e} of its size")
+    if not compared:
+        print("No run was compared.")
+    return 1 if wrong or not compared else 0
 
 
 if __name__ == "__main__":
