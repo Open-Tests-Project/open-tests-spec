@@ -94,17 +94,13 @@ jobs:
         run: install.packages(c("jsonlite", "digest", "covr", "xml2"))
         shell: Rscript {0}
 
-      # covr names the files from r/, where the package is. SonarQube reads
-      # them from the repository's root, so the report is made to do so.
+      # The report is in SonarQube's own form, with every file named from
+      # the repository's root: the package is in r/.
       - name: The R package's tests
         run: |
           coverage <- covr::package_coverage("r", type = "tests")
           print(coverage)
-          covr::to_cobertura(coverage, filename = "coverage/r.xml")
-          report <- readLines("coverage/r.xml")
-          report <- sub("<source>.*</source>", paste0("<source>", getwd(), "</source>"), report)
-          report <- gsub('filename="R/', 'filename="r/R/', report, fixed = TRUE)
-          writeLines(report, "coverage/r.xml")
+          covr::sonarqube(coverage, file = "coverage/r.xml", path_prefix = "r")
         shell: Rscript {0}
 
       - name: Hand the three reports to the scan
