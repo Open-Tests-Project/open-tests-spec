@@ -39,6 +39,10 @@ A folder that has cases/heart-rate-packet-cases.json, the packets of a
 heart-rate sensor, is checked whether it has a schema or not: what each
 packet gives, or why it is refused, is worked out again here from the rule
 in words, and once more with reference/reference_heart_rate_packet.py.
+The same holds for cases/interval-measure-cases.json, the runs of intervals
+with their three measures: each is worked out again here from the rule in
+words, in fractions that are exact, and once more with
+reference/reference_interval_measures.py.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -51,6 +55,8 @@ each case is checked by the app's own tests, which read the same cases.
 """
 import base64
 import copy
+import decimal
+import fractions
 import hashlib
 import importlib.util
 import json
@@ -725,6 +731,98 @@ def reference_module(folder, name):
     return reference
 
 
+def check_interval_measures(folder):
+    """The three measures of a run of intervals, when the folder has the cases."""
+    path = folder / "cases" / "interval-measure-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_interval_measures")
+    measures = ("sdnnMs", "rmssdMs", "pnn50")
+
+    def root(fraction):
+        # The square root of an exact fraction, to forty digits before it is
+        # made a number of the usual kind.
+        with decimal.localcontext() as context:
+            context.prec = 40
+            return float((decimal.Decimal(fraction.numerator) / decimal.Decimal(fraction.denominator)).sqrt())
+
+    def by_the_rule(intervals):
+        # The rule of spec.md, written a second time and another way: every
+        # interval is made milliseconds first, as an exact fraction, and the
+        # 50 ms are compared in milliseconds.
+        in_ms = [fractions.Fraction(interval * 1000, 1024) for interval in intervals]
+        differences = [after - before for before, after in zip(in_ms, in_ms[1:])]
+        over = len([difference for difference in differences if abs(difference) > 50])
+        if len(in_ms) < 2:
+            return {"sdnnMs": None, "rmssdMs": None, "differencesOver50": over, "pnn50": None}
+        mean = sum(in_ms) / len(in_ms)
+        return {
+            "sdnnMs": root(sum((interval - mean) ** 2 for interval in in_ms) / (len(in_ms) - 1)),
+            "rmssdMs": root(sum(difference ** 2 for difference in differences) / len(differences)),
+            "differencesOver50": over,
+            "pnn50": float(fractions.Fraction(over * 100, len(differences))),
+        }
+
+    def apart(written, found):
+        # Where what is written is not what is found: the count and a measure
+        # that is none exactly, a measure to one part in a thousand million.
+        if set(written) != set(found):
+            return "it does not have the four answers"
+        for key in found:
+            if key in measures and type(written[key]) in (int, float) and type(found[key]) is float:
+                if abs(written[key] - found[key]) > 1e-9 * abs(found[key]):
+                    return f"{key} is {written[key]}, worked out {found[key]}"
+            elif type(written[key]) is not type(found[key]) or written[key] != found[key]:
+                return f"{key} is {json.dumps(written[key])}, worked out {json.dumps(found[key])}"
+        return None
+
+    wrong, names, none, counted = 0, set(), 0, 0
+    for case in cases["cases"]:
+        faults = []
+        if case["name"] in names:
+            faults.append("two cases have this name")
+        names.add(case["name"])
+        intervals = case.get("intervals")
+        if set(case) != {"name", "intervals", "gives"} or not isinstance(case["gives"], dict):
+            faults.append("a case has its name, its intervals and what they give")
+        elif not isinstance(intervals, list) or not all(
+                type(interval) is int and 0 <= interval <= reference.LARGEST_INTERVAL for interval in intervals):
+            faults.append("an interval is a whole number from 0 to 65535, as a sensor sends it")
+        else:
+            for who, answer in (("the rule", by_the_rule(intervals)), ("the reference", reference.measure(intervals))):
+                fault = apart(case["gives"], answer)
+                if fault:
+                    faults.append(f"by {who} {fault}")
+            none += case["gives"].get("pnn50") is None
+            counted += bool(case["gives"].get("differencesOver50"))
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: run of intervals \"{case['name']}\": " + "; ".join(faults))
+
+    # A run too short to measure and a difference that is counted both have a case.
+    if not none:
+        wrong += 1
+        print(f"{folder.name}: no run of intervals is too short to be measured")
+    if not counted:
+        wrong += 1
+        print(f"{folder.name}: no run of intervals has a difference over 50 ms")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = json.dumps(cases, indent=1, ensure_ascii=False) + "\n" == text
+    except (KeyError, TypeError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/interval-measure-cases.json is not as reference/reference_interval_measures.py writes it")
+    print(f"{folder.name}: {len(cases['cases'])} runs of intervals "
+          f"({len(cases['cases']) - none} measured, {none} too short), {wrong} wrong")
+    return wrong
+
+
 MEASURED = ("k", "ed50Days", "area")  # they go through exp, ln and a sum: one part in a thousand million
 
 
@@ -902,6 +1000,7 @@ def main():
             wrong += check(folder)
         if folder.is_dir():
             wrong += check_heart_rate_packets(folder)
+            wrong += check_interval_measures(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")
         return 1

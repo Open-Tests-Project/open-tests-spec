@@ -1,8 +1,9 @@
 # Biofeedback: reading a heart-rate sensor
 
-**A draft of 29 December 2026.** One rule so far: how the packet of a
-heart-rate sensor is read. Nothing that is published follows it yet. The
-section "Not settled" at the end lists what can still change.
+**A draft, begun on 29 December 2026.** Two rules so far: how the packet of
+a heart-rate sensor is read (29 December), and three measures of the
+intervals it holds (30 December). Nothing that is published follows them
+yet. The section "Not settled" at the end lists what can still change.
 
 A chest strap that speaks Bluetooth's standard heart-rate service sends a
 small packet about once a second: the heart rate, and the time between one
@@ -12,9 +13,9 @@ variability are worked out from, so a packet read wrongly spoils everything
 after it without a sign.
 
 What is described here decides a result, without any screen. Paths are given
-from this folder, `biofeedback/` in the shared repository. The rule has cases
-(`cases/heart-rate-packet-cases.json`) and a reference in Python
-(`reference/reference_heart_rate_packet.py`), written apart from any app.
+from this folder, `biofeedback/` in the shared repository. Each rule has
+cases in `cases/` and a reference in Python in `reference/`, written apart
+from any app.
 
 ## The heart-rate packet
 
@@ -113,9 +114,107 @@ prints the file with every answer worked out again, which is how a new case
 gets its answer. `scripts/check_cases.py` works every case out a second
 time, from the words above and apart from the reference.
 
+## Three measures of a run of intervals
+
+How much the time between heartbeats changes from one beat to the next is
+what heart-rate variability means, and three numbers for it are in nearly
+every study: SDNN, RMSSD and pNN50. Each is a few sums, and each has been
+written down in more than one way. This is the one way used here.
+
+A **run** is the intervals of beats that followed one another with none left
+out, the oldest first, each as sent: a whole number of 1/1024 of a second,
+from 0 to 65535. A **difference** is an interval less the one before it, so
+a run of *n* intervals has *n* − 1 differences.
+
+1. **SDNN** (`sdnnMs`) is the standard deviation of the intervals, in
+   milliseconds. The mean of the intervals is taken, and each interval's
+   distance from it is squared. The squares are added and divided by
+   *n* − 1, and the square root is taken.
+
+2. **RMSSD** (`rmssdMs`) is the root of the mean of the squared
+   differences, in milliseconds. Each difference is squared. The squares are
+   added and divided by the number of differences, *n* − 1, and the square
+   root is taken.
+
+3. **The differences over 50 ms** (`differencesOver50`, "NN50" in the
+   studies) is how many differences are more than 50 ms, whether the
+   interval grew or shrank. In the units as sent that is a difference of 52
+   or more: 51 units are 49.8 ms and 52 are 50.8, so no difference is ever
+   exactly 50 ms, and a count taken on the whole numbers cannot be moved by
+   rounding.
+
+4. **pNN50** (`pnn50`) is that count as a percentage of the differences:
+   the count × 100 / (*n* − 1).
+
+With *x* an interval as sent, the same in signs:
+
+    SDNN  = 125/128 × √( Σ (xᵢ − mean)² / (n − 1) )
+    RMSSD = 125/128 × √( Σ (xᵢ₊₁ − xᵢ)² / (n − 1) )
+    pNN50 = 100 × (how many |xᵢ₊₁ − xᵢ| are 52 or more) / (n − 1)
+
+**A run of fewer than two intervals** has no difference and nothing that
+spreads. Its three measures are none (`null`), which is not the same as 0,
+and its count is 0. Two intervals or more that are all alike give 0.
+
+**How near is right.** `differencesOver50` is a whole number and is exact.
+The three measures go through sums and a square root, and the order in which
+a sum is taken changes its last digits: a measure is right when it differs
+from the one in the cases by less than one part in a thousand million
+(10⁻⁹), and a measure written as 0 is 0. The reference adds whole numbers,
+in the units as sent, and makes milliseconds of the result at the end.
+Whoever does the same minds the size of the sums: the square of one
+interval can need 32 bits, and the sums more. The cases have runs for it.
+
+### What the rule does not do
+
+It does not judge an interval. A missed beat or an extra one inside a run is
+measured like any other, and one is enough to move all three numbers a long
+way: in a run of seven intervals, one missed beat takes SDNN to 378 ms.
+Which intervals are faults is another rule, not written yet, and these
+measures are meant for a run that has been through it.
+
+It does not join runs. Where a packet was lost or an interval was taken out,
+the run ends: the interval after the gap is not the neighbour of the one
+before it, and what lies between them is not a difference from one beat to
+the next. How the runs of a recording are put together is not written yet.
+
+It does not say whether a run is long enough. Two intervals give three
+numbers, and they mean next to nothing. How long a run a study needs for
+each measure is for its protocol to say.
+
+The names say more than the rule does. "NN" in SDNN and pNN50 stands for
+"normal to normal", the intervals between beats that are not faults. The
+names are kept because the measures are known by them; the rule measures
+the run it is given.
+
+### The cases
+
+`cases/interval-measure-cases.json` holds runs with what each gives:
+
+```json
+{
+  "name": "Three intervals, both differences over 50 ms",
+  "intervals": [1024, 1076, 1024],
+  "gives": {
+    "sdnnMs": 29.318568357285685,
+    "rmssdMs": 50.78125,
+    "differencesOver50": 2,
+    "pnn50": 100.0
+  }
+}
+```
+
+    python3 reference/reference_interval_measures.py cases/interval-measure-cases.json
+
+prints the file with every answer worked out again, which is how a new case
+gets its answer. `scripts/check_cases.py` works every case out a second
+time, from the words above and apart from the reference: in fractions that
+are exact, with every interval made milliseconds first and the 50 ms
+compared in milliseconds.
+
 ## Where this comes from
 
-- The layout is that of the Bluetooth Heart Rate Service 1.0. The
+- The layout of the packet is that of the Bluetooth Heart Rate Service 1.0. The
   specification itself was not read for this draft: the layout was taken
   from implementations that agree with each other (the
   [Adafruit CircuitPython heart-rate driver](https://github.com/adafruit/Adafruit_CircuitPython_BLE_Heart_Rate/blob/master/adafruit_ble_heart_rate.py),
@@ -123,6 +222,31 @@ time, from the words above and apart from the reference.
   the [ESP-IDF guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32/api-guides/ble/get-started/ble-data-exchange.html)).
 - No packet of a real sensor is among the cases yet: they were written from
   the layout.
+- SDNN and RMSSD are as
+  [Kubios writes them](https://www.kubios.com/blog/hrv-analysis-methods/),
+  both divided by N − 1, and as
+  [NeuroKit2](https://github.com/neuropsychology/NeuroKit/blob/master/neurokit2/hrv/hrv_time.py)
+  works them out.
+- "More than 50 ms" is the wording of Kubios and of
+  [Shaffer and Ginsberg (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5624990/).
+  What the count is divided by is not agreed. Kubios's formula divides by
+  N − 1, the number of differences, and the table on the same page says
+  "divided by the total number of RR intervals"; NeuroKit2 0.3.0 divides by
+  the number of intervals. The rule divides by the number of differences,
+  because differences are what is counted: when every one of them is over
+  50 ms the answer is 100.
+- The standard these measures go back to (Task Force of the European
+  Society of Cardiology and the North American Society of Pacing and
+  Electrophysiology, 1996,
+  [doi:10.1161/01.CIR.93.5.1043](https://doi.org/10.1161/01.CIR.93.5.1043))
+  could not be opened for this draft, and was not read.
+- The reference was put beside NeuroKit2 0.3.0 (with numpy 2.6.0, on Python
+  3.13) on 30 December 2026, with `reference/compare_with_neurokit2.py`.
+  Of the 25 cases, 22 were compared: SDNN and RMSSD agree, and so does pNN50
+  once NeuroKit2's is multiplied by *n* / (*n* − 1); the furthest apart
+  differ by 2 parts in 10¹⁶. Two cases have fewer than two intervals, and on
+  one (forty intervals of 65535) NeuroKit2 stops with an error in another of
+  its measures. The comparison is not one of the repository's checks.
 
 ## Not settled
 
@@ -133,3 +257,9 @@ time, from the words above and apart from the reference.
   drop a heart rate that is right.
 - Which intervals are faults, and when each beat happened: the two rules
   named above.
+- What pNN50 is divided by. With the number of intervals in place of the
+  number of differences, the run of 340 beats among the cases gives 8.24 and
+  not 8.26. It is to be settled when the 1996 standard has been read.
+- Whether a run that is too short for a measure gives it all the same, as
+  now, or gives none.
+- How the runs of a recording are put together where a packet was lost.
