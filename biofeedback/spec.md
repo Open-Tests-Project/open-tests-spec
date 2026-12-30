@@ -6,9 +6,10 @@ intervals it holds (30 December). A third marks the intervals that are
 faults (30 December); its two numbers were decided on a trial with made-up
 series and are still to be tried on recordings. A fourth, on the measures
 of a recording that the third has left in several runs, was decided the
-same day, with a reference and cases, and on made-up series too. Nothing
-that is published follows them yet. The section "Not settled" at the end lists what can still
-change.
+same day, with a reference and cases, and on made-up series too. All four
+were tried once on a strap that day ("The first trial on a strap").
+Nothing that is published follows them yet. The section "Not settled" at
+the end lists what can still change.
 
 A chest strap that speaks Bluetooth's standard heart-rate service sends a
 small packet about once a second: the heart rate, and the time between one
@@ -236,13 +237,15 @@ compared in milliseconds.
 
 ## Intervals that are far from their neighbours
 
-**Decided on 30 December 2026, and still to be tried on recordings.** The
-rule was proposed that day with two things left to the project's owner, who
-decided both: the share is 25 percent, and a marked interval is left out of
-the measures with nothing put in its place. "What was decided" below says
-what else was weighed. The two numbers of the rule come from a trial on
-made-up series, not from recordings, and the section "Not settled" says
-what could still change them.
+**Decided on 30 December 2026, and tried once on a strap.** The rule was
+proposed that day with two things left to the project's owner, who decided
+both: the share is 25 percent, and a marked interval is left out of the
+measures with nothing put in its place. "What was decided" below says what
+else was weighed. The two numbers of the rule come from a trial on made-up
+series. One recording of a strap has been held against them since ("The
+first trial on a strap"): it gave no reason to change them, and showed
+where the rule fails. The section "Not settled" says what could still
+change them.
 
 A strap that misses a heartbeat sends one interval about twice as long as
 the others. One that counts a beat twice sends an interval in two parts. A
@@ -387,7 +390,8 @@ something there; that belongs to the rule for such a measure.
 
 ## The measures of a recording in several runs
 
-**Decided on 30 December 2026, and still to be tried on recordings.** The
+**Decided on 30 December 2026, and tried once on a strap** ("The first
+trial on a strap"). The
 project's owner took the proposal as it stood, and of the three numbers
 pNN50 could be divided by, the third: the differences and one more. What
 was weighed is below.
@@ -571,6 +575,77 @@ where each run starts. It also holds a recording in one run against the
 rule for one run, and every run of `cases/interval-measure-cases.json`,
 taken as a recording, against what is written for it there.
 
+## The first trial on a strap
+
+On 30 December 2026 the four rules were held against one recording: one
+person, a Polar H10 chest strap (firmware 5.0.0), read over Bluetooth by a
+page in Chrome on a Mac that keeps every packet as it came with the time
+it arrived. About twelve minutes in two connections: sitting, walking,
+sitting again, and at the end the strap pulled and shifted on purpose to
+make faults. The recording is not in this repository: it is the heart of
+one person.
+
+It is one recording of one person. What it shows is what happened once.
+
+**The packets.** 730 packets, and every one was read. Each began with the
+byte `10` or `00`: the heart rate in one byte, the intervals present or
+not, nothing else. A packet held one interval (529 packets), two (184),
+three (3) or none (14); a packet with no beat in it came with the interval
+bit clear, never with the bit set and no interval. The strap did not say
+whether it touches the skin.
+
+**When the packets came.** About one a second. 26 times a packet came two
+seconds after the one before, and the next within 5 ms of it: a packet
+that was late, not one that was lost. No beat was missing: in the first
+connection the intervals after the first packet add up to 425.1 s, and the
+clock says 425.1 s. A rule that took a long wait between two packets for a
+lost packet would have been wrong 26 times.
+
+**No real beat was marked.** In the ten minutes before the strap was
+disturbed, 732 beats sitting and walking, no interval is marked at any
+share from 10 percent up. The furthest any interval lay from the middle of
+its five neighbours was 6.4 percent, where the walk began.
+
+**The strap disturbed.** In the second connection, 381 intervals, the last
+two minutes of them with the strap pulled about:
+
+| | Marked | SDNN | RMSSD | pNN50 |
+|---|---|---|---|---|
+| As sent, no rule | 0 | 376.7 ms | 531.7 ms | 9.2 |
+| The rule at 25 percent | 17 | 71.6 ms | 23.5 ms | 2.5 |
+| The marks set right by eye | 22 | 64.1 ms | 13.7 ms | 0.9 |
+
+"By eye" is one reader's judgement, with no heart tracing beside it: an
+interval was taken for a fault when it and its neighbours add up to two or
+three beats of the pace around them. Read so, 22 intervals were faults.
+
+- The rule marked 15 of them: all ten that stood alone or as a pair (four
+  missed beats, and three pairs where a beat was counted twice or put in
+  the wrong place), and five of the seven in the last burst.
+- It did not mark 7. Five were in a burst, three faults or more in a row,
+  where the middle of five neighbours is itself a fault. Two were a pair
+  of intervals around a beat placed about 14 percent early, which is under
+  any share one would choose.
+- It marked 2 real beats, both beside a burst.
+
+**The share was not what mattered.** At 15, 20, 25, 30 and 35 percent the
+rule marks 19, 18, 17, 17 and 15 intervals of the 381. What it misses, it
+misses at every one of them.
+
+**What is left moves RMSSD most**, as the trial on made-up series said it
+would: with the rule's own marks SDNN is 12 percent above what the marks
+set right by eye give, and RMSSD 72 percent.
+
+**The implementations agree on it.** The reference in Python and the
+functions of the page that read the strap mark the same 17 intervals of
+this recording and give the same measures.
+
+**What the trial does not show.** Slow breathing: no stretch of the
+recording has the wide wave of six breaths a minute, which is where a real
+beat could be marked. A lost connection, and a lost packet: neither
+happened. Whether the same holds for another person, another strap of the
+same kind, or another kind of strap.
+
 ## Where this comes from
 
 - The layout of the packet is that of the Bluetooth Heart Rate Service 1.0. The
@@ -580,7 +655,8 @@ taken as a recording, against what is written for it there.
   the [nRF Connect SDK](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/doxygen/html/structbt__hrs__client__measurement_ad455927df8c3cd13c668294e7bb61b1b.html),
   the [ESP-IDF guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32/api-guides/ble/get-started/ble-data-exchange.html)).
 - No packet of a real sensor is among the cases yet: they were written from
-  the layout.
+  the layout. The packets of one strap have been read by the rule since
+  ("The first trial on a strap").
 - SDNN and RMSSD are as
   [Kubios writes them](https://www.kubios.com/blog/hrv-analysis-methods/),
   both divided by N − 1, and as
@@ -637,16 +713,24 @@ taken as a recording, against what is written for it there.
 
 ## Not settled
 
-- Whether the rule holds on a real strap. The first to be tried is a Polar
-  H10; a recorded run of its packets belongs among the cases.
+- Whether the rule on packets holds on other straps. It read all 730
+  packets of one Polar H10. A recorded run of a strap's packets belongs
+  among the cases; the one of the first trial is a person's heart and is
+  not there.
 - A packet with bit 4 set and no interval is accepted. The service says a
   sensor that sets the bit sends at least one; refusing such a packet would
-  drop a heart rate that is right.
+  drop a heart rate that is right. The Polar H10 of the first trial never
+  sent one.
 - When each beat happened: the rule named above.
 - Whether five neighbours and 25 percent hold on recordings. They were
-  decided on made-up series whose heart rate is a pure wave. They have to
-  be tried on recordings in which every beat was checked by eye, and on a
-  recording of slow breathing; what is found there can change them.
+  decided on made-up series whose heart rate is a pure wave. One recording
+  gave no reason to change either. They are still to be tried on a
+  recording of slow breathing, on more than one person, and on recordings
+  in which every beat was checked against a heart tracing.
+- What to do about faults in a burst and about a beat placed a little
+  early or late. The rule misses both at every share, in the first trial 7
+  faults of 22, and marks real beats beside a burst. The finer method
+  named above is made for the second.
 - Whether leaving a marked interval out, as decided, serves RMSSD and
   pNN50 as well as it serves SDNN. A review of the ways of editing
   ([Peltola 2012](https://doi.org/10.3389/fphys.2012.00148)) is reported to
@@ -654,12 +738,16 @@ taken as a recording, against what is written for it there.
   part of it that says so was not read word for word. On made-up series
   the trial of the runs agrees with it where the rest is joined (RMSSD too
   large by 1 to 4 percent) and not where the run ends at the fault, so
-  that no difference is taken across it (0 percent). Whether that holds on
-  recordings is not known here.
+  that no difference is taken across it (0 percent). On the one recording
+  of the first trial RMSSD was 72 percent too large after the rule, and
+  the reason was the faults that were not marked, not the way the marked
+  ones were left out.
 - How large a percentage of marked intervals makes a recording unfit. No
   agreed number was found. On made-up series, with faults in 2 beats of
   100, one recording in ten had an SDNN off by more than 17 percent after
-  the marks were left out, because of the faults that were not found.
+  the marks were left out, because of the faults that were not found. In
+  the first trial the two minutes with the strap disturbed had 17 marks in
+  174 intervals, and that stretch is where the measures were wrong.
 - The 1996 standard itself has not been read: what pNN50 is divided by is
   taken from the paper of 2015 that gives its table again. Divided by the
   number of differences, the run of 340 beats among the cases would give
@@ -672,5 +760,9 @@ taken as a recording, against what is written for it there.
   now, or gives none.
 - Whether the measures of a recording in several runs hold on recordings.
   The rule was decided on made-up series, and so was what pNN50 is divided
-  by.
-- How a lost packet is known, so that the run can end there.
+  by. The first trial has one recording in eleven runs, and no true value
+  to hold its measures against but the marks set right by eye.
+- How a lost packet is known, so that the run can end there. The first
+  trial says what does not tell it: the time between two packets, since a
+  late packet looks the same. The intervals adding up to less than the
+  clock would.
