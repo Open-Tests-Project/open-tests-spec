@@ -7,7 +7,9 @@ faults (30 December); its two numbers were decided on a trial with made-up
 series and are still to be tried on recordings. A fourth, on the measures
 of a recording that the third has left in several runs, was decided the
 same day, with a reference and cases, and on made-up series too. All four
-were tried once on a strap that day ("The first trial on a strap").
+were tried once on a strap that day ("The first trial on a strap"). What
+that trial showed led to a fifth, decided the same day: the intervals
+between two marks that are close are left out as well.
 Nothing that is published follows them yet. The section "Not settled" at
 the end lists what can still change.
 
@@ -388,6 +390,182 @@ It puts nothing in the place of a marked interval. A measure that needs an
 unbroken series, such as the power in a band of frequencies, needs
 something there; that belongs to the rule for such a measure.
 
+## Intervals between two marks that are close
+
+**Decided on 30 December 2026.** The rule was proposed that day, after the
+first trial on a strap, with two things left to the project's owner, who
+decided both: the number is seven, and nothing more than this is left out
+("What else was weighed"). The number comes from one recording and from
+made-up series, and "Not settled" says what could still change it.
+
+The rule on faults judges an interval against the middle of five
+neighbours. Where a strap loses the skin, three faults or more come in a
+row, and the middle of five is itself a fault: some faults are not marked,
+and real beats beside them are. The first trial on a strap showed it. Such
+a place can be known by what the rule does find there: marks close to each
+other.
+
+1. The rule on faults marks the intervals of a run as sent, as above.
+
+2. Where two marked intervals of that run have **fewer than seven**
+   intervals between them that are not marked, and at least one, those
+   between are **left out** as well.
+
+3. An interval that is left out is treated as a marked one is: it is in no
+   measure, nothing is put in its place, and the run ends there.
+
+What is between two marks is judged once, on the marks as the rule on
+faults gives them. An interval left out in this way is not a mark: it
+brings no other interval with it. Three marks in a row, each fewer than
+seven from the next, leave out all that lies between the first and the
+last.
+
+Nothing is judged across the end of a run as sent: a mark before a lost
+connection and a mark after it are not two marks that are close.
+
+**The number** is seven unless the protocol names another: a whole number
+of intervals, 1 or more. With 1 nothing is ever left out between two
+marks, since fewer than one and at least one cannot both hold.
+
+**What the rule gives.** The marks stay what they were (`marked`,
+`markedCount`, `markedPercent`): they say what the rule on faults found.
+Beside them, for every interval whether it is left out, marked or between
+(`leftOut`), how many are (`leftOutCount`), that as a percentage of the
+intervals of the run (`leftOutPercent`), and the runs that are left
+(`runs`), which are what the measures take.
+[`reference/reference_close_marks.py`](reference/reference_close_marks.py)
+is the rule in Python.
+
+### Why seven
+
+The trial made 240 series of five minutes for each row below and disturbed
+them the way a strap that does not see well might: for a stretch of 4 to
+12 beats, a beat is not seen one time in three, and beats are seen that
+were not there. Single faults were put in besides, in 1 beat of 100. "The
+middle" is the error in the middle of the series; in brackets, the size 9
+series in 10 stay within.
+
+With four such stretches in five minutes (8 intervals in 100 are faults):
+
+| Left out between marks nearer than | Faults still measured | Real beats lost | SDNN | RMSSD |
+|---|---|---|---|---|
+| nothing: the rule on faults alone | 25.3 % | 0.3 % | +25.1 % (181) | +14.2 % (53) |
+| 3 | 15.1 % | 0.8 % | +13.4 % (98) | +13.0 % (46) |
+| 5 | 12.7 % | 1.3 % | +7.9 % (83) | +11.4 % (41) |
+| **7** | **12.0 %** | **1.6 %** | **+6.9 % (82)** | **+10.4 % (40)** |
+| 10 | 11.5 % | 2.8 % | +6.4 % (84) | +10.0 % (41) |
+| 15 | 10.4 % | 6.2 % | +6.2 % (80) | +8.3 % (39) |
+
+With one stretch (3 intervals in 100 are faults) seven takes the faults
+still measured from 19.8 % to 11.0 %, SDNN from +5.2 % (54) to +0.9 % (22)
+and RMSSD from +2.6 % (16) to +1.9 % (14), and 0.4 % of the real beats are
+lost.
+
+Past five the gain is small, and past seven the cost rises where nothing
+is wrong. A heart rate that is a pure wave with a very wide swing has real
+beats marked once in every breath, and a number as large as a breath is
+long in beats leaves out everything between. Real beats left out, of all,
+by the swing in beats a minute:
+
+| Nearer than | 30 | 40 | 50 | 60 |
+|---|---|---|---|---|
+| nothing: the rule on faults alone | 0 | 2.1 % | 5.5 % | 8.2 % |
+| 5 | 0 | 2.2 % | 5.6 % | 8.2 % |
+| **7** | **0** | **2.2 %** | **5.9 %** | **8.4 %** |
+| 10 | 0 | 12.7 % | 23.1 % | 28.3 % |
+| 15 | 0 | 12.7 % | 35.9 % | 53.5 % |
+
+On the recording of the first trial, the second connection of 381
+intervals, held against the faults as read by eye:
+
+| Nearer than | Left out | Faults still measured | Real beats lost | SDNN | RMSSD |
+|---|---|---|---|---|---|
+| nothing: the rule on faults alone | 17 | 7 | 2 | 71.6 ms | 23.5 ms |
+| 5 | 23 | 5 | 6 | 70.3 ms | 23.5 ms |
+| **7** | **35** | **2** | **15** | **63.5 ms** | **19.1 ms** |
+| 10 | 43 | 2 | 23 | 64.0 ms | 19.3 ms |
+| the marks set right by eye | 22 | 0 | 0 | 64.1 ms | 13.7 ms |
+
+Seven is the smallest number that takes the burst of that recording, whose
+three faults had six intervals between two marks, and the largest before
+the cost rises on the pure wave. It is one recording and a guess at how a
+strap fails: the number is the least sure thing in this rule. The two
+faults seven leaves there are the pair around a beat placed early, which
+no number of this rule reaches.
+[`reference/trial_close_marks.py`](reference/trial_close_marks.py) works
+the tables on made-up series out again.
+
+### What else was weighed
+
+- **Leaving out more around a group of marks**: one or two intervals
+  before the first mark of a group and after the last. Most of what the
+  rule leaves is there: with four stretches, 653 of the 765 faults still
+  measured lie within three intervals of one that was left out. Tried on
+  the same series, one interval more on each side takes RMSSD from +10.4 %
+  to +3.5 % and loses 4.5 % of the real beats, two take it to +2.3 % and
+  lose 7.7 %. It was not taken: it also takes real beats around every
+  beat that was counted twice, which is two marks side by side and not a
+  strap that lost the skin, and on the recording of the first trial it
+  would have found nothing more.
+- **A share of marks in a window**, as programs that give a percentage of
+  corrected beats do. It needs two numbers, the window and the share, and
+  says a stretch is bad without saying which intervals of it are left out.
+- **The rule on faults a second time**, on every run the marks left. On
+  the made-up series it finds few faults more (23.1 % still measured, from
+  25.3 %) and they are the ones that weigh: RMSSD goes from +14.2 % to
+  +6.9 %, and with seven after it to +4.8 %, SDNN to +3.1 %, with no more
+  real beats lost. It was not taken. On the recording of the first trial
+  it found nothing more. Where nothing is wrong it takes real beats: on
+  the pure wave with a swing of 40 it leaves out 4.6 % of them where the
+  rule alone marks 2.1 %, and with seven after it 11.3 %. And it would
+  change the rule that was decided, in which every interval is judged
+  against the run as sent. It can be taken up again when there are more
+  recordings.
+
+### What the rule does not do
+
+It does not find a fault that stands alone and was not marked, such as a
+beat placed a little early.
+
+It does not find a fault at the edge of a group of marks, before the first
+or after the last.
+
+It does not say that a recording is unfit. `leftOutPercent` is there for a
+study to report and to set its own limit on.
+
+### The cases
+
+`cases/close-mark-cases.json` holds runs with what is left out of each:
+
+```json
+{
+  "name": "One interval between two marks is left out",
+  "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+  "gives": {
+    "marked": [false, false, false, false, false, true, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, true, true, false, false, false, false, false],
+    "leftOutCount": 3,
+    "leftOutPercent": 23.076923076923077,
+    "runs": [
+      [1024, 1024, 1024, 1024, 1024],
+      [1024, 1024, 1024, 1024, 1024]
+    ]
+  }
+}
+```
+
+A case that has `share` or `nearerThan` names the protocol's own; one
+without them has the rules' 25 and 7.
+
+    python3 reference/reference_close_marks.py cases/close-mark-cases.json
+
+prints the file with every answer worked out again. `scripts/check_cases.py`
+works every case out a second time, apart from the reference: every
+interval that is not marked looks for the nearest mark before it and the
+nearest after it, and is left out when it has both and fewer than the
+number lie between them.
+
 ## The measures of a recording in several runs
 
 **Decided on 30 December 2026, and tried once on a strap** ("The first
@@ -710,6 +888,11 @@ same kind, or another kind of strap.
   wave with the breath and a change of its own at every beat, drawn with
   Python's random numbers from a fixed start. Which faults it puts in, and
   how many of each kind, decides how many the rule finds.
+- The numbers on intervals between two marks that are close are those
+  `reference/trial_close_marks.py` prints, on the same kind of series. How
+  it disturbs them is made up, and no paper was looked for on how a chest
+  strap fails or on a rule of this kind. The numbers for the recording of
+  the first trial are not printed by it: the recording is not here.
 
 ## Not settled
 
@@ -727,10 +910,16 @@ same kind, or another kind of strap.
   gave no reason to change either. They are still to be tried on a
   recording of slow breathing, on more than one person, and on recordings
   in which every beat was checked against a heart tracing.
-- What to do about faults in a burst and about a beat placed a little
-  early or late. The rule misses both at every share, in the first trial 7
-  faults of 22, and marks real beats beside a burst. The finer method
-  named above is made for the second.
+- What to do about a beat placed a little early or late, and about a
+  fault at the edge of a group of marks. The rule on faults misses the
+  first at every share, and the rule on marks that are close reaches
+  neither. The finer method named above is made for the first; leaving out
+  more around a group, and the rule on faults a second time, were weighed
+  for the second and not taken.
+- Whether seven holds. It comes from one recording and from made-up
+  stretches that are a guess at how a strap fails. It is to be tried on
+  more recordings of a strap that was disturbed, and on a recording of
+  slow breathing, where a number too large takes real beats.
 - Whether leaving a marked interval out, as decided, serves RMSSD and
   pNN50 as well as it serves SDNN. A review of the ways of editing
   ([Peltola 2012](https://doi.org/10.3389/fphys.2012.00148)) is reported to

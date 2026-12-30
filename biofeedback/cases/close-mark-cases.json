@@ -1,0 +1,474 @@
+{
+ "format": "open-tests/close-mark-cases",
+ "formatVersion": 1,
+ "description": [
+  "Runs of intervals, each with what is left out of it: the intervals the rule on faults marks, and those between two marks that are close. They are the rule of ../spec.md, \"Intervals between two marks that are close\", as cases.",
+  "An interval is in units of 1/1024 of a second, as sent, the oldest first. \"share\" is the share of the rule on faults in percent, and \"nearerThan\" the number of this rule, where the case has one; a case without them has the rules' own 25 and 7.",
+  "\"marked\" says of every interval, in its order, whether the rule on faults marks it, and \"markedCount\" how many are. \"leftOut\" says of every interval whether it is left out, marked or between two marks that are close, and \"leftOutCount\" how many are. \"leftOutPercent\" is that number as a percentage of the intervals; null says there is none, which is not the same as 0. \"runs\" are the intervals that are left, between one interval left out and the next.",
+  "Everything is exact but the percentage, which is right when it differs from the one written here by less than one part in a thousand million (10⁻⁹)."
+ ],
+ "cases": [
+  {
+   "name": "No interval: nothing is left out, there is no run, and the percentage is none",
+   "intervals": [],
+   "gives": {
+    "marked": [],
+    "markedCount": 0,
+    "leftOut": [],
+    "leftOutCount": 0,
+    "leftOutPercent": null,
+    "runs": []
+   }
+  },
+  {
+   "name": "One interval: nothing is marked and nothing is left out",
+   "intervals": [1024],
+   "gives": {
+    "marked": [false],
+    "markedCount": 0,
+    "leftOut": [false],
+    "leftOutCount": 0,
+    "leftOutPercent": 0.0,
+    "runs": [
+     [1024]
+    ]
+   }
+  },
+  {
+   "name": "Ten intervals alike: no mark, so nothing can lie between two",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "leftOut": [false, false, false, false, false, false, false, false, false, false],
+    "leftOutCount": 0,
+    "leftOutPercent": 0.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "One mark alone leaves nothing else out",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 1,
+    "leftOut": [false, false, false, false, false, true, false, false, false, false, false],
+    "leftOutCount": 1,
+    "leftOutPercent": 9.090909090909092,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Two marks side by side have nothing between them: a beat counted twice",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 512, 512, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, true, false, false, false, false, false],
+    "leftOutCount": 2,
+    "leftOutPercent": 16.666666666666668,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "One interval between two marks is left out",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, true, true, false, false, false, false, false],
+    "leftOutCount": 3,
+    "leftOutPercent": 23.076923076923077,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Six intervals between two marks are fewer than seven: all six are left out",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, true, true, true, false, false, false, false, false],
+    "leftOutCount": 8,
+    "leftOutPercent": 44.44444444444444,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Seven intervals between two marks are not fewer than seven: they stay, in a run of their own",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "leftOutCount": 2,
+    "leftOutPercent": 10.526315789473685,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three marks, each fewer than seven from the next: everything from the first to the last is left out",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, false, true, false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 3,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false],
+    "leftOutCount": 12,
+    "leftOutPercent": 54.54545454545455,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three marks, the first two close and the third far: only what is between the first two is left out",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, true, false, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 3,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, false, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "leftOutCount": 6,
+    "leftOutPercent": 25.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "What is left out brings nothing with it: six after a left-out stretch, then seven to the next mark, stay",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 3,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "leftOutCount": 9,
+    "leftOutPercent": 34.61538461538461,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "A mark at the beginning and one six later: what is between is left out, and nothing before the first",
+   "intervals": [2048, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [true, false, false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [true, true, true, true, true, true, true, true, false, false, false, false, false],
+    "leftOutCount": 8,
+    "leftOutPercent": 61.53846153846154,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "A mark at the end and one six before it",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 2048],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, false, false, false, true],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, true, true, true],
+    "leftOutCount": 8,
+    "leftOutPercent": 61.53846153846154,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "The intervals before the first mark and after the last are never left out, however few",
+   "intervals": [1024, 1024, 2048, 1024, 1024, 2048, 1024, 1024],
+   "gives": {
+    "marked": [false, false, true, false, false, true, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, true, true, true, true, false, false],
+    "leftOutCount": 4,
+    "leftOutPercent": 50.0,
+    "runs": [
+     [1024, 1024],
+     [1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "A beat counted twice and a missed beat three later: two marks side by side count as marks each",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 512, 512, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, true, false, false, false, true, false, false, false, false, false],
+    "markedCount": 3,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, true, false, false, false, false, false],
+    "leftOutCount": 6,
+    "leftOutPercent": 37.5,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "What is between is left out whatever it is: three short intervals the rule on faults did not mark, among beats",
+   "intervals": [700, 705, 695, 1400, 702, 698, 700, 470, 410, 505, 690, 240, 460, 700, 695, 705, 700, 698],
+   "gives": {
+    "marked": [false, false, false, true, false, false, false, false, false, false, true, true, true, false, false, false, false, false],
+    "markedCount": 4,
+    "leftOut": [false, false, false, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false],
+    "leftOutCount": 10,
+    "leftOutPercent": 55.55555555555556,
+    "runs": [
+     [700, 705, 695],
+     [700, 695, 705, 700, 698]
+    ]
+   }
+  },
+  {
+   "name": "A strap that is off the skin: what lies between its marks goes with them",
+   "intervals": [1024, 1024, 300, 2500, 150, 3000, 200, 2800, 260, 1024, 1024],
+   "gives": {
+    "marked": [false, false, true, true, true, false, false, true, true, false, false],
+    "markedCount": 5,
+    "leftOut": [false, false, true, true, true, true, true, true, true, false, false],
+    "leftOutCount": 7,
+    "leftOutPercent": 63.63636363636363,
+    "runs": [
+     [1024, 1024],
+     [1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three faults among five neighbours: the faults the rule on faults kept lie between the real beats it marked, and are left out",
+   "intervals": [1024, 1024, 2048, 2048, 2048, 1024, 1024],
+   "gives": {
+    "marked": [false, true, false, false, false, true, false],
+    "markedCount": 2,
+    "leftOut": [false, true, true, true, true, true, false],
+    "leftOutCount": 5,
+    "leftOutPercent": 71.42857142857143,
+    "runs": [
+     [1024],
+     [1024]
+    ]
+   }
+  },
+  {
+   "name": "The number named by the protocol is 1: nothing is ever left out between two marks",
+   "nearerThan": 1,
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, false, true, false, false, false, false, false],
+    "leftOutCount": 2,
+    "leftOutPercent": 15.384615384615385,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "The number named by the protocol is 2: one interval between two marks is left out",
+   "nearerThan": 2,
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, true, true, false, false, false, false, false],
+    "leftOutCount": 3,
+    "leftOutPercent": 23.076923076923077,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "The number named by the protocol is 2: two intervals between two marks stay",
+   "nearerThan": 2,
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, false, false, true, false, false, false, false, false],
+    "leftOutCount": 2,
+    "leftOutPercent": 14.285714285714286,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "The number named by the protocol is 10: nine intervals between two marks are left out",
+   "nearerThan": 10,
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false],
+    "leftOutCount": 11,
+    "leftOutPercent": 52.38095238095238,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "The number named by the protocol is 10: ten intervals between two marks stay",
+   "nearerThan": 10,
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false],
+    "leftOutCount": 2,
+    "leftOutPercent": 9.090909090909092,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "A share of 20 percent and the number 4, both named: the marks are those of the share, and three between two of them are left out",
+   "share": 20,
+   "nearerThan": 4,
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1280, 1024, 1024, 1024, 1280, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, false, true, false, false, false, false, false],
+    "markedCount": 2,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, false, false, false, false, false],
+    "leftOutCount": 5,
+    "leftOutPercent": 33.333333333333336,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "The same run with the rule's own share: 25 percent longer is not marked, so nothing is left out",
+   "nearerThan": 4,
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1280, 1024, 1024, 1024, 1280, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "leftOut": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "leftOutCount": 0,
+    "leftOutPercent": 0.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1280, 1024, 1024, 1024, 1280, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "A mark at every third interval: all between the first mark and the last are left out",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 2048, 1024, 1024, 2048, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "marked": [false, false, false, false, false, true, false, false, true, false, false, true, false, false, true, false, false, false, false, false],
+    "markedCount": 4,
+    "leftOut": [false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false],
+    "leftOutCount": 10,
+    "leftOutPercent": 50.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Breathing 6 times a minute with nothing wrong: nothing is marked, nothing is left out",
+   "intervals": [1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965],
+   "gives": {
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "leftOut": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "leftOutCount": 0,
+    "leftOutPercent": 0.0,
+    "runs": [
+     [1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965]
+    ]
+   }
+  },
+  {
+   "name": "The same breathing with a missed beat, a beat counted twice and an early beat far from each other: the marks are left out and nothing else",
+   "intervals": [1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 2107, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 512, 512, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 674, 1433, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965],
+   "gives": {
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 5,
+    "leftOut": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "leftOutCount": 5,
+    "leftOutPercent": 4.166666666666667,
+    "runs": [
+     [1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965],
+     [1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965],
+     [1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965],
+     [1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965, 1024, 1083, 1119, 1119, 1083, 1024, 965, 929, 929, 965]
+    ]
+   }
+  },
+  {
+   "name": "A slow heart with a very wide swing: real beats are marked once in a breath, seven apart, and none between them is lost",
+   "intervals": [1229, 997, 922, 932, 1022, 1224, 1594, 1852, 1360, 1044, 934, 921, 985, 1147, 1464, 1847, 1530, 1110, 955, 917, 957, 1084, 1347, 1758, 1710, 1198, 986, 920, 937, 1034, 1249, 1632, 1834, 1319, 1029, 930, 924, 994, 1167, 1500, 1858, 1479, 1089, 948, 918, 964, 1101, 1379, 1789, 1661],
+   "gives": {
+    "marked": [false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false],
+    "markedCount": 6,
+    "leftOut": [false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false],
+    "leftOutCount": 6,
+    "leftOutPercent": 12.0,
+    "runs": [
+     [1229, 997, 922, 932, 1022, 1224, 1594],
+     [1360, 1044, 934, 921, 985, 1147, 1464],
+     [1530, 1110, 955, 917, 957, 1084, 1347],
+     [1198, 986, 920, 937, 1034, 1249, 1632],
+     [1319, 1029, 930, 924, 994, 1167, 1500],
+     [1479, 1089, 948, 918, 964, 1101, 1379, 1789, 1661]
+    ]
+   }
+  },
+  {
+   "name": "Five minutes at rest with one stretch of a strap that does not see well and one missed beat far from it",
+   "intervals": [945, 900, 918, 973, 1025, 992, 916, 907, 936, 1013, 1030, 938, 909, 938, 1007, 1033, 989, 891, 899, 969, 1042, 990, 903, 894, 956, 1039, 1030, 930, 869, 936, 993, 1035, 940, 895, 897, 981, 1080, 987, 917, 880, 1988, 1016, 933, 892, 916, 1016, 1026, 980, 888, 917, 984, 1053, 978, 918, 895, 972, 1041, 1014, 914, 900, 938, 1034, 1028, 956, 898, 917, 993, 1043, 970, 890, 893, 967, 1053, 1020, 932, 901, 947, 1023, 1038, 963, 887, 910, 1021, 1043, 980, 908, 889, 1001, 1061, 996, 920, 895, 938, 1026, 1026, 946, 899, 926, 1023, 1028, 969, 908, 904, 960, 1030, 994, 915, 913, 941, 1030, 1026, 927, 862, 935, 1035, 1048, 945, 889, 910, 1011, 1049, 986, 924, 896, 980, 1026, 1006, 932, 908, 942, 1021, 1010, 940, 885, 905, 994, 1037, 991, 905, 893, 961, 1040, 1021, 916, 888, 917, 1034, 1050, 945, 1774, 991, 470, 574, 604, 1307, 889, 1984, 1012, 902, 893, 914, 1056, 1045, 953, 890, 889, 988, 1023, 988, 878, 886, 971, 1053, 997, 906, 901, 942, 1002, 1026, 944, 879, 901, 998, 1050, 1009, 903, 895, 947, 1032, 997, 905, 899, 946, 1022, 1050, 954, 884, 912, 982, 1028, 964, 888, 895, 955, 1025, 1034, 929, 897, 944, 1003, 1011, 965, 886, 924, 988, 1053, 993, 880, 904, 948, 1023, 1010, 937, 901, 942, 993, 1028, 926, 893, 915, 973, 1044, 991, 919, 886, 943, 1021, 1039, 941, 889, 932, 1012, 1038, 952, 890, 894, 974, 1061, 993, 907, 893, 956, 1036, 1007, 929, 893, 921, 1001, 1024, 944, 906, 879, 976, 1033, 985, 911, 907, 951, 1028, 1012, 930, 901, 921, 993, 1023, 949, 880, 917, 979, 1037, 1013, 903, 903, 958, 1010, 1003, 924, 902, 938, 990, 1051, 958, 892, 898, 971, 1018, 986, 899, 898, 968, 1058, 1018, 914, 886, 910, 1024, 1046, 956, 908, 911, 956, 1033, 994, 913, 894, 941, 1028, 1017],
+   "gives": {
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, true, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 4,
+    "leftOut": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "leftOutCount": 9,
+    "leftOutPercent": 2.830188679245283,
+    "runs": [
+     [945, 900, 918, 973, 1025, 992, 916, 907, 936, 1013, 1030, 938, 909, 938, 1007, 1033, 989, 891, 899, 969, 1042, 990, 903, 894, 956, 1039, 1030, 930, 869, 936, 993, 1035, 940, 895, 897, 981, 1080, 987, 917, 880],
+     [1016, 933, 892, 916, 1016, 1026, 980, 888, 917, 984, 1053, 978, 918, 895, 972, 1041, 1014, 914, 900, 938, 1034, 1028, 956, 898, 917, 993, 1043, 970, 890, 893, 967, 1053, 1020, 932, 901, 947, 1023, 1038, 963, 887, 910, 1021, 1043, 980, 908, 889, 1001, 1061, 996, 920, 895, 938, 1026, 1026, 946, 899, 926, 1023, 1028, 969, 908, 904, 960, 1030, 994, 915, 913, 941, 1030, 1026, 927, 862, 935, 1035, 1048, 945, 889, 910, 1011, 1049, 986, 924, 896, 980, 1026, 1006, 932, 908, 942, 1021, 1010, 940, 885, 905, 994, 1037, 991, 905, 893, 961, 1040, 1021, 916, 888, 917, 1034, 1050, 945],
+     [1012, 902, 893, 914, 1056, 1045, 953, 890, 889, 988, 1023, 988, 878, 886, 971, 1053, 997, 906, 901, 942, 1002, 1026, 944, 879, 901, 998, 1050, 1009, 903, 895, 947, 1032, 997, 905, 899, 946, 1022, 1050, 954, 884, 912, 982, 1028, 964, 888, 895, 955, 1025, 1034, 929, 897, 944, 1003, 1011, 965, 886, 924, 988, 1053, 993, 880, 904, 948, 1023, 1010, 937, 901, 942, 993, 1028, 926, 893, 915, 973, 1044, 991, 919, 886, 943, 1021, 1039, 941, 889, 932, 1012, 1038, 952, 890, 894, 974, 1061, 993, 907, 893, 956, 1036, 1007, 929, 893, 921, 1001, 1024, 944, 906, 879, 976, 1033, 985, 911, 907, 951, 1028, 1012, 930, 901, 921, 993, 1023, 949, 880, 917, 979, 1037, 1013, 903, 903, 958, 1010, 1003, 924, 902, 938, 990, 1051, 958, 892, 898, 971, 1018, 986, 899, 898, 968, 1058, 1018, 914, 886, 910, 1024, 1046, 956, 908, 911, 956, 1033, 994, 913, 894, 941, 1028, 1017]
+    ]
+   }
+  }
+ ]
+}

@@ -52,6 +52,11 @@ jobs:
       - name: The trial of the runs put together still runs
         run: python open-tests-spec/biofeedback/reference/trial_runs_together.py
 
+      # The trial behind the number of the rule on intervals between two
+      # close marks. It stops if its own rule is no longer the reference's.
+      - name: The trial of the close marks still runs
+        run: python open-tests-spec/biofeedback/reference/trial_close_marks.py
+
       - name: The saved sessions and their tables
         run: python open-tests-spec/scripts/check_export.py
 

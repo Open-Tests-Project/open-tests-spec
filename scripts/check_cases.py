@@ -47,6 +47,9 @@ cases/interval-mark-cases.json, the runs of intervals with the marks on
 those that lie far from their neighbours: the marks and the runs that are
 left are worked out again here, in fractions, and once more with
 reference/reference_interval_marks.py. And for
+cases/close-mark-cases.json, the runs of intervals with what is left out
+between two marks that are close: worked out again here, another way, and
+once more with reference/reference_close_marks.py. And for
 cases/recording-measure-cases.json, the recordings in several runs with
 their measures: each is worked out again here, in fractions, and once more
 with reference/reference_recording_measures.py; a recording in one run must
@@ -847,6 +850,20 @@ def check_interval_measures(folder):
     return wrong
 
 
+def marks_in_fractions(intervals, share):
+    """The rule on faults of spec.md, written a second time and another way.
+
+    The neighbours are found by how far their place is from the interval's,
+    the middle is an exact fraction, and so is the share of it.
+    """
+    marked = []
+    for place, interval in enumerate(intervals):
+        neighbours = [other for there, other in enumerate(intervals) if abs(there - place) <= 2]
+        middle = fractions.Fraction(statistics.median(fractions.Fraction(other) for other in neighbours))
+        marked.append(abs(interval - middle) > fractions.Fraction(share, 100) * middle)
+    return marked
+
+
 def check_interval_marks(folder):
     """The marks on the intervals far from their neighbours, when the folder has the cases."""
     path = folder / "cases" / "interval-mark-cases.json"
@@ -864,14 +881,7 @@ def check_interval_marks(folder):
         return 1
 
     def by_the_rule(intervals, share):
-        # The rule of spec.md, written a second time and another way: the
-        # neighbours are found by how far their place is from the interval's,
-        # the middle is an exact fraction, and so is the share of it.
-        marked = []
-        for place, interval in enumerate(intervals):
-            neighbours = [other for there, other in enumerate(intervals) if abs(there - place) <= 2]
-            middle = fractions.Fraction(statistics.median(fractions.Fraction(other) for other in neighbours))
-            marked.append(abs(interval - middle) > fractions.Fraction(share, 100) * middle)
+        marked = marks_in_fractions(intervals, share)
         # The runs: the intervals are grouped by whether they are marked, and
         # the groups that are not are kept.
         places = range(len(intervals))
@@ -965,6 +975,155 @@ def check_interval_marks(folder):
                         if isinstance(case.get("gives"), dict) and type(case["gives"].get("markedCount")) is int)
     print(f"{folder.name}: {len(cases['cases'])} runs of intervals with their marks "
           f"({marked_in_all} intervals marked in all), {wrong} wrong")
+    return wrong
+
+
+def check_close_marks(folder):
+    """What is left out between two marks that are close, when the folder has the cases."""
+    path = folder / "cases" / "close-mark-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_close_marks")
+    marks_reference = reference_module(folder, "reference_interval_marks")
+    largest = 65535  # two bytes, said here and not taken from the reference
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/close-mark-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/close-mark-cases.json is not a file of runs of intervals with what is left out, "
+              "format \"open-tests/close-mark-cases\", version 1")
+        return 1
+
+    def by_the_rule(intervals, share, nearer_than):
+        # The rule of spec.md, written a second time and another way: every
+        # interval that is not marked looks for the nearest mark before it
+        # and the nearest after it, and is left out when it has both and
+        # fewer than the number lie between the two.
+        marked = marks_in_fractions(intervals, share)
+        where = [place for place, is_marked in enumerate(marked) if is_marked]
+        out = []
+        for place, is_marked in enumerate(marked):
+            before = [mark for mark in where if mark < place]
+            after = [mark for mark in where if mark > place]
+            between = bool(before) and bool(after) and min(after) - max(before) - 1 < nearer_than
+            out.append(is_marked or between)
+        places = range(len(intervals))
+        runs = [[intervals[place] for place in group]
+                for is_out, group in itertools.groupby(places, key=lambda place: out[place]) if not is_out]
+        return {
+            "marked": marked,
+            "markedCount": marked.count(True),
+            "leftOut": out,
+            "leftOutCount": out.count(True),
+            "leftOutPercent": float(fractions.Fraction(out.count(True) * 100, len(intervals))) if intervals else None,
+            "runs": runs,
+        }
+
+    def apart(written, found):
+        if set(written) != set(found):
+            return "it does not have the six answers"
+        for key in ("marked", "markedCount", "leftOut", "leftOutCount", "runs"):
+            same = written[key] == found[key] and type(written[key]) is type(found[key])
+            if key in ("marked", "leftOut"):
+                same = same and all(type(mark) is bool for mark in written[key])
+            if key == "runs":
+                same = same and all(type(interval) is int for run in written[key] for interval in run)
+            if not same:
+                return f"{key} is {json.dumps(written[key])}, worked out {json.dumps(found[key])}"
+        percent, worked_out = written["leftOutPercent"], found["leftOutPercent"]
+        if worked_out is None:
+            near = percent is None
+        else:
+            near = type(percent) in (int, float) and abs(percent - worked_out) <= 1e-9 * abs(worked_out)
+        if not near:
+            return f"leftOutPercent is {json.dumps(percent)}, worked out {json.dumps(worked_out)}"
+        return None
+
+    def gaps(marked):
+        # How many intervals lie between each mark and the next.
+        where = [place for place, is_marked in enumerate(marked) if is_marked]
+        return [after - before - 1 for before, after in zip(where, where[1:])]
+
+    wrong, names = 0, set()
+    seen = dict.fromkeys((
+        "no interval", "a share of its own", "a number of its own", "nothing marked",
+        "marks and nothing else left out", "two marks side by side",
+        "six intervals between two marks, left out by the rule's own seven",
+        "seven intervals between two marks, kept by the rule's own seven",
+        "three marks with everything between the first and the last left out",
+        "an interval the rule on faults kept that is left out",
+    ), False)
+    for case in cases["cases"]:
+        faults = []
+        if case.get("name") in names:
+            faults.append("two cases have this name")
+        names.add(case.get("name"))
+        intervals, share, nearer_than = case.get("intervals"), case.get("share", 25), case.get("nearerThan", 7)
+        if set(case) - {"share", "nearerThan"} != {"name", "intervals", "gives"} or not isinstance(case["gives"], dict):
+            faults.append("a case has its name, its intervals, what they give and, where they are not 25 and 7, "
+                          "its share and its number")
+        elif not isinstance(intervals, list) or not all(
+                type(interval) is int and 0 <= interval <= largest for interval in intervals):
+            faults.append("an interval is a whole number from 0 to 65535, as a sensor sends it")
+        elif type(share) is not int or share < 1:
+            faults.append("a share is a whole number of percent, 1 or more")
+        elif type(nearer_than) is not int or nearer_than < 1:
+            faults.append("the number is a whole number of intervals, 1 or more")
+        else:
+            found = by_the_rule(intervals, share, nearer_than)
+            for who, answer in (("the rule", found), ("the reference", reference.judge(intervals, share, nearer_than))):
+                fault = apart(case["gives"], answer)
+                if fault:
+                    faults.append(f"by {who} {fault}")
+            # The marks are those of the rule on faults, whatever is left out besides.
+            if found["marked"] != marks_reference.marks(intervals, share):
+                faults.append("the marks are not those of reference/reference_interval_marks.py")
+            marked, out, between = found["marked"], found["leftOut"], gaps(found["marked"])
+            own = "nearerThan" not in case
+            seen["no interval"] |= not intervals
+            seen["a share of its own"] |= "share" in case
+            seen["a number of its own"] |= not own
+            seen["nothing marked"] |= bool(marked) and not any(marked)
+            seen["marks and nothing else left out"] |= any(marked) and out == marked
+            seen["two marks side by side"] |= 0 in between
+            seen["six intervals between two marks, left out by the rule's own seven"] |= own and 6 in between
+            seen["seven intervals between two marks, kept by the rule's own seven"] |= own and 7 in between
+            seen["three marks with everything between the first and the last left out"] |= (
+                len(between) >= 2 and all(0 < gap < nearer_than for gap in between))
+            seen["an interval the rule on faults kept that is left out"] |= out != marked
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: what is left out of a run of intervals \"{case.get('name')}\": " + "; ".join(faults))
+
+    for what, is_seen in seen.items():
+        if not is_seen:
+            wrong += 1
+            print(f"{folder.name}: no run of intervals with what is left out has {what}")
+
+    # A number that is not a whole number of intervals from 1 is refused by the reference.
+    for nearer_than in (0, -7, 7.0, "7", True, None):
+        try:
+            reference.left_out([True, False, True], nearer_than)
+        except ValueError:
+            continue
+        wrong += 1
+        print(f"{folder.name}: reference/reference_close_marks.py takes the number {nearer_than!r}")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = marks_reference.written(cases) == text
+    except (KeyError, TypeError, ValueError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/close-mark-cases.json is not as reference/reference_close_marks.py writes it")
+    between_in_all = sum(case["gives"]["leftOutCount"] - case["gives"]["markedCount"] for case in cases["cases"]
+                         if isinstance(case.get("gives"), dict) and type(case["gives"].get("leftOutCount")) is int
+                         and type(case["gives"].get("markedCount")) is int)
+    print(f"{folder.name}: {len(cases['cases'])} runs of intervals with what is left out "
+          f"({between_in_all} intervals left out between two marks in all), {wrong} wrong")
     return wrong
 
 
@@ -1297,6 +1456,7 @@ def main():
             wrong += check_heart_rate_packets(folder)
             wrong += check_interval_measures(folder)
             wrong += check_interval_marks(folder)
+            wrong += check_close_marks(folder)
             wrong += check_recording_measures(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")

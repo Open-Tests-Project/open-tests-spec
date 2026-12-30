@@ -57,7 +57,8 @@ biofeedback/          reading a heart-rate sensor; a draft, nothing published fo
   spec.md             how the packet of a heart-rate sensor is read, three measures of the times between beats,
                       which times are faults of the sensor, and the measures of a recording once they are left out
   cases/              packets with what each gives, or why it is refused; runs of intervals with their measures
-                      and with their marks; recordings in several runs with their measures
+                      with their marks, and with what is left out between marks that are close;
+                      recordings in several runs with their measures
   reference/          the reading of a packet, the measures and the marks in Python, written apart from any app,
                       the comparison of the measures with NeuroKit2, and the trials on made-up series
 texts/                what every app says alike, in Markdown
