@@ -46,6 +46,12 @@ jobs:
       - name: The trial of the marks on intervals still runs
         run: python open-tests-spec/biofeedback/reference/trial_interval_marks.py
 
+      # The trial behind the rule on a recording in several runs. Its series
+      # are drawn from a fixed start; the numbers are for a reader to hold
+      # against biofeedback/spec.md.
+      - name: The trial of the runs put together still runs
+        run: python open-tests-spec/biofeedback/reference/trial_runs_together.py
+
       - name: The saved sessions and their tables
         run: python open-tests-spec/scripts/check_export.py
 

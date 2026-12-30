@@ -4,8 +4,10 @@
 a heart-rate sensor is read (29 December), and three measures of the
 intervals it holds (30 December). A third marks the intervals that are
 faults (30 December); its two numbers were decided on a trial with made-up
-series and are still to be tried on recordings. Nothing that is published
-follows them yet. The section "Not settled" at the end lists what can still
+series and are still to be tried on recordings. A fourth, on the measures
+of a recording that the third has left in several runs, was decided the
+same day, with a reference and cases, and on made-up series too. Nothing
+that is published follows them yet. The section "Not settled" at the end lists what can still
 change.
 
 A chest strap that speaks Bluetooth's standard heart-rate service sends a
@@ -195,7 +197,8 @@ meant for a run that has been through it.
 It does not join runs. Where a packet was lost or an interval was taken out,
 the run ends: the interval after the gap is not the neighbour of the one
 before it, and what lies between them is not a difference from one beat to
-the next. How the runs of a recording are put together is not written yet.
+the next. How the runs of a recording are put together is another rule,
+further down ("The measures of a recording in several runs").
 
 It does not say whether a run is long enough. Two intervals give three
 numbers, and they mean next to nothing. How long a run a study needs for
@@ -382,6 +385,192 @@ It puts nothing in the place of a marked interval. A measure that needs an
 unbroken series, such as the power in a band of frequencies, needs
 something there; that belongs to the rule for such a measure.
 
+## The measures of a recording in several runs
+
+**Decided on 30 December 2026, and still to be tried on recordings.** The
+project's owner took the proposal as it stood, and of the three numbers
+pNN50 could be divided by, the third: the differences and one more. What
+was weighed is below.
+
+The rule on faults leaves a recording in runs, and the three measures are
+written for one run. This rule says what they are for a recording of
+several.
+
+It takes the runs of a recording in their order, each the intervals as
+sent. How they came to be runs is not its matter: an interval was marked,
+or a packet was lost, once a rule says how that is known. A run can hold
+one interval.
+
+1. **The intervals** of the recording are those of all its runs, *N* of
+   them. **The differences** are those inside each run: none is taken from
+   the last interval of a run to the first of the next. A recording of *N*
+   intervals in *R* runs has *N* − *R* differences.
+
+2. **SDNN** is taken over all the intervals together, as for one run: the
+   mean of all of them, each interval's squared distance from it, the
+   squares added and divided by *N* − 1, and the square root. The order of
+   the intervals does not matter to it, so what was left out leaves no
+   seam.
+
+3. **RMSSD** is taken over all the differences: each is squared, the
+   squares are added and divided by their number, *N* − *R*, and the square
+   root is taken.
+
+4. **The differences over 50 ms** are counted among those differences.
+
+5. **pNN50** (`pnn50`) is that count as a percentage of the number of
+   differences and one more: the count × 100 / (*N* − *R* + 1). For a
+   recording in one run that is the number of its intervals, and the rule
+   for one run is unchanged.
+
+With *x* an interval as sent, and the sums of the differences taken inside
+the runs only, the same in signs:
+
+    SDNN  = 125/128 × √( Σ (xᵢ − mean)² / (N − 1) )
+    RMSSD = 125/128 × √( Σ (xᵢ₊₁ − xᵢ)² / (N − R) )
+    pNN50 = 100 × (how many |xᵢ₊₁ − xᵢ| are 52 or more) / (N − R + 1)
+
+**A run of no interval** counts for nothing: it is not one of the *R* runs.
+
+**None and 0.** SDNN is none with fewer than two intervals. RMSSD and pNN50
+are none where there is no difference, and the count is then 0: two runs of
+one interval each have an SDNN and nothing else.
+
+**One run gives what it gave.** A recording in one run has exactly the
+measures of that run by the rule for one run.
+
+**What the rule gives.** The four numbers (`sdnnMs`, `rmssdMs`,
+`differencesOver50`, `pnn50`), and with them how many intervals,
+differences and runs they were taken from (`intervals`, `differences`,
+`runs`), which a report of the study has to state beside the percentage of
+marked intervals.
+
+**How near is right, and which way of adding is safe**, are as for one
+run: the counts are exact, a measure is right to one part in a thousand
+million, and the mean is taken first.
+[`reference/reference_recording_measures.py`](reference/reference_recording_measures.py)
+is the rule in Python.
+
+### What pNN50 is divided by
+
+The rule for one run divides by the number of intervals, because the
+standard says "divided by the total number of all NN intervals". A run has
+one difference fewer than it has intervals, and a recording in *R* runs has
+*R* fewer. Three ways to carry the rule over:
+
+- **By the intervals**, *N*. The standard's words, read as they stand.
+  Every break takes a difference away and leaves the divisor, so pNN50
+  falls as the faults become more.
+- **By the differences**, *N* − *R*. What Kubios's formula does for one
+  run. It would change the rule for one run, which is decided, and every
+  pNN50 among its cases.
+- **By the differences and one more**, *N* − *R* + 1. For one run this is
+  the number of intervals, so nothing that is decided changes; and a break
+  takes one from the count's reach and one from the divisor.
+
+The trial made 480 series of five minutes, at rest and breathing slowly,
+with a pNN50 from 1 to 58, and put faults into them: a missed beat, a beat
+counted twice and an early beat by turns, in 1, 2 and 5 beats of 100. With
+every fault known exactly, so that only the way of dividing is tried, pNN50
+was off by this many points in the middle of the series (in brackets, the
+size 9 series in 10 stayed within):
+
+| Divided by | Faults in 1 beat of 100 | In 2 | In 5 |
+|---|---|---|---|
+| The intervals | −0.2 (0.9) | −0.5 (1.6) | −1.4 (3.4) |
+| The differences | +0.1 (0.7) | 0.0 (0.9) | +0.1 (1.5) |
+| **The differences and one more** | **0.0 (0.6)** | **0.0 (0.9)** | **0.0 (1.5)** |
+
+The third was taken. It is the only one of the three that neither changes
+what was decided before nor leans one way. It is this project's own
+reading: it is not taken from a paper or a program, and whether one states
+it was not looked for. A study that compares its pNN50 with one from
+another program has to say how each was divided. With few breaks the three are close: 300 intervals in six runs
+with 60 differences over 50 ms give 20.0, 20.4 and 20.3.
+
+### Why the runs are not joined
+
+The other way to leave a fault out is to take it away and put the rest
+together, as if the interval after it had followed the one before. SDNN is
+the same either way. RMSSD is not: the two intervals that are joined were
+not neighbours, and their difference is larger than a real one. In the same
+trial, every fault known:
+
+| | Faults in 1 beat of 100 | In 2 | In 5 |
+|---|---|---|---|
+| SDNN, either way | 0.0 % (0.7) | 0.0 % (0.9) | −0.1 % (1.7) |
+| RMSSD, the rest joined | +0.8 % (2.6) | +1.6 % (4.7) | +3.6 % (11.5) |
+| **RMSSD, in runs** | **+0.1 % (0.9)** | **0.0 % (1.2)** | **0.0 % (2.3)** |
+
+### What the faults that are not found do
+
+The tables above are for faults that are all known. The rule on faults
+does not find them all: in the trial it marked 92 intervals of 100 that
+were faults, and next to no real beat. What is left moves the measures
+more than the way of putting the runs together does:
+
+| | Faults in 1 beat of 100 | In 2 | In 5 |
+|---|---|---|---|
+| SDNN, as sent, no rule at all | +116 % | +185 % | +321 % |
+| SDNN, in runs | +0.3 % (6.8) | +0.9 % (17.7) | +5.4 % (34.1) |
+| RMSSD, the rest joined | +1.8 % (13.7) | +7.1 % (20.9) | +21.4 % (44.6) |
+| RMSSD, in runs | +0.5 % (5.3) | +2.1 % (12.5) | +8.6 % (31.4) |
+
+It marked every missed beat, 98 of 100 parts of a beat counted twice, and
+79 of 100 intervals of an early beat: nine in ten of the intervals it did
+not mark were of early beats, the hardest for it (see the table of the rule
+on faults). The measures of a recording with many marks are not to be
+trusted because the marks were left out: where many were found, some were
+not.
+[`reference/trial_runs_together.py`](reference/trial_runs_together.py)
+works the tables out again.
+
+### What the rule does not do
+
+It does not know how much time lies between two runs, and does not need to
+for these three measures.
+
+It does not serve a measure that needs an unbroken series, such as the
+power in a band of frequencies.
+
+It does not say how many intervals or how many marks make a recording fit
+to be measured. The last table is a first look at that, on made-up series.
+
+It does not find the breaks. A marked interval is one; a lost packet will
+be another, when a rule says how it is known.
+
+### The cases
+
+`cases/recording-measure-cases.json` holds recordings with what each gives:
+
+```json
+{
+  "name": "A step of more than 50 ms across a break is not counted",
+  "runs": [
+    [1000, 1010],
+    [1100, 1110]
+  ],
+  "gives": {
+    "sdnnMs": 56.663070265394566,
+    "rmssdMs": 9.765625,
+    "differencesOver50": 0,
+    "pnn50": 0.0,
+    "intervals": 4,
+    "differences": 2,
+    "runs": 2
+  }
+}
+```
+
+    python3 reference/reference_recording_measures.py cases/recording-measure-cases.json
+
+prints the file with every answer worked out again. `scripts/check_cases.py`
+works every case out a second time, apart from the reference: in fractions
+that are exact, with the recording as one row of intervals and a word on
+where each run starts. It also holds a recording in one run against the
+rule for one run, and every run of `cases/interval-measure-cases.json`,
+taken as a recording, against what is written for it there.
+
 ## Where this comes from
 
 - The layout of the packet is that of the Bluetooth Heart Rate Service 1.0. The
@@ -440,6 +629,11 @@ something there; that belongs to the rule for such a measure.
   writes it.
 - The numbers of the trial are those `reference/trial_interval_marks.py`
   prints. Its series are made up: a heart rate that is a pure wave.
+- The numbers on the runs of a recording are those
+  `reference/trial_runs_together.py` prints. Its series are made up too: a
+  wave with the breath and a change of its own at every beat, drawn with
+  Python's random numbers from a fixed start. Which faults it puts in, and
+  how many of each kind, decides how many the rule finds.
 
 ## Not settled
 
@@ -457,11 +651,15 @@ something there; that belongs to the rule for such a measure.
   pNN50 as well as it serves SDNN. A review of the ways of editing
   ([Peltola 2012](https://doi.org/10.3389/fphys.2012.00148)) is reported to
   say that leaving out suits SDNN and does not suit RMSSD and pNN50; the
-  part of it that says so was not read word for word. Whether that holds
-  when the run ends at the fault, so that no difference is taken across
-  it, is not known here.
+  part of it that says so was not read word for word. On made-up series
+  the trial of the runs agrees with it where the rest is joined (RMSSD too
+  large by 1 to 4 percent) and not where the run ends at the fault, so
+  that no difference is taken across it (0 percent). Whether that holds on
+  recordings is not known here.
 - How large a percentage of marked intervals makes a recording unfit. No
-  agreed number was found.
+  agreed number was found. On made-up series, with faults in 2 beats of
+  100, one recording in ten had an SDNN off by more than 17 percent after
+  the marks were left out, because of the faults that were not found.
 - The 1996 standard itself has not been read: what pNN50 is divided by is
   taken from the paper of 2015 that gives its table again. Divided by the
   number of differences, the run of 340 beats among the cases would give
@@ -472,7 +670,7 @@ something there; that belongs to the rule for such a measure.
   come up; it comes back if a value is put there after all.
 - Whether a run that is too short for a measure gives it all the same, as
   now, or gives none.
-- How the runs of a recording are put together where a packet was lost or
-  an interval was marked: whether SDNN is taken over the intervals of all
-  the runs together, and RMSSD and the count over the differences inside
-  each run.
+- Whether the measures of a recording in several runs hold on recordings.
+  The rule was decided on made-up series, and so was what pNN50 is divided
+  by.
+- How a lost packet is known, so that the run can end there.

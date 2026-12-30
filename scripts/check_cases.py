@@ -46,7 +46,11 @@ reference/reference_interval_measures.py. And for
 cases/interval-mark-cases.json, the runs of intervals with the marks on
 those that lie far from their neighbours: the marks and the runs that are
 left are worked out again here, in fractions, and once more with
-reference/reference_interval_marks.py.
+reference/reference_interval_marks.py. And for
+cases/recording-measure-cases.json, the recordings in several runs with
+their measures: each is worked out again here, in fractions, and once more
+with reference/reference_recording_measures.py; a recording in one run must
+give what the rule for one run gives.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -964,6 +968,156 @@ def check_interval_marks(folder):
     return wrong
 
 
+def check_recording_measures(folder):
+    """The measures of a recording in several runs, when the folder has the cases."""
+    path = folder / "cases" / "recording-measure-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_recording_measures")
+    one_run = reference_module(folder, "reference_interval_measures")
+    measures = ("sdnnMs", "rmssdMs", "pnn50")
+    largest = 65535  # two bytes, said here and not taken from the reference
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/recording-measure-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/recording-measure-cases.json is not a file of recordings in runs, "
+              "format \"open-tests/recording-measure-cases\", version 1")
+        return 1
+
+    def root(fraction):
+        with decimal.localcontext() as context:
+            context.prec = 40
+            return float((decimal.Decimal(fraction.numerator) / decimal.Decimal(fraction.denominator)).sqrt())
+
+    def by_the_rule(runs, divided_by="the differences and one"):
+        # The rule of spec.md, written a second time and another way: the
+        # recording is one row of intervals in milliseconds, as exact
+        # fractions, each with a word on whether a run starts at it; a
+        # difference is taken to every interval at which none starts. What
+        # pNN50 is divided by comes from the counts of intervals and runs.
+        row = [(fractions.Fraction(interval * 1000, 1024), at == 0)
+               for run in runs for at, interval in enumerate(run)]
+        in_ms = [interval for interval, _ in row]
+        differences = [row[at][0] - row[at - 1][0] for at in range(len(row)) if not row[at][1]]
+        starts = len([1 for _, starts_a_run in row if starts_a_run])
+        over = len([difference for difference in differences if abs(difference) > 50])
+        divisor = {"the intervals": len(row), "the differences": len(row) - starts,
+                   "the differences and one": len(row) - starts + 1}[divided_by]
+        return {
+            "sdnnMs": root(statistics.variance(in_ms)) if len(in_ms) >= 2 else None,
+            "rmssdMs": root(sum(difference ** 2 for difference in differences) / len(differences)) if differences else None,
+            "differencesOver50": over,
+            "pnn50": float(fractions.Fraction(over * 100, divisor)) if differences else None,
+            "intervals": len(row),
+            "differences": len(differences),
+            "runs": starts,
+        }
+
+    def apart(written, found):
+        if set(written) != set(found):
+            return "it does not have the seven answers"
+        for key in found:
+            if key in measures and type(found[key]) is float:
+                try:
+                    near = (type(written[key]) in (int, float)
+                            and abs(written[key] - found[key]) <= 1e-9 * abs(found[key]))
+                except OverflowError:
+                    near = False
+                if not near:
+                    return f"{key} is {json.dumps(written[key])}, worked out {found[key]}"
+            elif type(written[key]) is not type(found[key]) or written[key] != found[key]:
+                return f"{key} is {json.dumps(written[key])}, worked out {json.dumps(found[key])}"
+        return None
+
+    wrong, names = 0, set()
+    shown = dict.fromkeys((
+        "a recording with no interval",
+        "a recording in one run",
+        "a recording with an SDNN and no difference",
+        "a difference over 50 ms that would be counted across a break",
+        "a pNN50 that would be another if it were divided by the intervals",
+        "a pNN50 that would be another if it were divided by the differences",
+        "a run of no interval among the others",
+    ), False)
+    for case in cases["cases"]:
+        faults = []
+        if case["name"] in names:
+            faults.append("two cases have this name")
+        names.add(case["name"])
+        runs = case.get("runs")
+        if set(case) != {"name", "runs", "gives"} or not isinstance(case["gives"], dict):
+            faults.append("a case has its name, its runs and what they give")
+        elif not isinstance(runs, list) or not all(isinstance(run, list) and all(
+                type(interval) is int and 0 <= interval <= largest for interval in run) for run in runs):
+            faults.append("a run is a list of whole numbers from 0 to 65535, as a sensor sends them")
+        else:
+            found = by_the_rule(runs)
+            for who, answer in (("the rule", found), ("the reference", reference.measure(runs))):
+                fault = apart(case["gives"], answer)
+                if fault:
+                    faults.append(f"by {who} {fault}")
+            # The order of the runs changes nothing.
+            if apart(found, reference.measure(runs[::-1])):
+                faults.append("the runs in the other order give another answer by the reference")
+            held = [run for run in runs if run]
+            if len(held) == 1:
+                # One run gives what the rule for one run gives.
+                alone = one_run.measure(held[0])
+                if apart({key: case["gives"].get(key) for key in alone}, alone):
+                    faults.append("it is one run, and reference/reference_interval_measures.py gives that run another answer")
+                shown["a recording in one run"] = True
+            joined = by_the_rule([[interval for run in runs for interval in run]])
+            shown["a recording with no interval"] |= found["intervals"] == 0
+            shown["a recording with an SDNN and no difference"] |= found["sdnnMs"] is not None and found["rmssdMs"] is None
+            shown["a difference over 50 ms that would be counted across a break"] |= (
+                joined["differencesOver50"] > found["differencesOver50"])
+            shown["a run of no interval among the others"] |= len(held) < len(runs) and bool(held)
+            if found["pnn50"]:
+                for other in ("the intervals", "the differences"):
+                    shown[f"a pNN50 that would be another if it were divided by {other}"] |= (
+                        by_the_rule(runs, other)["pnn50"] != found["pnn50"])
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: recording \"{case['name']}\": " + "; ".join(faults))
+
+    for what, is_shown in shown.items():
+        if not is_shown:
+            wrong += 1
+            print(f"{folder.name}: no case of the recordings in runs "
+                  + ("is " if what.startswith("a recording") else "has ") + what)
+
+    # Every run of cases/interval-measure-cases.json, taken as a recording in
+    # one run, gives what is written for it there.
+    alone_path = folder / "cases" / "interval-measure-cases.json"
+    if alone_path.exists():
+        for case in json.loads(alone_path.read_text(encoding="utf-8")).get("cases", []):
+            try:
+                answer = reference.measure([case["intervals"]])
+                fault = apart(case["gives"], {key: answer[key] for key in case["gives"]})
+            except (KeyError, TypeError):
+                fault = "it could not be measured"
+            if fault:
+                wrong += 1
+                print(f"{folder.name}: run of intervals \"{case.get('name')}\" as a recording in one run: {fault}")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = reference.written(cases) == text
+    except (KeyError, TypeError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/recording-measure-cases.json is not as reference/reference_recording_measures.py writes it")
+    several = sum(1 for case in cases["cases"]
+                  if isinstance(case.get("gives"), dict) and type(case["gives"].get("runs")) is int and case["gives"]["runs"] > 1)
+    print(f"{folder.name}: {len(cases['cases'])} recordings with their measures "
+          f"({several} in more than one run), {wrong} wrong")
+    return wrong
+
+
 MEASURED = ("k", "ed50Days", "area")  # they go through exp, ln and a sum: one part in a thousand million
 
 
@@ -1143,6 +1297,7 @@ def main():
             wrong += check_heart_rate_packets(folder)
             wrong += check_interval_measures(folder)
             wrong += check_interval_marks(folder)
+            wrong += check_recording_measures(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")
         return 1
