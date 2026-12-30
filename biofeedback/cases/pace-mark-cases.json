@@ -1,0 +1,516 @@
+{
+ "format": "open-tests/pace-mark-cases",
+ "formatVersion": 1,
+ "description": [
+  "Runs of intervals, each with what the rule that marks intervals far from the pace around them gives, together with the rule on faults. They are the rule of ../spec.md, \"Intervals that are far from the pace around them\", as cases.",
+  "An interval is in units of 1/1024 of a second, as sent, the oldest first. \"share\" is the share of the middle in percent and \"spreads\" how many times the spread, where the case has one; a case without them has the rule's own 25 and 2.",
+  "\"farFromPace\" says of every interval, in its order, whether this rule marks it. \"marked\" says whether it is marked: by this rule or by the rule on faults. \"markedCount\" is how many are. \"markedPercent\" is that number as a percentage of the intervals; null says there is none, which is not the same as 0. \"runs\" are the intervals left between one mark and the next.",
+  "Everything is exact but the percentage, which is right when it differs from the one written here by less than one part in a thousand million (10⁻⁹)."
+ ],
+ "cases": [
+  {
+   "name": "No interval: nothing is marked, there is no run, and the percentage is none",
+   "intervals": [],
+   "gives": {
+    "farFromPace": [],
+    "marked": [],
+    "markedCount": 0,
+    "markedPercent": null,
+    "runs": []
+   }
+  },
+  {
+   "name": "One interval is its own pace and is kept",
+   "intervals": [1024],
+   "gives": {
+    "farFromPace": [false],
+    "marked": [false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024]
+    ]
+   }
+  },
+  {
+   "name": "Thirty intervals alike: nothing is far from the pace",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Two intervals far apart: the rule on faults marks both, and this rule neither, the spread of two being all that lies between them",
+   "intervals": [1024, 3000],
+   "gives": {
+    "farFromPace": [false, false],
+    "marked": [true, true],
+    "markedCount": 2,
+    "markedPercent": 100.0,
+    "runs": []
+   }
+  },
+  {
+   "name": "Three intervals of many seconds in a row among steady beats: the rule on faults sees none, each being near the middle of its five, and this rule marks all three",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 9000, 10000, 9500, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 6.976744186046512,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three short intervals in a row among steady beats: marked by this rule alone",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 512, 405, 442, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 6.976744186046512,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three in a row exactly 25 percent longer than the pace are not more than 25 percent from it: kept",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1280, 1280, 1280, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1280, 1280, 1280, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three in a row one unit more than 25 percent longer than the pace are marked",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1281, 1281, 1281, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 6.976744186046512,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three in a row exactly 25 percent shorter than the pace are kept",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 768, 768, 768, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 768, 768, 768, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three in a row one unit more than 25 percent shorter than the pace are marked",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 767, 767, 767, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 6.976744186046512,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "A missed beat among steady ones is marked by both rules",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 2048, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 1,
+    "markedPercent": 2.4390243902439024,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three long intervals at the beginning of a run are held against the neighbours that are there, and marked",
+   "intervals": [9000, 10000, 9500, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 9.090909090909092,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three long intervals at the end of a run are marked",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 9000, 10000, 9500],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true],
+    "markedCount": 3,
+    "markedPercent": 9.090909090909092,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "The second interval has twelve neighbours for its pace and their middle ends in a half, 1024.5, which is not rounded up: 1281 is more than 25 percent above it",
+   "intervals": [1024, 1281, 1024, 1024, 1024, 1024, 1024, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025],
+   "gives": {
+    "farFromPace": [false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 1,
+    "markedPercent": 2.127659574468085,
+    "runs": [
+     [1024],
+     [1024, 1024, 1024, 1024, 1024, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025]
+    ]
+   }
+  },
+  {
+   "name": "A middle of the pace that ends in a half is not rounded down: 768 is more than 25 percent below 1024.5, and marked by this rule alone, being exactly 25 percent below the middle of its four nearest",
+   "intervals": [1024, 768, 1024, 1024, 1024, 1024, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025],
+   "gives": {
+    "farFromPace": [false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 1,
+    "markedPercent": 2.1739130434782608,
+    "runs": [
+     [1024],
+     [1024, 1024, 1024, 1024, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025]
+    ]
+   }
+  },
+  {
+   "name": "Breathing 6 times a minute with a swing of 30 beats a minute, nothing wrong: the slowest beats are more than 25 percent from the pace, and within twice the spread",
+   "intervals": [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1012, 886, 830, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1012, 886, 830, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205]
+    ]
+   }
+  },
+  {
+   "name": "In the same breathing, three in a row of 1819 units: more than 25 percent from the pace and not more than twice the spread of 374, so the middle one is kept",
+   "intervals": [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1819, 1819, 1819, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1819, 1819, 1819, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205]
+    ]
+   }
+  },
+  {
+   "name": "In the same breathing, three in a row of 1820 units, one more: the middle one is more than twice the spread of 374 from the pace, and marked",
+   "intervals": [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1820, 1820, 1820, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 2,
+    "markedPercent": 1.6666666666666667,
+    "runs": [
+     [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221],
+     [1820, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205]
+    ]
+   }
+  },
+  {
+   "name": "Breathing with a swing of 31 around 58 beats a minute and three in a row of 1901 units: the spread is 411, an odd number, and the middle one is not more than twice it from the pace",
+   "intervals": [1059, 912, 847, 838, 876, 968, 1129, 1347, 1437, 1217, 996, 882, 839, 846, 901, 1015, 1202, 1410, 1386, 1128, 946, 861, 836, 859, 933, 1072, 1280, 1444, 1301, 1051, 908, 846, 839, 879, 973, 1137, 1355, 1433, 1206, 990, 879, 838, 847, 905, 1021, 1211, 1416, 1377, 1118, 941, 859, 836, 861, 938, 1079, 1289, 1445, 1290, 1043, 904, 1901, 1901, 1901, 978, 1145, 1363, 1429, 1196, 983, 876, 838, 848, 908, 1027, 1219, 1421, 1369, 1109, 937, 857, 836, 863, 942, 1086, 1298, 1446, 1279, 1036, 900, 844, 840, 884, 983, 1153, 1371, 1424, 1185, 978, 874, 837, 850, 912, 1034, 1229, 1426, 1359, 1099, 932, 855, 836, 865, 946, 1093, 1307, 1446, 1268],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 2,
+    "markedPercent": 1.7241379310344827,
+    "runs": [
+     [1059, 912, 847, 838, 876, 968, 1129, 1347, 1437, 1217, 996, 882, 839, 846, 901, 1015, 1202, 1410, 1386, 1128, 946, 861, 836, 859, 933, 1072, 1280, 1444, 1301, 1051, 908, 846, 839, 879, 973, 1137, 1355, 1433, 1206, 990, 879, 838, 847, 905, 1021, 1211, 1416, 1377, 1118, 941, 859, 836, 861, 938, 1079, 1289, 1445, 1290, 1043],
+     [1901, 1901, 1901],
+     [1145, 1363, 1429, 1196, 983, 876, 838, 848, 908, 1027, 1219, 1421, 1369, 1109, 937, 857, 836, 863, 942, 1086, 1298, 1446, 1279, 1036, 900, 844, 840, 884, 983, 1153, 1371, 1424, 1185, 978, 874, 837, 850, 912, 1034, 1229, 1426, 1359, 1099, 932, 855, 836, 865, 946, 1093, 1307, 1446, 1268]
+    ]
+   }
+  },
+  {
+   "name": "The same breathing with the strap off the skin for a minute: this rule marks the four intervals of many seconds, two of which the rule on faults leaves; three short ones before them stay, within twice the spread of so wide a swing",
+   "intervals": [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 350, 420, 380, 5200, 11000, 39000, 5600, 300, 410, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 6,
+    "markedPercent": 6.382978723404255,
+    "runs": [
+     [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 350, 420, 380],
+     [936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205]
+    ]
+   }
+  },
+  {
+   "name": "Slow breathing with a swing of 40 begins after a narrow one of 4: for the first breaths the spread is still narrow, and real beats are marked",
+   "intervals": [1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1021, 855, 784, 768, 797, 874, 1023, 1272, 1525, 1346, 1016, 852, 783, 769, 798, 877, 1027, 1278, 1528, 1338, 1010, 850, 783, 769, 799, 879, 1032, 1285, 1530, 1329, 1005, 848, 782, 769, 800, 882, 1036, 1292, 1532, 1320, 1000, 845, 781, 769, 801, 884, 1041, 1298, 1533, 1312, 995, 843, 780, 769, 802, 886, 1045, 1304, 1534, 1304, 991, 841, 780, 770, 804, 889, 1050, 1311, 1535, 1295, 986, 839, 779, 770, 805, 892, 1054, 1318, 1536, 1286, 981, 837, 778, 770, 806, 894, 1059, 1324, 1536, 1278, 977, 835, 777, 771, 808, 897, 1064, 1331, 1536, 1269, 972, 833, 777, 771, 809, 900, 1069, 1338, 1536, 1260, 967, 831, 776, 771, 810, 903, 1073, 1345, 1535, 1252, 963, 829, 776, 772, 812, 906, 1079, 1352, 1534, 1243, 958, 827, 775, 772, 813, 908, 1084, 1358, 1533, 1234, 954, 826, 774, 773, 815, 911, 1089, 1365, 1531, 1226],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 1.0,
+    "runs": [
+     [1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1024, 1004, 993, 992, 1003, 1022, 1043, 1057, 1058, 1045, 1021, 855, 784, 768, 797, 874, 1023, 1272],
+     [1346, 1016, 852, 783, 769, 798, 877, 1027, 1278],
+     [1338, 1010, 850, 783, 769, 799, 879, 1032, 1285],
+     [1329, 1005, 848, 782, 769, 800, 882, 1036, 1292, 1532, 1320, 1000, 845, 781, 769, 801, 884, 1041, 1298, 1533, 1312, 995, 843, 780, 769, 802, 886, 1045, 1304, 1534, 1304, 991, 841, 780, 770, 804, 889, 1050, 1311, 1535, 1295, 986, 839, 779, 770, 805, 892, 1054, 1318, 1536, 1286, 981, 837, 778, 770, 806, 894, 1059, 1324, 1536, 1278, 977, 835, 777, 771, 808, 897, 1064, 1331, 1536, 1269, 972, 833, 777, 771, 809, 900, 1069, 1338, 1536, 1260, 967, 831, 776, 771, 810, 903, 1073, 1345, 1535, 1252, 963, 829, 776, 772, 812, 906, 1079, 1352, 1534, 1243, 958, 827, 775, 772, 813, 908, 1084, 1358, 1533, 1234, 954, 826, 774, 773, 815, 911, 1089, 1365, 1531, 1226]
+    ]
+   }
+  },
+  {
+   "name": "A heart that goes from 60 to 90 beats a minute at once: the middle of the pace follows the step and nothing is marked",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683]
+    ]
+   }
+  },
+  {
+   "name": "Every third interval a fault: the spread is as wide as the faults and this rule marks nothing; the rule on faults marks each",
+   "intervals": [1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024, 1024, 3000, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false],
+    "markedCount": 14,
+    "markedPercent": 33.333333333333336,
+    "runs": [
+     [1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024, 1024],
+     [1024]
+    ]
+   }
+  },
+  {
+   "name": "A slow heart with a very wide swing: the real beats the rule on faults marks are within twice the spread, and this rule marks none",
+   "intervals": [1229, 997, 922, 932, 1022, 1224, 1594, 1852, 1360, 1044, 934, 921, 985, 1147, 1464, 1847, 1530, 1110, 955, 917, 957, 1084, 1347, 1758, 1710, 1198, 986, 920, 937, 1034, 1249, 1632, 1834, 1319, 1029, 930, 924, 994, 1167, 1500, 1858, 1479, 1089, 948, 918, 964, 1101, 1379, 1789, 1661],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false],
+    "markedCount": 6,
+    "markedPercent": 12.0,
+    "runs": [
+     [1229, 997, 922, 932, 1022, 1224, 1594],
+     [1360, 1044, 934, 921, 985, 1147, 1464],
+     [1530, 1110, 955, 917, 957, 1084, 1347],
+     [1198, 986, 920, 937, 1034, 1249, 1632],
+     [1319, 1029, 930, 924, 994, 1167, 1500],
+     [1479, 1089, 948, 918, 964, 1101, 1379, 1789, 1661]
+    ]
+   }
+  },
+  {
+   "name": "A short run with three short intervals in a row: among eighteen intervals, six of them faults, the spread is wide; this rule marks two the rule on faults marks already, and the three stay",
+   "intervals": [700, 705, 695, 1400, 702, 698, 700, 470, 410, 505, 690, 240, 460, 700, 695, 705, 700, 698],
+   "gives": {
+    "farFromPace": [false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false],
+    "marked": [false, false, false, true, false, false, false, false, false, false, true, true, true, false, false, false, false, false],
+    "markedCount": 4,
+    "markedPercent": 22.22222222222222,
+    "runs": [
+     [700, 705, 695],
+     [702, 698, 700, 470, 410, 505],
+     [700, 695, 705, 700, 698]
+    ]
+   }
+  },
+  {
+   "name": "A share of 20 percent, named by the protocol: three in a row 21 percent longer than the pace are marked",
+   "share": 20,
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1240, 1240, 1240, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 6.976744186046512,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "The same run with the rule's own share: 21 percent longer is kept",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1240, 1240, 1240, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1240, 1240, 1240, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "A share of 20 percent in a slow heart with a very wide swing: the rule on faults marks more real beats than at 25, and this rule still none",
+   "share": 20,
+   "intervals": [1229, 997, 922, 932, 1022, 1224, 1594, 1852, 1360, 1044, 934, 921, 985, 1147, 1464, 1847, 1530, 1110, 955, 917, 957, 1084, 1347, 1758, 1710, 1198, 986, 920, 937, 1034, 1249, 1632, 1834, 1319, 1029, 930, 924, 994, 1167, 1500, 1858, 1479, 1089, 948, 918, 964, 1101, 1379, 1789, 1661],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [true, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false],
+    "markedCount": 8,
+    "markedPercent": 16.0,
+    "runs": [
+     [997, 922, 932, 1022, 1224, 1594],
+     [1360, 1044, 934, 921, 985, 1147, 1464],
+     [1530, 1110, 955, 917, 957, 1084, 1347],
+     [1198, 986, 920, 937, 1034, 1249],
+     [1319, 1029, 930, 924, 994, 1167, 1500],
+     [1479, 1089, 948, 918, 964, 1101, 1379, 1789, 1661]
+    ]
+   }
+  },
+  {
+   "name": "One spread, named by the protocol: three in a row that two spreads keep are marked",
+   "spreads": 1,
+   "intervals": [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1446, 1446, 1446, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 4,
+    "markedPercent": 3.3333333333333335,
+    "runs": [
+     [1024, 893, 832, 820, 851, 927, 1061, 1245],
+     [1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221],
+     [1446, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267],
+     [1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205]
+    ]
+   }
+  },
+  {
+   "name": "The same run with the rule's own two spreads: kept",
+   "intervals": [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1446, 1446, 1446, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1446, 1446, 1446, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205]
+    ]
+   }
+  },
+  {
+   "name": "Three spreads, named by the protocol: three in a row that two spreads mark are kept",
+   "spreads": 3,
+   "intervals": [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1820, 1820, 1820, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [1024, 893, 832, 820, 851, 927, 1061, 1245, 1365, 1234, 1022, 892, 832, 820, 851, 929, 1063, 1247, 1365, 1232, 1020, 891, 831, 821, 852, 930, 1065, 1250, 1365, 1229, 1018, 890, 831, 821, 853, 931, 1067, 1252, 1365, 1226, 1016, 889, 830, 821, 853, 932, 1069, 1254, 1365, 1224, 1014, 887, 830, 821, 854, 934, 1071, 1256, 1365, 1221, 1820, 1820, 1820, 821, 855, 935, 1073, 1259, 1365, 1218, 1010, 885, 829, 821, 855, 936, 1075, 1261, 1365, 1215, 1008, 884, 829, 821, 856, 937, 1077, 1263, 1364, 1213, 1006, 884, 829, 822, 857, 939, 1079, 1265, 1364, 1210, 1004, 882, 828, 822, 857, 940, 1081, 1267, 1364, 1207, 1002, 881, 828, 822, 858, 941, 1083, 1269, 1363, 1205]
+    ]
+   }
+  },
+  {
+   "name": "Thirty intervals of 0 are all kept: nothing is more than a share of 0 from 0",
+   "intervals": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 0,
+    "markedPercent": 0.0,
+    "runs": [
+     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    ]
+   }
+  },
+  {
+   "name": "Three intervals of 0 in a row among beats are marked",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 0, 0, 0, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 6.976744186046512,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Three of the longest a sensor can send in a row among beats are marked",
+   "intervals": [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 65535, 65535, 65535, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 3,
+    "markedPercent": 6.976744186046512,
+    "runs": [
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024],
+     [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+    ]
+   }
+  },
+  {
+   "name": "Five minutes at rest with three short intervals in a row, four of many seconds in a row, and a missed beat",
+   "intervals": [960, 920, 928, 974, 1007, 978, 929, 920, 956, 1002, 994, 943, 917, 941, 990, 1004, 960, 920, 928, 974, 1007, 978, 929, 920, 957, 1002, 994, 942, 917, 941, 990, 1004, 960, 920, 928, 974, 1007, 978, 929, 920, 957, 1002, 994, 942, 917, 941, 990, 1004, 960, 920, 928, 974, 1007, 978, 929, 920, 957, 1002, 994, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 978, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 330, 290, 350, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 4100, 12000, 37000, 5300, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 1834, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004],
+   "gives": {
+    "farFromPace": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "marked": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "markedCount": 8,
+    "markedPercent": 2.5,
+    "runs": [
+     [960, 920, 928, 974, 1007, 978, 929, 920, 956, 1002, 994, 943, 917, 941, 990, 1004, 960, 920, 928, 974, 1007, 978, 929, 920, 957, 1002, 994, 942, 917, 941, 990, 1004, 960, 920, 928, 974, 1007, 978, 929, 920, 957, 1002, 994, 942, 917, 941, 990, 1004, 960, 920, 928, 974, 1007, 978, 929, 920, 957, 1002, 994, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 978, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974],
+     [920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920],
+     [917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942],
+     [941, 990, 1004, 959, 920, 928, 974, 1007, 977, 929, 920, 957, 1002, 993, 942, 917, 941, 990, 1004]
+    ]
+   }
+  }
+ ]
+}

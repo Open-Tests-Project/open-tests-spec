@@ -2,12 +2,13 @@
 """Reference implementation of the rule on intervals between two marks that are close.
 
 It is written apart from any app, from the description in spec.md
-("Intervals between two marks that are close"). The rule on faults marks
-the intervals of a run as sent (reference_interval_marks.py). Where two
-marked intervals have fewer than seven intervals between them that are not
+("Intervals between two marks that are close"). The intervals of a run as
+sent are marked by the rule on faults and by the rule on the pace
+(reference_interval_marks.py, reference_pace_marks.py). Where two marked
+intervals have fewer than seven intervals between them that are not
 marked, and at least one, those between are left out as well: where the
-marks are close the rule on faults cannot be trusted on what lies between.
-The number is seven unless the protocol names another. The marks stay what
+marks are close the rules cannot be trusted on what lies between. The
+number is seven unless the protocol names another. The marks stay what
 they were; the runs that are left are those between one interval left out
 and the next. cases/close-mark-cases.json holds runs and what this
 reference makes of them.
@@ -25,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reference_interval_marks as marks_rule  # noqa: E402
+import reference_pace_marks as pace_rule       # noqa: E402
 
 NEARER_THAN = 7  # intervals between two marks, unless the protocol names another
 
@@ -45,9 +47,9 @@ def left_out(marked, nearer_than=NEARER_THAN):
     return out
 
 
-def judge(intervals, share=marks_rule.SHARE, nearer_than=NEARER_THAN):
-    """What the two rules give for a run, one after the other."""
-    marked = marks_rule.marks(intervals, share)
+def judge(intervals, share=marks_rule.SHARE, spreads=pace_rule.SPREADS, nearer_than=NEARER_THAN):
+    """What the three rules give for a run: the marks of the first two, and what this one leaves out besides."""
+    marked = pace_rule.marks(intervals, share, spreads)
     out = left_out(marked, nearer_than)
     count = sum(out)
     return {
@@ -63,11 +65,12 @@ def judge(intervals, share=marks_rule.SHARE, nearer_than=NEARER_THAN):
 def answer(case):
     """A case with its answer worked out again."""
     again = {"name": case["name"]}
-    for named in ("share", "nearerThan"):
+    for named in ("share", "spreads", "nearerThan"):
         if named in case:
             again[named] = case[named]
     again["intervals"] = case["intervals"]
-    again["gives"] = judge(case["intervals"], case.get("share", marks_rule.SHARE), case.get("nearerThan", NEARER_THAN))
+    again["gives"] = judge(case["intervals"], case.get("share", marks_rule.SHARE),
+                           case.get("spreads", pace_rule.SPREADS), case.get("nearerThan", NEARER_THAN))
     return again
 
 

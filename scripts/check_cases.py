@@ -47,6 +47,9 @@ cases/interval-mark-cases.json, the runs of intervals with the marks on
 those that lie far from their neighbours: the marks and the runs that are
 left are worked out again here, in fractions, and once more with
 reference/reference_interval_marks.py. And for
+cases/pace-mark-cases.json, the runs of intervals with the marks on those
+far from the pace around them: worked out again here, another way, and once
+more with reference/reference_pace_marks.py. And for
 cases/close-mark-cases.json, the runs of intervals with what is left out
 between two marks that are close: worked out again here, another way, and
 once more with reference/reference_close_marks.py. And for
@@ -864,6 +867,29 @@ def marks_in_fractions(intervals, share):
     return marked
 
 
+def far_from_pace_in_fractions(intervals, share, spreads):
+    """The rule on the pace of spec.md, written a second time and another way.
+
+    The neighbours are found by how far their place is from the interval's.
+    The middle of the pace is an exact fraction. The two ends of the spread
+    are found without putting the neighbours in order: the one at a place
+    is the smallest that has more than that many neighbours no longer than
+    it.
+    """
+    def at_place(values, place):
+        return min(value for value in values if sum(1 for other in values if other <= value) > place)
+
+    far = []
+    for place, interval in enumerate(intervals):
+        pace = [other for there, other in enumerate(intervals) if abs(there - place) <= 10]
+        middle = fractions.Fraction(statistics.median(fractions.Fraction(other) for other in pace))
+        around = [other for there, other in enumerate(intervals) if abs(there - place) <= 45]
+        spread = at_place(around, 3 * len(around) // 4) - at_place(around, len(around) // 4)
+        apart = abs(interval - middle)
+        far.append(apart > fractions.Fraction(share, 100) * middle and apart > spreads * spread)
+    return far
+
+
 def check_interval_marks(folder):
     """The marks on the intervals far from their neighbours, when the folder has the cases."""
     path = folder / "cases" / "interval-mark-cases.json"
@@ -978,6 +1004,144 @@ def check_interval_marks(folder):
     return wrong
 
 
+def check_pace_marks(folder):
+    """The marks on the intervals far from the pace around them, when the folder has the cases."""
+    path = folder / "cases" / "pace-mark-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_pace_marks")
+    marks_reference = reference_module(folder, "reference_interval_marks")
+    largest = 65535  # two bytes, said here and not taken from the reference
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/pace-mark-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/pace-mark-cases.json is not a file of runs of intervals with their marks, "
+              "format \"open-tests/pace-mark-cases\", version 1")
+        return 1
+
+    def by_the_rule(intervals, share, spreads):
+        far = far_from_pace_in_fractions(intervals, share, spreads)
+        marked = [near or pace for near, pace in zip(marks_in_fractions(intervals, share), far)]
+        places = range(len(intervals))
+        runs = [[intervals[place] for place in group]
+                for is_marked, group in itertools.groupby(places, key=lambda place: marked[place]) if not is_marked]
+        return {
+            "farFromPace": far,
+            "marked": marked,
+            "markedCount": marked.count(True),
+            "markedPercent": float(fractions.Fraction(marked.count(True) * 100, len(intervals))) if intervals else None,
+            "runs": runs,
+        }
+
+    def apart(written, found):
+        if set(written) != set(found):
+            return "it does not have the five answers"
+        for key in ("farFromPace", "marked", "markedCount", "runs"):
+            same = written[key] == found[key] and type(written[key]) is type(found[key])
+            if key in ("farFromPace", "marked"):
+                same = same and all(type(mark) is bool for mark in written[key])
+            if key == "runs":
+                same = same and all(type(interval) is int for run in written[key] for interval in run)
+            if not same:
+                return f"{key} is {json.dumps(written[key])}, worked out {json.dumps(found[key])}"
+        percent, worked_out = written["markedPercent"], found["markedPercent"]
+        if worked_out is None:
+            near = percent is None
+        else:
+            near = type(percent) in (int, float) and abs(percent - worked_out) <= 1e-9 * abs(worked_out)
+        if not near:
+            return f"markedPercent is {json.dumps(percent)}, worked out {json.dumps(worked_out)}"
+        return None
+
+    wrong, names = 0, set()
+    seen = dict.fromkeys((
+        "no interval", "a share of its own", "spreads of their own", "nothing marked",
+        "an interval this rule marks and the rule on faults does not",
+        "an interval the rule on faults marks and this rule does not",
+        "an interval both rules mark",
+        "an interval more than the share from the pace and within the spreads",
+        "a mark of this rule at the beginning of a run", "a mark of this rule at the end of a run",
+        "more than 91 intervals", "a pace whose middle ends in a half",
+    ), False)
+    for case in cases["cases"]:
+        faults = []
+        if case.get("name") in names:
+            faults.append("two cases have this name")
+        names.add(case.get("name"))
+        intervals, share, spreads = case.get("intervals"), case.get("share", 25), case.get("spreads", 2)
+        if set(case) - {"share", "spreads"} != {"name", "intervals", "gives"} or not isinstance(case["gives"], dict):
+            faults.append("a case has its name, its intervals, what they give and, where they are not 25 and 2, "
+                          "its share and its spreads")
+        elif not isinstance(intervals, list) or not all(
+                type(interval) is int and 0 <= interval <= largest for interval in intervals):
+            faults.append("an interval is a whole number from 0 to 65535, as a sensor sends it")
+        elif type(share) is not int or share < 1:
+            faults.append("a share is a whole number of percent, 1 or more")
+        elif type(spreads) is not int or spreads < 1:
+            faults.append("the spreads are a whole number, 1 or more")
+        else:
+            found = by_the_rule(intervals, share, spreads)
+            for who, answer in (("the rule", found), ("the reference", reference.judge(intervals, share, spreads))):
+                fault = apart(case["gives"], answer)
+                if fault:
+                    faults.append(f"by {who} {fault}")
+            far, near = found["farFromPace"], marks_in_fractions(intervals, share)
+            by_share_alone = far_from_pace_in_fractions(intervals, share, 0)
+            halves = any(len(pace) % 2 == 0 and sorted(pace)[len(pace) // 2 - 1] % 2 != sorted(pace)[len(pace) // 2] % 2
+                         for pace in (intervals[max(0, place - 10):place + 11] for place in range(len(intervals))))
+            seen["no interval"] |= not intervals
+            seen["a share of its own"] |= "share" in case
+            seen["spreads of their own"] |= "spreads" in case
+            seen["nothing marked"] |= bool(intervals) and not any(found["marked"])
+            seen["an interval this rule marks and the rule on faults does not"] |= any(
+                pace and not five for pace, five in zip(far, near))
+            seen["an interval the rule on faults marks and this rule does not"] |= any(
+                five and not pace for pace, five in zip(far, near))
+            seen["an interval both rules mark"] |= any(pace and five for pace, five in zip(far, near))
+            seen["an interval more than the share from the pace and within the spreads"] |= any(
+                alone and not pace for alone, pace in zip(by_share_alone, far))
+            seen["a mark of this rule at the beginning of a run"] |= bool(far) and far[0]
+            seen["a mark of this rule at the end of a run"] |= bool(far) and far[-1]
+            seen["more than 91 intervals"] |= len(intervals) > 91
+            seen["a pace whose middle ends in a half"] |= halves
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: marks by the pace on a run of intervals \"{case.get('name')}\": " + "; ".join(faults))
+
+    for what, is_seen in seen.items():
+        if not is_seen:
+            wrong += 1
+            print(f"{folder.name}: no run of intervals with marks by the pace has {what}")
+
+    # A share or a number of spreads that is not a whole number from 1 is refused by the reference.
+    for share, spreads in ((0, 2), (25.0, 2), ("25", 2), (None, 2), (25, 0), (25, -2), (25, 2.0), (25, "2"), (25, True), (25, None)):
+        try:
+            reference.far_from_pace([1024, 1024, 1024], share, spreads)
+        except ValueError:
+            continue
+        wrong += 1
+        print(f"{folder.name}: reference/reference_pace_marks.py takes the share {share!r} with the spreads {spreads!r}")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = marks_reference.written(cases) == text
+    except (KeyError, TypeError, ValueError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/pace-mark-cases.json is not as reference/reference_pace_marks.py writes it")
+    by_pace_alone = sum(
+        sum(1 for pace, five in zip(case["gives"]["farFromPace"], marks_reference.marks(case["intervals"], case.get("share", 25)))
+            if pace and not five)
+        for case in cases["cases"] if isinstance(case.get("gives"), dict) and isinstance(case["gives"].get("farFromPace"), list))
+    print(f"{folder.name}: {len(cases['cases'])} runs of intervals with their marks by the pace "
+          f"({by_pace_alone} intervals marked by the pace alone in all), {wrong} wrong")
+    return wrong
+
+
 def check_close_marks(folder):
     """What is left out between two marks that are close, when the folder has the cases."""
     path = folder / "cases" / "close-mark-cases.json"
@@ -987,20 +1151,23 @@ def check_close_marks(folder):
     cases = json.loads(text)
     reference = reference_module(folder, "reference_close_marks")
     marks_reference = reference_module(folder, "reference_interval_marks")
+    pace_reference = reference_module(folder, "reference_pace_marks")
     largest = 65535  # two bytes, said here and not taken from the reference
     if (not isinstance(cases, dict) or cases.get("format") != "open-tests/close-mark-cases"
-            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 2
             or not isinstance(cases.get("cases"), list)):
         print(f"{folder.name}: cases/close-mark-cases.json is not a file of runs of intervals with what is left out, "
-              "format \"open-tests/close-mark-cases\", version 1")
+              "format \"open-tests/close-mark-cases\", version 2")
         return 1
 
-    def by_the_rule(intervals, share, nearer_than):
+    def by_the_rule(intervals, share, spreads, nearer_than):
         # The rule of spec.md, written a second time and another way: every
         # interval that is not marked looks for the nearest mark before it
         # and the nearest after it, and is left out when it has both and
-        # fewer than the number lie between the two.
-        marked = marks_in_fractions(intervals, share)
+        # fewer than the number lie between the two. The marks are those of
+        # the rule on faults and of the rule on the pace.
+        marked = [near or far for near, far in zip(marks_in_fractions(intervals, share),
+                                                   far_from_pace_in_fractions(intervals, share, spreads))]
         where = [place for place, is_marked in enumerate(marked) if is_marked]
         out = []
         for place, is_marked in enumerate(marked):
@@ -1047,7 +1214,8 @@ def check_close_marks(folder):
 
     wrong, names = 0, set()
     seen = dict.fromkeys((
-        "no interval", "a share of its own", "a number of its own", "nothing marked",
+        "no interval", "a share of its own", "spreads of their own", "a number of its own", "nothing marked",
+        "a mark of the rule on the pace alone with an interval left out beside it",
         "marks and nothing else left out", "two marks side by side",
         "six intervals between two marks, left out by the rule's own seven",
         "seven intervals between two marks, kept by the rule's own seven",
@@ -1060,29 +1228,40 @@ def check_close_marks(folder):
             faults.append("two cases have this name")
         names.add(case.get("name"))
         intervals, share, nearer_than = case.get("intervals"), case.get("share", 25), case.get("nearerThan", 7)
-        if set(case) - {"share", "nearerThan"} != {"name", "intervals", "gives"} or not isinstance(case["gives"], dict):
-            faults.append("a case has its name, its intervals, what they give and, where they are not 25 and 7, "
-                          "its share and its number")
+        spreads = case.get("spreads", 2)
+        if (set(case) - {"share", "spreads", "nearerThan"} != {"name", "intervals", "gives"}
+                or not isinstance(case["gives"], dict)):
+            faults.append("a case has its name, its intervals, what they give and, where they are not 25, 2 and 7, "
+                          "its share, its spreads and its number")
         elif not isinstance(intervals, list) or not all(
                 type(interval) is int and 0 <= interval <= largest for interval in intervals):
             faults.append("an interval is a whole number from 0 to 65535, as a sensor sends it")
         elif type(share) is not int or share < 1:
             faults.append("a share is a whole number of percent, 1 or more")
+        elif type(spreads) is not int or spreads < 1:
+            faults.append("the spreads are a whole number, 1 or more")
         elif type(nearer_than) is not int or nearer_than < 1:
             faults.append("the number is a whole number of intervals, 1 or more")
         else:
-            found = by_the_rule(intervals, share, nearer_than)
-            for who, answer in (("the rule", found), ("the reference", reference.judge(intervals, share, nearer_than))):
+            found = by_the_rule(intervals, share, spreads, nearer_than)
+            for who, answer in (("the rule", found),
+                                ("the reference", reference.judge(intervals, share, spreads, nearer_than))):
                 fault = apart(case["gives"], answer)
                 if fault:
                     faults.append(f"by {who} {fault}")
-            # The marks are those of the rule on faults, whatever is left out besides.
-            if found["marked"] != marks_reference.marks(intervals, share):
-                faults.append("the marks are not those of reference/reference_interval_marks.py")
+            # The marks are those of the two rules that mark, whatever is left out besides.
+            if found["marked"] != pace_reference.marks(intervals, share, spreads):
+                faults.append("the marks are not those of reference/reference_pace_marks.py")
+            five = marks_reference.marks(intervals, share)
+            by_pace_alone = [place for place, is_marked in enumerate(found["marked"]) if is_marked and not five[place]]
             marked, out, between = found["marked"], found["leftOut"], gaps(found["marked"])
             own = "nearerThan" not in case
             seen["no interval"] |= not intervals
             seen["a share of its own"] |= "share" in case
+            seen["spreads of their own"] |= "spreads" in case
+            seen["a mark of the rule on the pace alone with an interval left out beside it"] |= any(
+                (place > 0 and out[place - 1] and not marked[place - 1])
+                or (place + 1 < len(out) and out[place + 1] and not marked[place + 1]) for place in by_pace_alone)
             seen["a number of its own"] |= not own
             seen["nothing marked"] |= bool(marked) and not any(marked)
             seen["marks and nothing else left out"] |= any(marked) and out == marked
@@ -1456,6 +1635,7 @@ def main():
             wrong += check_heart_rate_packets(folder)
             wrong += check_interval_measures(folder)
             wrong += check_interval_marks(folder)
+            wrong += check_pace_marks(folder)
             wrong += check_close_marks(folder)
             wrong += check_recording_measures(folder)
     if not found:

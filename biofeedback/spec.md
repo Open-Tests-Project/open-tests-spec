@@ -10,7 +10,9 @@ same day, with a reference and cases, and on made-up series too. All four
 were tried once on a strap that day ("The first trial on a strap"). What
 that trial showed led to a fifth, decided the same day: the intervals
 between two marks that are close are left out as well. The five were then
-held against a second recording ("The second trial on a strap").
+held against a second recording ("The second trial on a strap"), and what
+that one showed led to a sixth, decided the same day: an interval far from
+the pace around it is marked as well.
 Nothing that is published follows them yet. The section "Not settled" at
 the end lists what can still change.
 
@@ -391,6 +393,219 @@ It puts nothing in the place of a marked interval. A measure that needs an
 unbroken series, such as the power in a band of frequencies, needs
 something there; that belongs to the rule for such a measure.
 
+## Intervals that are far from the pace around them
+
+**Decided on 30 December 2026.** The rule was proposed that day, after the
+second trial on a strap, with two things left to the project's owner, who
+decided both: it is taken, and the spreads are two. It rests on two
+recordings of one person and on made-up series, and "Not settled" says
+what could still change it.
+
+The rule on faults holds an interval against the middle of five
+neighbours. Where three of the five are faults it sees nothing. A strap
+off the skin sends just that: intervals of many seconds one after the
+other, or several short ones in a row. In the second trial intervals of
+3, 5 and 11 seconds were not marked, and three short ones in a row were
+never found.
+
+This rule holds every interval against more of what is around it.
+
+1. **The pace.** The neighbours of an interval are here the interval
+   itself, the ten before it and the ten after it in the run as sent: 21,
+   or those that are there at an end of the run. Their middle is taken as
+   in the rule on faults.
+2. **The spread.** The interval itself, the 45 before it and the 45
+   after it, 91 or those that are there, are put in order of length. With
+   n of them, the spread is the one at place 3n ÷ 4 less the one at place
+   n ÷ 4, the places counted from 0 and each division rounded down: how
+   wide the middle half of them is.
+3. **The mark.** An interval is marked when it differs from the middle of
+   the pace by more than a share of that middle, 25 percent, **and** by
+   more than so many times the spread, twice. In whole numbers, with x the
+   interval, 2m twice the middle and s the spread:
+   |2x − 2m| × 100 > share × 2m, and |2x − 2m| > 2 × spreads × s. With the
+   rule's own numbers that is |2x − 2m| × 100 > 25 × 2m and
+   |2x − 2m| > 4 × s.
+
+An interval is marked when this rule or the rule on faults marks it. A
+mark is a mark whichever gave it: it is left out of the measures, and the
+rule on marks that are close counts it. Every interval is judged against
+the run as sent, as in the rule on faults.
+
+The share is the one of the rule on faults, and a protocol that names
+another names it for both. **The spreads** are two unless the protocol
+names another number: a whole number, 1 or more.
+
+**What the rule gives.** For every interval whether this rule marks it
+(`farFromPace`), and then what the two rules give together: whether the
+interval is marked (`marked`), how many are (`markedCount`), that as a
+percentage of the intervals of the run (`markedPercent`), and the runs
+left between one mark and the next (`runs`).
+[`reference/reference_pace_marks.py`](reference/reference_pace_marks.py)
+is the rule in Python.
+
+### Why the spread
+
+Without the second half of step 3 the rule would take real beats from the
+people this project is for. In slow breathing the heart rate swings, and
+the middle of 21 beats, which is two breaths, lies in the middle of the
+swing: the slowest and the fastest beats of every breath are far from it.
+The spread is wide exactly there, and narrow where the heart is steady.
+
+Real beats left out, in percent, where nothing is wrong: a heart rate that
+is a pure wave, by its swing in beats a minute, after this rule and the
+rule on marks that are close.
+
+| | 20 | 30 | 40 | 50 | 60 |
+|---|---|---|---|---|---|
+| The rules as they are | 0.0 | 0.0 | 2.2 | 5.9 | 8.4 |
+| And the pace at 25 percent, no spread | 3.9 | 22.2 | 43.4 | 54.0 | 70.0 |
+| And the pace at 50 percent, no spread | 0.0 | 1.2 | 10.3 | 20.4 | 23.5 |
+| And the pace at 25 percent and one spread | 3.8 | 14.3 | 18.0 | 20.6 | 21.2 |
+| **And the pace at 25 percent and two spreads, the rule** | **0.0** | **0.0** | **2.2** | **5.9** | **8.7** |
+| And the pace at 25 percent and three spreads | 0.0 | 0.0 | 2.2 | 5.9 | 8.4 |
+
+With two spreads the wave costs what it cost before. One place is left
+where it costs more: where slow breathing begins. For the first breaths
+the 91 neighbours are still mostly from before, and the spread is narrow.
+In a made-up series that goes from a swing of 4 to a swing of 30 at once,
+two spreads mark 4 real beats of some 700, and 7 where it goes to 40;
+three spreads mark none. A heart that speeds up by 60 beats a minute, at
+once or within half a minute, has no beat marked by any of them: the
+middle of 21 follows a step.
+
+### What it finds
+
+Made-up series, five minutes each, 120 in a row, with the strap taken off
+the skin twice: a few beats seen in two parts, then the beats that were
+not seen sent as intervals of many seconds, then a few seen in two parts
+again. Every interval sent is made of the beats it covers, so that they
+still add up to the time that went by, as those of the strap in the
+second trial did. After each way of marking comes the rule on marks that
+are close.
+
+| | Faults still measured | Real beats lost | SDNN, the middle (9 series in 10) | RMSSD, the middle (9 series in 10) |
+|---|---|---|---|---|
+| The rules as they are | 30.9 % | 0.02 % | +44.6 % (337.8) | +26.8 % (126.0) |
+| And limits of 300 and 2000 ms | 29.2 % | 0.02 % | +41.3 % (281.6) | +25.0 % (89.5) |
+| And the pace at 50 percent, no spread | 13.8 % | 0.09 % | +18.2 % (95.5) | +18.6 % (48.7) |
+| **And the pace at 25 percent and two spreads, the rule** | **4.2 %** | **0.11 %** | **+0.9 % (10.5)** | **+0.9 % (16.6)** |
+| And the pace at 25 percent and three spreads | 12.8 % | 0.05 % | +3.4 % (37.9) | +4.5 % (31.0) |
+
+The same with the four disturbed stretches of the trial of the marks that
+are close:
+
+| | Faults still measured | Real beats lost | SDNN, the middle (9 series in 10) | RMSSD, the middle (9 series in 10) |
+|---|---|---|---|---|
+| The rules as they are | 10.4 % | 1.58 % | +5.7 % (54.6) | +7.6 % (38.2) |
+| **And the pace at 25 percent and two spreads, the rule** | **7.6 %** | **1.61 %** | **+2.1 % (19.0)** | **+3.4 % (21.6)** |
+| And the pace at 25 percent and three spreads | 8.4 % | 1.60 % | +3.4 % (19.0) | +4.9 % (24.7) |
+
+### Where it sees less: slow breathing with a wide swing
+
+What keeps the rule from the real beats of a wide swing keeps it from
+short faults there too. The series above are at rest or swing by 16 beats
+a minute at most. The same strap off the skin, in slow breathing by its
+swing, 120 series a row: faults still measured, and RMSSD in the middle
+of the series.
+
+| | Swing 16 | Swing 30 | Swing 40 |
+|---|---|---|---|
+| The rules as they are | 30.2 %, +18.6 % | 27.2 %, +6.8 % | 20.9 %, +0.7 % |
+| And the pace at 25 percent, no spread | 0.4 %, −0.1 % | 0.8 %, −9.6 % | 0.3 %, −30.7 % |
+| **And the pace at 25 percent and two spreads, the rule** | **5.1 %, +2.3 %** | **26.1 %, +5.9 %** | **20.2 %, +0.3 %** |
+| And the pace at 25 percent and three spreads | 23.8 %, +16.5 % | 26.5 %, +5.9 % | 20.2 %, +0.4 % |
+
+At a swing of 16 the rule does most of what it does at rest, and three
+spreads do little. At 30 and 40 it finds the intervals of many seconds and
+hardly a short one: a short fault is no further from the pace than the
+fastest real beat. Without the spread it would find them all and take a
+quarter and more of the real beats with them (24.6 % at 30, 38.5 % at 40).
+The measures are off by less there than at rest, the swing being most of
+what they measure.
+
+### On the two recordings
+
+In the second an interval is taken for a fault as that section says, by its length; 44
+were.
+
+| | Marked | Of the 44 faults | SDNN | RMSSD |
+|---|---|---|---|---|
+| Second trial, the rules as they are | 33 | 28 marked, 3 still measured | 48.2 ms | 28.5 ms |
+| Second trial, with this rule | 48 | 43 marked, none still measured | 41.4 ms | 20.5 ms |
+| Its six minutes before the strap was touched | | | 43.2 ms | 19.3 ms |
+
+Each of the 15 intervals this rule adds there is one of the 44 faults:
+four long ones, the three of many seconds among them, and eleven short
+ones in bursts. In the 1,192 beats of the two recordings before a strap
+was touched, sitting, walking and breathing slowly, it marks nothing. In the disturbed end of the first recording it
+marks two faults more, both in the burst the rule on marks that are close
+already takes, and the measures stay what they were.
+
+### What else was weighed
+
+- **Limits on what an interval can be**, which is what the second trial
+  first suggested: shorter than 300 ms or longer than 2000 ms is a fault
+  whatever its neighbours. They cost next to nothing and find little
+  (29.2 % of the faults still measured, from 30.9 %): of the faults a
+  strap off the skin makes, most are inside them. On the two
+  recordings they change no measure. They are not proposed. A study that
+  wants them loses nothing by them.
+- **A packet that says a heart rate of 0.** The strap sent such packets
+  while it was off the skin, and two of the three long intervals that
+  were not marked came in one. The third came with a heart rate of 77. It
+  is not proposed.
+- **The pace over 11 or 41 neighbours, the spread over 51.** Over 11 the
+  rule leaves 15.5 % of the faults measured with the strap off the skin,
+  against 4.2 %: a row of faults is a large part of eleven. With the
+  spread over 51 it leaves 9.9 %, the faults being a larger part of 51
+  than of 91. Over 41 it does much as it does here (2.6 %).
+- **Three spreads.** No real beat is marked where slow breathing begins,
+  and more faults stay: 12.8 % against 4.2 % with the strap off the skin,
+  and one series in ten with an SDNN off by more than 38 percent against
+  10; at a swing of 16, 23.8 % against 5.1 %.
+  On the two recordings two and three give the same measures.
+
+### What the rule does not do
+
+It does not find a beat placed a little early or late: that is under any
+share.
+
+It sees less where much is wrong. The spread is of 91 neighbours, and
+where more than a quarter of them are faults it is as wide as the faults
+are, and nothing is far by twice of it. That is a stretch for the
+percentage left out to say.
+
+It marks a few real beats where a wide slow breathing begins, and in a
+wide slow breathing it finds few of the short faults, both as said above.
+
+It needs a run of some length. In a run of twenty intervals the spread is
+taken of them all, and a few faults make it wide.
+
+### The cases
+
+`cases/pace-mark-cases.json` holds runs with what the two rules give for
+each: `farFromPace`, and `marked`, `markedCount`, `markedPercent` and
+`runs` for the marks of both. Among them: three intervals of many seconds
+in a row, which the rule on faults does not see; three in a row exactly 25
+percent from the pace and one unit more; three in a row at twice the
+spread and one unit more; slow breathing with nothing wrong; slow
+breathing that begins; a heart that changes its pace at once. A case that
+has `share` or `spreads` names the protocol's own; one without them has
+the rule's 25 and 2.
+
+    python3 reference/reference_pace_marks.py cases/pace-mark-cases.json
+
+prints the file with every answer worked out again. `scripts/check_cases.py`
+works every case out a second time, apart from the reference: the middle
+of the pace as an exact fraction, and the two ends of the spread found
+without putting the neighbours in order.
+
+It is not the method of Lipponen and Tarvainen named below, which also
+works with a spread taken over 91 beats: that method looks at the
+differences between one interval and the next, and tells kinds of fault
+apart.
+
 ## Intervals between two marks that are close
 
 **Decided on 30 December 2026.** The rule was proposed that day, after the
@@ -406,7 +621,8 @@ and real beats beside them are. The first trial on a strap showed it. Such
 a place can be known by what the rule does find there: marks close to each
 other.
 
-1. The rule on faults marks the intervals of a run as sent, as above.
+1. The intervals of a run as sent are marked as above: by the rule on
+   faults and by the rule on the pace.
 
 2. Where two marked intervals of that run have **fewer than seven**
    intervals between them that are not marked, and at least one, those
@@ -415,8 +631,8 @@ other.
 3. An interval that is left out is treated as a marked one is: it is in no
    measure, nothing is put in its place, and the run ends there.
 
-What is between two marks is judged once, on the marks as the rule on
-faults gives them. An interval left out in this way is not a mark: it
+What is between two marks is judged once, on the marks as the two rules
+give them. An interval left out in this way is not a mark: it
 brings no other interval with it. Three marks in a row, each fewer than
 seven from the next, leave out all that lies between the first and the
 last.
@@ -429,7 +645,7 @@ of intervals, 1 or more. With 1 nothing is ever left out between two
 marks, since fewer than one and at least one cannot both hold.
 
 **What the rule gives.** The marks stay what they were (`marked`,
-`markedCount`, `markedPercent`): they say what the rule on faults found.
+`markedCount`): they say what the two rules that mark found.
 Beside them, for every interval whether it is left out, marked or between
 (`leftOut`), how many are (`leftOutCount`), that as a percentage of the
 intervals of the run (`leftOutPercent`), and the runs that are left
@@ -439,7 +655,9 @@ is the rule in Python.
 
 ### Why seven
 
-The trial made 240 series of five minutes for each row below and disturbed
+The number was chosen before there was a rule on the pace: in the tables
+of this section the marks are those of the rule on faults alone. The
+trial made 240 series of five minutes for each row below and disturbed
 them the way a strap that does not see well might: for a stretch of 4 to
 12 beats, a beat is not seen one time in three, and beats are seen that
 were not there. Single faults were put in besides, in 1 beat of 100. "The
@@ -556,8 +774,10 @@ study to report and to set its own limit on.
 }
 ```
 
-A case that has `share` or `nearerThan` names the protocol's own; one
-without them has the rules' 25 and 7.
+A case that has `share`, `spreads` or `nearerThan` names the protocol's
+own; one without them has the rules' 25, 2 and 7. The file is version 2
+of its format: in version 1 the marks were those of the rule on faults
+alone.
 
     python3 reference/reference_close_marks.py cases/close-mark-cases.json
 
@@ -972,6 +1192,20 @@ Another person, another strap of the same kind, another kind of strap.
   wave with the breath and a change of its own at every beat, drawn with
   Python's random numbers from a fixed start. Which faults it puts in, and
   how many of each kind, decides how many the rule finds.
+- The numbers on intervals far from the pace around them are those
+  `reference/trial_pace_marks.py` prints, on the same kind of series. How
+  a strap off the skin is made up there is taken from the one recording
+  of the second trial. A second opinion was asked of two models run on the
+  project's own machine (Mistral 5 Nano and DeepSeek V4.1), each finding
+  checked before it was taken: the made-up strap now keeps the time, and
+  the rule is written for any number of spreads. The limits of 300 and 2000 ms are those a program
+  for these measures has as its own
+  ([hrv-analysis](https://github.com/Aura-healthcare/hrv-analysis/blob/master/hrvanalysis/preprocessing.py),
+  `remove_outliers`). A width of 91 for the spread is the one
+  [NeuroKit2](https://github.com/neuropsychology/NeuroKit/blob/master/neurokit2/signal/signal_fixpeaks.py)
+  has in its writing of the method of Lipponen and Tarvainen; nothing else
+  of this rule is taken from there. The numbers for the two recordings are
+  not printed by the script: the recordings are not here.
 - The numbers on intervals between two marks that are close are those
   `reference/trial_close_marks.py` prints, on the same kind of series. How
   it disturbs them is made up, and no paper was looked for on how a chest
@@ -1013,7 +1247,17 @@ Another person, another strap of the same kind, another kind of strap.
   the rule on faults, their neighbours being faults as long, and went
   only because they lay between two marks that are close. A limit on how
   long or how short an interval can be, and a packet that says a heart
-  rate of 0, would each tell them; neither is a rule here.
+  rate of 0, would each tell them; neither is a rule here. The rule on
+  intervals far from the pace around them marks the three of the second
+  trial; whether it marks every such interval was not tried.
+- Whether 21, 91 and two spreads hold. They come from two recordings of
+  one person and from made-up series. The rule is to be tried on slow
+  breathing with a wide swing, where it marks a few real beats at the
+  start and finds few short faults, and on more recordings of a strap off
+  the skin.
+- Whether seven still holds with the rule on the pace before it. It was
+  chosen on the marks of the rule on faults alone, and the trial behind
+  it was not run again with both.
 - Whether leaving a marked interval out, as decided, serves RMSSD and
   pNN50 as well as it serves SDNN. A review of the ways of editing
   ([Peltola 2012](https://doi.org/10.3389/fphys.2012.00148)) is reported to

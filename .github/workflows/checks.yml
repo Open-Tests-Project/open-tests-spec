@@ -57,6 +57,11 @@ jobs:
       - name: The trial of the close marks still runs
         run: python open-tests-spec/biofeedback/reference/trial_close_marks.py
 
+      # The trial behind the rule on intervals far from the pace around
+      # them. It stops if its own rule is no longer the reference's.
+      - name: The trial of the pace still runs
+        run: python open-tests-spec/biofeedback/reference/trial_pace_marks.py
+
       - name: The saved sessions and their tables
         run: python open-tests-spec/scripts/check_export.py
 
