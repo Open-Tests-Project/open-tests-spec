@@ -8,6 +8,11 @@
 # it a token that lasts half an hour ("secretless analysis", switched on in
 # the organisation's settings there). What is read and what is left out is
 # in sonar-project.properties.
+#
+# There are two jobs. The first runs the tests and the checks and writes
+# down which lines they reach; it installs packages and is handed no token.
+# The second is handed the token and runs nothing of ours: it takes the
+# first job's reports and sends them with the code.
 name: SonarQube
 
 on:
@@ -24,8 +29,8 @@ permissions:
   contents: read
 
 jobs:
-  scan:
-    name: Scan
+  coverage:
+    name: Which lines the tests reach
     # Only in the project's own repository: a copy of it under another
     # account is not known to SonarQube Cloud, and a pull request from such
     # a copy is not vouched for by GitHub.
@@ -34,21 +39,15 @@ jobs:
       (github.event_name != 'pull_request' ||
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      # Lets the job ask GitHub to vouch for it.
-      id-token: write
+    timeout-minutes: 20
     steps:
-      # The whole history: SonarQube tells new code from old by it.
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
           persist-credentials: false
 
-      # Which lines the tests and the checks reach. The tests need Node 20 or
-      # later and no package; the runner's own Node is used.
-      - name: The editor's tests, with the lines they reach
+      # The tests need Node 20 or later and no package; the runner's own
+      # Node is used.
+      - name: The editor's tests
         run: |
           mkdir -p coverage
           node --version
@@ -70,7 +69,7 @@ jobs:
 
       # The scripts checks.yml runs, but for the one that needs iat-ios
       # beside this repository. A script added there is added here.
-      - name: The checks, with the lines they reach
+      - name: The checks
         run: |
           run="python -m coverage run --append --branch"
           $run scripts/check_cases.py
@@ -82,6 +81,61 @@ jobs:
           $run scripts/test_release.py
           $run trail-making/sounds/make_sounds.py --check
           python -m coverage xml --omit "scripts/test_*.py" -o coverage/python.xml
+
+      # Named by the commit of its release, as in r.yml.
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      # jsonlite and digest are what the package and its tests need; covr
+      # says which lines the tests reach, and xml2 writes its report.
+      - name: Install what the R package and its report need
+        run: install.packages(c("jsonlite", "digest", "covr", "xml2"))
+        shell: Rscript {0}
+
+      # covr names the files from r/, where the package is. SonarQube reads
+      # them from the repository's root, so the report is made to do so.
+      - name: The R package's tests
+        run: |
+          coverage <- covr::package_coverage("r", type = "tests")
+          print(coverage)
+          covr::to_cobertura(coverage, filename = "coverage/r.xml")
+          report <- readLines("coverage/r.xml")
+          report <- sub("<source>.*</source>", paste0("<source>", getwd(), "</source>"), report)
+          report <- gsub('filename="R/', 'filename="r/R/', report, fixed = TRUE)
+          writeLines(report, "coverage/r.xml")
+        shell: Rscript {0}
+
+      - name: Hand the three reports to the scan
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 1
+          if-no-files-found: error
+
+  scan:
+    name: Scan
+    needs: coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # Lets the job ask GitHub to vouch for it.
+      id-token: write
+    steps:
+      # The whole history: SonarQube tells new code from old by it.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Take the three reports
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage
+          path: coverage
 
       # Both actions are named by the commit of their release, so that what
       # is handed the token changes only when we change it.

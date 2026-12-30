@@ -507,7 +507,8 @@ whether a score is right.
 same day. It sends the code to
 [SonarQube Cloud](https://sonarcloud.io/organizations/open-tests-project/projects),
 which reads it for likely faults, security weak points and repeated code,
-and it sends which lines the editor's tests and the Python checks reach.
+and it sends which lines the editor's tests, the Python checks and the R
+package's tests reach.
 `sonar-project.properties` says what is read. No token is kept among the
 repository's secrets, and a pull request from a copy of the repository
 under another account is not sent.
