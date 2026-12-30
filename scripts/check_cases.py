@@ -56,7 +56,11 @@ once more with reference/reference_close_marks.py. And for
 cases/recording-measure-cases.json, the recordings in several runs with
 their measures: each is worked out again here, in fractions, and once more
 with reference/reference_recording_measures.py; a recording in one run must
-give what the rule for one run gives.
+give what the rule for one run gives. And for
+cases/beats-against-clock-cases.json, the recordings with how long their
+intervals add up to against the clock: each is worked out again here, in
+fractions and another way, and once more with
+reference/reference_beats_against_clock.py.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -1459,6 +1463,180 @@ def check_recording_measures(folder):
 MEASURED = ("k", "ed50Days", "area")  # they go through exp, ln and a sum: one part in a thousand million
 
 
+def check_beats_against_clock(folder):
+    """The beats against the clock, when the folder has the cases."""
+    path = folder / "cases" / "beats-against-clock-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_beats_against_clock")
+    largest = 65535  # two bytes, said here and not taken from the reference
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/beats-against-clock-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/beats-against-clock-cases.json is not a file of recordings with their beats "
+              "against the clock, format \"open-tests/beats-against-clock-cases\", version 1")
+        return 1
+
+    def by_the_rule(connections):
+        """Another way than the reference's: every interval of a connection in one row, with where each
+        packet's intervals end, and the two figures as differences between two places in it."""
+        clock, units, counted = fractions.Fraction(0), 0, 0
+        for packets in connections:
+            so_far, ends, arrivals = 0, [], []
+            for packet in packets:
+                if len(packet["intervals"]) == 0:
+                    continue
+                so_far += sum(packet["intervals"])
+                ends.append(so_far)
+                arrivals.append(fractions.Fraction(packet["atMs"]))
+            if len(ends) >= 2:
+                counted += 1
+                clock += arrivals[-1] - arrivals[0]
+                units += ends[-1] - ends[0]
+        if not counted:
+            return {"clockMs": None, "beatsMs": None}
+        return {"clockMs": clock, "beatsMs": fractions.Fraction(units * 1000, 1024)}
+
+    def apart(written, found):
+        if set(written) != {"clockMs", "beatsMs"}:
+            return "it does not have the two answers"
+        for key in ("clockMs", "beatsMs"):
+            value, worked_out = written[key], found[key]
+            if worked_out is None:
+                near = value is None
+            else:
+                near = (type(value) in (int, float)
+                        and abs(fractions.Fraction(value) - fractions.Fraction(worked_out))
+                        <= fractions.Fraction(1, 10 ** 9) * abs(fractions.Fraction(worked_out)))
+            if not near:
+                return f"{key} is {json.dumps(value)}, worked out {None if worked_out is None else float(worked_out)}"
+        return None
+
+    def well_formed(connections):
+        if not isinstance(connections, list):
+            return False
+        for packets in connections:
+            if not isinstance(packets, list):
+                return False
+            before = None
+            for packet in packets:
+                if not isinstance(packet, dict) or set(packet) != {"atMs", "intervals"}:
+                    return False
+                arrived, intervals = packet["atMs"], packet["intervals"]
+                if type(arrived) not in (int, float) or arrived != arrived or arrived in (float("inf"), float("-inf")):
+                    return False
+                if before is not None and arrived < before:
+                    return False
+                before = arrived
+                if not isinstance(intervals, list) or not all(
+                        type(interval) is int and 0 <= interval <= largest for interval in intervals):
+                    return False
+        return True
+
+    wrong, names = 0, set()
+    seen = dict.fromkeys((
+        "no connection", "a connection with no packet", "a connection with one packet that holds an interval",
+        "a connection whose packets hold no interval",
+        "a packet with no interval before the first that holds one",
+        "a packet with no interval after the last that holds one",
+        "a packet with no interval between two that hold one",
+        "a first packet with more than one interval", "a later packet with more than one interval",
+        "two connections that have a figure", "a connection that has no figure beside one that has",
+        "a time that is not a whole number", "two packets at the same time",
+        "beats that add up to the clock", "beats that add up to less than the clock",
+        "beats that add up to more than the clock", "an interval of 0", "the longest interval",
+    ), False)
+    for case in cases["cases"]:
+        faults = []
+        if case.get("name") in names:
+            faults.append("two cases have this name")
+        names.add(case.get("name"))
+        connections = case.get("connections")
+        if set(case) != {"name", "connections", "gives"} or not isinstance(case["gives"], dict):
+            faults.append("a case has its name, its connections and what they give")
+        elif not well_formed(connections):
+            faults.append("a connection is its packets in the order they came, each with when it arrived, a number "
+                          "of milliseconds not before the one before it, and its intervals, whole numbers from 0 to 65535")
+        else:
+            found = by_the_rule(connections)
+            for who, answer in (("the rule", found), ("the reference", reference.judge(connections))):
+                fault = apart(case["gives"], answer)
+                if fault:
+                    faults.append(f"by {who} {fault}")
+            holding = [[bool(packet["intervals"]) for packet in packets] for packets in connections]
+            with_figure = sum(1 for held in holding if held.count(True) >= 2)
+            seen["no connection"] |= not connections
+            seen["a connection with no packet"] |= any(not packets for packets in connections)
+            seen["a connection with one packet that holds an interval"] |= any(held.count(True) == 1 for held in holding)
+            seen["a connection whose packets hold no interval"] |= any(held and not any(held) for held in holding)
+            seen["a packet with no interval before the first that holds one"] |= any(
+                any(held) and not held[0] for held in holding)
+            seen["a packet with no interval after the last that holds one"] |= any(
+                any(held) and not held[-1] for held in holding)
+            seen["a packet with no interval between two that hold one"] |= any(
+                not held[place] and any(held[:place]) and any(held[place:])
+                for held in holding for place in range(len(held)))
+            firsts = [next((packet for packet in packets if packet["intervals"]), None) for packets in connections]
+            seen["a first packet with more than one interval"] |= any(
+                first is not None and len(first["intervals"]) > 1 for first in firsts)
+            seen["a later packet with more than one interval"] |= any(
+                len(packet["intervals"]) > 1 and packet is not first
+                for packets, first in zip(connections, firsts) for packet in packets)
+            seen["two connections that have a figure"] |= with_figure >= 2
+            seen["a connection that has no figure beside one that has"] |= 1 <= with_figure < len(connections)
+            seen["a time that is not a whole number"] |= any(
+                packet["atMs"] != int(packet["atMs"]) for packets in connections for packet in packets)
+            seen["two packets at the same time"] |= any(
+                one["atMs"] == other["atMs"] for packets in connections for one, other in zip(packets, packets[1:]))
+            if found["clockMs"] is not None:
+                seen["beats that add up to the clock"] |= found["beatsMs"] == found["clockMs"]
+                seen["beats that add up to less than the clock"] |= found["beatsMs"] < found["clockMs"]
+                seen["beats that add up to more than the clock"] |= found["beatsMs"] > found["clockMs"]
+            every = [interval for packets in connections for packet in packets for interval in packet["intervals"]]
+            seen["an interval of 0"] |= 0 in every
+            seen["the longest interval"] |= largest in every
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: the beats against the clock of \"{case.get('name')}\": " + "; ".join(faults))
+
+    for what, is_seen in seen.items():
+        if not is_seen:
+            wrong += 1
+            print(f"{folder.name}: no recording with its beats against the clock has {what}")
+
+    # What is not a recording is refused by the reference.
+    for connections in ([[{"atMs": 1000, "intervals": [1024]}, {"atMs": 999, "intervals": [1024]}]],
+                        [[{"atMs": "0", "intervals": [1024]}]], [[{"atMs": None, "intervals": [1024]}]],
+                        [[{"atMs": True, "intervals": [1024]}]], [[{"atMs": float("nan"), "intervals": [1024]}]],
+                        [[{"atMs": float("inf"), "intervals": [1024]}]],
+                        [[{"atMs": 0, "intervals": [1024.0]}]], [[{"atMs": 0, "intervals": [-1]}]],
+                        [[{"atMs": 0, "intervals": [65536]}]], [[{"atMs": 0, "intervals": [True]}]],
+                        [[{"atMs": 0, "intervals": ["1024"]}]]):
+        try:
+            reference.judge(connections)
+        except ValueError:
+            continue
+        wrong += 1
+        print(f"{folder.name}: reference/reference_beats_against_clock.py takes {connections!r}")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = reference.written(cases) == text
+    except (KeyError, TypeError, ValueError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/beats-against-clock-cases.json is not as reference/reference_beats_against_clock.py writes it")
+    with_figure = sum(1 for case in cases["cases"]
+                      if isinstance(case.get("gives"), dict) and case["gives"].get("clockMs") is not None)
+    print(f"{folder.name}: {len(cases['cases'])} recordings with their beats against the clock "
+          f"({with_figure} with a figure), {wrong} wrong")
+    return wrong
+
+
 def difference(expected, found, where=""):
     """The first place where two JSON values differ, or nothing."""
     if isinstance(expected, dict) and isinstance(found, dict):
@@ -1638,6 +1816,7 @@ def main():
             wrong += check_pace_marks(folder)
             wrong += check_close_marks(folder)
             wrong += check_recording_measures(folder)
+            wrong += check_beats_against_clock(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")
         return 1

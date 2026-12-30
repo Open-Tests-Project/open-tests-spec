@@ -77,6 +77,7 @@ jobs:
           $run biofeedback/reference/trial_runs_together.py > /dev/null
           $run biofeedback/reference/trial_close_marks.py > /dev/null
           $run biofeedback/reference/trial_pace_marks.py > /dev/null
+          $run biofeedback/reference/trial_lost_packets.py > /dev/null
           $run scripts/check_export.py
           $run scripts/check_zip.py
           $run scripts/test_texts.py

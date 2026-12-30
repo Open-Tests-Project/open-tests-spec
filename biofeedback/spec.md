@@ -12,7 +12,9 @@ that trial showed led to a fifth, decided the same day: the intervals
 between two marks that are close are left out as well. The five were then
 held against a second recording ("The second trial on a strap"), and what
 that one showed led to a sixth, decided the same day: an interval far from
-the pace around it is marked as well.
+the pace around it is marked as well. The same day it was decided that no
+rule looks for a packet that was lost, and that one figure is kept beside
+a recording instead ("The beats against the clock").
 Nothing that is published follows them yet. The section "Not settled" at
 the end lists what can still change.
 
@@ -93,7 +95,8 @@ faults of the sensor is another rule, not written yet.
 
 It does not say when a beat happened. A packet holds how long the beats were
 apart and not their time of day; the packet's arrival is known to the app and
-is late by an amount that changes. That, too, is a rule not written yet.
+is late by an amount that changes ("The beats against the clock" says by how
+much on one strap). That, too, is a rule not written yet.
 
 ### The cases
 
@@ -200,8 +203,8 @@ way: in a run of seven intervals, one missed beat takes SDNN to 378 ms.
 Which intervals are faults is another rule, below, and these measures are
 meant for a run that has been through it.
 
-It does not join runs. Where a packet was lost or an interval was taken out,
-the run ends: the interval after the gap is not the neighbour of the one
+It does not join runs. Where the connection was lost or an interval was taken
+out, the run ends: the interval after the gap is not the neighbour of the one
 before it, and what lies between them is not a difference from one beat to
 the next. How the runs of a recording are put together is another rule,
 further down ("The measures of a recording in several runs").
@@ -800,9 +803,8 @@ written for one run. This rule says what they are for a recording of
 several.
 
 It takes the runs of a recording in their order, each the intervals as
-sent. How they came to be runs is not its matter: an interval was marked,
-or a packet was lost, once a rule says how that is known. A run can hold
-one interval.
+sent. How they came to be runs is not its matter: an interval was marked
+or left out, or the connection was lost. A run can hold one interval.
 
 1. **The intervals** of the recording are those of all its runs, *N* of
    them. **The differences** are those inside each run: none is taken from
@@ -939,8 +941,9 @@ power in a band of frequencies.
 It does not say how many intervals or how many marks make a recording fit
 to be measured. The last table is a first look at that, on made-up series.
 
-It does not find the breaks. A marked interval is one; a lost packet will
-be another, when a rule says how it is known.
+It does not find the breaks. A marked interval is one, and the end of a
+connection another. A packet lost while the connection held is not one:
+no rule looks for it ("The beats against the clock").
 
 ### The cases
 
@@ -974,6 +977,189 @@ where each run starts. It also holds a recording in one run against the
 rule for one run, and every run of `cases/interval-measure-cases.json`,
 taken as a recording, against what is written for it there.
 
+## The beats against the clock
+
+**Decided on 30 December 2026**, by the project's owner, on a proposal made
+after the two trials on a strap: **no rule looks for a packet that was
+lost** while the connection held, and one figure is kept beside every
+recording instead, which shows whether many were.
+
+A lost connection is known, and ends a run. A packet lost while the
+connection holds is another matter: the intervals before it and after it
+come one after the other as if they were neighbours, and nothing marks the
+place.
+
+### The figure
+
+For one connection, take the packets that hold at least one interval, in
+the order they came.
+
+1. **The clock** is the time from the arrival of the first of them to the
+   arrival of the last, in milliseconds, on the clock of the device that
+   received them.
+2. **The beats** are the intervals of all of them but the first, added up,
+   in milliseconds: the units × 1000 / 1024.
+
+The intervals of the first packet ended before it came, and are not set
+against the time since. A packet with no interval in it is not counted,
+wherever it comes: before the first beat and after the last nothing
+accounts for the time, and in between the next interval does. A packet
+that was refused holds no interval for this figure: what it held is
+missing from the beats, which is what the figure is there to show.
+
+A connection in which fewer than two packets hold an interval has no
+figure. For a recording of several connections the clocks are added up and
+the beats are added up, over the connections that have a figure; the time
+between two connections is in neither. A recording in which no connection
+has one has none, which is not the same as 0.
+
+The two are given side by side. No number says how far apart they may be.
+The figure changes no measure and ends no run.
+
+### What it shows
+
+With nothing lost the two are not the same. A strap sends a beat some time
+after it ended, and that time is not the same at the first packet as at
+the last. In the three connections of the two trials:
+
+| Connection | Packets | Clock | Beats | Clock less beats |
+|---|---|---|---|---|
+| First trial, the first | 426 | 425.12 s | 425.08 s | +0.04 s |
+| First trial, the second | 304 | 303.35 s | 302.55 s | +0.80 s |
+| Second trial | 585 | 582.28 s | 582.88 s | −0.60 s |
+
+The faults did not move it: in the second trial the strap was off the skin
+for a minute and a half, and sent long intervals for the time it saw no
+beat in.
+
+How far it moves of itself was looked at in the part of each connection
+before its first mark, 1,016 packets in all, where none shows as lost. The
+figure was taken of every stretch of 30, of 60, of 120 and of 300 packets
+in them. Nine stretches in ten have clock and beats within 0.9 s of each
+other, whatever the length; the furthest have the beats 2.2 s behind the
+clock, and 1.8 s ahead of it. What differs is the two ends of a stretch,
+not how long it is.
+
+A lost packet holds about a second of beats. One lost packet cannot be seen
+in the figure, nor two. Ten put the beats ten seconds behind the clock.
+
+### Why no rule looks for a lost packet
+
+**No packet shows as lost in the two trials.** 1,315 packets in 22
+minutes, in three connections, the strap disturbed in two of them. A lost
+packet leaves every packet after it further behind the clock for good, by
+the beats it held, which is 0.8 s for the middle one of these packets. At
+the end of each connection the least that 30 packets were behind is no
+more than 0.2 s above what it was at the beginning, and nowhere is it more
+than about half a second above the least before it.
+
+**The time between two packets does not tell.** More than thirty times in
+the two trials a packet came a second late with the next right behind it,
+and nothing was missing.
+
+**The beats falling behind the clock, packet by packet, does not tell one
+lost packet.** A lost packet puts every packet after it about a second
+further behind: its arrival since the first packet, less what the
+intervals since add up to. But a packet is behind already, and by an
+amount that moves: by the beat that was in progress when it was sent, up
+to a whole interval; by a second more when it comes late; and the least
+that 30 packets in a row were behind moved by 0.4 to 0.6 s within the
+quiet part of each connection. A test was tried on those quiet parts that
+holds every packet against the least any packet before it was behind, and
+allows it the interval that was in progress. Of 1,010 packets it takes 42
+for a loss with half a second more allowed, 6 with a second, and 1 with a
+second and a half, where one lost packet is mostly under what is allowed.
+
+**What one costs unnoticed is small.** On made-up series of five minutes,
+sent as a strap sends them, packets were taken out, and what was left
+measured two ways: with the intervals on either side joined as if nothing
+were missing, and with the run ended exactly there, which is what a rule
+that found every lost packet would give (`reference/trial_lost_packets.py`).
+RMSSD against the true one, the middle of 120 series, and in brackets what
+nine series in ten are within:
+
+| Packets lost in five minutes | At rest, unnoticed | At rest, run ended there | Breathing slowly, unnoticed | Breathing slowly, run ended there |
+|---|---|---|---|---|
+| 1 | +0.1 % (0.5) | +0.1 % (0.4) | +0.3 % (0.8) | −0.0 % (0.4) |
+| 3 | +0.3 % (0.8) | +0.2 % (0.7) | +0.9 % (1.8) | +0.0 % (0.7) |
+| 10 | +0.7 % (2.2) | +0.0 % (1.5) | +3.2 % (4.9) | −0.1 % (1.4) |
+| 30 | +1.8 % (4.4) | +0.1 % (2.7) | +9.5 % (13.5) | −0.5 % (2.2) |
+| 5 in a row | +0.2 % (0.8) | +0.0 % (0.7) | +0.5 % (2.5) | +0.1 % (0.5) |
+| 5 in a row, three times | +0.2 % (1.5) | −0.1 % (1.6) | +2.6 % (6.3) | −0.0 % (0.8) |
+
+Breathing slowly is six breaths a minute with a swing of 16 and of 30
+beats a minute. SDNN is within 0.2 % in the middle of the series in every
+line, either way: it takes no difference. pNN50 is within 0.6 points,
+but for 30 lost while breathing slowly, +2.2. What an unnoticed loss adds
+is one difference taken across a gap, and in slow breathing the heart
+moves more in the second that is missing than from one beat to the next.
+These are made-up series: they say what a loss costs, and nothing on how
+often a strap loses a packet.
+
+**It is not expected of the connection.** By one account of those who
+build such devices, every packet sent over a Bluetooth Low Energy
+connection is acknowledged and sent again until it is, and what can still
+drop one is the program at either end when it has more than it can hold.
+A strap sends one small packet a second. The specification was not read
+for this ("Where this comes from").
+
+### What else was weighed
+
+- **A rule that ends a run where the beats fall several seconds behind the
+  clock and stay there.** It would find several packets lost in a row and
+  nothing less, and five lost in a row cost RMSSD +0.2 % at rest and
+  +0.5 % breathing slowly. It needs a number of seconds, and the figure
+  says the same without one.
+- **Ending the run at every long wait between two packets.** It would
+  have ended more than thirty runs in the two trials where nothing was
+  missing.
+
+### What it does not do
+
+It does not say that a packet was lost, nor where. A study that sees the
+beats far behind the clock looks at the recording.
+
+It does not see a packet lost before the first that holds an interval or
+after the last.
+
+It does not say when a beat happened. Inside a run a beat is placed by
+adding up the intervals before it. The arrival of its packet places it
+only to a second or two, as the numbers above say, and how a run is set
+on the clock is still a rule not written.
+
+### The cases
+
+`cases/beats-against-clock-cases.json` holds recordings with what each
+gives:
+
+```json
+{
+  "name": "A packet that was lost: the beats are a second behind the clock",
+  "connections": [
+    [
+      {"atMs": 0, "intervals": [1024]},
+      {"atMs": 1000, "intervals": [1024]},
+      {"atMs": 3000, "intervals": [1024]},
+      {"atMs": 4000, "intervals": [1024]}
+    ]
+  ],
+  "gives": {
+    "clockMs": 4000,
+    "beatsMs": 3000.0
+  }
+}
+```
+
+`atMs` is when a packet arrived, in milliseconds, and need not be a whole
+number.
+
+    python3 reference/reference_beats_against_clock.py cases/beats-against-clock-cases.json
+
+prints the file with every answer worked out again. `scripts/check_cases.py`
+works every case out a second time, apart from the reference: in fractions
+that are exact, with all the intervals of a connection in one row and the
+two figures as what lies between two places in it.
+
 ## The first trial on a strap
 
 On 30 December 2026 the four rules were held against one recording: one
@@ -997,7 +1183,8 @@ whether it touches the skin.
 seconds after the one before, and the next within 5 ms of it: a packet
 that was late, not one that was lost. No beat was missing: in the first
 connection the intervals after the first packet add up to 425.1 s, and the
-clock says 425.1 s. A rule that took a long wait between two packets for a
+clock says 425.1 s; in the second they add up to 0.8 s less than the
+clock's 303.4 s. A rule that took a long wait between two packets for a
 lost packet would have been wrong 26 times.
 
 **No real beat was marked.** In the ten minutes before the strap was
@@ -1136,6 +1323,11 @@ Another person, another strap of the same kind, another kind of strap.
   [Adafruit CircuitPython heart-rate driver](https://github.com/adafruit/Adafruit_CircuitPython_BLE_Heart_Rate/blob/master/adafruit_ble_heart_rate.py),
   the [nRF Connect SDK](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/doxygen/html/structbt__hrs__client__measurement_ad455927df8c3cd13c668294e7bb61b1b.html),
   the [ESP-IDF guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32/api-guides/ble/get-started/ble-data-exchange.html)).
+- That a packet is not lost on the way while the connection holds, and
+  that the programs at either end may still drop one, is from one account
+  by people who build such devices
+  ([A Practical Guide to BLE Throughput](https://interrupt.memfault.com/blog/ble-throughput-primer),
+  2019). The Bluetooth specification was not read for it.
 - No packet of a real sensor is among the cases yet: they were written from
   the layout. The packets of one strap have been read by the rule since
   ("The first trial on a strap").
@@ -1289,9 +1481,9 @@ Another person, another strap of the same kind, another kind of strap.
   The rule was decided on made-up series, and so was what pNN50 is divided
   by. The first trial has one recording in eleven runs, and no true value
   to hold its measures against but the marks set right by eye.
-- How a lost packet is known, so that the run can end there. The first
-  trial says what does not tell it: the time between two packets, since a
-  late packet looks the same. The intervals adding up to less than the
-  clock would: in the second trial they added up to the clock within
-  0.6 s in ten minutes, the strap off the skin for a minute and a half of
-  them.
+- Whether a lost packet has to be looked for after all. It was decided
+  not to, on two recordings of one strap with one browser, in which none
+  was lost, and on made-up series for what one costs. A strap, a browser
+  or a room in which the beats fall seconds behind the clock would bring
+  the question back, and the figure is kept so that it shows. How far the
+  figure moves with nothing lost is known from those two recordings alone.

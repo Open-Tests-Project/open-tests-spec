@@ -1,0 +1,622 @@
+{
+ "format": "open-tests/beats-against-clock-cases",
+ "formatVersion": 1,
+ "description": [
+  "Recordings, each with the beats against the clock: how long the intervals add up to, against how long the clock says it was. They are the figure of ../spec.md, \"The beats against the clock\", as cases.",
+  "A recording is its connections in their order, and a connection its packets in theirs. \"atMs\" is when a packet arrived, in milliseconds on the clock of the device that received it; it need not be a whole number. \"intervals\" are the intervals the packet held, in units of 1/1024 of a second, as sent; a packet with no beat in it has none.",
+  "\"clockMs\" is the time from the first packet that holds an interval to the last, and \"beatsMs\" the intervals of the packets after that first one, both in milliseconds and added up over the connections that have two such packets. null says there is no figure, which is not the same as 0.",
+  "Both are right when they differ from the one written here by less than one part in a thousand million (10⁻⁹)."
+ ],
+ "cases": [
+  {
+   "name": "No connection: there is no figure",
+   "connections": [],
+   "gives": {
+    "clockMs": null,
+    "beatsMs": null
+   }
+  },
+  {
+   "name": "A connection with no packet: there is no figure",
+   "connections": [
+    []
+   ],
+   "gives": {
+    "clockMs": null,
+    "beatsMs": null
+   }
+  },
+  {
+   "name": "One packet: its beats ended before it came, and there is no figure",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1024]}
+    ]
+   ],
+   "gives": {
+    "clockMs": null,
+    "beatsMs": null
+   }
+  },
+  {
+   "name": "Packets with no interval in them: there is no figure",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": []},
+     {"atMs": 1000, "intervals": []},
+     {"atMs": 2000, "intervals": []}
+    ]
+   ],
+   "gives": {
+    "clockMs": null,
+    "beatsMs": null
+   }
+  },
+  {
+   "name": "One packet with an interval among packets with none: there is no figure",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": []},
+     {"atMs": 1000, "intervals": [1024]},
+     {"atMs": 2000, "intervals": []},
+     {"atMs": 3000, "intervals": []}
+    ]
+   ],
+   "gives": {
+    "clockMs": null,
+    "beatsMs": null
+   }
+  },
+  {
+   "name": "Two packets a second apart, one interval of a second in the second: the beats are the clock",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1024]},
+     {"atMs": 1000, "intervals": [1024]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 1000,
+    "beatsMs": 1000.0
+   }
+  },
+  {
+   "name": "The intervals of the first packet are not counted",
+   "connections": [
+    [
+     {"atMs": 500, "intervals": [3000, 3000]},
+     {"atMs": 1500, "intervals": [1024]},
+     {"atMs": 2500, "intervals": [1024]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 2000,
+    "beatsMs": 2000.0
+   }
+  },
+  {
+   "name": "A packet with two intervals and one with three",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [800]},
+     {"atMs": 1000, "intervals": [512, 512]},
+     {"atMs": 2500, "intervals": [512, 512, 512]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 2500,
+    "beatsMs": 2500.0
+   }
+  },
+  {
+   "name": "A packet with no interval in the middle: its time is in the clock, and the next packet brings the beat",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1024]},
+     {"atMs": 1000, "intervals": []},
+     {"atMs": 2000, "intervals": [2048]},
+     {"atMs": 3000, "intervals": [1024]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 3000,
+    "beatsMs": 3000.0
+   }
+  },
+  {
+   "name": "Packets with no interval before the first beat are not in the clock",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": []},
+     {"atMs": 1000, "intervals": []},
+     {"atMs": 2000, "intervals": [900]},
+     {"atMs": 3000, "intervals": [1024]},
+     {"atMs": 4000, "intervals": [1024]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 2000,
+    "beatsMs": 2000.0
+   }
+  },
+  {
+   "name": "Packets with no interval after the last beat are not in the clock",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [900]},
+     {"atMs": 1000, "intervals": [1024]},
+     {"atMs": 2000, "intervals": [1024]},
+     {"atMs": 3000, "intervals": []},
+     {"atMs": 4000, "intervals": []}
+    ]
+   ],
+   "gives": {
+    "clockMs": 2000,
+    "beatsMs": 2000.0
+   }
+  },
+  {
+   "name": "A packet that came late, and the next right after it: nothing is missing",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1024]},
+     {"atMs": 1000, "intervals": [1024]},
+     {"atMs": 3000, "intervals": [1024]},
+     {"atMs": 3004, "intervals": [1024]},
+     {"atMs": 4000, "intervals": [1024]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 4000,
+    "beatsMs": 4000.0
+   }
+  },
+  {
+   "name": "A packet that was lost: the beats are a second behind the clock",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1024]},
+     {"atMs": 1000, "intervals": [1024]},
+     {"atMs": 3000, "intervals": [1024]},
+     {"atMs": 4000, "intervals": [1024]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 4000,
+    "beatsMs": 3000.0
+   }
+  },
+  {
+   "name": "Beats that add up to more than the clock: the last beat was sent sooner after it ended than the first",
+   "connections": [
+    [
+     {"atMs": 700, "intervals": [1024]},
+     {"atMs": 1700, "intervals": [1024]},
+     {"atMs": 2400, "intervals": [1024]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 1700,
+    "beatsMs": 2000.0
+   }
+  },
+  {
+   "name": "Two packets at the same time",
+   "connections": [
+    [
+     {"atMs": 100, "intervals": [1024]},
+     {"atMs": 100, "intervals": [512]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 0,
+    "beatsMs": 500.0
+   }
+  },
+  {
+   "name": "Times that are not whole milliseconds, as a browser gives them",
+   "connections": [
+    [
+     {"atMs": 1234.5, "intervals": [830]},
+     {"atMs": 2233.25, "intervals": [812]},
+     {"atMs": 3231.125, "intervals": [840, 795]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 1996.625,
+    "beatsMs": 2389.6484375
+   }
+  },
+  {
+   "name": "An interval of 0 is an interval: the packet that holds it is counted",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [0]},
+     {"atMs": 1000, "intervals": [1000]},
+     {"atMs": 2000, "intervals": [0]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 2000,
+    "beatsMs": 976.5625
+   }
+  },
+  {
+   "name": "The longest interval a sensor can send",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1024]},
+     {"atMs": 64000, "intervals": [65535]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 64000,
+    "beatsMs": 63999.0234375
+   }
+  },
+  {
+   "name": "Two connections: the clocks are added up and the beats are added up, and the time between the connections is in neither",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1024]},
+     {"atMs": 1000, "intervals": [1024]},
+     {"atMs": 2000, "intervals": [1024]}
+    ],
+    [
+     {"atMs": 60000, "intervals": [1024]},
+     {"atMs": 61000, "intervals": [1000]},
+     {"atMs": 62000, "intervals": [1000]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 4000,
+    "beatsMs": 3953.125
+   }
+  },
+  {
+   "name": "A connection that has no figure beside one that has",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1024]}
+    ],
+    [
+     {"atMs": 5000, "intervals": [1024]},
+     {"atMs": 6000, "intervals": [1024]}
+    ],
+    []
+   ],
+   "gives": {
+    "clockMs": 1000,
+    "beatsMs": 1000.0
+   }
+  },
+  {
+   "name": "A second connection whose times begin again from nought",
+   "connections": [
+    [
+     {"atMs": 9000, "intervals": [1024]},
+     {"atMs": 10000, "intervals": [1024]}
+    ],
+    [
+     {"atMs": 0, "intervals": [1024]},
+     {"atMs": 1000, "intervals": [512]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 2000,
+    "beatsMs": 1500.0
+   }
+  },
+  {
+   "name": "Every beat counted once: 300 packets a second apart, each with one interval of 1000 units",
+   "connections": [
+    [
+     {"atMs": 0, "intervals": [1000]},
+     {"atMs": 1000, "intervals": [1000]},
+     {"atMs": 2000, "intervals": [1000]},
+     {"atMs": 3000, "intervals": [1000]},
+     {"atMs": 4000, "intervals": [1000]},
+     {"atMs": 5000, "intervals": [1000]},
+     {"atMs": 6000, "intervals": [1000]},
+     {"atMs": 7000, "intervals": [1000]},
+     {"atMs": 8000, "intervals": [1000]},
+     {"atMs": 9000, "intervals": [1000]},
+     {"atMs": 10000, "intervals": [1000]},
+     {"atMs": 11000, "intervals": [1000]},
+     {"atMs": 12000, "intervals": [1000]},
+     {"atMs": 13000, "intervals": [1000]},
+     {"atMs": 14000, "intervals": [1000]},
+     {"atMs": 15000, "intervals": [1000]},
+     {"atMs": 16000, "intervals": [1000]},
+     {"atMs": 17000, "intervals": [1000]},
+     {"atMs": 18000, "intervals": [1000]},
+     {"atMs": 19000, "intervals": [1000]},
+     {"atMs": 20000, "intervals": [1000]},
+     {"atMs": 21000, "intervals": [1000]},
+     {"atMs": 22000, "intervals": [1000]},
+     {"atMs": 23000, "intervals": [1000]},
+     {"atMs": 24000, "intervals": [1000]},
+     {"atMs": 25000, "intervals": [1000]},
+     {"atMs": 26000, "intervals": [1000]},
+     {"atMs": 27000, "intervals": [1000]},
+     {"atMs": 28000, "intervals": [1000]},
+     {"atMs": 29000, "intervals": [1000]},
+     {"atMs": 30000, "intervals": [1000]},
+     {"atMs": 31000, "intervals": [1000]},
+     {"atMs": 32000, "intervals": [1000]},
+     {"atMs": 33000, "intervals": [1000]},
+     {"atMs": 34000, "intervals": [1000]},
+     {"atMs": 35000, "intervals": [1000]},
+     {"atMs": 36000, "intervals": [1000]},
+     {"atMs": 37000, "intervals": [1000]},
+     {"atMs": 38000, "intervals": [1000]},
+     {"atMs": 39000, "intervals": [1000]},
+     {"atMs": 40000, "intervals": [1000]},
+     {"atMs": 41000, "intervals": [1000]},
+     {"atMs": 42000, "intervals": [1000]},
+     {"atMs": 43000, "intervals": [1000]},
+     {"atMs": 44000, "intervals": [1000]},
+     {"atMs": 45000, "intervals": [1000]},
+     {"atMs": 46000, "intervals": [1000]},
+     {"atMs": 47000, "intervals": [1000]},
+     {"atMs": 48000, "intervals": [1000]},
+     {"atMs": 49000, "intervals": [1000]},
+     {"atMs": 50000, "intervals": [1000]},
+     {"atMs": 51000, "intervals": [1000]},
+     {"atMs": 52000, "intervals": [1000]},
+     {"atMs": 53000, "intervals": [1000]},
+     {"atMs": 54000, "intervals": [1000]},
+     {"atMs": 55000, "intervals": [1000]},
+     {"atMs": 56000, "intervals": [1000]},
+     {"atMs": 57000, "intervals": [1000]},
+     {"atMs": 58000, "intervals": [1000]},
+     {"atMs": 59000, "intervals": [1000]},
+     {"atMs": 60000, "intervals": [1000]},
+     {"atMs": 61000, "intervals": [1000]},
+     {"atMs": 62000, "intervals": [1000]},
+     {"atMs": 63000, "intervals": [1000]},
+     {"atMs": 64000, "intervals": [1000]},
+     {"atMs": 65000, "intervals": [1000]},
+     {"atMs": 66000, "intervals": [1000]},
+     {"atMs": 67000, "intervals": [1000]},
+     {"atMs": 68000, "intervals": [1000]},
+     {"atMs": 69000, "intervals": [1000]},
+     {"atMs": 70000, "intervals": [1000]},
+     {"atMs": 71000, "intervals": [1000]},
+     {"atMs": 72000, "intervals": [1000]},
+     {"atMs": 73000, "intervals": [1000]},
+     {"atMs": 74000, "intervals": [1000]},
+     {"atMs": 75000, "intervals": [1000]},
+     {"atMs": 76000, "intervals": [1000]},
+     {"atMs": 77000, "intervals": [1000]},
+     {"atMs": 78000, "intervals": [1000]},
+     {"atMs": 79000, "intervals": [1000]},
+     {"atMs": 80000, "intervals": [1000]},
+     {"atMs": 81000, "intervals": [1000]},
+     {"atMs": 82000, "intervals": [1000]},
+     {"atMs": 83000, "intervals": [1000]},
+     {"atMs": 84000, "intervals": [1000]},
+     {"atMs": 85000, "intervals": [1000]},
+     {"atMs": 86000, "intervals": [1000]},
+     {"atMs": 87000, "intervals": [1000]},
+     {"atMs": 88000, "intervals": [1000]},
+     {"atMs": 89000, "intervals": [1000]},
+     {"atMs": 90000, "intervals": [1000]},
+     {"atMs": 91000, "intervals": [1000]},
+     {"atMs": 92000, "intervals": [1000]},
+     {"atMs": 93000, "intervals": [1000]},
+     {"atMs": 94000, "intervals": [1000]},
+     {"atMs": 95000, "intervals": [1000]},
+     {"atMs": 96000, "intervals": [1000]},
+     {"atMs": 97000, "intervals": [1000]},
+     {"atMs": 98000, "intervals": [1000]},
+     {"atMs": 99000, "intervals": [1000]},
+     {"atMs": 100000, "intervals": [1000]},
+     {"atMs": 101000, "intervals": [1000]},
+     {"atMs": 102000, "intervals": [1000]},
+     {"atMs": 103000, "intervals": [1000]},
+     {"atMs": 104000, "intervals": [1000]},
+     {"atMs": 105000, "intervals": [1000]},
+     {"atMs": 106000, "intervals": [1000]},
+     {"atMs": 107000, "intervals": [1000]},
+     {"atMs": 108000, "intervals": [1000]},
+     {"atMs": 109000, "intervals": [1000]},
+     {"atMs": 110000, "intervals": [1000]},
+     {"atMs": 111000, "intervals": [1000]},
+     {"atMs": 112000, "intervals": [1000]},
+     {"atMs": 113000, "intervals": [1000]},
+     {"atMs": 114000, "intervals": [1000]},
+     {"atMs": 115000, "intervals": [1000]},
+     {"atMs": 116000, "intervals": [1000]},
+     {"atMs": 117000, "intervals": [1000]},
+     {"atMs": 118000, "intervals": [1000]},
+     {"atMs": 119000, "intervals": [1000]},
+     {"atMs": 120000, "intervals": [1000]},
+     {"atMs": 121000, "intervals": [1000]},
+     {"atMs": 122000, "intervals": [1000]},
+     {"atMs": 123000, "intervals": [1000]},
+     {"atMs": 124000, "intervals": [1000]},
+     {"atMs": 125000, "intervals": [1000]},
+     {"atMs": 126000, "intervals": [1000]},
+     {"atMs": 127000, "intervals": [1000]},
+     {"atMs": 128000, "intervals": [1000]},
+     {"atMs": 129000, "intervals": [1000]},
+     {"atMs": 130000, "intervals": [1000]},
+     {"atMs": 131000, "intervals": [1000]},
+     {"atMs": 132000, "intervals": [1000]},
+     {"atMs": 133000, "intervals": [1000]},
+     {"atMs": 134000, "intervals": [1000]},
+     {"atMs": 135000, "intervals": [1000]},
+     {"atMs": 136000, "intervals": [1000]},
+     {"atMs": 137000, "intervals": [1000]},
+     {"atMs": 138000, "intervals": [1000]},
+     {"atMs": 139000, "intervals": [1000]},
+     {"atMs": 140000, "intervals": [1000]},
+     {"atMs": 141000, "intervals": [1000]},
+     {"atMs": 142000, "intervals": [1000]},
+     {"atMs": 143000, "intervals": [1000]},
+     {"atMs": 144000, "intervals": [1000]},
+     {"atMs": 145000, "intervals": [1000]},
+     {"atMs": 146000, "intervals": [1000]},
+     {"atMs": 147000, "intervals": [1000]},
+     {"atMs": 148000, "intervals": [1000]},
+     {"atMs": 149000, "intervals": [1000]},
+     {"atMs": 150000, "intervals": [1000]},
+     {"atMs": 151000, "intervals": [1000]},
+     {"atMs": 152000, "intervals": [1000]},
+     {"atMs": 153000, "intervals": [1000]},
+     {"atMs": 154000, "intervals": [1000]},
+     {"atMs": 155000, "intervals": [1000]},
+     {"atMs": 156000, "intervals": [1000]},
+     {"atMs": 157000, "intervals": [1000]},
+     {"atMs": 158000, "intervals": [1000]},
+     {"atMs": 159000, "intervals": [1000]},
+     {"atMs": 160000, "intervals": [1000]},
+     {"atMs": 161000, "intervals": [1000]},
+     {"atMs": 162000, "intervals": [1000]},
+     {"atMs": 163000, "intervals": [1000]},
+     {"atMs": 164000, "intervals": [1000]},
+     {"atMs": 165000, "intervals": [1000]},
+     {"atMs": 166000, "intervals": [1000]},
+     {"atMs": 167000, "intervals": [1000]},
+     {"atMs": 168000, "intervals": [1000]},
+     {"atMs": 169000, "intervals": [1000]},
+     {"atMs": 170000, "intervals": [1000]},
+     {"atMs": 171000, "intervals": [1000]},
+     {"atMs": 172000, "intervals": [1000]},
+     {"atMs": 173000, "intervals": [1000]},
+     {"atMs": 174000, "intervals": [1000]},
+     {"atMs": 175000, "intervals": [1000]},
+     {"atMs": 176000, "intervals": [1000]},
+     {"atMs": 177000, "intervals": [1000]},
+     {"atMs": 178000, "intervals": [1000]},
+     {"atMs": 179000, "intervals": [1000]},
+     {"atMs": 180000, "intervals": [1000]},
+     {"atMs": 181000, "intervals": [1000]},
+     {"atMs": 182000, "intervals": [1000]},
+     {"atMs": 183000, "intervals": [1000]},
+     {"atMs": 184000, "intervals": [1000]},
+     {"atMs": 185000, "intervals": [1000]},
+     {"atMs": 186000, "intervals": [1000]},
+     {"atMs": 187000, "intervals": [1000]},
+     {"atMs": 188000, "intervals": [1000]},
+     {"atMs": 189000, "intervals": [1000]},
+     {"atMs": 190000, "intervals": [1000]},
+     {"atMs": 191000, "intervals": [1000]},
+     {"atMs": 192000, "intervals": [1000]},
+     {"atMs": 193000, "intervals": [1000]},
+     {"atMs": 194000, "intervals": [1000]},
+     {"atMs": 195000, "intervals": [1000]},
+     {"atMs": 196000, "intervals": [1000]},
+     {"atMs": 197000, "intervals": [1000]},
+     {"atMs": 198000, "intervals": [1000]},
+     {"atMs": 199000, "intervals": [1000]},
+     {"atMs": 200000, "intervals": [1000]},
+     {"atMs": 201000, "intervals": [1000]},
+     {"atMs": 202000, "intervals": [1000]},
+     {"atMs": 203000, "intervals": [1000]},
+     {"atMs": 204000, "intervals": [1000]},
+     {"atMs": 205000, "intervals": [1000]},
+     {"atMs": 206000, "intervals": [1000]},
+     {"atMs": 207000, "intervals": [1000]},
+     {"atMs": 208000, "intervals": [1000]},
+     {"atMs": 209000, "intervals": [1000]},
+     {"atMs": 210000, "intervals": [1000]},
+     {"atMs": 211000, "intervals": [1000]},
+     {"atMs": 212000, "intervals": [1000]},
+     {"atMs": 213000, "intervals": [1000]},
+     {"atMs": 214000, "intervals": [1000]},
+     {"atMs": 215000, "intervals": [1000]},
+     {"atMs": 216000, "intervals": [1000]},
+     {"atMs": 217000, "intervals": [1000]},
+     {"atMs": 218000, "intervals": [1000]},
+     {"atMs": 219000, "intervals": [1000]},
+     {"atMs": 220000, "intervals": [1000]},
+     {"atMs": 221000, "intervals": [1000]},
+     {"atMs": 222000, "intervals": [1000]},
+     {"atMs": 223000, "intervals": [1000]},
+     {"atMs": 224000, "intervals": [1000]},
+     {"atMs": 225000, "intervals": [1000]},
+     {"atMs": 226000, "intervals": [1000]},
+     {"atMs": 227000, "intervals": [1000]},
+     {"atMs": 228000, "intervals": [1000]},
+     {"atMs": 229000, "intervals": [1000]},
+     {"atMs": 230000, "intervals": [1000]},
+     {"atMs": 231000, "intervals": [1000]},
+     {"atMs": 232000, "intervals": [1000]},
+     {"atMs": 233000, "intervals": [1000]},
+     {"atMs": 234000, "intervals": [1000]},
+     {"atMs": 235000, "intervals": [1000]},
+     {"atMs": 236000, "intervals": [1000]},
+     {"atMs": 237000, "intervals": [1000]},
+     {"atMs": 238000, "intervals": [1000]},
+     {"atMs": 239000, "intervals": [1000]},
+     {"atMs": 240000, "intervals": [1000]},
+     {"atMs": 241000, "intervals": [1000]},
+     {"atMs": 242000, "intervals": [1000]},
+     {"atMs": 243000, "intervals": [1000]},
+     {"atMs": 244000, "intervals": [1000]},
+     {"atMs": 245000, "intervals": [1000]},
+     {"atMs": 246000, "intervals": [1000]},
+     {"atMs": 247000, "intervals": [1000]},
+     {"atMs": 248000, "intervals": [1000]},
+     {"atMs": 249000, "intervals": [1000]},
+     {"atMs": 250000, "intervals": [1000]},
+     {"atMs": 251000, "intervals": [1000]},
+     {"atMs": 252000, "intervals": [1000]},
+     {"atMs": 253000, "intervals": [1000]},
+     {"atMs": 254000, "intervals": [1000]},
+     {"atMs": 255000, "intervals": [1000]},
+     {"atMs": 256000, "intervals": [1000]},
+     {"atMs": 257000, "intervals": [1000]},
+     {"atMs": 258000, "intervals": [1000]},
+     {"atMs": 259000, "intervals": [1000]},
+     {"atMs": 260000, "intervals": [1000]},
+     {"atMs": 261000, "intervals": [1000]},
+     {"atMs": 262000, "intervals": [1000]},
+     {"atMs": 263000, "intervals": [1000]},
+     {"atMs": 264000, "intervals": [1000]},
+     {"atMs": 265000, "intervals": [1000]},
+     {"atMs": 266000, "intervals": [1000]},
+     {"atMs": 267000, "intervals": [1000]},
+     {"atMs": 268000, "intervals": [1000]},
+     {"atMs": 269000, "intervals": [1000]},
+     {"atMs": 270000, "intervals": [1000]},
+     {"atMs": 271000, "intervals": [1000]},
+     {"atMs": 272000, "intervals": [1000]},
+     {"atMs": 273000, "intervals": [1000]},
+     {"atMs": 274000, "intervals": [1000]},
+     {"atMs": 275000, "intervals": [1000]},
+     {"atMs": 276000, "intervals": [1000]},
+     {"atMs": 277000, "intervals": [1000]},
+     {"atMs": 278000, "intervals": [1000]},
+     {"atMs": 279000, "intervals": [1000]},
+     {"atMs": 280000, "intervals": [1000]},
+     {"atMs": 281000, "intervals": [1000]},
+     {"atMs": 282000, "intervals": [1000]},
+     {"atMs": 283000, "intervals": [1000]},
+     {"atMs": 284000, "intervals": [1000]},
+     {"atMs": 285000, "intervals": [1000]},
+     {"atMs": 286000, "intervals": [1000]},
+     {"atMs": 287000, "intervals": [1000]},
+     {"atMs": 288000, "intervals": [1000]},
+     {"atMs": 289000, "intervals": [1000]},
+     {"atMs": 290000, "intervals": [1000]},
+     {"atMs": 291000, "intervals": [1000]},
+     {"atMs": 292000, "intervals": [1000]},
+     {"atMs": 293000, "intervals": [1000]},
+     {"atMs": 294000, "intervals": [1000]},
+     {"atMs": 295000, "intervals": [1000]},
+     {"atMs": 296000, "intervals": [1000]},
+     {"atMs": 297000, "intervals": [1000]},
+     {"atMs": 298000, "intervals": [1000]},
+     {"atMs": 299000, "intervals": [1000]}
+    ]
+   ],
+   "gives": {
+    "clockMs": 299000,
+    "beatsMs": 291992.1875
+   }
+  }
+ ]
+}

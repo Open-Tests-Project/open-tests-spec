@@ -62,6 +62,11 @@ jobs:
       - name: The trial of the pace still runs
         run: python open-tests-spec/biofeedback/reference/trial_pace_marks.py
 
+      # The trial behind the decision that no rule looks for a lost packet.
+      # It stops if a made-up strap no longer sends every beat once.
+      - name: The trial of the lost packets still runs
+        run: python open-tests-spec/biofeedback/reference/trial_lost_packets.py
+
       - name: The saved sessions and their tables
         run: python open-tests-spec/scripts/check_export.py
 
