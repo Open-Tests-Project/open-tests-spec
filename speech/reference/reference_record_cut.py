@@ -9,7 +9,8 @@ record is so many values at evenly spaced times from the first mark to the
 second, each on the straight line between the two samples around it.
 cases/record-cut-cases.json holds recordings with their marks and what this
 reference makes of them, or why it refuses them; an implementation gives
-the same to within a thousand-millionth.
+the same to within a thousand-millionth of the size of the recording's
+values.
 
     python3 reference_record_cut.py record-cut-cases.json
 
@@ -27,6 +28,7 @@ SETTINGS = ("values", "longestGapMs")
 MOST_VALUES = 10000
 LATEST = 86400000   # a day in milliseconds: no time is later
 FARTHEST = 1000000  # no value is further from zero than this
+CLOSEST = 100000    # two samples the record lies between are no closer than one part in this many of its length
 
 
 def number(value):
@@ -75,10 +77,13 @@ def refusal(settings, samples, start, end):
         return "no-length"
     if start < samples[0][0] or end > samples[-1][0]:
         return "outside"
-    for earlier, later in zip(samples, samples[1:]):
-        # Two samples with any of the record between them, and too far apart.
-        if earlier[0] < end and later[0] > start and later[0] - earlier[0] > settings["longestGapMs"]:
-            return "gap"
+    # The samples that follow one another with any of the record between them.
+    around = [(earlier[0], later[0]) for earlier, later in zip(samples, samples[1:])
+              if earlier[0] < end and later[0] > start]
+    if any(later - earlier > settings["longestGapMs"] for earlier, later in around):
+        return "gap"
+    if any((later - earlier) * CLOSEST < end - start for earlier, later in around):
+        return "too-close"
     return None
 
 
@@ -86,16 +91,29 @@ def cut(settings, samples, start, end):
     """The record between two marks. It is to be called when nothing is refused."""
     values = settings["values"]
     times = [sample[0] for sample in samples]
+    length = end - start
+    # Every time is counted from the first mark. Late in a long recording
+    # a time has few digits left after the point, and how far a time lies
+    # from a sample is a small difference of two large numbers; counted
+    # from the mark the numbers are small, and the digits are there.
+    since = [time - start for time in times]
     record = []
     for place in range(values):
-        at = start + (end - start) * place / (values - 1)
+        # The last value is at the second mark itself, and not at a time
+        # worked out that could lie a hair after it.
+        at = length if place == values - 1 else length * place / (values - 1)
         # The last sample at or before this time, and never the very last one.
-        before = min(bisect.bisect_right(times, at) - 1, len(samples) - 2)
-        share = (at - times[before]) / (times[before + 1] - times[before])
-        record.append(samples[before][1] + (samples[before + 1][1] - samples[before][1]) * share)
+        before = min(bisect.bisect_right(since, at) - 1, len(samples) - 2)
+        low, high = samples[before][1], samples[before + 1][1]
+        if at >= since[before + 1]:
+            # On the very last sample: its value as it is.
+            record.append(float(high))
+        else:
+            share = (at - since[before]) / (since[before + 1] - since[before])
+            record.append(low + (high - low) * share)
     return {
         "values": record,
-        "durationMs": end - start,
+        "durationMs": length,
         "samples": sum(1 for time in times if start <= time <= end),
     }
 

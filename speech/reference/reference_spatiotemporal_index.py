@@ -9,7 +9,8 @@ points and made to have a mean of 0 and a spread of 1; the index is the sum
 of how much the records differ from one another at points spread evenly
 along them. cases/spatiotemporal-index-cases.json holds sets of records and
 what this reference makes of them, or why it refuses them; an
-implementation gives the same to within a thousand-millionth.
+implementation gives every deviation to within a thousand-millionth, and
+the index to within as much for each deviation it adds.
 
     python3 reference_spatiotemporal_index.py spatiotemporal-index-cases.json
 
@@ -27,6 +28,7 @@ MOST_POINTS = 10000
 ORDERS = ("time-first", "size-first")
 DIVISORS = ("one-less", "count")
 FARTHEST = 1000000  # no value is further from zero than this
+KEPT = 1000         # a record keeps one part in this many of its height on its points, or it is flat
 
 
 def whole(value):
@@ -62,7 +64,36 @@ def refusal(settings, records):
                 return "value"
         if min(record) == max(record):
             return "flat-record"
+        if settings["order"] == "time-first":
+            # Stretched first, the record is sized by what its points hold:
+            # they have to hold enough of it.
+            steady = steadied(record)
+            if height(stretched(steady, settings["points"])) * KEPT < height(steady):
+                return "flat-record"
     return None
+
+
+def height(values):
+    """The largest of some values less the smallest."""
+    return max(values) - min(values)
+
+
+def steadied(values):
+    """The values less the first of them, in shares of the largest that leaves.
+
+    It moves and sizes a record, and the rule brings every record to one
+    place and one size anyway: nothing the rule gives is changed by it. It
+    is done for the arithmetic. Values that are large and close together,
+    such as 999999.1 and 999999.2, keep every digit of what lies between
+    them only when one is taken from the other before anything else; and
+    values as small as a number can be written have squares that cannot be
+    written at all. After this the values lie from -1 to 1, the first is 0
+    and one of them is 1 or -1. It is to be called on values that are not
+    all the same.
+    """
+    apart = [value - values[0] for value in values]
+    most = max(abs(value) for value in apart)
+    return [value / most for value in apart]
 
 
 def stretched(record, points):
@@ -93,16 +124,19 @@ def spread(values, divisor):
 
 def sized(values, divisor):
     """The values with their mean taken away, in spreads of their own."""
-    mean = math.fsum(values) / len(values)
-    own = spread(values, divisor)
-    return [(value - mean) / own for value in values]
+    steady = steadied(values)
+    mean = math.fsum(steady) / len(steady)
+    own = spread(steady, divisor)
+    return [(value - mean) / own for value in steady]
 
 
 def index(settings, records):
     """What a set of records gives. It is to be called when nothing is refused."""
     points, divisor = settings["points"], settings["divisor"]
     if settings["order"] == "time-first":
-        made = [sized(stretched(record, points), divisor) for record in records]
+        # Steadied before the stretch as well: a point between two values is
+        # worked out from their difference.
+        made = [sized(stretched(steadied(record), points), divisor) for record in records]
     else:
         made = [stretched(sized(record, divisor), points) for record in records]
     # The points are counted from 1 here, as in the words of the rule.

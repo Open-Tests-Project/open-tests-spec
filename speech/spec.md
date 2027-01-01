@@ -1,7 +1,8 @@
 # Speech: how alike the repetitions of a phrase are
 
-**A draft, begun on 1 January 2027.** Two rules so far, both of that day,
-each with a reference and cases: the spatiotemporal index of a set of
+**A draft, begun on 1 January 2027.** Two rules so far, both of that day
+and both changed the same day after a second reading found records they
+allowed and could not work out, each with a reference and cases: the spatiotemporal index of a set of
 records that are already cut, and the record that lies between two marks
 in a recording. Where the marks come from, how a signal is filtered, and
 how a camera or a microphone gives a signal at all are not written yet.
@@ -156,12 +157,25 @@ records, the first first. The first fault that is found is the reason.
 | `record` | a record is not a list |
 | `short-record` | a record has fewer than two values |
 | `value` | a value is not a number, or lies further from zero than 1,000,000 |
-| `flat-record` | all the values of a record are the same: it has no size to be brought to |
+| `flat-record` | all the values of a record are the same: it has no size to be brought to. Or, with the time first, the record keeps less than a thousandth of its height on its points |
 
 Inside one record its length is looked at first, then its values, then
 whether it is flat. A whole number is a number written without a fraction:
 10.0 is not one here, and neither is the text "10". `true` and `false` are
 not numbers.
+
+**A record can be flat only once it is stretched.** With the time first, a
+record is brought to size by what its points hold, and few points can
+miss what a record does: 0, 1, 0 on two points is 0 and 0, and there is
+no size to divide by. Short of that, points that hold only a sliver of the
+record hold little but the rounding of the arithmetic. So the **height**
+of the record, its largest value less its smallest, is held against the
+height of its points, the largest point less the smallest: a record whose
+points keep less than a thousandth of its height is refused as flat. With
+the size first the record is sized as it came, and this is not looked at.
+A thousandth is a choice made here. With the usual 1000 points no
+recording of a movement comes near it; it is there for the few points of
+a case worked by hand, and for a record with one wild value in it.
 
 The limit of a million is there so that the sums do the same in every
 language; a movement in millimetres, in pixels or as a share of the face is
@@ -171,12 +185,36 @@ far inside it.
 
 The count of records is exact. The deviations and the index go through
 sums and square roots, and the order in which a sum is taken changes its
-last digits: a deviation or the index is right when it differs from the one
-in the cases by less than a thousand-millionth (0.000000001).
+last digits. A deviation is right when it differs from the one in the
+cases by less than a thousand-millionth (0.000000001). The index is a sum
+of deviations, and is right when it differs by less than a
+thousand-millionth for each deviation it adds: 50 thousand-millionths
+under the usual settings.
 
 Where the records do not differ at all once stretched and sized, the index
 is 0 in exact arithmetic. In the arithmetic of a computer it comes out as 0
 or as a number far smaller than a thousand-millionth, and both are right.
+
+Two kinds of record are allowed and break a program that works the steps
+out just as they are written. Values that are **large and close
+together**, such as 999999.0001 and 999999.0004, lose the digits of what
+lies between them when the mean is taken away from them as they are.
+Values that are **very small**, such as 0.000…1 with 300 zeros, have
+squares too small to be written at all, and the standard deviation comes
+out as 0. Neither is a recording anyone will make, and both are inside the
+limits. The reference first takes the record's first value away from every
+value and divides by the largest that leaves; this moves the record and
+changes its size, which the rule does next anyway, and so changes nothing
+the rule gives. It does so before the stretch as well, since a point
+between two values is worked out from their difference. An implementation
+may do it another way, and the cases have both kinds to be tried on.
+
+A record that keeps exactly a thousandth of its height on its points is
+not refused. No case stands on that edge: on which side of it a record
+falls is decided by the last digit of the arithmetic.
+
+A number in a case is taken as a program reads it from JSON, which keeps
+15 to 17 digits of it. Digits written beyond those do not count.
 
 ### What the rule does not do
 
@@ -255,6 +293,12 @@ is −0.7071 and 0.7071 and the falling one the other way round; at each
 point the two values are 1.4142 apart, and the standard deviation of two
 values is their distance divided by the square root of 2.
 
+Among the cases are records that are flat only once stretched, each
+with the time first, where it is refused, and with the size first, where
+it is not; records that keep a little more and a little less than a
+thousandth of their height; and the two kinds of record named under "How
+near is right".
+
 Three more need no working. The same record five times gives 0. So do
 records that differ only in where they sit and how large they are, and so
 do straight lines of any length and slope. The file has them as the
@@ -272,6 +316,8 @@ time, from the words above and apart from the reference. There the stretch,
 the mean and the sum of squares of a record are exact fractions, a square
 root has forty digits, and the deviation across the records is taken from
 the differences between every two of them and never from their mean.
+Whether a record is flat once stretched is looked at there in exact
+fractions, on the values as they came.
 
 ## The record between two marks
 
@@ -292,7 +338,8 @@ movement and the voice's loudness of one repetition.
 
 1. **The record has a stated number of values** (`values`), at times
    evenly spaced from the first mark to the second. The first value is at
-   the first mark and the last at the second.
+   the first mark and the last at the second: at the marks themselves,
+   and not at a time worked out that may fall a hair to one side.
 
 2. **Each value lies on the straight line between the two samples around
    its time.** A time that falls on a sample takes that sample's value.
@@ -305,7 +352,8 @@ movement and the voice's loudness of one repetition.
 With a first mark *a*, a second mark *b* and *V* values counted from 0, the
 same in signs:
 
-    time of value j     t = a + (b − a) × j / (V − 1)
+    time of value j     t = a + (b − a) × j / (V − 1),  a for the first
+                        and b for the last
     the samples around  the last sample at or before t, at time tₖ with
                         value xₖ, and the one after it
     value j             xₖ + (xₖ₊₁ − xₖ) × (t − tₖ) / (tₖ₊₁ − tₖ)
@@ -359,19 +407,56 @@ then the marks. The first fault that is found is the reason.
 | `no-length` | the second mark is not later than the first |
 | `outside` | the first mark is before the first sample, or the second after the last |
 | `gap` | two samples that follow one another, with any of the record between them, are further apart than `longestGapMs` |
+| `too-close` | two samples that follow one another, with any of the record between them, are closer than a hundred-thousandth of the record's length |
 
 In one sample its time is looked at first, then its value, then whether it
 is later than the one before. `true` and `false` are not numbers.
 
 A gap counts only where the record is. Two samples far apart before the
 first mark or after the second are no concern of the record, nor are two
-that end exactly where the record starts.
+that end exactly where the record starts. The same holds for two samples
+that are too close, and a gap is looked for before them.
+
+**Too close** is about arithmetic and not about speech. Where a value
+lies between two samples is worked out from how far its time is from
+theirs, and a time is known to about sixteen digits. When two samples are
+a tiny share of the record's length apart, those digits are used up
+before the place between them is reached, and the value is a guess. A
+hundred-thousandth leaves room: in a record of three seconds it is 30
+millionths of a second, which is 33,000 samples a second. A camera's
+pictures are a thousand times further apart than that, and a loudness
+worked out a hundred times a second three hundred times. Two samples
+exactly a hundred-thousandth of the record's length apart are not
+refused. It is a choice made here.
 
 ### How near is right
 
-The count of samples is exact. A value and the duration are right when
-they differ from the ones in the cases by less than a thousand-millionth
-(0.000000001).
+The count of samples is exact. A value is right when it differs from the
+one in the cases by less than a thousand-millionth of the **size** of the
+recording's values: the largest distance from zero among its samples, or
+1 where that is smaller. With samples up to 250 from zero a value may be
+off by 0.00000025. The duration is right when it differs by less than a
+thousand-millionth of itself, or of a millisecond where it is shorter
+than one.
+
+The nearness goes by the size because the arithmetic does. A number is
+held to about sixteen digits of its own, so a value of 900,000 cannot be
+right to a thousand-millionth, and no way of working it out makes it so.
+
+**Times are to be counted from the first mark.** Ten hours into a
+recording a time is a number near 36,000,000, and of its sixteen digits
+eight are left after the point. How far a value's time lies from a sample
+is then a small difference of two large numbers, and on a steep line
+between two samples a millisecond apart the value is off by more than the
+nearness allows. Counted from the first mark, the times of a record are
+small numbers and keep their digits. The reference takes the first mark
+away from every time before anything else; the cases have recordings late
+in a day, with samples close together and values in the hundreds of
+thousands, which an implementation that works on the times as they came
+does not pass.
+
+A number in a case is taken as a program reads it from JSON, which keeps
+15 to 17 digits of it. Digits written beyond those do not count.
 
 ### What the rule does not do
 
@@ -427,8 +512,12 @@ Among the cases are one made-up phrase as a camera might give its lip
 opening, 69 pictures about 33 ms apart, and the loudness of the same
 phrase every 10 ms, both cut by the same two marks; and the camera's
 phrase with two pictures lost in a row, which is refused under the usual
-50 ms and cut when the longest gap is set to 120. The recordings are made
-up: none is a recording of a person.
+50 ms and cut when the longest gap is set to 120. Others have a second
+mark on the last sample, whose value is to come out as it is; records of
+0.7 ms and 0.1 ms with four values, whose last time falls a hair before
+and a hair after the second mark when it is worked out and not taken;
+and recordings late in a day. The recordings are made up: none is a
+recording of a person.
 
     python3 reference/reference_record_cut.py cases/record-cut-cases.json
 
@@ -437,7 +526,8 @@ works every case out a second time, from the words above and apart from
 the reference: every time and value is an exact fraction, the two samples
 around a time are found by walking along the recording, and a gap is
 looked for among the samples from the last one at or before the first
-mark to the first one at or after the second.
+mark to the first one at or after the second, and so are two samples that
+are too close.
 
 ## Where this comes from
 
@@ -521,7 +611,15 @@ Read as a summary:
   stretching, and which spline. With many values a second the two ways
   should give nearly the same; with the 30 pictures a second of a camera
   they may not, and nothing here has measured it.
-- **The limits.** 10000 points and a million are choices made here.
+- **The limits.** 10000 points and a million are choices made here. So
+  are the thousandth of its height that a record has to keep on its
+  points, and the hundred-thousandth of a record's length that two
+  samples have to be apart.
+- **How near is right.** A thousand-millionth for a deviation, as much for
+  each deviation in the index, and a thousand-millionth of the size of
+  the values for a record. Both references were held against exact
+  arithmetic on records made to be hard, and came far nearer than that;
+  no one has proved that nothing can come further.
 - **Where the marks are put.** By a person, at the fastest point of the
   first and the last opening, or where the sound starts and ends; or by a
   rule that finds one of these. Not written.

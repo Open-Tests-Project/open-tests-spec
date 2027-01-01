@@ -1701,9 +1701,30 @@ def check_spatiotemporal_index(folder):
                 return "short-record"
             if any(type(value) not in (int, float) or abs(value) > 1000000 or math.isnan(value) for value in record):
                 return "value"
-            if all(value == record[0] for value in record):
+            if all(value == record[0] for value in record) or lost_on_its_points(settings, record):
                 return "flat-record"
         return None
+
+    def on_points_exactly(record, points):
+        # A record stretched, as exact fractions.
+        exact = [fractions.Fraction(value) for value in record]
+        on_points = []
+        for place in range(points):
+            along = fractions.Fraction(place * (len(exact) - 1), points - 1)
+            before = along.numerator // along.denominator
+            share = along - before
+            on_points.append(exact[before] if share == 0
+                             else exact[before] * (1 - share) + exact[before + 1] * share)
+        return exact, on_points
+
+    def lost_on_its_points(settings, record):
+        # With the time first, a record that keeps less than a thousandth of
+        # its height on its points. In exact fractions, and on the values as
+        # they came: the reference looks at them moved and sized.
+        if settings["order"] != "time-first":
+            return False
+        exact, on_points = on_points_exactly(record, settings["points"])
+        return (max(on_points) - min(on_points)) * 1000 < max(exact) - min(exact)
 
     def index_by_the_rule(settings, records):
         # The rule of spec.md a second time and another way. The stretch, the
@@ -1730,14 +1751,7 @@ def check_spatiotemporal_index(folder):
                      and (place + 1 - settings["firstPoint"]) % settings["step"] == 0]
             columns = []
             for record in records:
-                exact = [fractions.Fraction(value) for value in record]
-                on_points = []
-                for place in range(points):
-                    along = fractions.Fraction(place * (len(exact) - 1), points - 1)
-                    before = along.numerator // along.denominator
-                    share = along - before
-                    on_points.append(exact[before] if share == 0
-                                     else exact[before] * (1 - share) + exact[before + 1] * share)
+                exact, on_points = on_points_exactly(record, points)
                 mean, own = mean_and_spread(on_points if settings["order"] == "time-first" else exact)
                 columns.append([in_digits(on_points[place] - mean) / own for place in taken])
             deviations = []
@@ -1747,13 +1761,14 @@ def check_spatiotemporal_index(folder):
                 deviations.append((apart_squared / (count * (count - less))).sqrt())
             return {"records": count, "deviations": deviations, "index": sum(deviations)}
 
-    def near(written, found):
+    def near(written, found, times=1):
         return ((type(written) is int or (type(written) is float and math.isfinite(written)))
-                and abs(decimal.Decimal(written) - found) <= near_enough)
+                and abs(decimal.Decimal(written) - found) <= near_enough * times)
 
     def apart(written, found):
         # Where what is written is not what is found: the count exactly, a
-        # deviation and the index to a thousand-millionth.
+        # deviation to a thousand-millionth, and the index to as much for
+        # each deviation it adds.
         if not isinstance(written, dict) or set(written) != {"records", "deviations", "index"}:
             return "it does not have the three answers"
         if type(written["records"]) is not int or written["records"] != found["records"]:
@@ -1763,10 +1778,18 @@ def check_spatiotemporal_index(folder):
         for place, (value, worked_out) in enumerate(zip(written["deviations"], found["deviations"])):
             if not near(value, decimal.Decimal(worked_out)):
                 return f"deviation {place + 1} is {json.dumps(value)}, worked out {float(worked_out)}"
-        if not near(written["index"], decimal.Decimal(found["index"])):
+        if not near(written["index"], decimal.Decimal(found["index"]), len(found["deviations"])):
             return f"index is {json.dumps(written['index'])}, worked out {float(found['index'])}"
         return None
 
+    # What the cases have to show besides every reason and every setting.
+    shown = dict.fromkeys((
+        "a record that is flat only once it is stretched, refused with the time first",
+        "the same records with the size first, which are not refused",
+        "values that are large and close together",
+        "values too small for their squares to be written",
+    ), False)
+    lost_with_time_first = []
     wrong, names, refused, seen, settled, nothing = 0, set(), 0, set(), set(), 0
     for case in cases["cases"]:
         faults = []
@@ -1789,9 +1812,16 @@ def check_spatiotemporal_index(folder):
                 seen.add(reason)
                 if case.get("refused") != reason:
                     faults.append(f"it is refused as {json.dumps(reason)}, and the case says {json.dumps(case.get('refused'))}")
+                elif reason == "flat-record" and not any(min(record) == max(record) for record in case["records"]):
+                    shown["a record that is flat only once it is stretched, refused with the time first"] = True
+                    lost_with_time_first.append(case["records"])
             elif "gives" not in case:
                 faults.append("it is not refused")
             else:
+                every = [value for record in case["records"] for value in record]
+                shown["values that are large and close together"] |= (
+                    min(map(abs, every)) >= 100000 and max(every) - min(every) <= 0.001)
+                shown["values too small for their squares to be written"] |= 0 < max(map(abs, every)) <= 1e-200
                 for who, answer in (("the rule", index_by_the_rule(case["settings"], case["records"])),
                                     ("the reference", reference.index(case["settings"], case["records"]))):
                     fault = apart(case["gives"], answer)
@@ -1821,6 +1851,13 @@ def check_spatiotemporal_index(folder):
     if not nothing:
         wrong += 1
         print(f"{folder.name}: no set of records has records that do not differ")
+    shown["the same records with the size first, which are not refused"] = any(
+        "gives" in case and case["settings"]["order"] == "size-first" and case["records"] in lost_with_time_first
+        for case in cases["cases"] if isinstance(case, dict) and isinstance(case.get("settings"), dict))
+    for what, seen_once in shown.items():
+        if not seen_once:
+            wrong += 1
+            print(f"{folder.name}: no set of records has {what}")
 
     # The file is the one the reference writes: nothing in it was put in by hand.
     try:
@@ -1847,7 +1884,7 @@ def check_record_cuts(folder):
     reference = reference_module(folder, "reference_record_cut")
     # Said here and not taken from the reference.
     reasons = ("settings", "values", "longest-gap", "samples", "too-few-samples", "sample", "time", "value",
-               "order", "marks", "no-length", "outside", "gap")
+               "order", "marks", "no-length", "outside", "gap", "too-close")
     a_day, a_million = 86400000, 1000000
     near_enough = fractions.Fraction(1, 10 ** 9)
     if (not isinstance(cases, dict) or cases.get("format") != "open-tests/record-cut-cases"
@@ -1895,8 +1932,13 @@ def check_record_cuts(folder):
         # one at or after the second.
         first = max(place for place, sample in enumerate(samples) if sample[0] <= start)
         last = min(place for place, sample in enumerate(samples) if sample[0] >= end)
-        if any(samples[place + 1][0] - samples[place][0] > settings["longestGapMs"] for place in range(first, last)):
+        steps = [fractions.Fraction(samples[place + 1][0]) - fractions.Fraction(samples[place][0])
+                 for place in range(first, last)]
+        if any(step > fractions.Fraction(settings["longestGapMs"]) for step in steps):
             return "gap"
+        # And two of them closer than a hundred-thousandth of the record's length.
+        if any(step * 100000 < fractions.Fraction(end) - fractions.Fraction(start) for step in steps):
+            return "too-close"
         return None
 
     def cut_by_the_rule(settings, samples, start, end):
@@ -1916,12 +1958,14 @@ def check_record_cuts(folder):
         return {"values": record, "durationMs": end - start,
                 "samples": len([time for time, _ in exact if not (time < start or time > end)])}
 
-    def near(written, found):
-        return a_number(written) and abs(fractions.Fraction(written) - found) <= near_enough
+    def near(written, found, size):
+        # To a thousand-millionth of a size, and of 1 where the size is smaller.
+        return a_number(written) and abs(fractions.Fraction(written) - found) <= near_enough * max(1, size)
 
-    def apart(written, found):
+    def apart(written, found, size):
         # Where what is written is not what is found: the count exactly, a
-        # value and the duration to a thousand-millionth.
+        # value to a thousand-millionth of the size of the recording's
+        # values, the duration to a thousand-millionth of itself.
         if not isinstance(written, dict) or set(written) != {"values", "durationMs", "samples"}:
             return "it does not have the three answers"
         if type(written["samples"]) is not int or written["samples"] != found["samples"]:
@@ -1929,14 +1973,21 @@ def check_record_cuts(folder):
         if not isinstance(written["values"], list) or len(written["values"]) != len(found["values"]):
             return f"there are not {len(found['values'])} values"
         for place, (value, worked_out) in enumerate(zip(written["values"], found["values"])):
-            if not near(value, fractions.Fraction(worked_out)):
+            if not near(value, fractions.Fraction(worked_out), size):
                 return f"value {place + 1} is {json.dumps(value)}, worked out {float(worked_out)}"
-        if not near(written["durationMs"], fractions.Fraction(found["durationMs"])):
+        if not near(written["durationMs"], fractions.Fraction(found["durationMs"]), fractions.Fraction(found["durationMs"])):
             return f"durationMs is {json.dumps(written['durationMs'])}, worked out {float(found['durationMs'])}"
         return None
 
     parts = {"name", "settings", "samples", "startMs", "endMs"}
-    wrong, names, refused, seen, usual, none_inside = 0, set(), 0, set(), 0, 0
+    # What the cases have to show besides every reason.
+    shown = dict.fromkeys((
+        "the usual 1000 values and 50 ms",
+        "a record between two samples with none inside it",
+        "a second mark on the last sample, with the last value that sample's own",
+        "a record late in a day with values in the hundreds of thousands",
+    ), False)
+    wrong, names, refused, seen = 0, set(), 0, set()
     for case in cases["cases"]:
         faults = []
         if not isinstance(case, dict) or not isinstance(case.get("name"), str):
@@ -1963,13 +2014,20 @@ def check_record_cuts(folder):
             elif "gives" not in case:
                 faults.append("it is not refused")
             else:
+                size = max(abs(fractions.Fraction(sample[1])) for sample in case["samples"])
                 for who, answer in (("the rule", cut_by_the_rule(*asked)), ("the reference", reference.cut(*asked))):
-                    fault = apart(case["gives"], answer)
+                    fault = apart(case["gives"], answer, size)
                     if fault:
                         faults.append(f"by {who} {fault}")
                 if not faults:
-                    usual += case["settings"] == {"values": 1000, "longestGapMs": 50}
-                    none_inside += case["gives"]["samples"] == 0
+                    last = case["samples"][-1]
+                    shown["the usual 1000 values and 50 ms"] |= case["settings"] == {"values": 1000, "longestGapMs": 50}
+                    shown["a record between two samples with none inside it"] |= case["gives"]["samples"] == 0
+                    shown["a second mark on the last sample, with the last value that sample's own"] |= (
+                        case["endMs"] == last[0] and case["gives"]["values"][-1] == last[1]
+                        and last[1] != case["samples"][-2][1])
+                    shown["a record late in a day with values in the hundreds of thousands"] |= (
+                        case["startMs"] >= 43200000 and size >= 100000)
         if faults:
             wrong += 1
             print(f"{folder.name}: recording with two marks \"{case['name']}\": " + "; ".join(faults))
@@ -1979,12 +2037,10 @@ def check_record_cuts(folder):
         if reason not in seen:
             wrong += 1
             print(f"{folder.name}: no recording with two marks is refused as \"{reason}\"")
-    if not usual:
-        wrong += 1
-        print(f"{folder.name}: no recording with two marks has the usual 1000 values and 50 ms")
-    if not none_inside:
-        wrong += 1
-        print(f"{folder.name}: no record lies between two samples with none inside it")
+    for what, seen_once in shown.items():
+        if not seen_once:
+            wrong += 1
+            print(f"{folder.name}: no recording with two marks has {what}")
 
     # The file is the one the reference writes: nothing in it was put in by hand.
     try:
