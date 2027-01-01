@@ -1695,7 +1695,7 @@ def check_spatiotemporal_index(folder):
                 return "record"
             if len(record) <= 1:
                 return "short-record"
-            if any(type(value) not in (int, float) or value != value or abs(value) > 1000000 for value in record):
+            if any(type(value) not in (int, float) or abs(value) > 1000000 or math.isnan(value) for value in record):
                 return "value"
             if all(value == record[0] for value in record):
                 return "flat-record"
@@ -1744,7 +1744,8 @@ def check_spatiotemporal_index(folder):
             return {"records": count, "deviations": deviations, "index": sum(deviations)}
 
     def near(written, found):
-        return type(written) in (int, float) and written == written and abs(decimal.Decimal(written) - found) <= near_enough
+        return ((type(written) is int or (type(written) is float and math.isfinite(written)))
+                and abs(decimal.Decimal(written) - found) <= near_enough)
 
     def apart(written, found):
         # Where what is written is not what is found: the count exactly, a
