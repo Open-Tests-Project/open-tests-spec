@@ -1,0 +1,453 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Biofeedback session file (open-tests/biofeedback-session, version 1)",
+ "description": "A draft. The shape of a saved session: which fields there are, of which kind, and the limits of single values. A file that this schema refuses is refused by every app. A file that it accepts can still be refused, for what a schema cannot say: blocks that are not the protocol's, packets out of order, outcomes that are not what the packets give. Those are listed in ../cases/session-file-cases.json. Fields this schema does not name are allowed and ignored. Every time but startedAt and finishedAt is in milliseconds since the session began, on a clock that never goes back.",
+ "type": "object",
+ "required": [
+  "format",
+  "formatVersion",
+  "id",
+  "participant",
+  "sessionNumber",
+  "startedAt",
+  "finishedAt",
+  "protocol",
+  "settings",
+  "sensor",
+  "environment",
+  "connections",
+  "packets",
+  "events",
+  "blocks"
+ ],
+ "properties": {
+  "format": {
+   "const": "open-tests/biofeedback-session"
+  },
+  "formatVersion": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+   "description": "A UUID, made when the session begins."
+  },
+  "participant": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The code the researcher typed. Never a name."
+  },
+  "sessionNumber": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 1000,
+   "description": "Which of the person's sessions this is, as the researcher typed it."
+  },
+  "startedAt": {
+   "$ref": "#/$defs/moment",
+   "description": "When the first block began."
+  },
+  "finishedAt": {
+   "$ref": "#/$defs/moment",
+   "description": "When the last block that was run ended."
+  },
+  "protocol": {
+   "type": "object",
+   "description": "The protocol file the session was run from.",
+   "required": [
+    "id",
+    "version",
+    "fileSHA256"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "fileSHA256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "SHA-256 of the protocol file's bytes, in small letters."
+    }
+   }
+  },
+  "settings": {
+   "type": "object",
+   "description": "What the protocol file said, copied: its condition, its body position, its sessions prescribed (null when it names none), the three numbers of the rules on faults and its blocks. Each as biofeedback-protocol.schema.json describes it.",
+   "required": [
+    "condition",
+    "bodyPosition",
+    "sessionsPrescribed",
+    "faults",
+    "blocks"
+   ],
+   "properties": {
+    "condition": {
+     "$ref": "biofeedback-protocol.schema.json#/properties/condition"
+    },
+    "bodyPosition": {
+     "$ref": "biofeedback-protocol.schema.json#/properties/bodyPosition"
+    },
+    "sessionsPrescribed": {
+     "$ref": "biofeedback-protocol.schema.json#/properties/sessionsPrescribed"
+    },
+    "faults": {
+     "$ref": "biofeedback-protocol.schema.json#/properties/faults"
+    },
+    "blocks": {
+     "$ref": "biofeedback-protocol.schema.json#/properties/blocks"
+    }
+   }
+  },
+  "sensor": {
+   "type": "object",
+   "description": "What the sensor says of itself. Each is null when the sensor was not asked or did not answer.",
+   "required": [
+    "manufacturer",
+    "model",
+    "firmware"
+   ],
+   "properties": {
+    "manufacturer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "model": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "firmware": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "environment": {
+   "type": "object",
+   "description": "What recorded the session.",
+   "required": [
+    "app",
+    "appVersion",
+    "userAgent"
+   ],
+   "properties": {
+    "app": {
+     "type": "string",
+     "minLength": 1
+    },
+    "appVersion": {
+     "type": "string",
+     "minLength": 1
+    },
+    "userAgent": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "What the browser says of itself; null in an app that is not a page."
+    }
+   }
+  },
+  "connections": {
+   "type": "array",
+   "description": "Each time the sensor was connected, in order.",
+   "items": {
+    "type": "object",
+    "required": [
+     "number",
+     "connectedAtMs",
+     "lostAtMs"
+    ],
+    "properties": {
+     "number": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1 for the first, 2 for the next."
+     },
+     "connectedAtMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "When the connection was made; 0 when it was made before the session began."
+     },
+     "lostAtMs": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "description": "When it was lost; null when it held to the end."
+     },
+     "batteryPercent": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "As the sensor said when it was connected."
+     }
+    }
+   }
+  },
+  "packets": {
+   "type": "array",
+   "description": "Every packet that came while the session ran, as it came, in the order of arrival.",
+   "items": {
+    "type": "object",
+    "required": [
+     "atMs",
+     "connection",
+     "bytes"
+    ],
+    "properties": {
+     "atMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "When it arrived."
+     },
+     "connection": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The number of the connection it came by."
+     },
+     "bytes": {
+      "type": "string",
+      "pattern": "^([0-9A-F]{2}( [0-9A-F]{2})*)?$",
+      "description": "Its bytes, each as two capital hexadecimal digits, with a space between."
+     }
+    }
+   }
+  },
+  "events": {
+   "type": "array",
+   "description": "What happened to the page or the app while the session ran, in order.",
+   "items": {
+    "type": "object",
+    "required": [
+     "atMs",
+     "kind"
+    ],
+    "properties": {
+     "atMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Milliseconds since the session began."
+     },
+     "kind": {
+      "enum": [
+       "hidden",
+       "shown",
+       "screen-kept",
+       "screen-not-kept"
+      ],
+      "description": "hidden, shown: the page went out of sight and came back. screen-kept, screen-not-kept: the screen was asked to stay on, and did or did not."
+     }
+    }
+   }
+  },
+  "blocks": {
+   "type": "array",
+   "description": "The blocks that were run, in order: the protocol's, or its first ones when the session was stopped.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "startedAtMs",
+     "endedAtMs",
+     "ended",
+     "outcomes"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kind": {
+      "enum": [
+       "rest",
+       "paced"
+      ]
+     },
+     "startedAtMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Milliseconds since the session began."
+     },
+     "endedAtMs": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Milliseconds since the session began."
+     },
+     "ended": {
+      "enum": [
+       "finished",
+       "stopped"
+      ],
+      "description": "finished: its time was over. stopped: the researcher or the person stopped it."
+     },
+     "phases": {
+      "type": "array",
+      "description": "In a paced block, each breath in and each breath out the pacer began: when it was first drawn.",
+      "items": {
+       "type": "object",
+       "required": [
+        "breath",
+        "phase",
+        "drawnAtMs"
+       ],
+       "properties": {
+        "breath": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "phase": {
+         "enum": [
+          "in",
+          "out"
+         ]
+        },
+        "drawnAtMs": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Milliseconds since the session began."
+        }
+       }
+      }
+     },
+     "outcomes": {
+      "$ref": "#/$defs/outcomes"
+     }
+    }
+   },
+   "minItems": 1
+  }
+ },
+ "$defs": {
+  "moment": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$",
+   "description": "ISO 8601, UTC, with milliseconds."
+  },
+  "outcomes": {
+   "type": "object",
+   "description": "What the rules of ../spec.md give for the packets that arrived while the block ran. They can be worked out again from the packets, and must come out the same.",
+   "required": [
+    "packets",
+    "refused",
+    "received",
+    "markedCount",
+    "leftOutCount",
+    "measures",
+    "clock"
+   ],
+   "properties": {
+    "packets": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Packets that arrived while the block ran."
+    },
+    "refused": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "How many of them could not be read."
+    },
+    "received": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Intervals in the packets that could be read."
+    },
+    "markedCount": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Intervals marked as faults."
+    },
+    "leftOutCount": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Intervals left out of the measures: the marked ones, and those between two marks that are close."
+    },
+    "measures": {
+     "type": "object",
+     "required": [
+      "sdnnMs",
+      "rmssdMs",
+      "differencesOver50",
+      "pnn50",
+      "intervals",
+      "differences",
+      "runs"
+     ],
+     "properties": {
+      "sdnnMs": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "rmssdMs": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "differencesOver50": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "pnn50": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "intervals": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "differences": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "runs": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "clock": {
+     "type": "object",
+     "description": "The beats against the clock.",
+     "required": [
+      "clockMs",
+      "beatsMs"
+     ],
+     "properties": {
+      "clockMs": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "beatsMs": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -60,7 +60,13 @@ give what the rule for one run gives. And for
 cases/beats-against-clock-cases.json, the recordings with how long their
 intervals add up to against the clock: each is worked out again here, in
 fractions and another way, and once more with
-reference/reference_beats_against_clock.py.
+reference/reference_beats_against_clock.py. And for
+cases/session-file-cases.json, the saved sessions of sessions/ and the
+cases of a session file being read: each is held to the session's schema
+and to reference/reference_session.py, the outcomes of every block of a
+session that is accepted are worked out again here from its packets,
+another way, and a session of sessions/ must name a protocol that is there,
+with its settings and the hash of its file.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -79,6 +85,7 @@ import hashlib
 import importlib.util
 import itertools
 import json
+import math
 import re
 import statistics
 import sys
@@ -1525,7 +1532,7 @@ def check_beats_against_clock(folder):
                 if not isinstance(packet, dict) or set(packet) != {"atMs", "intervals"}:
                     return False
                 arrived, intervals = packet["atMs"], packet["intervals"]
-                if type(arrived) not in (int, float) or arrived != arrived or arrived in (float("inf"), float("-inf")):
+                if type(arrived) not in (int, float) or not math.isfinite(arrived):
                     return False
                 if before is not None and arrived < before:
                     return False
@@ -1720,6 +1727,176 @@ def check_answers(folder, definitions):
     return wrong
 
 
+def check_session_files(folder):
+    """The saved sessions of sessions/ and the cases of a session file being read, when the folder has them."""
+    path = folder / "cases" / "session-file-cases.json"
+    if not path.exists():
+        return 0
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    _, by_format = validators(folder)
+    validator = by_format["open-tests/biofeedback-session"]
+    reference = reference_module(folder, "reference_session")
+    close_marks = reference_module(folder, "reference_close_marks")
+    measures = reference_module(folder, "reference_recording_measures")
+    clock = reference_module(folder, "reference_beats_against_clock")
+    protocols = {}
+    for file in sorted((folder / "definitions").glob("*.json")) + sorted((folder / "examples").glob("*.json")):
+        protocols[json.loads(file.read_text(encoding="utf-8"))["id"]] = file
+
+    def intervals_of(raw):
+        # The packet rule of spec.md, a second time and only for what is
+        # asked here: the intervals of a packet, or None for one that is
+        # refused.
+        if not raw or raw[0] & 0xE0:
+            return None
+        before = (2 if raw[0] & 1 else 1) + (2 if raw[0] & 8 else 0)
+        if len(raw) - 1 < before:
+            return None
+        tail = raw[1 + before:]
+        if not raw[0] & 16:
+            return None if tail else []
+        if len(tail) % 2:
+            return None
+        return [tail[at] | tail[at + 1] << 8 for at in range(0, len(tail), 2)]
+
+    def by_the_rule(session, block):
+        # What spec.md says a block's outcomes are, a second time and
+        # another way: the block's packets are put in groups by the
+        # connection they came by, and each group is cut where a packet is
+        # refused. The rules themselves are the references', each of which
+        # is held to its own cases above.
+        numbers = session["settings"]["faults"]
+        mine = [packet for packet in session["packets"] if block["startedAtMs"] <= packet["atMs"] < block["endedAtMs"]]
+        runs, spans, refused = [], [], 0
+        for _, group in itertools.groupby(mine, key=lambda packet: packet["connection"]):
+            run, span = [], []
+            for packet in group:
+                intervals = intervals_of(bytes.fromhex(packet["bytes"]))
+                if intervals is None:
+                    refused += 1
+                    runs.append(run)
+                    run = []
+                else:
+                    run = run + intervals
+                    span.append({"atMs": packet["atMs"], "intervals": intervals})
+            runs.append(run)
+            spans.append(span)
+        judged = [close_marks.judge(run, numbers["share"], numbers["spreads"], numbers["nearerThan"]) for run in runs]
+        return {"packets": len(mine), "refused": refused, "received": sum(len(run) for run in runs),
+                "markedCount": sum(one["markedCount"] for one in judged),
+                "leftOutCount": sum(one["leftOutCount"] for one in judged),
+                "measures": measures.measure([kept for one in judged for kept in one["runs"]]),
+                "clock": clock.judge(spans)}
+
+    def outcomes_apart(session):
+        for block in session["blocks"]:
+            name = reference.apart(block["outcomes"], by_the_rule(session, block))
+            if name:
+                return f"in the block {block['id']}, {name} is not what the rule gives"
+        return None
+
+    shown = dict.fromkeys((
+        "a block with a connection lost and made again",
+        "a block with a packet that is refused",
+        "a block with an interval left out",
+        "a block that was stopped",
+        "a session with fewer blocks than its protocol",
+        "a packet that belongs to no block",
+        "a packet that arrives as a block begins",
+        "a packet that arrives as a block ends",
+        "a packet with no interval",
+        "a block with no packet",
+    ), False)
+
+    def look(session):
+        blocks = session["blocks"]
+        for block in blocks:
+            mine = [packet for packet in session["packets"] if block["startedAtMs"] <= packet["atMs"] < block["endedAtMs"]]
+            outcomes = block["outcomes"]
+            shown["a block with a connection lost and made again"] |= len({packet["connection"] for packet in mine}) > 1
+            shown["a block with a packet that is refused"] |= outcomes["refused"] > 0
+            shown["a block with an interval left out"] |= outcomes["leftOutCount"] > 0
+            shown["a block that was stopped"] |= block["ended"] == "stopped"
+            shown["a block with no packet"] |= not mine
+            shown["a packet with no interval"] |= any(intervals_of(bytes.fromhex(packet["bytes"])) == [] for packet in mine)
+        shown["a session with fewer blocks than its protocol"] |= len(blocks) < len(session["settings"]["blocks"])
+        for packet in session["packets"]:
+            shown["a packet that belongs to no block"] |= not any(
+                block["startedAtMs"] <= packet["atMs"] < block["endedAtMs"] for block in blocks)
+            shown["a packet that arrives as a block begins"] |= any(packet["atMs"] == block["startedAtMs"] for block in blocks)
+            shown["a packet that arrives as a block ends"] |= any(packet["atMs"] == block["endedAtMs"] for block in blocks)
+
+    wrong = 0
+    sessions = {}
+    for file in sorted((folder / "sessions").glob("*.json")):
+        session = json.loads(file.read_text(encoding="utf-8"))
+        sessions[file.stem] = session
+        faults = [f"the schema refuses it: {error.message}" for error in list(validator.iter_errors(session))[:1]]
+        if not faults:
+            if reference.problems(session):
+                faults.append(f"the reference finds {reference.problems(session)}")
+            fault = outcomes_apart(session)
+            if fault:
+                faults.append(fault)
+            protocol = protocols.get(session["protocol"]["id"])
+            if protocol is None:
+                faults.append("its protocol is not among the definitions and the examples")
+            else:
+                asked = json.loads(protocol.read_text(encoding="utf-8"))
+                if session["protocol"]["fileSHA256"] != hashlib.sha256(protocol.read_bytes()).hexdigest():
+                    faults.append(f"fileSHA256 is not that of {protocol.parent.name}/{protocol.name}")
+                if session["protocol"]["version"] != asked["version"] or any(
+                        session["settings"][name] != asked.get(name)
+                        for name in ("condition", "bodyPosition", "sessionsPrescribed", "faults", "blocks")):
+                    faults.append(f"its settings are not those of {protocol.parent.name}/{protocol.name}")
+            look(session)
+        for fault in faults:
+            wrong += 1
+            print(f"{folder.name}: sessions/{file.name}: {fault}")
+
+    names = set()
+    for case in cases["cases"]:
+        faults = []
+        if case["name"] in names:
+            faults.append("two cases have this name")
+        names.add(case["name"])
+        for problem in case["problems"]:
+            if problem["code"] not in cases["codes"]:
+                faults.append(f"it uses the code {problem['code']}, which is not described")
+        document, unreadable = build(case, sessions)
+        verdict = unreadable or ("refuses" if list(validator.iter_errors(document)) else "accepts")
+        if verdict != case["schema"]:
+            faults.append(f"the schema {verdict}, the case says {case['schema']}")
+        found = [{"code": "unreadable"}] if unreadable else reference.problems(document)
+        if sorted(map(json.dumps, found)) != sorted(map(json.dumps, case["problems"])):
+            faults.append(f"the reference finds {found}")
+        if verdict != "accepts" and not case["problems"]:
+            faults.append("it has no problems, and the schema does not accept it")
+        if not case["problems"] and not faults:
+            # A session that is accepted says what its packets give.
+            fault = outcomes_apart(document)
+            if fault:
+                faults.append(fault)
+            look(document)
+        for fault in faults:
+            wrong += 1
+            print(f"{folder.name}: \"{case['name']}\": {fault}")
+
+    for what, seen in shown.items():
+        if not seen:
+            wrong += 1
+            print(f"{folder.name}: no session that is accepted has {what}")
+    for code in cases["codes"]:
+        if not any(problem["code"] == code for case in cases["cases"] for problem in case["problems"]):
+            wrong += 1
+            print(f"{folder.name}: no case of a session file has the problem {code}")
+
+    refused = sum(1 for case in cases["cases"] if case["problems"])
+    print(f"{folder.name}: {len(sessions)} saved sessions, {len(cases['cases'])} cases of a session file being read "
+          f"({refused} to refuse, {len(cases['cases']) - refused} to accept), {wrong} wrong")
+    return wrong
+
+
 def validators(folder):
     """The folder's schemas: the first one, and each by the "format" it is for.
     One schema may point to another by its file name."""
@@ -1817,6 +1994,7 @@ def main():
             wrong += check_close_marks(folder)
             wrong += check_recording_measures(folder)
             wrong += check_beats_against_clock(folder)
+            wrong += check_session_files(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")
         return 1

@@ -1,0 +1,43 @@
+{
+ "format": "open-tests/biofeedback-protocol",
+ "formatVersion": 1,
+ "id": "example-a-short-session",
+ "version": "1",
+ "name": {
+  "en": "Example: half a minute of rest, a minute paced, half a minute of rest"
+ },
+ "license": "MIT",
+ "sources": [
+  "Written as an example short enough for its saved session to be read by eye (../sessions/a-short-session.json). Its numbers come from no study, and the blocks are too short for measures anyone would report."
+ ],
+ "condition": "pacer-only",
+ "bodyPosition": "sitting",
+ "sessionsPrescribed": null,
+ "faults": {
+  "share": 25,
+  "spreads": 2,
+  "nearerThan": 7
+ },
+ "blocks": [
+  {
+   "id": "before",
+   "kind": "rest",
+   "seconds": 30
+  },
+  {
+   "id": "paced",
+   "kind": "paced",
+   "seconds": 60,
+   "pacer": {
+    "inMs": 5000,
+    "outMs": 5000,
+    "given": "sight"
+   }
+  },
+  {
+   "id": "after",
+   "kind": "rest",
+   "seconds": 30
+  }
+ ]
+}

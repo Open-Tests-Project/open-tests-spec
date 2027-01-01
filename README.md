@@ -1,6 +1,9 @@
 # Open Tests Project: what the apps share
 
 [![Checks](https://github.com/Open-Tests-Project/open-tests-spec/actions/workflows/checks.yml/badge.svg)](https://github.com/Open-Tests-Project/open-tests-spec/actions/workflows/checks.yml)
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=Open-Tests-Project_open-tests-spec&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Open-Tests-Project_open-tests-spec)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Open-Tests-Project_open-tests-spec&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Open-Tests-Project_open-tests-spec)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Everything that makes a test the same test on every platform, kept in one
 place: the test files, the description of each format and procedure, the
@@ -55,12 +58,19 @@ decision-tasks/       choices between money sooner and money later; a working na
   reference/          the check of a test file, the choices, the scoring and the export in Python, written apart from any app
 biofeedback/          reading a heart-rate sensor; a draft, nothing published follows it yet
   spec.md             how the packet of a heart-rate sensor is read, three measures of the times between beats,
-                      which times are faults of the sensor, and the measures of a recording once they are left out
+                      which times are faults of the sensor, and the measures of a recording once they are left out;
+                      the protocol a session is run from and the session as it is saved, both a first proposal
+  definitions/        the first protocol: breathing paced at six breaths a minute
+  examples/           two more protocols, written as examples
+  schema/             the JSON Schemas of the protocol file and of a saved session
+  sessions/           two saved sessions, both made up
   cases/              packets with what each gives, or why it is refused; runs of intervals with their measures
                       with their marks, with those far from the pace around them, and with
                       what is left out between marks that are close;
-                      recordings in several runs with their measures
+                      recordings in several runs with their measures, and with their beats against the clock;
+                      protocol files and session files to refuse, with the reason, and to accept
   reference/          the reading of a packet, the measures and the marks in Python, written apart from any app,
+                      the check of a protocol file, the reading of a saved session,
                       the comparison of the measures with NeuroKit2, and the trials on made-up series
 texts/                what every app says alike, in Markdown
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
@@ -261,6 +271,13 @@ what a session was answered with).
   screens): it takes the description, the
   definitions, the examples, the vectors, the cases, the saved sessions with
   their tables and the script at a recorded commit.
+- **Biofeedback for the web is connected**
+  ([biofeedback-web](https://github.com/Open-Tests-Project/biofeedback-web),
+  pages in the browser for a heart-rate strap, public since 1 January
+  2027): it takes `biofeedback/spec.md`, the seven files of cases of the
+  rules and the script at a recorded commit, and its own tests hold its
+  JavaScript to every case. It does not follow the protocol file and the
+  session file yet, which are a first proposal.
 
 Checked: `trail-making/reference/reference_layout.py vectors` reproduces
 `trail-making/vectors/layout-vectors.json` exactly from here.

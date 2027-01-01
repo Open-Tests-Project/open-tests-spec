@@ -1,0 +1,44 @@
+{
+ "format": "open-tests/biofeedback-protocol",
+ "formatVersion": 1,
+ "id": "example-rest-paced-rest",
+ "version": "1",
+ "name": {
+  "en": "Example: five minutes of rest, five paced, five of rest"
+ },
+ "license": "MIT",
+ "sources": [
+  "Written as an example of a protocol with a rest before and after the paced block, eight sessions, and a breath out longer than the breath in. Its numbers come from no study."
+ ],
+ "condition": "pacer-only",
+ "bodyPosition": "reclining",
+ "sessionsPrescribed": 8,
+ "faults": {
+  "share": 25,
+  "spreads": 2,
+  "nearerThan": 7
+ },
+ "blocks": [
+  {
+   "id": "before",
+   "kind": "rest",
+   "seconds": 300
+  },
+  {
+   "id": "paced",
+   "kind": "paced",
+   "seconds": 300,
+   "pacer": {
+    "inMs": 4000,
+    "outMs": 6000,
+    "given": "sight"
+   }
+  },
+  {
+   "id": "after",
+   "kind": "rest",
+   "seconds": 300,
+   "label": "eyes open"
+  }
+ ]
+}

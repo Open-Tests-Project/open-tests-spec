@@ -16,7 +16,9 @@ the pace around it is marked as well. The same day it was decided that no
 rule looks for a packet that was lost, and that one figure is kept beside
 a recording instead ("The beats against the clock"). On 1 January 2027 all
 of it was held against a third recording, of breathing paced at six a
-minute ("The third trial on a strap").
+minute ("The third trial on a strap"). The same day two file formats were
+drafted: the protocol a session is run from, and the session as it is
+saved ("The protocol file", "The session file").
 Nothing that is published follows them yet. The section "Not settled" at
 the end lists what can still change.
 
@@ -31,6 +33,11 @@ What is described here decides a result, without any screen. Paths are given
 from this folder, `biofeedback/` in the shared repository. Each rule has
 cases in `cases/` and a reference in Python in `reference/`, written apart
 from any app.
+
+The page the three trials were run on is in
+[biofeedback-web](https://github.com/Open-Tests-Project/biofeedback-web),
+public since 1 January 2027. It holds copies of the cases here and is held
+to them by its own tests.
 
 ## The heart-rate packet
 
@@ -1162,6 +1169,202 @@ works every case out a second time, apart from the reference: in fractions
 that are exact, with all the intervals of a connection in one row and the
 two figures as what lies between two places in it.
 
+## The protocol file
+
+**A draft of 1 January 2027, and a first proposal: nothing follows it yet.**
+A protocol file says what a session is made of, so that two people who run
+the same file run the same session, and a saved session can say which file
+it was run from. It is a JSON file, as a test file is for the other tests
+of this repository; its shape is in `schema/biofeedback-protocol.schema.json`.
+
+| Field | What it holds |
+|---|---|
+| `format`, `formatVersion` | `open-tests/biofeedback-protocol` and 1 |
+| `id`, `version` | The protocol's id, the same everywhere, and its version, which changes whenever a protocol that has collected data changes |
+| `name` | Its name, by language; at least one |
+| `license`, `sources` | The licence of the file, and where its numbers come from |
+| `condition` | What the person is given. `pacer-only`: the pacer, and nothing of their own heart while a block runs. Version 1 has no other |
+| `bodyPosition` | The position the person is asked to keep: `sitting`, `reclining`, `lying` or `standing` |
+| `sessionsPrescribed` | How many sessions the protocol asks of one person, 1 to 1000; left out or `null` when it names no number |
+| `faults` | The three numbers of the rules above: `share`, `spreads` and `nearerThan`. All three are written in every file; the rules' own are 25, 2 and 7 |
+| `blocks` | What a session is made of, in order; 1 to 100 |
+
+A **block** has an `id`, which no other block of the protocol has; a
+`kind`; how long it lasts in `seconds`, 10 to 3600; and, when the
+researcher wants one, a `label` of their own words (reading aloud, after
+the task), which changes nothing of what is shown or measured. There are
+two kinds. In a `rest` the heart is recorded and nothing is shown to
+follow. In a `paced` block a pacer is shown and the heart is recorded.
+
+A paced block has a `pacer`: how long a breath in lasts (`inMs`) and a
+breath out (`outMs`), each 1000 to 30000 milliseconds, and how the pace is
+`given`. A breath is a breath in and a breath out, one after the other
+with no pause, and the block begins with a breath in. Version 1 has one
+way of giving the pace, `sight`: a shape that grows for the breath in and
+shrinks for the breath out at a steady speed. A block that ends in the
+middle of a breath is accepted, and the pacer stops there; a block shorter
+than one breath is not.
+
+Nothing is given a value when it is left out, but for `sessionsPrescribed`
+and a `label`, which say by their absence that there is none. A field the
+format does not name is allowed and ignored. A whole number may be written
+with a fraction of zero.
+
+`definitions/paced-breathing-six.json` is the pace decided on 30 December
+2026: one paced block of five minutes, five seconds in and five out,
+sitting. `examples/` has two more, written as examples: a rest before and
+after the paced block with a breath out longer than the breath in, and one
+short enough for its saved session to be read by eye.
+
+### What is not in it yet
+
+- **Feedback.** The variable the person would be shown, the window it is
+  taken over, and a condition in which what is shown is not their own are
+  the next stage of the work and are not in version 1. A protocol with
+  them is another `condition`, and a file that names one this version does
+  not have is refused, not run as if it were `pacer-only`.
+- **Sound.** The decision of 30 December 2026 is that a protocol says
+  whether the pace is given by sight, by sound or by both. No pacer by
+  sound is described yet, so `sight` is the only value; a file that asks
+  for `sound` is refused.
+- **The shape of the pacer**, its smallest size, and whether the speed is
+  steady or eases in and out. The first pacer is a circle at a steady
+  speed that shrinks to three tenths of its size; those are the app's for
+  now, and belong here once a second shape or motion is there to tell
+  them from.
+- **Texts for the person**: what the screen says before a block and
+  between two.
+- **A pace for each person** (the pace found in an assessment session),
+  and a pace that changes within a block.
+
+### The cases
+
+`cases/definition-cases.json` has 89 files, 65 to refuse, each with the
+code of what is wrong with it, and what the schema alone makes of it.
+`reference/reference_definition.py` finds the same; `scripts/check_cases.py`
+holds the cases to the schema and to the reference.
+
+    python3 reference/reference_definition.py definitions/paced-breathing-six.json
+
+## The session file
+
+**A draft of 1 January 2027, and a first proposal: nothing writes it yet.**
+A session file is one session of one person: which protocol was run, what
+the sensor sent, what the screen did, and what the rules above give for
+each block. Its shape is in `schema/biofeedback-session.schema.json`.
+
+Every time in it but the two dates is in milliseconds since the session
+began, on a clock that never goes back (`performance.now()` in a browser).
+The session begins when its first block begins.
+
+| Field | What it holds |
+|---|---|
+| `format`, `formatVersion` | `open-tests/biofeedback-session` and 1 |
+| `id` | A UUID, made when the session begins |
+| `participant`, `sessionNumber` | The code the researcher typed, never a name, and which of the person's sessions this is, 1 to 1000 |
+| `startedAt`, `finishedAt` | When the first block began and the last one run ended: ISO 8601, UTC, with milliseconds |
+| `protocol` | The `id` and `version` of the protocol file, and the SHA-256 of its bytes |
+| `settings` | What the protocol file said, copied: `condition`, `bodyPosition`, `sessionsPrescribed`, `faults` and `blocks` |
+| `sensor` | What the sensor says of itself: `manufacturer`, `model`, `firmware`; each `null` when it was not asked or did not answer |
+| `environment` | What recorded the session: `app`, `appVersion`, and `userAgent`, what a browser says of itself |
+| `connections` | Each time the sensor was connected: its `number` from 1, when it was made and when it was lost (`null` when it held to the end), and the battery as the sensor said it then |
+| `packets` | Every packet that came while the session ran, in the order of arrival: when (`atMs`), by which `connection`, and its `bytes` as they came, each as two capital hexadecimal digits |
+| `events` | What happened to the page while the session ran: `hidden`, `shown`, `screen-kept`, `screen-not-kept` |
+| `blocks` | The blocks that were run, in order |
+
+A **block that was run** has the `id` and the `kind` of the protocol's
+block, when it began and ended, whether it `ended` because its time was
+over (`finished`) or because it was `stopped`, and its `outcomes`. A paced
+block has its `phases` as well: each breath in and each breath out the
+pacer began, and when it was first drawn. The blocks are the protocol's
+first ones, in its order; there are fewer than the protocol has when the
+session was stopped, and no block follows one that was stopped.
+
+### The outcomes of a block
+
+They are what the rules above give, and nothing else:
+
+1. **The block's packets** are those that arrived from the moment it
+   began, and before the moment it ended. A packet that arrives between
+   two blocks is kept in the file and belongs to none.
+2. Each is read by the rule on packets. `packets` is how many there were,
+   `refused` how many could not be read.
+3. **The runs.** The intervals of the packets that could be read follow
+   each other in a run. A run ends where a packet is refused, and where
+   the next packet came by another connection. `received` is how many
+   intervals there are.
+4. Each run goes through the three rules on faults with the numbers of
+   `settings.faults`. `markedCount` and `leftOutCount` are added up over
+   the runs.
+5. `measures` is what "The measures of a recording in several runs" gives
+   for the runs that are left.
+6. `clock` is "The beats against the clock" for the block's packets, each
+   connection by itself. A refused packet holds no interval for it and
+   does not end a connection.
+
+A block stands by itself: the last interval of one block and the first of
+the next are not neighbours for any rule. The first packet of a block
+holds beats that ended in the second before it began, and they are the
+block's; the beats of its last second arrive after it ended, and are not.
+A block's beats are those of a stretch as long as the block that lies a
+second or so earlier.
+
+The outcomes are written in the file **and can be worked out again from
+its packets**. A file whose outcomes are not what its packets give is
+refused: it says two things, and no one can tell which is right. A measure
+that is not a count is the one worked out when it is within one part in a
+thousand million of it, which is more than two ways of adding the same
+numbers up differ by.
+
+What the person was shown of their own heart, when a protocol has
+feedback, will be a part of its own beside `outcomes`, and not among
+them: what was shown is worked out as the beats come, over a window and
+with only the beats so far, and the outcomes with all of them.
+
+### What is not in it
+
+- **The sensor's own name.** A strap announces itself by a name that ends
+  in its serial number. The draft leaves it out: with the participant
+  code, it would tie a person to a thing that can be found again. Whether
+  a study needs to know which strap was worn is the researcher's to say;
+  the field would be `sensor.name`.
+- **A mean heart rate.** No rule here gives one yet.
+- **When each beat happened**, and the breath at each beat. A beat is
+  placed by adding the intervals up, and the row set on the clock by the
+  packets ("The third trial on a strap"); that is not a rule yet.
+- **Tables.** The other tests give three or two tables from their saved
+  sessions. Which tables a session of this kind gives (sessions, blocks,
+  beats, events) is not decided.
+- **Where the file is kept.** A page can hand it to the person at the
+  computer as a download and keep nothing; whether a server keeps it is a
+  decision with a study's ethics in it, and is not taken here.
+
+### The cases
+
+`sessions/` has two sessions, **both made up**: the packets were written
+by a script from a made-up heart, and no person is in them. One is a
+session in which nothing went wrong. In the other a packet came cut short,
+the strap missed a beat, the connection was lost for five seconds in the
+paced block, the page went out of sight, and the last block was stopped.
+
+`cases/session-file-cases.json` has 93 files made from the two, 69 to
+refuse, with the code of what is wrong: connections, packets, blocks or
+phases out of order, blocks that are not the protocol's, settings that
+make no protocol, outcomes that are not what the packets give. Among the
+24 to accept are a packet that arrives as a block begins (the block's)
+and one that arrives as it ends (not the block's), an empty packet, and a
+session in which no packet came.
+
+`reference/reference_session.py` works the outcomes out and finds what
+does not hold together. `scripts/check_cases.py` holds the two sessions
+and every case to the schema and to the reference, works the outcomes of
+every session that is accepted out again another way (the packets put in
+groups by connection, the packets read by a second reading of the rule),
+and holds each session of `sessions/` to the protocol file it names: its
+settings, and the hash of its bytes.
+
+    python3 reference/reference_session.py sessions/a-short-session.json
+
 ## The first trial on a strap
 
 On 30 December 2026 the four rules were held against one recording: one
@@ -1558,3 +1761,16 @@ pace was tried once.
   the question back, and the figure is kept so that it shows. How far the
   figure moves with nothing lost is known from those two recordings alone;
   in a third the two times were 0.6 s apart over five minutes.
+- The two file formats are a first proposal. Nothing writes a session
+  file yet: the page of the trials writes a log of its own, one line for
+  each thing that happened, and shows one block. What a format cannot say
+  shows when something has to write it, and both can change until then
+  without a new version number.
+- Whether a block's packets are the right way to say which beats are a
+  block's. The first packet of a block holds a beat or two from before
+  it. Placing each beat on the clock and taking those that fall inside
+  would be exact, and needs the rule on when a beat happened.
+- Whether the outcomes belong in the session file at all, being worked
+  out from the packets in it. They are there so that a researcher can
+  read a session without a program, and a file whose outcomes do not
+  follow from its packets is refused.

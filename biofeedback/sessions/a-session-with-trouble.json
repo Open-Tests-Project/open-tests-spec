@@ -1,0 +1,268 @@
+{
+ "format": "open-tests/biofeedback-session",
+ "formatVersion": 1,
+ "id": "b27d90c4-3e1a-4f68-a5c2-7e94d01f8a56",
+ "participant": "P-014",
+ "sessionNumber": 2,
+ "startedAt": "2026-12-31T10:02:12.480Z",
+ "finishedAt": "2026-12-31T10:04:01.465Z",
+ "protocol": {
+  "id": "example-a-short-session",
+  "version": "1",
+  "fileSHA256": "374c54059217a652d8f915fec85275b6166ac07adeaae811819d01fe9fb5d210"
+ },
+ "settings": {
+  "condition": "pacer-only",
+  "bodyPosition": "sitting",
+  "sessionsPrescribed": null,
+  "faults": {
+   "share": 25,
+   "spreads": 2,
+   "nearerThan": 7
+  },
+  "blocks": [
+   {
+    "id": "before",
+    "kind": "rest",
+    "seconds": 30
+   },
+   {
+    "id": "paced",
+    "kind": "paced",
+    "seconds": 60,
+    "pacer": {
+     "inMs": 5000,
+     "outMs": 5000,
+     "given": "sight"
+    }
+   },
+   {
+    "id": "after",
+    "kind": "rest",
+    "seconds": 30
+   }
+  ]
+ },
+ "sensor": {
+  "manufacturer": "Example Sensors",
+  "model": "Strap One",
+  "firmware": "1.0.0"
+ },
+ "environment": {
+  "app": "an-example-app",
+  "appVersion": "0.0.0",
+  "userAgent": null
+ },
+ "connections": [
+  {"number": 1, "connectedAtMs": 0, "lostAtMs": 52410.3, "batteryPercent": 87},
+  {"number": 2, "connectedAtMs": 56608.1, "lostAtMs": null, "batteryPercent": 87}
+ ],
+ "packets": [
+  {"atMs": 312.3, "connection": 1, "bytes": "10 42"},
+  {"atMs": 1314.7, "connection": 1, "bytes": "10 40 C1 03"},
+  {"atMs": 2308.1, "connection": 1, "bytes": "10 40 BB 03"},
+  {"atMs": 3306.1, "connection": 1, "bytes": "10 42 A3 03 A3 03"},
+  {"atMs": 4307.5, "connection": 1, "bytes": "10 43 92 03"},
+  {"atMs": 5307.4, "connection": 1, "bytes": "10 44 87 03"},
+  {"atMs": 6307.3, "connection": 1, "bytes": "10 43 92 03"},
+  {"atMs": 7296.1, "connection": 1, "bytes": "10 44 8E 03"},
+  {"atMs": 8297.1, "connection": 1, "bytes": "10 43 97 03"},
+  {"atMs": 9290.9, "connection": 1, "bytes": "10 42 A1 03"},
+  {"atMs": 10292.0, "connection": 1, "bytes": "10 40 C7 03"},
+  {"atMs": 11286.7, "connection": 1, "bytes": "10 40 C7 03"},
+  {"atMs": 12291.9, "connection": 1, "bytes": "10 3F CC 03"},
+  {"atMs": 13288.0, "connection": 1, "bytes": "10 42 A6 03"},
+  {"atMs": 14281.4, "connection": 1, "bytes": "10 42 9B 03 A2 03"},
+  {"atMs": 15276.5, "connection": 1, "bytes": "10 45 7A"},
+  {"atMs": 16282.3, "connection": 1, "bytes": "10 45 79 03"},
+  {"atMs": 17276.1, "connection": 1, "bytes": "10 44 89 03"},
+  {"atMs": 18278.8, "connection": 1, "bytes": "10 43 97 03"},
+  {"atMs": 19276.3, "connection": 1, "bytes": "10 41 B6 03"},
+  {"atMs": 20274.2, "connection": 1, "bytes": "10 3F CA 03"},
+  {"atMs": 21278.4, "connection": 1, "bytes": "10 40 BF 03"},
+  {"atMs": 22278.0, "connection": 1, "bytes": "10 3F CD 03"},
+  {"atMs": 23277.4, "connection": 1, "bytes": "10 40 BC 03"},
+  {"atMs": 24273.1, "connection": 1, "bytes": "10 42 A9 03 A2 03"},
+  {"atMs": 25276.8, "connection": 1, "bytes": "10 44 8A 03"},
+  {"atMs": 26272.0, "connection": 1, "bytes": "10 44 8A 03"},
+  {"atMs": 27275.2, "connection": 1, "bytes": "10 44 84 03"},
+  {"atMs": 28271.4, "connection": 1, "bytes": "10 43 9B 03"},
+  {"atMs": 29268.6, "connection": 1, "bytes": "10 42 A7 03"},
+  {"atMs": 30262.6, "connection": 1, "bytes": "10 40 B9 03"},
+  {"atMs": 31269.4, "connection": 1, "bytes": "10 40 BA 03"},
+  {"atMs": 32266.6, "connection": 1, "bytes": "10 40 BE 03"},
+  {"atMs": 33264.3, "connection": 1, "bytes": "10 41 B8 03"},
+  {"atMs": 34260.0, "connection": 1, "bytes": "10 49 90 03 4E 03"},
+  {"atMs": 35256.2, "connection": 1, "bytes": "10 4B 32 03"},
+  {"atMs": 36254.7, "connection": 1, "bytes": "10 4B 2E 03"},
+  {"atMs": 37257.2, "connection": 1, "bytes": "10 49 4A 03"},
+  {"atMs": 38256.2, "connection": 1, "bytes": "10 45 76 03"},
+  {"atMs": 39253.4, "connection": 1, "bytes": "10 41 B6 03"},
+  {"atMs": 40249.9, "connection": 1, "bytes": "10 3B 0B 04"},
+  {"atMs": 41246.4, "connection": 1, "bytes": "10 3A 24 04"},
+  {"atMs": 42244.3, "connection": 1, "bytes": "10 39 2E 04"},
+  {"atMs": 43247.4, "connection": 1, "bytes": "10 3E DA 03"},
+  {"atMs": 44241.9, "connection": 1, "bytes": "10 49 9D 03 4F 03"},
+  {"atMs": 45240.5, "connection": 1, "bytes": "10 4B 32 03"},
+  {"atMs": 46238.0, "connection": 1, "bytes": "10 4A 41 03"},
+  {"atMs": 47241.3, "connection": 1, "bytes": "10 49 4D 03"},
+  {"atMs": 48241.6, "connection": 1, "bytes": "10 47 63 03"},
+  {"atMs": 49236.5, "connection": 1, "bytes": "10 41 AF 03"},
+  {"atMs": 50229.8, "connection": 1, "bytes": "10 3E E5 03"},
+  {"atMs": 57218.4, "connection": 2, "bytes": "10 4A 39 03"},
+  {"atMs": 58223.8, "connection": 2, "bytes": "10 47 67 03"},
+  {"atMs": 59213.4, "connection": 2, "bytes": "10 40 BB 03"},
+  {"atMs": 60216.8, "connection": 2, "bytes": "10 3C 03 04"},
+  {"atMs": 61211.5, "connection": 2, "bytes": "10 38 42 04"},
+  {"atMs": 62206.3, "connection": 2, "bytes": "10 39 3D 04"},
+  {"atMs": 63202.9, "connection": 2, "bytes": "10 3E DA 03"},
+  {"atMs": 64203.4, "connection": 2, "bytes": "10 48 A2 03 59 03"},
+  {"atMs": 65202.9, "connection": 2, "bytes": "10 48"},
+  {"atMs": 66193.7, "connection": 2, "bytes": "10 25 78 06"},
+  {"atMs": 67194.3, "connection": 2, "bytes": "10 4A 41 03"},
+  {"atMs": 68192.2, "connection": 2, "bytes": "10 45 7D 03"},
+  {"atMs": 69192.4, "connection": 2, "bytes": "10 41 AE 03"},
+  {"atMs": 70191.2, "connection": 2, "bytes": "10 3B 0D 04"},
+  {"atMs": 71186.2, "connection": 2, "bytes": "10 39 35 04"},
+  {"atMs": 72178.8, "connection": 2, "bytes": "10 39 33 04"},
+  {"atMs": 73183.0, "connection": 2, "bytes": "10 3D EA 03"},
+  {"atMs": 74175.8, "connection": 2, "bytes": "10 44 83 03"},
+  {"atMs": 75177.1, "connection": 2, "bytes": "10 4A 50 03 3F 03"},
+  {"atMs": 76174.4, "connection": 2, "bytes": "10 4C 2A 03"},
+  {"atMs": 77171.5, "connection": 2, "bytes": "10 49 4F 03"},
+  {"atMs": 78175.4, "connection": 2, "bytes": "10 45 76 03"},
+  {"atMs": 79172.0, "connection": 2, "bytes": "10 42 A8 03"},
+  {"atMs": 80163.7, "connection": 2, "bytes": "10 3C F8 03"},
+  {"atMs": 81166.0, "connection": 2, "bytes": "10 38 43 04"},
+  {"atMs": 82163.5, "connection": 2, "bytes": "10 3B 11 04"},
+  {"atMs": 83166.3, "connection": 2, "bytes": "10 3D EF 03"},
+  {"atMs": 84166.1, "connection": 2, "bytes": "10 42 9C 03"},
+  {"atMs": 85161.4, "connection": 2, "bytes": "10 4A 51 03 3E 03"},
+  {"atMs": 86158.9, "connection": 2, "bytes": "10 4A 3A 03"},
+  {"atMs": 87157.5, "connection": 2, "bytes": "10 48 54 03"},
+  {"atMs": 88152.6, "connection": 2, "bytes": "10 44 81 03"},
+  {"atMs": 89159.1, "connection": 2, "bytes": "10 41 B4 03"},
+  {"atMs": 90155.1, "connection": 2, "bytes": "10 3B 0B 04"},
+  {"atMs": 91152.3, "connection": 2, "bytes": "10 39 2E 04"},
+  {"atMs": 92156.8, "connection": 2, "bytes": "10 3A 2A 04"},
+  {"atMs": 93147.3, "connection": 2, "bytes": "10 3E E1 03"},
+  {"atMs": 94149.3, "connection": 2, "bytes": "10 44 82 03"},
+  {"atMs": 95147.9, "connection": 2, "bytes": "10 43 92 03"},
+  {"atMs": 96147.0, "connection": 2, "bytes": "10 45 86 03 7D 03"},
+  {"atMs": 97143.2, "connection": 2, "bytes": "10 43 9A 03"},
+  {"atMs": 98135.7, "connection": 2, "bytes": "10 42 A9 03"},
+  {"atMs": 99133.2, "connection": 2, "bytes": "10 42 9F 03"},
+  {"atMs": 100133.2, "connection": 2, "bytes": "10 41 AF 03"},
+  {"atMs": 101135.1, "connection": 2, "bytes": "10 3F C9 03"},
+  {"atMs": 102134.8, "connection": 2, "bytes": "10 40 C7 03"},
+  {"atMs": 103132.9, "connection": 2, "bytes": "10 42 A7 03"},
+  {"atMs": 104122.7, "connection": 2, "bytes": "10 43 91 03"},
+  {"atMs": 105121.5, "connection": 2, "bytes": "10 43 9B 03"},
+  {"atMs": 106123.6, "connection": 2, "bytes": "10 45 7B 03 7C 03"},
+  {"atMs": 107123.6, "connection": 2, "bytes": "10 44 8C 03"},
+  {"atMs": 108117.1, "connection": 2, "bytes": "10 42 9F 03"}
+ ],
+ "events": [
+  {"atMs": 4.2, "kind": "screen-kept"},
+  {"atMs": 71204.9, "kind": "hidden"},
+  {"atMs": 74011.3, "kind": "shown"},
+  {"atMs": 74019.8, "kind": "screen-kept"}
+ ],
+ "blocks": [
+  {
+   "id": "before",
+   "kind": "rest",
+   "startedAtMs": 0,
+   "endedAtMs": 30000.0,
+   "ended": "finished",
+   "outcomes": {
+    "packets": 30,
+    "refused": 1,
+    "received": 31,
+    "markedCount": 0,
+    "leftOutCount": 0,
+    "measures": {
+     "sdnnMs": 23.677827058429145,
+     "rmssdMs": 16.755356980895595,
+     "differencesOver50": 0,
+     "pnn50": 0.0,
+     "intervals": 31,
+     "differences": 29,
+     "runs": 2
+    },
+    "clock": {
+     "clockMs": 27953.899999999998,
+     "beatsMs": 27301.7578125
+    }
+   }
+  },
+  {
+   "id": "paced",
+   "kind": "paced",
+   "startedAtMs": 33250.4,
+   "endedAtMs": 93253.5,
+   "ended": "finished",
+   "phases": [
+    {"breath": 1, "phase": "in", "drawnAtMs": 33254.0},
+    {"breath": 1, "phase": "out", "drawnAtMs": 38254.2},
+    {"breath": 2, "phase": "in", "drawnAtMs": 43251.7},
+    {"breath": 2, "phase": "out", "drawnAtMs": 48254.1},
+    {"breath": 3, "phase": "in", "drawnAtMs": 53254.5},
+    {"breath": 3, "phase": "out", "drawnAtMs": 58252.9},
+    {"breath": 4, "phase": "in", "drawnAtMs": 63253.1},
+    {"breath": 4, "phase": "out", "drawnAtMs": 68251.7},
+    {"breath": 5, "phase": "in", "drawnAtMs": 73252.9},
+    {"breath": 5, "phase": "out", "drawnAtMs": 78252.8},
+    {"breath": 6, "phase": "in", "drawnAtMs": 83253.2},
+    {"breath": 6, "phase": "out", "drawnAtMs": 88251.1}
+   ],
+   "outcomes": {
+    "packets": 55,
+    "refused": 0,
+    "received": 59,
+    "markedCount": 1,
+    "leftOutCount": 1,
+    "measures": {
+     "sdnnMs": 88.76921788806219,
+     "rmssdMs": 55.03626991028215,
+     "differencesOver50": 24,
+     "pnn50": 42.857142857142854,
+     "intervals": 58,
+     "differences": 55,
+     "runs": 3
+    },
+    "clock": {
+     "clockMs": 52894.4,
+     "beatsMs": 52843.75
+    }
+   }
+  },
+  {
+   "id": "after",
+   "kind": "rest",
+   "startedAtMs": 96503.90000000001,
+   "endedAtMs": 108984.6,
+   "ended": "stopped",
+   "outcomes": {
+    "packets": 12,
+    "refused": 0,
+    "received": 13,
+    "markedCount": 0,
+    "leftOutCount": 0,
+    "measures": {
+     "sdnnMs": 23.42106169328357,
+     "rmssdMs": 18.934150894852653,
+     "differencesOver50": 0,
+     "pnn50": 0.0,
+     "intervals": 13,
+     "differences": 12,
+     "runs": 1
+    },
+    "clock": {
+     "clockMs": 10973.900000000009,
+     "beatsMs": 10871.09375
+    }
+   }
+  }
+ ]
+}

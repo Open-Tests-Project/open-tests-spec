@@ -1,0 +1,223 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Biofeedback protocol file (open-tests/biofeedback-protocol, version 1)",
+ "description": "A draft. The shape of a protocol file: which fields there are, of which kind, and the limits of single values. A file that this schema refuses is refused by every app. A file that it accepts can still be refused by an app, for what a schema cannot say: an id, a version or a name that holds nothing but spaces, two blocks with one id, a paced block shorter than one breath. Those are listed in ../cases/definition-cases.json. Fields this schema does not name are allowed and ignored. A whole number may be written with a fraction of zero (300.0).",
+ "type": "object",
+ "required": [
+  "format",
+  "formatVersion",
+  "id",
+  "version",
+  "name",
+  "license",
+  "sources",
+  "condition",
+  "bodyPosition",
+  "faults",
+  "blocks"
+ ],
+ "properties": {
+  "format": {
+   "const": "open-tests/biofeedback-protocol"
+  },
+  "formatVersion": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The same on every platform; saved with every session."
+  },
+  "version": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Changes whenever a protocol that has collected data changes."
+  },
+  "name": {
+   "type": "object",
+   "description": "The protocol's name, by language. At least one.",
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "license": {
+   "type": "string",
+   "description": "The licence of the file."
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Where the numbers of the protocol come from."
+  },
+  "condition": {
+   "enum": [
+    "pacer-only"
+   ],
+   "description": "What the person is given. pacer-only: the pacer, and nothing of their own heart while a block runs. It is the only condition version 1 has."
+  },
+  "bodyPosition": {
+   "enum": [
+    "sitting",
+    "reclining",
+    "lying",
+    "standing"
+   ],
+   "description": "The position the person is asked to keep for the whole session."
+  },
+  "sessionsPrescribed": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 1,
+   "maximum": 1000,
+   "description": "How many sessions the protocol asks of one person. Left out, or null, when it names no number."
+  },
+  "faults": {
+   "type": "object",
+   "description": "The numbers of the rules that mark intervals as faults and leave them out of the measures (../spec.md). All three are written in every file; the rules' own are 25, 2 and 7.",
+   "required": [
+    "share",
+    "spreads",
+    "nearerThan"
+   ],
+   "properties": {
+    "share": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100,
+     "description": "The share of the middle an interval must be further away than, in percent."
+    },
+    "spreads": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100,
+     "description": "How many times the spread an interval must be further from the pace around it."
+    },
+    "nearerThan": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000,
+     "description": "Two marks with fewer intervals than this between them are close."
+    }
+   }
+  },
+  "blocks": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 100,
+   "items": {
+    "$ref": "#/$defs/block"
+   },
+   "description": "What a session is made of, in the order it is run."
+  }
+ },
+ "$defs": {
+  "block": {
+   "type": "object",
+   "description": "A stretch of a session. rest: the heart is recorded and nothing is shown to follow. paced: a pacer is shown, and the heart is recorded.",
+   "required": [
+    "id",
+    "kind",
+    "seconds"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "The block's name in the files; no two blocks of a protocol have the same."
+    },
+    "kind": {
+     "enum": [
+      "rest",
+      "paced"
+     ]
+    },
+    "seconds": {
+     "type": "integer",
+     "minimum": 10,
+     "maximum": 3600,
+     "description": "How long the block lasts."
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The researcher's own word for the block (reading aloud, after the task). It changes nothing of what is shown or measured. Left out when there is none."
+    },
+    "pacer": {
+     "$ref": "#/$defs/pacer"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "paced"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "required": [
+       "pacer"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "rest"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "properties": {
+       "pacer": false
+      }
+     }
+    }
+   ]
+  },
+  "pacer": {
+   "type": "object",
+   "description": "The pace of a paced block. A breath is a breath in and a breath out, one after the other with no pause, and the block begins with a breath in.",
+   "required": [
+    "inMs",
+    "outMs",
+    "given"
+   ],
+   "properties": {
+    "inMs": {
+     "type": "integer",
+     "minimum": 1000,
+     "maximum": 30000,
+     "description": "How long a breath in lasts, in milliseconds."
+    },
+    "outMs": {
+     "type": "integer",
+     "minimum": 1000,
+     "maximum": 30000,
+     "description": "How long a breath out lasts, in milliseconds."
+    },
+    "given": {
+     "enum": [
+      "sight"
+     ],
+     "description": "How the pace is given to the person. sight: a shape that grows for the breath in and shrinks for the breath out, at a steady speed. It is the only way version 1 has."
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1801 @@
+{
+ "format": "open-tests/biofeedback-session-cases",
+ "formatVersion": 1,
+ "description": [
+  "Session files that must be refused when they are read, each with what is wrong with it, and files that must be accepted. A draft, as the format is.",
+  "A case is made from one of the sessions in ../sessions (\"base\", its name) by applying \"changes\" in order: {\"set\": pointer, \"to\": value} puts a value at a JSON Pointer (RFC 6901), creating the member or replacing what is there; {\"remove\": pointer} takes a member away. A case with \"text\" is that text, as the whole file.",
+  "\"problems\" is everything there is to find, in any order; none means the file is accepted. A problem has a \"code\" and the values that say where it is.",
+  "\"schema\" says what ../schema/biofeedback-session.schema.json alone makes of the file: \"accepts\", \"refuses\", or \"not JSON\". The schema never refuses a file that is accepted.",
+  "For \"unreadable\" only the code counts.",
+  "A session that is accepted says, for every block, what the rules of ../spec.md give for its packets. A measure that is not a count is the one worked out when it is within one part in a thousand million of it.",
+  "\"problems\" is what ../reference/reference_session.py finds, in its order."
+ ],
+ "codes": {
+  "unreadable": "Not JSON, or a field is missing or holds the wrong kind of value.",
+  "notABiofeedbackSession": "\"format\" is not open-tests/biofeedback-session. Value: format.",
+  "unsupportedVersion": "\"formatVersion\" is not 1. Value: version.",
+  "settingsRefused": "The protocol's id and version with the settings do not make a protocol that is accepted. Value: problems, as ../cases/definition-cases.json names them.",
+  "missingParticipant": "\"participant\" is empty or only spaces.",
+  "sessionNumberOutOfRange": "\"sessionNumber\" is not from 1 to 1000. Value: sessionNumber.",
+  "connectionsOutOfOrder": "The connections are not numbered from 1 in order, one is made before the one before it was lost, one is lost before it is made, or one that is not the last was never lost. Value: connection, the first that is out of order.",
+  "packetsOutOfOrder": "A packet arrives before the one before it. Value: packet, the place of the first that does, counted from 0.",
+  "unknownConnection": "A packet names a connection that is not among the connections. Value: packet, the place of the first.",
+  "packetOutsideItsConnection": "A packet arrives before its connection was made or after it was lost. Value: packet, the place of the first.",
+  "blocksNotOfTheProtocol": "The blocks that were run are not the first blocks of the settings, in their order and of their kinds.",
+  "blockAfterAStoppedOne": "A block follows one that was stopped. Value: block.",
+  "blockTimesOutOfOrder": "A block begins before the one before it ended, or ends before it begins. Value: block, the first.",
+  "phasesInARest": "A rest has phases. Value: block.",
+  "phasesOutOfOrder": "The phases of a paced block are not a breath in and its breath out in turn with the breaths counted from 1, or one is drawn before the one before it or outside the block. Value: block.",
+  "outcomesNotAsWorkedOut": "A block's outcomes are not what the rules give for the packets that arrived while it ran. Looked for only when nothing else is wrong. Values: block, and answer, the first that differs."
+ },
+ "cases": [
+  {
+   "name": "Not JSON",
+   "text": "hello",
+   "schema": "not JSON",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A list, not a session",
+   "text": "[]",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A protocol file, not a session",
+   "text": "{\"format\":\"open-tests/biofeedback-protocol\",\"formatVersion\":1}",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "notABiofeedbackSession",
+     "format": "open-tests/biofeedback-protocol"
+    }
+   ]
+  },
+  {
+   "name": "A later version of the format",
+   "text": "{\"format\":\"open-tests/biofeedback-session\",\"formatVersion\":2}",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unsupportedVersion",
+     "version": 2
+    }
+   ]
+  },
+  {
+   "name": "Nothing but the format and its version",
+   "text": "{\"format\":\"open-tests/biofeedback-session\",\"formatVersion\":1}",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The session as it is",
+   "base": "a-short-session",
+   "changes": [],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The session with trouble as it is",
+   "base": "a-session-with-trouble",
+   "changes": [],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A field the format does not name is ignored",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/room",
+     "to": "B12"
+    },
+    {
+     "set": "/blocks/0/note",
+     "to": "a door was shut"
+    },
+    {
+     "set": "/packets/0/rssi",
+     "to": -61
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The format is missing",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/format"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The version of the format is text",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/formatVersion",
+     "to": "1"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The id is not a UUID",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/id",
+     "to": "session-1"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The id is missing",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/id"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The participant code is empty",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/participant",
+     "to": ""
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "missingParticipant"
+    }
+   ]
+  },
+  {
+   "name": "The participant code is only spaces",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/participant",
+     "to": "  "
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "missingParticipant"
+    }
+   ]
+  },
+  {
+   "name": "The participant code is a number",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/participant",
+     "to": 14
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Session number nought",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sessionNumber",
+     "to": 0
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "sessionNumberOutOfRange",
+     "sessionNumber": 0
+    }
+   ]
+  },
+  {
+   "name": "Session number 1001",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sessionNumber",
+     "to": 1001
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "sessionNumberOutOfRange",
+     "sessionNumber": 1001
+    }
+   ]
+  },
+  {
+   "name": "Session number one and a half",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sessionNumber",
+     "to": 1.5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The session number written with a fraction of zero",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sessionNumber",
+     "to": 3.0
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The start without its milliseconds",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/startedAt",
+     "to": "2026-12-31T09:30:00Z"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The end in another time zone",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/finishedAt",
+     "to": "2026-12-31T10:32:09.510+01:00"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The hash of the protocol file in capitals",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/protocol/fileSHA256",
+     "to": "374C54059217A652D8F915FEC85275B6166AC07ADEAAE811819D01FE9FB5D210"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The protocol has no id",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/protocol/id",
+     "to": ""
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "settingsRefused",
+     "problems": [
+      {
+       "code": "missingID"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "The protocol's version is only spaces",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/protocol/version",
+     "to": " "
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "settingsRefused",
+     "problems": [
+      {
+       "code": "missingVersion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "A body position the protocol format does not name",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/settings/bodyPosition",
+     "to": "walking"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "settingsRefused",
+     "problems": [
+      {
+       "code": "unknownBodyPosition",
+       "bodyPosition": "walking"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "The numbers of the rules on faults are missing",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/settings/faults"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The sessions prescribed are left out of the settings",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/settings/sessionsPrescribed"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A paced block of the settings has no pacer",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/settings/blocks/1/pacer"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "settingsRefused",
+     "problems": [
+      {
+       "code": "pacedWithoutPacer",
+       "block": "paced"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "The sensor said nothing of itself",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sensor",
+     "to": {
+      "manufacturer": null,
+      "model": null,
+      "firmware": null
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The firmware is a number",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sensor/firmware",
+     "to": 5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The sensor is missing",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/sensor"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "What the browser says of itself",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/environment/userAgent",
+     "to": "Mozilla/5.0 (an example)"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The app has no name",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/environment/app",
+     "to": ""
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A battery at 101 percent",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/connections/0/batteryPercent",
+     "to": 101
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The battery is left out",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/connections/0/batteryPercent"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The battery is not known",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/connections/0/batteryPercent",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The first connection is numbered 2",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/connections/0/number",
+     "to": 2
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "connectionsOutOfOrder",
+     "connection": 2
+    },
+    {
+     "code": "unknownConnection",
+     "packet": 0
+    }
+   ]
+  },
+  {
+   "name": "The second connection is made before the first is lost",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/connections/1/connectedAtMs",
+     "to": 50000
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "connectionsOutOfOrder",
+     "connection": 2
+    }
+   ]
+  },
+  {
+   "name": "The first of two connections is never lost",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/connections/0/lostAtMs",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "connectionsOutOfOrder",
+     "connection": 1
+    }
+   ]
+  },
+  {
+   "name": "A connection lost before it is made",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/connections/1/lostAtMs",
+     "to": 40000
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "connectionsOutOfOrder",
+     "connection": 2
+    },
+    {
+     "code": "packetOutsideItsConnection",
+     "packet": 51
+    }
+   ]
+  },
+  {
+   "name": "A packet that arrives before the one before it",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/5/atMs",
+     "to": 3304.1
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "packetsOutOfOrder",
+     "packet": 5
+    }
+   ]
+  },
+  {
+   "name": "Two packets that arrive at the same moment",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/5/atMs",
+     "to": 4302.5
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A packet by a connection that is not there",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/3/connection",
+     "to": 2
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "unknownConnection",
+     "packet": 3
+    }
+   ]
+  },
+  {
+   "name": "A packet by a connection that was lost before it arrived",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/packets/51/connection",
+     "to": 1
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "packetOutsideItsConnection",
+     "packet": 51
+    }
+   ]
+  },
+  {
+   "name": "A packet that arrives before its connection is made",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/connections/1/connectedAtMs",
+     "to": 57219.4
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "packetOutsideItsConnection",
+     "packet": 51
+    }
+   ]
+  },
+  {
+   "name": "A packet numbered by connection nought",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/3/connection",
+     "to": 0
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Bytes in small letters",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/3/bytes",
+     "to": "10 41 ac 03"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Bytes with no space between",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/3/bytes",
+     "to": "1041AC03"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A packet that arrives before the session began",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/0/atMs",
+     "to": -5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A packet without its bytes",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/packets/3/bytes"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Something happened that the format does not name",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/events/0/kind",
+     "to": "asleep"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Nothing happened to the page",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/events",
+     "to": []
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "No block was run",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks",
+     "to": []
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Only the first block was run",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/blocks/2"
+    },
+    {
+     "remove": "/blocks/1"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The blocks in another order than the protocol's",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/0/id",
+     "to": "after"
+    },
+    {
+     "set": "/blocks/2/id",
+     "to": "before"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "blocksNotOfTheProtocol"
+    }
+   ]
+  },
+  {
+   "name": "A block of another kind than the protocol's",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/0/kind",
+     "to": "paced"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "blocksNotOfTheProtocol"
+    }
+   ]
+  },
+  {
+   "name": "A block the protocol does not have",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/2/id",
+     "to": "later"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "blocksNotOfTheProtocol"
+    }
+   ]
+  },
+  {
+   "name": "A block that begins before the one before it ended",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/startedAtMs",
+     "to": 29000
+    },
+    {
+     "set": "/blocks/1/phases",
+     "to": []
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "blockTimesOutOfOrder",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "A block that ends before it begins",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/2/endedAtMs",
+     "to": 90000
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "blockTimesOutOfOrder",
+     "block": "after"
+    }
+   ]
+  },
+  {
+   "name": "A block after one that was stopped",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/ended",
+     "to": "stopped"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "blockAfterAStoppedOne",
+     "block": "after"
+    }
+   ]
+  },
+  {
+   "name": "A block that ended in a way the format does not name",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/ended",
+     "to": "lost"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Breaths in a rest",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/0/phases",
+     "to": [
+      {
+       "breath": 1,
+       "phase": "in",
+       "drawnAtMs": 2.1
+      }
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "phasesInARest",
+     "block": "before"
+    }
+   ]
+  },
+  {
+   "name": "The first phase is a breath out",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases/0/phase",
+     "to": "out"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "phasesOutOfOrder",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "The breaths are counted from 2",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases/0/breath",
+     "to": 2
+    },
+    {
+     "set": "/blocks/1/phases/1/breath",
+     "to": 2
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "phasesOutOfOrder",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "A phase drawn before its block began",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases/0/drawnAtMs",
+     "to": 33000
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "phasesOutOfOrder",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "A phase drawn before the one before it",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases/3/drawnAtMs",
+     "to": 38251.2
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "phasesOutOfOrder",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "A phase that is neither a breath in nor a breath out",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases/0/phase",
+     "to": "hold"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A paced block with no phase written",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/blocks/1/phases"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A paced block stopped in its second breath in",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/blocks/1/phases",
+     "to": [
+      {
+       "breath": 1,
+       "phase": "in",
+       "drawnAtMs": 33254.0
+      },
+      {
+       "breath": 1,
+       "phase": "out",
+       "drawnAtMs": 38254.2
+      },
+      {
+       "breath": 2,
+       "phase": "in",
+       "drawnAtMs": 43251.7
+      }
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "One interval more received than the packets hold",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/0/outcomes/received",
+     "to": 33
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "before",
+     "answer": "received"
+    }
+   ]
+  },
+  {
+   "name": "An SDNN a hundredth of a millisecond away",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/outcomes/measures/sdnnMs",
+     "to": 89.92437961577423
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "paced",
+     "answer": "sdnnMs"
+    }
+   ]
+  },
+  {
+   "name": "An SDNN as another way of adding up gives it",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/outcomes/measures/sdnnMs",
+     "to": 89.91437961586415
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "An RMSSD that is not there",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/2/outcomes/measures/rmssdMs",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "after",
+     "answer": "rmssdMs"
+    }
+   ]
+  },
+  {
+   "name": "The beats add up to a millisecond more",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/2/outcomes/clock/beatsMs",
+     "to": 28314.4765625
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "after",
+     "answer": "beatsMs"
+    }
+   ]
+  },
+  {
+   "name": "An interval left out that the rules keep",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/blocks/0/outcomes/leftOutCount",
+     "to": 1
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "before",
+     "answer": "leftOutCount"
+    }
+   ]
+  },
+  {
+   "name": "No interval marked where the rules mark one",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/blocks/1/outcomes/markedCount",
+     "to": 0
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "paced",
+     "answer": "markedCount"
+    }
+   ]
+  },
+  {
+   "name": "The outcomes do not say how many packets were refused",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "remove": "/blocks/0/outcomes/refused"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "before",
+     "answer": "refused"
+    }
+   ]
+  },
+  {
+   "name": "A count written as text",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/0/outcomes/packets",
+     "to": "30"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "before",
+     "answer": "packets"
+    }
+   ]
+  },
+  {
+   "name": "A block without its outcomes",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/blocks/2/outcomes"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A count written with a fraction of zero",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/0/outcomes/packets",
+     "to": 30.0
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A count of one written as true",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/blocks/1/outcomes/markedCount",
+     "to": true
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "paced",
+     "answer": "markedCount"
+    }
+   ]
+  },
+  {
+   "name": "A measure that is there where the rules give none",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets",
+     "to": []
+    },
+    {
+     "set": "/blocks/0/outcomes",
+     "to": {
+      "packets": 0,
+      "refused": 0,
+      "received": 0,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": 0,
+       "rmssdMs": null,
+       "differencesOver50": 0,
+       "pnn50": null,
+       "intervals": 0,
+       "differences": 0,
+       "runs": 0
+      },
+      "clock": {
+       "clockMs": null,
+       "beatsMs": null
+      }
+     }
+    },
+    {
+     "set": "/blocks/1/outcomes",
+     "to": {
+      "packets": 0,
+      "refused": 0,
+      "received": 0,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": null,
+       "rmssdMs": null,
+       "differencesOver50": 0,
+       "pnn50": null,
+       "intervals": 0,
+       "differences": 0,
+       "runs": 0
+      },
+      "clock": {
+       "clockMs": null,
+       "beatsMs": null
+      }
+     }
+    },
+    {
+     "set": "/blocks/2/outcomes",
+     "to": {
+      "packets": 0,
+      "refused": 0,
+      "received": 0,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": null,
+       "rmssdMs": null,
+       "differencesOver50": 0,
+       "pnn50": null,
+       "intervals": 0,
+       "differences": 0,
+       "runs": 0
+      },
+      "clock": {
+       "clockMs": null,
+       "beatsMs": null
+      }
+     }
+    },
+    {
+     "set": "/blocks/0/outcomes/measures/sdnnMs",
+     "to": 0
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "before",
+     "answer": "sdnnMs"
+    }
+   ]
+  },
+  {
+   "name": "Session number 1000",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sessionNumber",
+     "to": 1000
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "What the browser says of itself is a number",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/environment/userAgent",
+     "to": 5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A packet changed and the outcomes left as they were",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/40/bytes",
+     "to": "10 42 00 04"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "outcomesNotAsWorkedOut",
+     "block": "paced",
+     "answer": "sdnnMs"
+    }
+   ]
+  },
+  {
+   "name": "The rules on faults with a study's own numbers",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/settings/faults",
+     "to": {
+      "share": 5,
+      "spreads": 1,
+      "nearerThan": 3
+     }
+    },
+    {
+     "set": "/blocks/1/outcomes",
+     "to": {
+      "packets": 55,
+      "refused": 0,
+      "received": 59,
+      "markedCount": 14,
+      "leftOutCount": 15,
+      "measures": {
+       "sdnnMs": 82.43722021065219,
+       "rmssdMs": 52.55089236574864,
+       "differencesOver50": 14,
+       "pnn50": 35.0,
+       "intervals": 44,
+       "differences": 39,
+       "runs": 5
+      },
+      "clock": {
+       "clockMs": 52894.4,
+       "beatsMs": 52843.75
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A packet that arrives as a block begins is the block's",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/32/atMs",
+     "to": 33250.4
+    },
+    {
+     "set": "/blocks/1/outcomes",
+     "to": {
+      "packets": 62,
+      "refused": 0,
+      "received": 68,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": 89.3694107242617,
+       "rmssdMs": 52.669149520335786,
+       "differencesOver50": 26,
+       "pnn50": 38.23529411764706,
+       "intervals": 68,
+       "differences": 67,
+       "runs": 1
+      },
+      "clock": {
+       "clockMs": 59881.4,
+       "beatsMs": 60950.1953125
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A packet that arrives as a block ends is not the block's",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/29/atMs",
+     "to": 30000.0
+    },
+    {
+     "set": "/blocks/0/outcomes",
+     "to": {
+      "packets": 29,
+      "refused": 0,
+      "received": 31,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": 23.657376513572135,
+       "rmssdMs": 18.76084755659154,
+       "differencesOver50": 0,
+       "pnn50": 0.0,
+       "intervals": 31,
+       "differences": 30,
+       "runs": 1
+      },
+      "clock": {
+       "clockMs": 26951.100000000002,
+       "beatsMs": 27316.40625
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "An empty packet in a block",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/40/bytes",
+     "to": ""
+    },
+    {
+     "set": "/blocks/1/outcomes",
+     "to": {
+      "packets": 61,
+      "refused": 1,
+      "received": 66,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": 89.95786343934016,
+       "rmssdMs": 52.39973916978929,
+       "differencesOver50": 24,
+       "pnn50": 36.92307692307692,
+       "intervals": 66,
+       "differences": 64,
+       "runs": 2
+      },
+      "clock": {
+       "clockMs": 59879.100000000006,
+       "beatsMs": 59023.4375
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A packet with flags that are not in use",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/40/bytes",
+     "to": "90 42 C5 03"
+    },
+    {
+     "set": "/blocks/1/outcomes",
+     "to": {
+      "packets": 61,
+      "refused": 1,
+      "received": 66,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": 89.95786343934016,
+       "rmssdMs": 52.39973916978929,
+       "differencesOver50": 24,
+       "pnn50": 36.92307692307692,
+       "intervals": 66,
+       "differences": 64,
+       "runs": 2
+      },
+      "clock": {
+       "clockMs": 59879.100000000006,
+       "beatsMs": 59023.4375
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A packet that says it holds no interval",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets/40/bytes",
+     "to": "00 42"
+    },
+    {
+     "set": "/blocks/1/outcomes",
+     "to": {
+      "packets": 61,
+      "refused": 0,
+      "received": 66,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": 89.95786343934016,
+       "rmssdMs": 54.80434803920583,
+       "differencesOver50": 25,
+       "pnn50": 37.878787878787875,
+       "intervals": 66,
+       "differences": 65,
+       "runs": 1
+      },
+      "clock": {
+       "clockMs": 59879.100000000006,
+       "beatsMs": 59023.4375
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "No packet came",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/packets",
+     "to": []
+    },
+    {
+     "set": "/blocks/0/outcomes",
+     "to": {
+      "packets": 0,
+      "refused": 0,
+      "received": 0,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": null,
+       "rmssdMs": null,
+       "differencesOver50": 0,
+       "pnn50": null,
+       "intervals": 0,
+       "differences": 0,
+       "runs": 0
+      },
+      "clock": {
+       "clockMs": null,
+       "beatsMs": null
+      }
+     }
+    },
+    {
+     "set": "/blocks/1/outcomes",
+     "to": {
+      "packets": 0,
+      "refused": 0,
+      "received": 0,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": null,
+       "rmssdMs": null,
+       "differencesOver50": 0,
+       "pnn50": null,
+       "intervals": 0,
+       "differences": 0,
+       "runs": 0
+      },
+      "clock": {
+       "clockMs": null,
+       "beatsMs": null
+      }
+     }
+    },
+    {
+     "set": "/blocks/2/outcomes",
+     "to": {
+      "packets": 0,
+      "refused": 0,
+      "received": 0,
+      "markedCount": 0,
+      "leftOutCount": 0,
+      "measures": {
+       "sdnnMs": null,
+       "rmssdMs": null,
+       "differencesOver50": 0,
+       "pnn50": null,
+       "intervals": 0,
+       "differences": 0,
+       "runs": 0
+      },
+      "clock": {
+       "clockMs": null,
+       "beatsMs": null
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A packet refused as the connection comes back",
+   "base": "a-session-with-trouble",
+   "changes": [
+    {
+     "set": "/packets/51/bytes",
+     "to": "10"
+    },
+    {
+     "set": "/blocks/1/outcomes",
+     "to": {
+      "packets": 55,
+      "refused": 1,
+      "received": 58,
+      "markedCount": 1,
+      "leftOutCount": 1,
+      "measures": {
+       "sdnnMs": 88.37880821372075,
+       "rmssdMs": 55.206100450702166,
+       "differencesOver50": 24,
+       "pnn50": 43.63636363636363,
+       "intervals": 57,
+       "differences": 54,
+       "runs": 3
+      },
+      "clock": {
+       "clockMs": 51889.0,
+       "beatsMs": 51993.1640625
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  }
+ ]
+}

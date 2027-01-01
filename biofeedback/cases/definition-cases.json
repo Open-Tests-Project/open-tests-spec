@@ -1,0 +1,2476 @@
+{
+ "format": "open-tests/biofeedback-protocol-cases",
+ "formatVersion": 1,
+ "description": [
+  "Protocol files that an app must refuse, each with what is wrong with it, and files that it must accept. A draft, as the format is.",
+  "A case is made from the file in ../definitions (\"base\", its id) or one in ../examples (\"base\", examples/ and its name) by applying \"changes\" in order: {\"set\": pointer, \"to\": value} puts a value at a JSON Pointer (RFC 6901), creating the member or replacing what is there; {\"remove\": pointer} takes a member away. A case with \"text\" is that text, as the whole file.",
+  "\"problems\" is everything the app has to find, in any order; none means the file is accepted. A problem has a \"code\" and the values that say where it is. What an app shows the researcher for each code is its own text.",
+  "\"schema\" says what ../schema/biofeedback-protocol.schema.json alone makes of the file: \"accepts\", \"refuses\", or \"not JSON\". The schema never refuses a file that an app accepts.",
+  "For \"unreadable\" only the code counts: how the app words what it could not read is its own.",
+  "An id, a version and a name are empty when they hold nothing but spaces. A space is a tab, a space of any width (the characters Unicode calls space separators) or a zero-width space (U+200B). Two block ids that differ only in how an accented letter is stored (one character, or a letter and its accent) are the same id: they are compared in the Unicode form NFC.",
+  "\"problems\" is what ../reference/reference_definition.py finds, in its order."
+ ],
+ "codes": {
+  "unreadable": "Not JSON, or a field is missing or holds the wrong kind of value.",
+  "notABiofeedbackProtocol": "\"format\" is not open-tests/biofeedback-protocol. Value: format.",
+  "unsupportedVersion": "\"formatVersion\" is not 1. Value: version.",
+  "missingID": "\"id\" is empty or only spaces.",
+  "missingVersion": "\"version\" is empty or only spaces.",
+  "missingName": "\"name\" has no language, or a name is empty or only spaces. Value: language, when it is one name.",
+  "unknownCondition": "\"condition\" is not one the format has. Value: condition.",
+  "unknownBodyPosition": "\"bodyPosition\" is not one the format has. Value: bodyPosition.",
+  "sessionsOutOfRange": "\"sessionsPrescribed\" is not from 1 to 1000. Value: sessions.",
+  "faultNumberOutOfRange": "A number of the rules on faults is outside what the rules take: the share from 1 to 100, the spreads from 1 to 100, nearerThan from 1 to 1000. Values: number, value.",
+  "noBlocks": "\"blocks\" is empty.",
+  "tooManyBlocks": "There are more than 100 blocks. Value: blocks.",
+  "missingBlockID": "A block's id is empty or only spaces.",
+  "repeatedBlock": "Two blocks have the same id. Value: block.",
+  "unknownKind": "A block's kind is not one the format has. Values: block, kind.",
+  "secondsOutOfRange": "A block does not last from 10 to 3600 seconds. Values: block, seconds.",
+  "pacedWithoutPacer": "A paced block has no pacer. Value: block.",
+  "restWithPacer": "A rest has a pacer. Value: block.",
+  "unknownWayGiven": "A pacer is given in a way the format does not have. Values: block, given.",
+  "breathOutOfRange": "A breath in or a breath out does not last from 1000 to 30000 milliseconds. Values: block, part (inMs or outMs), ms.",
+  "shorterThanABreath": "A paced block is shorter than one breath in and one breath out. Value: block."
+ },
+ "cases": [
+  {
+   "name": "Not JSON",
+   "text": "hello",
+   "schema": "not JSON",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A list, not a protocol",
+   "text": "[]",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A test file of another kind",
+   "text": "{\"format\":\"open-tests/iat-definition\",\"formatVersion\":1}",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "notABiofeedbackProtocol",
+     "format": "open-tests/iat-definition"
+    }
+   ]
+  },
+  {
+   "name": "A saved session, not a protocol",
+   "text": "{\"format\":\"open-tests/biofeedback-session\",\"formatVersion\":1}",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "notABiofeedbackProtocol",
+     "format": "open-tests/biofeedback-session"
+    }
+   ]
+  },
+  {
+   "name": "A later version of the format",
+   "text": "{\"format\":\"open-tests/biofeedback-protocol\",\"formatVersion\":2}",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unsupportedVersion",
+     "version": 2
+    }
+   ]
+  },
+  {
+   "name": "Nothing but the format and its version",
+   "text": "{\"format\":\"open-tests/biofeedback-protocol\",\"formatVersion\":1}",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The protocol as it is",
+   "base": "paced-breathing-six",
+   "changes": [],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The example with a rest before and after",
+   "base": "examples/rest-paced-rest",
+   "changes": [],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The short example",
+   "base": "examples/a-short-session",
+   "changes": [],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The format is missing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "remove": "/format"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The version of the format is text",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/formatVersion",
+     "to": "1"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The version of the format written with a fraction of zero",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/formatVersion",
+     "to": 1.0
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A field the format does not name is ignored",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/room",
+     "to": "B12"
+    },
+    {
+     "set": "/blocks/0/note",
+     "to": "lights dimmed"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The id is empty",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/id",
+     "to": ""
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "missingID"
+    }
+   ]
+  },
+  {
+   "name": "The id is only spaces",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/id",
+     "to": "  ​"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "missingID"
+    }
+   ]
+  },
+  {
+   "name": "The id is a number",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/id",
+     "to": 6
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The version is only spaces",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/version",
+     "to": "\t"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "missingVersion"
+    }
+   ]
+  },
+  {
+   "name": "The name is in no language",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/name",
+     "to": {}
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "missingName"
+    }
+   ]
+  },
+  {
+   "name": "A name is only spaces",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/name/it",
+     "to": " "
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "missingName",
+     "language": "it"
+    }
+   ]
+  },
+  {
+   "name": "The name is text, not a name for each language",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/name",
+     "to": "Paced breathing"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The licence is missing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "remove": "/license"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The sources are one text, not a list",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/sources",
+     "to": "Lehrer and Gevirtz 2014"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "No sources",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/sources",
+     "to": []
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A condition version 1 does not have",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/condition",
+     "to": "feedback"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unknownCondition",
+     "condition": "feedback"
+    }
+   ]
+  },
+  {
+   "name": "The condition is missing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "remove": "/condition"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A body position the format does not name",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/bodyPosition",
+     "to": "supine"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unknownBodyPosition",
+     "bodyPosition": "supine"
+    }
+   ]
+  },
+  {
+   "name": "The body position is missing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "remove": "/bodyPosition"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Each of the four body positions",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/bodyPosition",
+     "to": "lying"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "Standing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/bodyPosition",
+     "to": "standing"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "No number of sessions is prescribed: the field is null",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/sessionsPrescribed",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "No number of sessions is prescribed: the field is left out",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "remove": "/sessionsPrescribed"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The sessions prescribed written with a fraction of zero",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/sessionsPrescribed",
+     "to": 12.0
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "No session prescribed",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/sessionsPrescribed",
+     "to": 0
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "sessionsOutOfRange",
+     "sessions": 0
+    }
+   ]
+  },
+  {
+   "name": "More sessions prescribed than 1000",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/sessionsPrescribed",
+     "to": 1001
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "sessionsOutOfRange",
+     "sessions": 1001
+    }
+   ]
+  },
+  {
+   "name": "One session and a half",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/sessionsPrescribed",
+     "to": 1.5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The numbers of the rules on faults are missing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "remove": "/faults"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "One number of the rules on faults is missing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "remove": "/faults/nearerThan"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A share of nothing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults/share",
+     "to": 0
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "faultNumberOutOfRange",
+     "number": "share",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "A share of more than the whole",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults/share",
+     "to": 101
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "faultNumberOutOfRange",
+     "number": "share",
+     "value": 101
+    }
+   ]
+  },
+  {
+   "name": "The spreads as text",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults/spreads",
+     "to": "2"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "No spread",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults/spreads",
+     "to": 0
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "faultNumberOutOfRange",
+     "number": "spreads",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "Marks are never close",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults/nearerThan",
+     "to": 0
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "faultNumberOutOfRange",
+     "number": "nearerThan",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "The largest numbers of the rules on faults",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults",
+     "to": {
+      "share": 100,
+      "spreads": 100,
+      "nearerThan": 1000
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "Numbers of the rules on faults of a study's own",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults",
+     "to": {
+      "share": 20.0,
+      "spreads": 3,
+      "nearerThan": 5
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "No block",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/blocks",
+     "to": []
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "noBlocks"
+    }
+   ]
+  },
+  {
+   "name": "The blocks are missing",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "remove": "/blocks"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A hundred blocks",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/blocks",
+     "to": [
+      {
+       "id": "rest-0",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-1",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-2",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-3",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-4",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-5",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-6",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-7",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-8",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-9",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-10",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-11",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-12",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-13",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-14",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-15",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-16",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-17",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-18",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-19",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-20",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-21",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-22",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-23",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-24",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-25",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-26",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-27",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-28",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-29",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-30",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-31",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-32",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-33",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-34",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-35",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-36",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-37",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-38",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-39",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-40",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-41",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-42",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-43",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-44",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-45",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-46",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-47",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-48",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-49",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-50",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-51",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-52",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-53",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-54",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-55",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-56",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-57",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-58",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-59",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-60",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-61",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-62",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-63",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-64",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-65",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-66",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-67",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-68",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-69",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-70",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-71",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-72",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-73",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-74",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-75",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-76",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-77",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-78",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-79",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-80",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-81",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-82",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-83",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-84",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-85",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-86",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-87",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-88",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-89",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-90",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-91",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-92",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-93",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-94",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-95",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-96",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-97",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-98",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-99",
+       "kind": "rest",
+       "seconds": 10
+      }
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A hundred blocks and one",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/blocks",
+     "to": [
+      {
+       "id": "rest-0",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-1",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-2",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-3",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-4",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-5",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-6",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-7",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-8",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-9",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-10",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-11",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-12",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-13",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-14",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-15",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-16",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-17",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-18",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-19",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-20",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-21",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-22",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-23",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-24",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-25",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-26",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-27",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-28",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-29",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-30",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-31",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-32",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-33",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-34",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-35",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-36",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-37",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-38",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-39",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-40",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-41",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-42",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-43",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-44",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-45",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-46",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-47",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-48",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-49",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-50",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-51",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-52",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-53",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-54",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-55",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-56",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-57",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-58",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-59",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-60",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-61",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-62",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-63",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-64",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-65",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-66",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-67",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-68",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-69",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-70",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-71",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-72",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-73",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-74",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-75",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-76",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-77",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-78",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-79",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-80",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-81",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-82",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-83",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-84",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-85",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-86",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-87",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-88",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-89",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-90",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-91",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-92",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-93",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-94",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-95",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-96",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-97",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-98",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-99",
+       "kind": "rest",
+       "seconds": 10
+      },
+      {
+       "id": "rest-100",
+       "kind": "rest",
+       "seconds": 10
+      }
+     ]
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "tooManyBlocks",
+     "blocks": 101
+    }
+   ]
+  },
+  {
+   "name": "Two blocks with one id",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/2/id",
+     "to": "before"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "repeatedBlock",
+     "block": "before"
+    }
+   ]
+  },
+  {
+   "name": "Two block ids that differ only in how an accented letter is stored",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/id",
+     "to": "après"
+    },
+    {
+     "set": "/blocks/2/id",
+     "to": "après"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "repeatedBlock",
+     "block": "après"
+    }
+   ]
+  },
+  {
+   "name": "Two block ids that differ in their capitals are two ids",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/2/id",
+     "to": "Before"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A block id that is only spaces",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/id",
+     "to": " "
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "missingBlockID"
+    }
+   ]
+  },
+  {
+   "name": "A block without an id",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "remove": "/blocks/0/id"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A kind of block the format does not name",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/2/kind",
+     "to": "task"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unknownKind",
+     "block": "after",
+     "kind": "task"
+    }
+   ]
+  },
+  {
+   "name": "A block of nine seconds",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/seconds",
+     "to": 9
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "secondsOutOfRange",
+     "block": "before",
+     "seconds": 9
+    }
+   ]
+  },
+  {
+   "name": "A block of ten seconds",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/seconds",
+     "to": 10
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A block of an hour",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/seconds",
+     "to": 3600
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A block of an hour and a second",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/seconds",
+     "to": 3601
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "secondsOutOfRange",
+     "block": "before",
+     "seconds": 3601
+    }
+   ]
+  },
+  {
+   "name": "A block of half a second more",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/seconds",
+     "to": 300.5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The seconds as text",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/seconds",
+     "to": "300"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A paced block without a pacer",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "remove": "/blocks/1/pacer"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "pacedWithoutPacer",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "A paced block whose pacer is null",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/pacer",
+     "to": null
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "pacedWithoutPacer",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "A rest with a pacer",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/pacer",
+     "to": {
+      "inMs": 5000,
+      "outMs": 5000,
+      "given": "sight"
+     }
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "restWithPacer",
+     "block": "before"
+    }
+   ]
+  },
+  {
+   "name": "A breath in of less than a second",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/pacer/inMs",
+     "to": 999
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "breathOutOfRange",
+     "block": "paced",
+     "part": "inMs",
+     "ms": 999
+    }
+   ]
+  },
+  {
+   "name": "A breath out of more than thirty seconds",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/pacer/outMs",
+     "to": 30001
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "breathOutOfRange",
+     "block": "paced",
+     "part": "outMs",
+     "ms": 30001
+    }
+   ]
+  },
+  {
+   "name": "The shortest and the longest breath",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/pacer/inMs",
+     "to": 1000
+    },
+    {
+     "set": "/blocks/1/pacer/outMs",
+     "to": 30000
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A breath in of a fraction of a millisecond",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/pacer/inMs",
+     "to": 4000.5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The pacer has no breath out",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "remove": "/blocks/1/pacer/outMs"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A pacer given by sound, which version 1 does not have",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/pacer/given",
+     "to": "sound"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unknownWayGiven",
+     "block": "paced",
+     "given": "sound"
+    }
+   ]
+  },
+  {
+   "name": "A paced block shorter than one breath",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/seconds",
+     "to": 10
+    },
+    {
+     "set": "/blocks/1/pacer",
+     "to": {
+      "inMs": 6000,
+      "outMs": 6000,
+      "given": "sight"
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "shorterThanABreath",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "A paced block of exactly one breath",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/seconds",
+     "to": 10
+    },
+    {
+     "set": "/blocks/1/pacer",
+     "to": {
+      "inMs": 4000,
+      "outMs": 6000,
+      "given": "sight"
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A paced block that ends in the middle of a breath is accepted",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/seconds",
+     "to": 303
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A breath too long is not also a block shorter than a breath",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/seconds",
+     "to": 10
+    },
+    {
+     "set": "/blocks/1/pacer/outMs",
+     "to": 40000
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "breathOutOfRange",
+     "block": "paced",
+     "part": "outMs",
+     "ms": 40000
+    }
+   ]
+  },
+  {
+   "name": "A label that is null",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/2/label",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A label that is empty",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/2/label",
+     "to": ""
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A label that is a number",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/2/label",
+     "to": 2
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "Two paced blocks at two paces, with a rest between",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/2",
+     "to": {
+      "id": "paced-slower",
+      "kind": "paced",
+      "seconds": 300,
+      "pacer": {
+       "inMs": 5000,
+       "outMs": 7000,
+       "given": "sight"
+      }
+     }
+    },
+    {
+     "set": "/blocks/3",
+     "to": {
+      "id": "after",
+      "kind": "rest",
+      "seconds": 120
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "Several things wrong at once",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/id",
+     "to": " "
+    },
+    {
+     "set": "/bodyPosition",
+     "to": "walking"
+    },
+    {
+     "set": "/faults/share",
+     "to": 0
+    },
+    {
+     "set": "/blocks/0/seconds",
+     "to": 5
+    },
+    {
+     "set": "/blocks/1/pacer/inMs",
+     "to": 500
+    },
+    {
+     "set": "/blocks/2/id",
+     "to": "paced"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "missingID"
+    },
+    {
+     "code": "unknownBodyPosition",
+     "bodyPosition": "walking"
+    },
+    {
+     "code": "faultNumberOutOfRange",
+     "number": "share",
+     "value": 0
+    },
+    {
+     "code": "secondsOutOfRange",
+     "block": "before",
+     "seconds": 5
+    },
+    {
+     "code": "breathOutOfRange",
+     "block": "paced",
+     "part": "inMs",
+     "ms": 500
+    },
+    {
+     "code": "repeatedBlock",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "The format is a number",
+   "text": "{\"format\":5,\"formatVersion\":1}",
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A thousand sessions prescribed",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/sessionsPrescribed",
+     "to": 1000
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A hundred and one spreads",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults/spreads",
+     "to": 101
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "faultNumberOutOfRange",
+     "number": "spreads",
+     "value": 101
+    }
+   ]
+  },
+  {
+   "name": "Marks are close when nearer than 1001",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/faults/nearerThan",
+     "to": 1001
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "faultNumberOutOfRange",
+     "number": "nearerThan",
+     "value": 1001
+    }
+   ]
+  },
+  {
+   "name": "The seconds are true",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/seconds",
+     "to": true
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A name is a number",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/name/it",
+     "to": 6
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A source is a number",
+   "base": "paced-breathing-six",
+   "changes": [
+    {
+     "set": "/sources/0",
+     "to": 2014
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "A block of a kind the format does not name is asked nothing else",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/2/kind",
+     "to": "task"
+    },
+    {
+     "set": "/blocks/2/seconds",
+     "to": 5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unknownKind",
+     "block": "after",
+     "kind": "task"
+    }
+   ]
+  },
+  {
+   "name": "A paced block too short to be a block is not also shorter than a breath",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/1/seconds",
+     "to": 5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "secondsOutOfRange",
+     "block": "paced",
+     "seconds": 5
+    }
+   ]
+  },
+  {
+   "name": "Two block ids that differ only in how an accented letter is stored, the other way round",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/id",
+     "to": "après"
+    },
+    {
+     "set": "/blocks/2/id",
+     "to": "après"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "repeatedBlock",
+     "block": "après"
+    }
+   ]
+  },
+  {
+   "name": "A block with no id that is also too short",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/id",
+     "to": " "
+    },
+    {
+     "set": "/blocks/0/seconds",
+     "to": 5
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "missingBlockID"
+    },
+    {
+     "code": "secondsOutOfRange",
+     "block": " ",
+     "seconds": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "format": "open-tests/biofeedback-protocol",
+ "formatVersion": 1,
+ "id": "paced-breathing-six",
+ "version": "0.1.0",
+ "name": {
+  "en": "Paced breathing, six breaths a minute",
+  "it": "Respiro guidato, sei respiri al minuto"
+ },
+ "license": "MIT",
+ "sources": [
+  "Six breaths a minute is the pace most studies of slow breathing with heart-rate feedback use as a fixed pace (Lehrer and Gevirtz 2014, https://doi.org/10.3389/fpsyg.2014.00756).",
+  "Five seconds in and five out with no pause, for five minutes, was decided for this project on 30 December 2026 as a plain first pace. It follows no published procedure: several ask for a longer breath out.",
+  "The numbers of the rules on faults are the rules' own (../spec.md)."
+ ],
+ "condition": "pacer-only",
+ "bodyPosition": "sitting",
+ "faults": {
+  "share": 25,
+  "spreads": 2,
+  "nearerThan": 7
+ },
+ "blocks": [
+  {
+   "id": "paced",
+   "kind": "paced",
+   "seconds": 300,
+   "pacer": {
+    "inMs": 5000,
+    "outMs": 5000,
+    "given": "sight"
+   }
+  }
+ ]
+}
