@@ -2471,6 +2471,23 @@
      "seconds": 5
     }
    ]
+  },
+  {
+   "name": "A rest whose pacer is null",
+   "base": "examples/rest-paced-rest",
+   "changes": [
+    {
+     "set": "/blocks/0/pacer",
+     "to": null
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "restWithPacer",
+     "block": "before"
+    }
+   ]
   }
  ]
 }

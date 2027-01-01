@@ -284,9 +284,11 @@ def problems(session):
             if phases:
                 found.append({"code": "phasesInARest", "block": block["id"]})
             continue
-        # A breath in, then its breath out, the breaths counted from 1, each drawn after the one before and inside the block.
-        in_order = all(phase["breath"] == place // 2 + 1 and phase["phase"] == ("in", "out")[place % 2]
-                       for place, phase in enumerate(phases))
+        # The breaths are counted from 1, a breath in comes before its breath out, and each phase is later in
+        # the block than the one before, drawn after it and inside the block. A phase that was not drawn, the
+        # page being out of sight, is not written: a phase may be missing, and none is there twice.
+        turns = [(phase["breath"], ("in", "out").index(phase["phase"])) for phase in phases]
+        in_order = all(breath >= 1 for breath, _ in turns) and all(earlier < later for earlier, later in zip(turns, turns[1:]))
         in_time = all(block["startedAtMs"] <= phase["drawnAtMs"] <= block["endedAtMs"] for phase in phases) and all(
             earlier["drawnAtMs"] <= later["drawnAtMs"] for earlier, later in zip(phases, phases[1:]))
         if not in_order or not in_time:

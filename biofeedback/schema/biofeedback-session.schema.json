@@ -298,7 +298,7 @@
      },
      "phases": {
       "type": "array",
-      "description": "In a paced block, each breath in and each breath out the pacer began: when it was first drawn.",
+      "description": "In a paced block, each breath in and each breath out the pacer began, in order: when it was first drawn. A phase that was not drawn, the page being out of sight, is not written.",
       "items": {
        "type": "object",
        "required": [

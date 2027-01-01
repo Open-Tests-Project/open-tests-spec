@@ -25,7 +25,7 @@
   "blockAfterAStoppedOne": "A block follows one that was stopped. Value: block.",
   "blockTimesOutOfOrder": "A block begins before the one before it ended, or ends before it begins. Value: block, the first.",
   "phasesInARest": "A rest has phases. Value: block.",
-  "phasesOutOfOrder": "The phases of a paced block are not a breath in and its breath out in turn with the breaths counted from 1, or one is drawn before the one before it or outside the block. Value: block.",
+  "phasesOutOfOrder": "The phases of a paced block are not in their turn: the breaths counted from 1, a breath in before its breath out, each phase later in the block than the one before. Or one is drawn before the one before it, or outside the block. A phase may be missing. Value: block.",
   "outcomesNotAsWorkedOut": "A block's outcomes are not what the rules give for the packets that arrived while it ran. Looked for only when nothing else is wrong. Values: block, and answer, the first that differs."
  },
  "cases": [
@@ -894,6 +894,64 @@
    ]
   },
   {
+   "name": "More blocks were run than the protocol has",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/3",
+     "to": {
+      "id": "again",
+      "kind": "rest",
+      "startedAtMs": 130000,
+      "endedAtMs": 131000,
+      "ended": "finished",
+      "outcomes": {
+       "packets": 30,
+       "refused": 0,
+       "received": 32,
+       "markedCount": 0,
+       "leftOutCount": 0,
+       "measures": {
+        "sdnnMs": 23.357439198599987,
+        "rmssdMs": 18.969524352534943,
+        "differencesOver50": 0,
+        "pnn50": 0.0,
+        "intervals": 32,
+        "differences": 31,
+        "runs": 1
+       },
+       "clock": {
+        "clockMs": 27946.3,
+        "beatsMs": 28239.2578125
+       }
+      }
+     }
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "blocksNotOfTheProtocol"
+    }
+   ]
+  },
+  {
+   "name": "A block that was run has no id",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/0/id",
+     "to": ""
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
    "name": "A block the protocol does not have",
    "base": "a-short-session",
    "changes": [
@@ -1004,7 +1062,7 @@
    ]
   },
   {
-   "name": "The first phase is a breath out",
+   "name": "The same breath out twice",
    "base": "a-short-session",
    "changes": [
     {
@@ -1021,7 +1079,28 @@
    ]
   },
   {
-   "name": "The breaths are counted from 2",
+   "name": "A breath out before its breath in",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases/0/phase",
+     "to": "out"
+    },
+    {
+     "set": "/blocks/1/phases/1/phase",
+     "to": "in"
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "phasesOutOfOrder",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "The second breath before the first",
    "base": "a-short-session",
    "changes": [
     {
@@ -1038,6 +1117,145 @@
     {
      "code": "phasesOutOfOrder",
      "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "The breath out of the first breath after the breath in of the second",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases/0/breath",
+     "to": 2
+    }
+   ],
+   "schema": "accepts",
+   "problems": [
+    {
+     "code": "phasesOutOfOrder",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "The breaths are counted from nought",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases/0/breath",
+     "to": 0
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "phasesOutOfOrder",
+     "block": "paced"
+    }
+   ]
+  },
+  {
+   "name": "The first breath in was not drawn",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/blocks/1/phases/0"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "Two breaths were not drawn, the page being out of sight",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/blocks/1/phases/5"
+    },
+    {
+     "remove": "/blocks/1/phases/4"
+    },
+    {
+     "remove": "/blocks/1/phases/3"
+    },
+    {
+     "remove": "/blocks/1/phases/2"
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The breaths begin at the third",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/blocks/1/phases",
+     "to": [
+      {
+       "breath": 3,
+       "phase": "in",
+       "drawnAtMs": 53253.7
+      },
+      {
+       "breath": 3,
+       "phase": "out",
+       "drawnAtMs": 58251.9
+      },
+      {
+       "breath": 4,
+       "phase": "in",
+       "drawnAtMs": 63251.6
+      },
+      {
+       "breath": 4,
+       "phase": "out",
+       "drawnAtMs": 68251.3
+      },
+      {
+       "breath": 5,
+       "phase": "in",
+       "drawnAtMs": 73254.0
+      },
+      {
+       "breath": 5,
+       "phase": "out",
+       "drawnAtMs": 78254.1
+      },
+      {
+       "breath": 6,
+       "phase": "in",
+       "drawnAtMs": 83253.4
+      },
+      {
+       "breath": 6,
+       "phase": "out",
+       "drawnAtMs": 88252.0
+      }
+     ]
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "A block of the settings has its seconds as text",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/settings/blocks/0/seconds",
+     "to": "30"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "settingsRefused",
+     "problems": [
+      {
+       "code": "unreadable"
+      }
+     ]
     }
    ]
   },

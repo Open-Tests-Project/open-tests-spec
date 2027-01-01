@@ -1239,7 +1239,7 @@ short enough for its saved session to be read by eye.
 
 ### The cases
 
-`cases/definition-cases.json` has 89 files, 65 to refuse, each with the
+`cases/definition-cases.json` has 90 files, 66 to refuse, each with the
 code of what is wrong with it, and what the schema alone makes of it.
 `reference/reference_definition.py` finds the same; `scripts/check_cases.py`
 holds the cases to the schema and to the reference.
@@ -1276,7 +1276,10 @@ A **block that was run** has the `id` and the `kind` of the protocol's
 block, when it began and ended, whether it `ended` because its time was
 over (`finished`) or because it was `stopped`, and its `outcomes`. A paced
 block has its `phases` as well: each breath in and each breath out the
-pacer began, and when it was first drawn. The blocks are the protocol's
+pacer began, and when it was first drawn. A phase that was not drawn, the
+page being out of sight, is not written: the breaths are counted from the
+start of the block whether they were drawn or not, so a phase can be
+missing, and none is there twice or out of its turn. The blocks are the protocol's
 first ones, in its order; there are fewer than the protocol has when the
 session was stopped, and no block follows one that was stopped.
 
@@ -1347,13 +1350,14 @@ session in which nothing went wrong. In the other a packet came cut short,
 the strap missed a beat, the connection was lost for five seconds in the
 paced block, the page went out of sight, and the last block was stopped.
 
-`cases/session-file-cases.json` has 93 files made from the two, 69 to
+`cases/session-file-cases.json` has 102 files made from the two, 75 to
 refuse, with the code of what is wrong: connections, packets, blocks or
 phases out of order, blocks that are not the protocol's, settings that
 make no protocol, outcomes that are not what the packets give. Among the
-24 to accept are a packet that arrives as a block begins (the block's)
-and one that arrives as it ends (not the block's), an empty packet, and a
-session in which no packet came.
+27 to accept are a packet that arrives as a block begins (the block's)
+and one that arrives as it ends (not the block's), an empty packet, a
+block with breaths that were not drawn, and a session in which no packet
+came.
 
 `reference/reference_session.py` works the outcomes out and finds what
 does not hold together. `scripts/check_cases.py` holds the two sessions
