@@ -5,7 +5,7 @@
   "Sets of records, each with the spatiotemporal index it gives or why it is refused. They are the rule of ../spec.md, \"The index of a set of records\", as cases.",
   "A record is one repetition, as the values of one signal from its start to its end, evenly spaced in time. \"settings\" holds the five settings of the rule, and every case states all five: \"points\", \"firstPoint\", \"step\", \"order\" and \"divisor\". The usual settings are 1000, 20, 20, \"time-first\" and \"one-less\"; many cases take 10 points so that they can be followed by hand.",
   "\"records\" in what a case gives is how many records there were, \"deviations\" the standard deviation across the records at each point that was taken, in order, and \"index\" their sum.",
-  "The count is exact. A deviation and the index are right when they differ from the ones written here by less than a thousand-millionth (0.000000001); where nothing differs they are written as this reference finds them, which is 0 or a number far smaller than that.",
+  "The count is exact. A deviation is right when it differs from the one written here by less than a thousand-millionth (0.000000001), and the index when it differs by less than a thousand-millionth for each deviation that is added in it; where nothing differs they are written as this reference finds them, which is 0 or a number far smaller than that.",
   "The records are made up: none is a recording of a person."
  ],
  "cases": [

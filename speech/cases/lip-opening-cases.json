@@ -1,0 +1,2909 @@
+{
+ "format": "open-tests/lip-opening-cases",
+ "formatVersion": 1,
+ "description": [
+  "Pictures, each with the opening of the lips it gives or why it is refused. They are the rule of ../spec.md, \"The opening of the lips in one picture\", as cases.",
+  "\"picture\" is the width and the height of a picture in picture elements and four points of a face in it: \"upper\" on the upper lip, \"lower\" on the lower lip, and \"left\" and \"right\", two points that do not move when a person speaks and are the measure of the face. A point is three numbers: how far across the picture it is as a share of the width, how far down as a share of the height, and how deep, in the measure of the width. \"settings\" holds the one setting of the rule, which every case states: \"depth\", \"left-out\" or \"counted\".",
+  "\"opening\" in what a case gives is how far apart the lip points are, in measures of the face; \"lips\" and \"face\" are the two distances in picture elements.",
+  "A number is right when it differs from the one written here by less than a thousand-millionth (0.000000001), or by less than a thousand-millionth of itself where that is more.",
+  "The pictures are made up: none is a picture of a person."
+ ],
+ "cases": [
+  {
+   "name": "A square picture: lips a tenth of it apart, the measure of the face a fifth: the opening is a half",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 99.99999999999997,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "The same points in a picture of 1280 by 720: a share of the height is fewer picture elements than a share of the width",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1280,
+    "height": 720,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.28125,
+    "lips": 71.99999999999999,
+    "face": 255.99999999999994
+   }
+  },
+  {
+   "name": "The same points in a picture that is higher than wide, 720 by 1280",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 720,
+    "height": 1280,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.8888888888888888,
+    "lips": 127.99999999999997,
+    "face": 143.99999999999997
+   }
+  },
+  {
+   "name": "Closed lips: the two lip points are the same, and the opening is 0",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.5,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.0,
+    "lips": 0.0,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "Lips 30 across and 40 down apart are 50 apart: the opening is a half of a face of 100",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.53,
+     0.54,
+     0
+    ],
+    "left": [
+     0.45,
+     0.4,
+     0
+    ],
+    "right": [
+     0.55,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5000000000000003,
+    "lips": 50.00000000000004,
+    "face": 100.00000000000003
+   }
+  },
+  {
+   "name": "A face twice as near: every distance doubles and the opening stays a half",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.4,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.3,
+     0.2,
+     0
+    ],
+    "right": [
+     0.7,
+     0.2,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.49999999999999994,
+    "lips": 199.99999999999994,
+    "face": 399.99999999999994
+   }
+  },
+  {
+   "name": "The head leant 30 degrees to one side: the opening stays a half, to the sixth digit the points are written with",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.45,
+     0.586603,
+     0
+    ],
+    "left": [
+     0.463397,
+     0.363397,
+     0
+    ],
+    "right": [
+     0.636603,
+     0.463397,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.49999999999999994,
+    "lips": 100.00039804420778,
+    "face": 200.0007960884156
+   }
+  },
+  {
+   "name": "The face moved to a corner of the picture: the opening stays a half",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.125,
+     0.125,
+     0
+    ],
+    "lower": [
+     0.125,
+     0.25,
+     0
+    ],
+    "left": [
+     0.0,
+     0.0,
+     0
+    ],
+    "right": [
+     0.25,
+     0.0,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 125.0,
+    "face": 250.0
+   }
+  },
+  {
+   "name": "Points that lie outside the picture are points all the same",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     1.0625,
+     -0.125,
+     0
+    ],
+    "lower": [
+     1.0625,
+     0.0,
+     0
+    ],
+    "left": [
+     0.9375,
+     -0.25,
+     0
+    ],
+    "right": [
+     1.1875,
+     -0.25,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 125.0,
+    "face": 250.0
+   }
+  },
+  {
+   "name": "The measure of the face given right to left: a distance has no direction",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.6,
+     0.4,
+     0
+    ],
+    "right": [
+     0.4,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 99.99999999999997,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "The lower lip given first: a distance has no direction",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.6,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.5,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 99.99999999999997,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "The lower lip further from the camera than the upper, the depth left out: the opening is a half",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0.05
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 99.99999999999997,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "The same picture with the depth counted: the lips are 100 down and 50 deep apart",
+   "settings": {
+    "depth": "counted"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0.05
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5590169943749475,
+    "lips": 111.80339887498945,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "The head turned, one corner of the eyes nearer than the other, the depth left out",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     -0.1
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0.1
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 99.99999999999997,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "The same picture with the depth counted: the measure of the face is longer and the opening smaller",
+   "settings": {
+    "depth": "counted"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     -0.1
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0.1
+    ]
+   },
+   "gives": {
+    "opening": 0.35355339059327373,
+    "lips": 99.99999999999997,
+    "face": 282.84271247461896
+   }
+  },
+  {
+   "name": "The depth is in the measure of the width: in a picture of 1280 by 720 a depth of 0.05 is 64 picture elements",
+   "settings": {
+    "depth": "counted"
+   },
+   "picture": {
+    "width": 1280,
+    "height": 720,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0.05
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.3762998305872593,
+    "lips": 96.33275663033835,
+    "face": 255.99999999999994
+   }
+  },
+  {
+   "name": "The depth counted where no point is deeper than another: as with the depth left out",
+   "settings": {
+    "depth": "counted"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 99.99999999999997,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "The two points of the face differ only in depth, and the depth is counted: the face measures 200",
+   "settings": {
+    "depth": "counted"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.5,
+     0.4,
+     -0.1
+    ],
+    "right": [
+     0.5,
+     0.4,
+     0.1
+    ]
+   },
+   "gives": {
+    "opening": 0.49999999999999983,
+    "lips": 99.99999999999997,
+    "face": 200.0
+   }
+  },
+  {
+   "name": "The two points of the face differ only in depth, and the depth is left out: no measure of the face",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.5,
+     0.4,
+     -0.1
+    ],
+    "right": [
+     0.5,
+     0.4,
+     0.1
+    ]
+   },
+   "refused": "no-size"
+  },
+  {
+   "name": "Points as a tracker might give them, lips a little open",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1280,
+    "height": 720,
+    "upper": [
+     0.50213,
+     0.61841,
+     -0.03127
+    ],
+    "lower": [
+     0.50304,
+     0.69512,
+     -0.02418
+    ],
+    "left": [
+     0.43876,
+     0.41023,
+     0.00672
+    ],
+    "right": [
+     0.56491,
+     0.40877,
+     0.00731
+    ]
+   },
+   "gives": {
+    "opening": 0.34211696494084565,
+    "lips": 55.24348117633424,
+    "face": 161.4754216759938
+   }
+  },
+  {
+   "name": "The same points with the depth counted",
+   "settings": {
+    "depth": "counted"
+   },
+   "picture": {
+    "width": 1280,
+    "height": 720,
+    "upper": [
+     0.50213,
+     0.61841,
+     -0.03127
+    ],
+    "lower": [
+     0.50304,
+     0.69512,
+     -0.02418
+    ],
+    "left": [
+     0.43876,
+     0.41023,
+     0.00672
+    ],
+    "right": [
+     0.56491,
+     0.40877,
+     0.00731
+    ]
+   },
+   "gives": {
+    "opening": 0.34669875159921093,
+    "lips": 55.98393937121606,
+    "face": 161.47718765348873
+   }
+  },
+  {
+   "name": "Points as a tracker might give them, lips closed",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1280,
+    "height": 720,
+    "upper": [
+     0.50188,
+     0.63902,
+     -0.03301
+    ],
+    "lower": [
+     0.50251,
+     0.68117,
+     -0.02894
+    ],
+    "left": [
+     0.43902,
+     0.41108,
+     0.00655
+    ],
+    "right": [
+     0.56502,
+     0.40951,
+     0.00702
+    ]
+   },
+   "gives": {
+    "opening": 0.188231437168856,
+    "lips": 30.35871184619006,
+    "face": 161.28396139777809
+   }
+  },
+  {
+   "name": "A small face far from the camera in a large picture",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 3840,
+    "height": 2160,
+    "upper": [
+     0.70112,
+     0.30415,
+     -0.004
+    ],
+    "lower": [
+     0.70121,
+     0.31288,
+     -0.003
+    ],
+    "left": [
+     0.69402,
+     0.28411,
+     0.001
+    ],
+    "right": [
+     0.70836,
+     0.28397,
+     0.001
+    ]
+   },
+   "gives": {
+    "opening": 0.3424948127544283,
+    "lips": 18.85996674440338,
+    "face": 55.06643032846789
+   }
+  },
+  {
+   "name": "A face that measures one picture element, and no less: not refused, and an opening far above 1",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1024,
+    "height": 1024,
+    "upper": [
+     0.5,
+     0.25,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.75,
+     0
+    ],
+    "left": [
+     0.5,
+     0.5,
+     0
+    ],
+    "right": [
+     0.5009765625,
+     0.5,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 512.0,
+    "lips": 512.0,
+    "face": 1.0
+   }
+  },
+  {
+   "name": "A face that measures half a picture element: none",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1024,
+    "height": 1024,
+    "upper": [
+     0.5,
+     0.25,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.75,
+     0
+    ],
+    "left": [
+     0.5,
+     0.5,
+     0
+    ],
+    "right": [
+     0.50048828125,
+     0.5,
+     0
+    ]
+   },
+   "refused": "no-size"
+  },
+  {
+   "name": "A face that measures a picture element less a 1024th of one: none",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1024,
+    "height": 1024,
+    "upper": [
+     0.5,
+     0.25,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.75,
+     0
+    ],
+    "left": [
+     0.5,
+     0.5,
+     0
+    ],
+    "right": [
+     0.5009756088256836,
+     0.5,
+     0
+    ]
+   },
+   "refused": "no-size"
+  },
+  {
+   "name": "A face that measures one picture element down and none across",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1024,
+    "height": 512,
+    "upper": [
+     0.5,
+     0.25,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.75,
+     0
+    ],
+    "left": [
+     0.5,
+     0.5,
+     0
+    ],
+    "right": [
+     0.5,
+     0.501953125,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 256.0,
+    "lips": 256.0,
+    "face": 1.0
+   }
+  },
+  {
+   "name": "The two points of the face are the same point",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.4,
+     0.4,
+     0
+    ]
+   },
+   "refused": "no-size"
+  },
+  {
+   "name": "The two points of the face are the same point, and the depth is counted",
+   "settings": {
+    "depth": "counted"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.4,
+     0.4,
+     0
+    ]
+   },
+   "refused": "no-size"
+  },
+  {
+   "name": "Numbers of a point as far from zero as they may be, 10 and -10",
+   "settings": {
+    "depth": "counted"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     10,
+     10,
+     10
+    ],
+    "lower": [
+     -10,
+     -10,
+     -10
+    ],
+    "left": [
+     -10,
+     10,
+     -10
+    ],
+    "right": [
+     10,
+     -10,
+     10
+    ]
+   },
+   "gives": {
+    "opening": 1.0,
+    "lips": 34641.016151377546,
+    "face": 34641.016151377546
+   }
+  },
+  {
+   "name": "The largest picture there may be, 100000 by 100000",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 100000,
+    "height": 100000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 9999.999999999998,
+    "face": 19999.999999999996
+   }
+  },
+  {
+   "name": "The smallest picture there may be, 1 by 1, with a face as wide as the numbers allow",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1,
+    "height": 1,
+    "upper": [
+     0,
+     0,
+     0
+    ],
+    "lower": [
+     0,
+     4,
+     0
+    ],
+    "left": [
+     -8,
+     0,
+     0
+    ],
+    "right": [
+     8,
+     0,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.25,
+    "lips": 4.0,
+    "face": 16.0
+   }
+  },
+  {
+   "name": "A picture one picture element high",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.0005,
+    "lips": 0.09999999999999998,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "Lips that are apart by less than any picture element can show: 1e-300 of the height",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.5,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.0,
+    "lips": 0.0,
+    "face": 199.99999999999994
+   }
+  },
+  {
+   "name": "Points close together far from the corner the numbers start at: the digits between them are kept",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 100000,
+    "height": 100000,
+    "upper": [
+     9.00001,
+     9.00001,
+     0
+    ],
+    "lower": [
+     9.00001,
+     9.00003,
+     0
+    ],
+    "left": [
+     9.0,
+     9.0,
+     0
+    ],
+    "right": [
+     9.00004,
+     9.0,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5000000000222045,
+    "lips": 2.0000000001019203,
+    "face": 4.000000000026205
+   }
+  },
+  {
+   "name": "A number of a point written without a fraction is a number",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0,
+     0,
+     0
+    ],
+    "lower": [
+     0,
+     1,
+     0
+    ],
+    "left": [
+     0,
+     0,
+     0
+    ],
+    "right": [
+     1,
+     0,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 1.0,
+    "lips": 1000.0,
+    "face": 1000.0
+   }
+  },
+  {
+   "name": "No settings at all",
+   "settings": null,
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "settings"
+  },
+  {
+   "name": "The settings are a list",
+   "settings": [
+    "left-out"
+   ],
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "settings"
+  },
+  {
+   "name": "The settings are a list that holds the word depth",
+   "settings": [
+    "depth"
+   ],
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "settings"
+  },
+  {
+   "name": "The settings lack the depth",
+   "settings": {},
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "settings"
+  },
+  {
+   "name": "The settings hold a thing more",
+   "settings": {
+    "depth": "left-out",
+    "points": 4
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "settings"
+  },
+  {
+   "name": "The depth is a word the rule does not know",
+   "settings": {
+    "depth": "flat"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "depth"
+  },
+  {
+   "name": "The depth is true",
+   "settings": {
+    "depth": true
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "depth"
+  },
+  {
+   "name": "The depth is not given a value",
+   "settings": {
+    "depth": null
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "depth"
+  },
+  {
+   "name": "No picture at all",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": null,
+   "refused": "picture"
+  },
+  {
+   "name": "The picture is a list",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": [
+    1000,
+    1000
+   ],
+   "refused": "picture"
+  },
+  {
+   "name": "The picture is a list of the six names",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": [
+    "width",
+    "height",
+    "upper",
+    "lower",
+    "left",
+    "right"
+   ],
+   "refused": "picture"
+  },
+  {
+   "name": "The picture lacks its width",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "picture"
+  },
+  {
+   "name": "The picture lacks its height",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "picture"
+  },
+  {
+   "name": "The picture lacks its upper",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "picture"
+  },
+  {
+   "name": "The picture lacks its lower",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "picture"
+  },
+  {
+   "name": "The picture lacks its left",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "picture"
+  },
+  {
+   "name": "The picture lacks its right",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ]
+   },
+   "refused": "picture"
+  },
+  {
+   "name": "The picture holds a thing more",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ],
+    "nose": [
+     0.5,
+     0.45,
+     0
+    ]
+   },
+   "refused": "picture"
+  },
+  {
+   "name": "The width is 0",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 0,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The width is below 0",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": -1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The width is 100001",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 100001,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The width is written with a fraction, 1000.0",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000.0,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The width is a text",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": "1000",
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The width is true",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": true,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The width is not given a value",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": null,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The height is 0",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 0,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The height is below 0",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": -1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The height is 100001",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 100001,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The height is written with a fraction, 1000.0",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000.0,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The height is a text",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": "1000",
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The height is true",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": true,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The height is not given a value",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": null,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The upper point has two numbers",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The lower point has two numbers",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.5
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The left point has two numbers",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.5,
+     0.5
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The right point has two numbers",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.5,
+     0.5
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A point has four numbers",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0,
+     1
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A point is not a list",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": {
+     "x": 0.5,
+     "y": 0.6,
+     "z": 0
+    },
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A point is not given a value",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": null,
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A number of a point is a text",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     "0.4",
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A number of a point is true",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     true
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A number of a point is not given a value",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     null,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The first number of a point is 10.5, further from zero than 10",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     10.5,
+     0.6,
+     0.0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The first number of a point is -10.5, further from zero than 10",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     -10.5,
+     0.6,
+     0.0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The second number of a point is 10.5, further from zero than 10",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     10.5,
+     0.0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The second number of a point is -10.5, further from zero than 10",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     -10.5,
+     0.0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The third number of a point is 10.5, further from zero than 10",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     10.5
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The third number of a point is -10.5, further from zero than 10",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     -10.5
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The depth of a point is further from zero than 10, and the depth is left out: refused all the same",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     11
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A number of a point is the next number after 10 that a computer can hold",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     10.000000000000002,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A number of a point is the next number before -10 that a computer can hold",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     -10.000000000000002,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "The settings are looked at before the picture",
+   "settings": {},
+   "picture": null,
+   "refused": "settings"
+  },
+  {
+   "name": "The depth is looked at before the picture",
+   "settings": {
+    "depth": "flat"
+   },
+   "picture": null,
+   "refused": "depth"
+  },
+  {
+   "name": "Whether the picture has its parts is looked at before its size",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 0,
+    "height": 1000,
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "picture"
+  },
+  {
+   "name": "The width is looked at before the height",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 0,
+    "height": 1000.5,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The size is looked at before the points",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 0,
+    "upper": [
+     0.5
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "refused": "size"
+  },
+  {
+   "name": "The points are looked at before whether the face has a measure",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.4,
+     0.4,
+     0
+    ]
+   },
+   "refused": "point"
+  },
+  {
+   "name": "A fault in the last point is found though the face has no measure",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.4,
+     0.4,
+     11
+    ]
+   },
+   "refused": "point"
+  }
+ ]
+}

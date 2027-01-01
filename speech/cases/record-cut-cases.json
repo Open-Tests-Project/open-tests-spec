@@ -5,7 +5,7 @@
   "Recordings with two marks, each with the record that lies between the marks or why it is refused. They are the rule of ../spec.md, \"The record between two marks\", as cases.",
   "\"samples\" is the recording: each sample is the time it was taken at, in milliseconds, and its value, the earliest first. \"startMs\" and \"endMs\" are the two marks. \"settings\" holds the two settings of the rule, and every case states both: \"values\", how many values the record gets, and \"longestGapMs\", how far apart two samples may be where the record lies between them. The usual settings are 1000 and 50; most cases take a few values so that they can be followed by hand.",
   "\"values\" in what a case gives is the record, \"durationMs\" the time from the first mark to the second, and \"samples\" how many samples of the recording lie from the first mark to the second, the marks counted in.",
-  "The count is exact. A value and the duration are right when they differ from the ones written here by less than a thousand-millionth (0.000000001).",
+  "The count is exact. A value is right when it differs from the one written here by less than a thousand-millionth (0.000000001) of the largest distance from zero among the recording's values, or of 1 where that is smaller. The duration is right when it differs by less than a thousand-millionth of itself, or of a millisecond where it is shorter than one.",
   "The recordings are made up: none is a recording of a person."
  ],
  "cases": [

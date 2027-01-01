@@ -2056,6 +2056,163 @@ def check_record_cuts(folder):
     return wrong
 
 
+def check_lip_openings(folder):
+    """The opening of the lips in one picture, when the folder has the cases."""
+    path = folder / "cases" / "lip-opening-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_lip_opening")
+    # Said here and not taken from the reference.
+    reasons = ("settings", "depth", "picture", "size", "point", "no-size")
+    near_enough = fractions.Fraction(1, 10 ** 9)
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/lip-opening-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/lip-opening-cases.json is not a file of pictures with four points, "
+              "format \"open-tests/lip-opening-cases\", version 1")
+        return 1
+
+    def a_number(value):
+        return type(value) is int or (type(value) is float and math.isfinite(value))
+
+    def squared(settings, picture, one, other):
+        # How far apart two points are, in picture elements and squared, as an
+        # exact fraction: no root is taken here.
+        (x, y, z), (u, v, w) = ([fractions.Fraction(number) for number in picture[name]] for name in (one, other))
+        across, down = (x - u) * picture["width"], (y - v) * picture["height"]
+        deep = (z - w) * picture["width"] if settings["depth"] == "counted" else 0
+        return across ** 2 + down ** 2 + deep ** 2
+
+    def refused_by_the_rule(settings, picture):
+        # The refusals of spec.md in the order the words give them.
+        if not isinstance(settings, dict) or sorted(settings) != ["depth"]:
+            return "settings"
+        if not isinstance(settings["depth"], str) or settings["depth"] not in ("left-out", "counted"):
+            return "depth"
+        if not isinstance(picture, dict) or sorted(picture) != ["height", "left", "lower", "right", "upper", "width"]:
+            return "picture"
+        if type(picture["width"]) is not int or picture["width"] < 1 or picture["width"] > 100000:
+            return "size"
+        if type(picture["height"]) is not int or picture["height"] < 1 or picture["height"] > 100000:
+            return "size"
+        for name in ("upper", "lower", "left", "right"):
+            point = picture[name]
+            if not isinstance(point, list) or len(point) != 3:
+                return "point"
+            if any(not a_number(number) or abs(number) > 10 for number in point):
+                return "point"
+        # Shorter than one picture element: its square is less than 1.
+        if squared(settings, picture, "left", "right") < 1:
+            return "no-size"
+        return None
+
+    def root(number):
+        # The root of an exact fraction to thirty digits after the point, by whole numbers alone.
+        return fractions.Fraction(math.isqrt(number.numerator * 10 ** 60 // number.denominator), 10 ** 30)
+
+    def opening_by_the_rule(settings, picture):
+        # The rule of spec.md a second time and another way: the two distances
+        # squared are exact fractions, the opening is the root of one over the
+        # other, and no root is divided by a root.
+        lips, face = squared(settings, picture, "upper", "lower"), squared(settings, picture, "left", "right")
+        return {"opening": root(lips / face), "lips": root(lips), "face": root(face)}
+
+    def apart(written, found):
+        # Where what is written is not what is found: each number to a
+        # thousand-millionth, or to a thousand-millionth of itself where that is more.
+        if not isinstance(written, dict) or set(written) != {"opening", "lips", "face"}:
+            return "it does not have the three answers"
+        for name in ("opening", "lips", "face"):
+            worked_out = fractions.Fraction(found[name])
+            if not a_number(written[name]) or abs(fractions.Fraction(written[name]) - worked_out) > near_enough * max(1, worked_out):
+                return f"{name} is {json.dumps(written[name])}, worked out {float(worked_out)}"
+        return None
+
+    parts = {"name", "settings", "picture"}
+    # What the cases have to show besides every reason.
+    shown = dict.fromkeys((
+        "closed lips, with an opening of 0",
+        "an opening above 1",
+        "a face that measures one picture element and no less",
+        "a point outside the picture",
+    ), False)
+    # A picture's openings by the depth, to see that the setting is shown to move the answer.
+    by_depth = {}
+    sides = set()
+    wrong, names, refused, seen = 0, set(), 0, set()
+    for case in cases["cases"]:
+        faults = []
+        if not isinstance(case, dict) or not isinstance(case.get("name"), str):
+            wrong += 1
+            print(f"{folder.name}: a picture with four points has no name")
+            continue
+        if case["name"] in names:
+            faults.append("two cases have this name")
+        names.add(case["name"])
+        if set(case) not in (parts | {"gives"}, parts | {"refused"}):
+            faults.append("a case has its name, its settings, its picture and what it gives or why it is refused")
+        else:
+            asked = (case["settings"], case["picture"])
+            reason = refused_by_the_rule(*asked)
+            by_reference = reference.refusal(*asked)
+            if by_reference != reason:
+                faults.append(f"the rule says {json.dumps(reason)} and the reference {json.dumps(by_reference)}")
+            elif reason:
+                refused += 1
+                seen.add(reason)
+                if case.get("refused") != reason:
+                    faults.append(f"it is refused as {json.dumps(reason)}, and the case says {json.dumps(case.get('refused'))}")
+            elif "gives" not in case:
+                faults.append("it is not refused")
+            else:
+                for who, answer in (("the rule", opening_by_the_rule(*asked)), ("the reference", reference.opening(*asked))):
+                    fault = apart(case["gives"], answer)
+                    if fault:
+                        faults.append(f"by {who} {fault}")
+                if not faults:
+                    picture, gives = case["picture"], case["gives"]
+                    shown["closed lips, with an opening of 0"] |= gives["opening"] == 0
+                    shown["an opening above 1"] |= gives["opening"] > 1
+                    shown["a face that measures one picture element and no less"] |= gives["face"] == 1
+                    shown["a point outside the picture"] |= any(
+                        not 0 <= number <= 1 for name in ("upper", "lower", "left", "right") for number in picture[name][:2])
+                    by_depth.setdefault(json.dumps(picture, sort_keys=True), {})[case["settings"]["depth"]] = gives["opening"]
+                    sides.add("wider" if picture["width"] > picture["height"] else
+                              "higher" if picture["width"] < picture["height"] else "square")
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: picture with four points \"{case['name']}\": " + "; ".join(faults))
+
+    # Every reason has a case, and so has what the cases have to show.
+    for reason in reasons:
+        if reason not in seen:
+            wrong += 1
+            print(f"{folder.name}: no picture with four points is refused as \"{reason}\"")
+    shown["the same picture with the depth left out and counted, and a smaller and a larger opening for it"] = (
+        any(len(both) == 2 and both["counted"] < both["left-out"] for both in by_depth.values())
+        and any(len(both) == 2 and both["counted"] > both["left-out"] for both in by_depth.values()))
+    shown["a picture wider than high, one higher than wide and a square one"] = sides == {"wider", "higher", "square"}
+    for what, seen_once in shown.items():
+        if not seen_once:
+            wrong += 1
+            print(f"{folder.name}: no picture with four points has {what}")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = json.dumps(cases, indent=1, ensure_ascii=False) + "\n" == text
+    except (KeyError, TypeError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/lip-opening-cases.json is not as reference/reference_lip_opening.py writes it")
+    print(f"{folder.name}: {len(cases['cases'])} pictures with four points "
+          f"({len(cases['cases']) - refused} with an opening, {refused} refused), {wrong} wrong")
+    return wrong
+
+
 def difference(expected, found, where=""):
     """The first place where two JSON values differ, or nothing."""
     if isinstance(expected, dict) and isinstance(found, dict):
@@ -2407,6 +2564,7 @@ def main():
             wrong += check_recording_measures(folder)
             wrong += check_beats_against_clock(folder)
             wrong += check_session_files(folder)
+            wrong += check_lip_openings(folder)
             wrong += check_record_cuts(folder)
             wrong += check_spatiotemporal_index(folder)
     if not found:

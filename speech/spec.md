@@ -1,11 +1,13 @@
 # Speech: how alike the repetitions of a phrase are
 
-**A draft, begun on 1 January 2027.** Two rules so far, both of that day
-and both changed the same day after a second reading found records they
-allowed and could not work out, each with a reference and cases: the spatiotemporal index of a set of
-records that are already cut, and the record that lies between two marks
-in a recording. Where the marks come from, how a signal is filtered, and
-how a camera or a microphone gives a signal at all are not written yet.
+**A draft, begun on 1 January 2027.** Three rules so far, all of that
+day, each with a reference and cases: the spatiotemporal index of a set
+of records that are already cut, the record that lies between two marks
+in a recording, and the opening of the lips in one picture of a camera.
+The first two were changed the same day after a second reading found
+records they allowed and could not work out. Where the marks come from,
+how a signal is filtered, and how a microphone gives a signal are not
+written yet.
 Nothing that is published follows this yet, and no app measures it. The
 section "Not settled" at the end lists what can still change.
 
@@ -31,8 +33,10 @@ cases in `cases/` and a reference in Python in `reference/`, written apart
 from any app.
 
 The rules are written in the order they were decided, which is not the
-order they are used in. A recording is cut into records first ("The record
-between two marks"), and the index is taken from the records after.
+order they are used in. A camera's pictures each give one value first
+("The opening of the lips in one picture"); the values with their times
+are a recording, which is cut into records ("The record between two
+marks"); and the index is taken from the records last.
 
 ## The index of a set of records
 
@@ -529,6 +533,248 @@ looked for among the samples from the last one at or before the first
 mark to the first one at or after the second, and so are two samples that
 are too close.
 
+## The opening of the lips in one picture
+
+A camera gives pictures, and a program that follows faces gives, for each
+picture, points of the face it found: the corner of an eye, the middle of
+the upper lip. This rule makes one number of one picture: how far apart
+the lips are. The numbers of all the pictures, each with the time its
+picture was taken at, are the recording that the rule above cuts.
+
+A **picture** is its width and its height in picture elements and four
+**points**:
+
+| Point | What it is |
+|---|---|
+| `upper` | a point on the upper lip |
+| `lower` | a point on the lower lip |
+| `left`, `right` | two points of the face that do not move when a person speaks: the **measure of the face** |
+
+A point is three numbers, as the programs that follow faces give them:
+how far across the picture it lies, as a share of the width; how far
+down, as a share of the height; and how deep, nearer to the camera or
+further from it, in the measure of the width. A point may lie outside the
+picture, and its numbers are then below 0 or above 1.
+
+1. **How far apart two points are** is counted in picture elements: the
+   share across times the width, the share down times the height, and,
+   where the depth is counted, the depth times the width. A picture is
+   seldom square, and a tenth of its height is fewer picture elements
+   than a tenth of its width.
+
+2. **The opening is how far apart the two lip points are, in measures of
+   the face**: the distance between `upper` and `lower` divided by the
+   distance between `left` and `right`. A face nearer to the camera is
+   larger in the picture, lips and all; divided by the measure of the
+   face, the opening of the same mouth is the same number near and far.
+
+3. **Beside the opening** the rule gives the two distances in picture
+   elements (`lips` and `face`), so that it can be seen how large the
+   face was in the picture, and so that a study can take the lips alone.
+
+The same in signs, with a picture *W* wide and *H* high and two points
+(*x*₁, *y*₁, *z*₁) and (*x*₂, *y*₂, *z*₂):
+
+    apart      √( ((x₁ − x₂) × W)² + ((y₁ − y₂) × H)² + ((z₁ − z₂) × W)² ),
+               the last of the three left out where the depth is
+    opening    apart(upper, lower) / apart(left, right)
+
+The opening is 0 when the two lip points are the same point, and it has
+no upper end: it is a count of measures, and with a short measure a wide
+open mouth is above 1.
+
+### The one setting
+
+| Setting | What it says | Usual |
+|---|---|---|
+| `depth` | `left-out`: a distance is taken across and down the picture only. `counted`: the depth is in it as well | `left-out` |
+
+The rule has no setting that is left out: a caller states it, and the
+result of a study is reported with it.
+
+The depth is left out as usual because of where it comes from. A camera
+sees across and down. How deep a point lies is what the program that
+follows the face makes of one flat picture, from what faces are like; it
+is less sure than the other two numbers, and its noise would come into
+every opening. Counted, it makes up in part for a head that is turned:
+the measure of a face that looks to one side is shorter in the picture
+and no shorter in depth.
+
+### Which points
+
+The rule takes four points and does not say which points of a face they
+are. A program that follows faces gives hundreds, and the choice is
+stated with a result beside the setting. What can be said here:
+
+- **The lip points** are in the middle of the mouth, one above the other.
+  Two on the inner edges of the lips meet when the lips close, and the
+  opening is then 0, or nearly, for as long as they stay closed: what the
+  lips do while they press on one another is lost. Two on the outer edges
+  never meet, and the opening goes on changing while the lips are closed.
+  The outer edges are where the laboratory the index comes from puts its
+  markers: "attached to the center of the vermillion border of each lip"
+  (Smith and others, 2010). A result that is to be set beside theirs takes
+  the outer edges; whether the index from the inner edges differs has not
+  been measured here.
+- **The measure of the face** is two points that speaking does not move:
+  not the chin, which goes down with the jaw, and not the cheeks. The
+  corners of the eyes and the sides of the face at the height of the eyes
+  are such points. The further apart the two are, the less the measure
+  shakes from picture to picture, and what it shakes by comes into every
+  opening.
+
+### What is refused
+
+The settings are looked at first, then the picture: that it has its six
+parts, its width, its height, its four points in the order of the table,
+and last whether the face has a measure. The first fault that is found is
+the reason.
+
+| Reason | What is wrong |
+|---|---|
+| `settings` | the settings are not the one of the table and nothing else |
+| `depth` | `depth` is not `left-out` or `counted` |
+| `picture` | the picture is not its width, its height and the four points, and nothing else |
+| `size` | the width or the height is not a whole number from 1 to 100,000 |
+| `point` | a point is not three numbers, or one of them lies further from zero than 10 |
+| `no-size` | the two points of the face are less than one picture element apart |
+
+`true` and `false` are not numbers. A whole number is a number written
+without a fraction, as in the other two rules: a width of `1280.0` is not
+one here. The depth of a
+point is looked at also where the depth is left out: a point is three
+numbers.
+
+A face with **no size** cannot be a measure: the opening would be a
+number divided by nothing, or by next to nothing. With the depth left
+out, two points of the face that differ only in depth are no measure;
+with the depth counted they are. One picture element is a choice made
+here, and it is far below any face that can be followed: it says that the
+rule can be worked out, not that the picture is good.
+
+A picture in which no face was found has no points, and is not a picture
+as this rule means it. Such a picture gives no value, and the recording
+has a gap there, which the rule above sees.
+
+### How near is right
+
+A number is right when it differs from the one in the cases by less than
+a thousand-millionth (0.000000001), or by less than a thousand-millionth
+of itself where it is larger than 1.
+
+A number in a case is taken as a program reads it from JSON, which keeps
+15 to 17 digits of it. Digits written beyond those do not count.
+
+Whether a face measures one picture element or a hair less is the one
+place where two implementations may part: a face that is one picture
+element apart to the sixteenth digit may be refused by one and not by the
+other. The cases have a face of exactly one, which every implementation
+is to take, and faces of a 1024th less and of a half, which every one is
+to refuse.
+
+### What the rule does not do
+
+It does not find the face. The points are taken as given, from whatever
+program gave them, and that program decides how good they are: its name,
+its version and its model belong beside every result.
+
+It does not say when the picture was taken. The time comes beside the
+picture and goes into the recording as it is. A camera's pictures have a
+time at which they were taken and a later one at which the page came to
+know of them; the second is moved about by whatever else the computer was
+doing, and the first is the one to keep.
+
+It does not make up for a head that nods. Lips that are one above the
+other look closer together when the head tips forward or back, and the
+measure of the face, which lies across, does not shorten with them. A
+head turned to one side shortens the measure and not the lips. Both can
+be undone where the program says how the head is turned, and nothing here
+does it.
+
+It does not steady the measure. The measure of the face is taken anew in
+every picture, with what the picture's noise adds to it. The index brings
+every record to the same size before it compares them, so for the index
+the measure matters only where the face comes nearer or goes further
+within one repetition, about a second; a study may find that the lips
+alone, or the lips over one measure for a whole repetition, serve it
+better. The two distances are given for that.
+
+It does not say that this opening is what the studies measured. They
+stuck markers on the skin and followed them in space with an instrument;
+this follows points that a program reads off a flat picture. That the
+index from one agrees with the index from the other has to be shown
+before a number from here is set beside a number from there.
+
+### What the laboratory does, and where this differs
+
+Smith and others (2010) follow a marker on each lip in space, 250 times a
+second, and five more on the forehead and on a pair of goggles, from which
+the head's own up, across and forward are worked out; the lips' movements
+are "calculated relative to the head coordinate system, a process which
+corrects for head motion artifact". Their lip aperture is "simply the
+point by point subtraction of the lower lip from the upper lip
+superior-inferior displacement": how far one marker is above the other,
+along the head's own up and down, in millimetres.
+
+This rule differs from that in three ways.
+
+- **A distance, and not the part of it that lies up and down the head.**
+  Two points in the middle of the lips are one above the other, and the
+  distance between them is nearly all up and down the head. It is longer
+  than that only by what the lips move sideways against one another, and
+  by little: lips 20 apart that shift 2 to one side are 20.1 apart. A
+  distance stays the same when the head leans to one side, which is what
+  the head's own up and down is for.
+- **Measures of the face, and not millimetres.** A camera does not know
+  how far away the face is. Dividing by the measure of the face stands in
+  for the millimetres, and for the head coming nearer or going further.
+- **The head that nods or turns is not made up for**, as said above. The
+  laboratory's five markers make up for it.
+
+### The cases
+
+`cases/lip-opening-cases.json` holds pictures and what each gives, or why
+it is refused:
+
+```json
+{
+  "name": "The same points in a picture of 1280 by 720: a share of the height is fewer picture elements than a share of the width",
+  "settings": {
+    "depth": "left-out"
+  },
+  "picture": {
+    "width": 1280,
+    "height": 720,
+    "upper": [0.5, 0.5, 0],
+    "lower": [0.5, 0.6, 0],
+    "left": [0.4, 0.4, 0],
+    "right": [0.6, 0.4, 0]
+  },
+  "gives": {
+    "opening": 0.28125,
+    "lips": 71.99999999999999,
+    "face": 255.99999999999994
+  }
+}
+```
+
+Among the cases are the same face in a square picture, in one wider than
+high and in one higher than wide; the face twice as near, leant to one
+side and moved to a corner, each with the opening it had before; closed
+lips; the same pictures with the depth left out and counted, where
+counting it makes the opening larger in one and smaller in another; a
+face of exactly one picture element; and points outside the picture. The
+pictures are made up: none is a picture of a person.
+
+    python3 reference/reference_lip_opening.py cases/lip-opening-cases.json
+
+prints the file with every answer worked out again. `scripts/check_cases.py`
+works every case out a second time, from the words above and apart from
+the reference: every number is an exact fraction, the two distances are
+kept squared, the opening is the root of one over the other, taken by
+whole numbers to thirty digits, and a face has no size when its distance
+squared is less than 1.
+
 ## Where this comes from
 
 The two papers that define the index were read as summaries only. The
@@ -564,7 +810,10 @@ Read in full, and quoted above:
   <https://pmc.ncbi.nlm.nih.gov/articles/PMC2859203/>
   The same calculation with a cubic spline: "a cubic spline procedure was
   used to project each lip aperture record onto a constant axis length of
-  1000 points"; the first repetition left out; the filter at 10 Hz.
+  1000 points"; the first repetition left out; the filter at 10 Hz. Read
+  a second time on 1 January 2027, as the authors' manuscript, for where
+  the markers are, how the head's movement is taken out and what the lip
+  aperture is; quoted in "The opening of the lips in one picture".
 - Chen, C., Chen, H., Hong, W., Yang, F. G., Yang, L., & Wu, C. (2010).
   Oromotor variability in children with mild spastic cerebral palsy: a
   kinematic study of speech motor control. *Journal of NeuroEngineering and
@@ -625,10 +874,31 @@ Read as a summary:
   rule that finds one of these. Not written.
 - **The longest gap.** 50 ms is a choice made here, from the 10 times a
   second the studies smooth at. Nothing has been measured with it.
-- **The filter.** It comes before the cut and is not written.
+- **The filter.** It comes before the cut and is not written. Smith and
+  others (2010): "low-pass filtered (cut-off 10 Hz) in the forward and
+  reverse directions", on 250 samples a second. The passage does not say
+  which filter or of what order, and a camera gives 30 pictures a second.
 - **Which signal.** The lower lip, the opening between the lips, the
   loudness of the voice: each needs its own rule for how it is taken, and
-  its own evidence that it measures what the studies measured.
-- **The name of this folder.** `speech/` holds one rule. It may come to
-  hold a task, with its file formats, or the rule may move beside what
-  uses it.
+  its own evidence that it measures what the studies measured. The
+  opening between the lips has its rule for one picture; the others have
+  none.
+- **Which points of the face.** The inner or the outer edges of the
+  lips, and which two points are the measure of the face. Not chosen
+  here, and nothing has been measured with either.
+- **The measure of the face in every picture.** Whether the lips are
+  better divided by the measure of their own picture, by one measure for
+  a repetition, or by nothing.
+- **A head that nods or turns.** Not made up for.
+- **A distance or the part of it up and down the head.** The laboratory
+  takes the second. A rule for it from points of a picture needs the
+  head's own up and down, from more than four points or from what the
+  program says of how the head is turned.
+- **The name of this folder.** `speech/` holds three rules. It may come to
+  hold a task, with its file formats, or the rules may move beside what
+  uses them.
+- **A whole number written with a fraction of nothing.** All three rules
+  refuse `10.0` where a whole number is asked for, and the cases have it.
+  A language that holds every number in one way cannot tell `10.0` from
+  `10` once the file is read, and an implementation in it cannot refuse
+  the one and take the other. Whether the rules should take both is open.
