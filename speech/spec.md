@@ -1,8 +1,9 @@
 # Speech: how alike the repetitions of a phrase are
 
-**A draft, begun on 1 January 2027.** One rule so far: the spatiotemporal
-index of a set of records that are already cut, with a reference and cases.
-How a signal is filtered, how a repetition is cut out of a recording, and
+**A draft, begun on 1 January 2027.** Two rules so far, both of that day,
+each with a reference and cases: the spatiotemporal index of a set of
+records that are already cut, and the record that lies between two marks
+in a recording. Where the marks come from, how a signal is filtered, and
 how a camera or a microphone gives a signal at all are not written yet.
 Nothing that is published follows this yet, and no app measures it. The
 section "Not settled" at the end lists what can still change.
@@ -24,9 +25,13 @@ moves the number. On 1 January 2027 no implementation that anyone can
 download and test was found. This is one way, with every choice named.
 
 What is described here decides a result, without any screen. Paths are
-given from this folder, `speech/` in the shared repository. The rule has
+given from this folder, `speech/` in the shared repository. Each rule has
 cases in `cases/` and a reference in Python in `reference/`, written apart
 from any app.
+
+The rules are written in the order they were decided, which is not the
+order they are used in. A recording is cut into records first ("The record
+between two marks"), and the index is taken from the records after.
 
 ## The index of a set of records
 
@@ -180,8 +185,9 @@ rule, and it decides much: in the laboratory the index comes from, each
 record runs "from the points of peak velocity of the first and last
 opening movements", found by a person on a screen and checked against the
 sound. A simulation study reports that an error of about 10 ms in the cut
-already raises the index (Wisler and colleagues 2022). How a record is cut
-is another rule, not written yet.
+already raises the index (Wisler and colleagues 2022). Taking the record
+between two marks is the rule below; where the marks are put is not
+written yet.
 
 It does not filter. The laboratories smooth the movement before anything
 else, with a low-pass filter at 10 Hz run forward and backward. That too is
@@ -267,6 +273,172 @@ the mean and the sum of squares of a record are exact fractions, a square
 root has forty digits, and the deviation across the records is taken from
 the differences between every two of them and never from their mean.
 
+## The record between two marks
+
+A recording holds the whole of what was said: ten repetitions and the
+breaths between them. Before the index can be taken, each repetition has to
+be taken out of it, from where it starts to where it ends. Two **marks**
+say where: two times, a start and an end. This rule takes the record that
+lies between them. It does not put the marks; a person does, or a rule
+that is not written yet.
+
+A **recording** is one signal as **samples**, the earliest first. Each
+sample is the time it was taken at, in milliseconds, and its value. The
+times need not be evenly spaced. A camera's pictures are not: they come
+about every 33 ms, a little early or a little late, and now and then one is
+lost. A microphone's loudness, worked out every few milliseconds, is. The
+rule is the same for both, so that the same two marks can cut the lip's
+movement and the voice's loudness of one repetition.
+
+1. **The record has a stated number of values** (`values`), at times
+   evenly spaced from the first mark to the second. The first value is at
+   the first mark and the last at the second.
+
+2. **Each value lies on the straight line between the two samples around
+   its time.** A time that falls on a sample takes that sample's value.
+
+3. **Beside the record** the rule gives how long it lasted (`durationMs`,
+   the second mark less the first) and how many samples of the recording
+   lie from the first mark to the second, the marks counted in
+   (`samples`).
+
+With a first mark *a*, a second mark *b* and *V* values counted from 0, the
+same in signs:
+
+    time of value j     t = a + (b − a) × j / (V − 1)
+    the samples around  the last sample at or before t, at time tₖ with
+                        value xₖ, and the one after it
+    value j             xₖ + (xₖ₊₁ − xₖ) × (t − tₖ) / (tₖ₊₁ − tₖ)
+
+A mark may lie between two samples, and it usually does: with a picture
+every 33 ms, a mark on the nearest picture would be up to 17 ms from where
+it was put, and an error of about 10 ms in the cut already moves the
+index. The straight line between the two pictures is what lets a mark be
+where it was put.
+
+### The two settings
+
+Both are stated where the rule is used, and a cut without both is refused.
+
+| Setting | What it is | The usual value |
+|---|---|---|
+| `values` | how many values the record gets, a whole number from 2 to 10000 | 1000 |
+| `longestGapMs` | how far apart two samples may be where any of the record lies between them, a number above 0 and no more than 86,400,000 | 50 |
+
+**1000 values** is the number of points of the index. A record cut to as
+many values as the index has points is left as it is by the index's
+stretch, so the recording is read along straight lines once and not
+twice.
+
+**50 ms** is a choice made here. The studies smooth a lip's movement so
+that nothing faster than 10 times a second is left in it, and a movement
+that fast rises and falls within 50 ms: two samples further apart than
+that can miss a rise or a fall altogether, and a straight line across
+them would be drawn where nothing was seen. At about thirty pictures a
+second one lost picture leaves two pictures some 67 ms apart, so under the
+usual setting a repetition in which the camera lost a picture is refused.
+That is strict, and it is a setting.
+
+### What is refused
+
+The settings are looked at first, then the samples, the earliest first,
+then the marks. The first fault that is found is the reason.
+
+| Reason | What is wrong |
+|---|---|
+| `settings` | the settings are not the two of the table and nothing else |
+| `values` | `values` is not a whole number from 2 to 10000 |
+| `longest-gap` | `longestGapMs` is not a number above 0 and no more than 86,400,000 |
+| `samples` | the samples are not a list |
+| `too-few-samples` | there are fewer than two samples |
+| `sample` | a sample is not a time and a value, the two and nothing else |
+| `time` | a sample's time is not a number from 0 to 86,400,000, a day in milliseconds |
+| `value` | a sample's value is not a number, or lies further from zero than 1,000,000 |
+| `order` | a sample's time is not later than that of the sample before it |
+| `marks` | a mark is not a number from 0 to 86,400,000 |
+| `no-length` | the second mark is not later than the first |
+| `outside` | the first mark is before the first sample, or the second after the last |
+| `gap` | two samples that follow one another, with any of the record between them, are further apart than `longestGapMs` |
+
+In one sample its time is looked at first, then its value, then whether it
+is later than the one before. `true` and `false` are not numbers.
+
+A gap counts only where the record is. Two samples far apart before the
+first mark or after the second are no concern of the record, nor are two
+that end exactly where the record starts.
+
+### How near is right
+
+The count of samples is exact. A value and the duration are right when
+they differ from the ones in the cases by less than a thousand-millionth
+(0.000000001).
+
+### What the rule does not do
+
+It does not put the marks. In the laboratory the index comes from, a
+record runs from the fastest point of the first opening of the lips to the
+fastest point of the last, found by a person on a screen and checked
+against the sound. Other groups cut where the sound of the phrase starts
+and ends. Which of these a mark is, and how it is found, decides the index
+as much as anything here.
+
+It does not cut several repetitions at once. Each is cut with its own two
+marks; whether two repetitions overlap or come in order is not looked at.
+
+It does not smooth. Each value lies on a straight line between two
+samples as they came, with whatever the camera or the microphone added to
+them.
+
+It does not say whether the record stands on enough. Two marks between the
+same two samples give a record in which no sample lies at all, and a
+thousand values can be drawn from three pictures. The count of samples is
+given beside the record so that this can be seen, and what count is enough
+is for a study to say.
+
+It does not make up for a recording that has no true times. The times are
+taken as given. A camera whose pictures are stamped with the time they
+reached the page, and not the time they were taken, gives records that
+are moved by as much, and the rule cannot know.
+
+### The cases
+
+`cases/record-cut-cases.json` holds recordings with two marks and what
+each gives, or why it is refused:
+
+```json
+{
+  "name": "Marks halfway between samples, three values: 5, 10 and 5",
+  "settings": {
+    "values": 3,
+    "longestGapMs": 50
+  },
+  "samples": [[0, 0], [10, 10], [20, 0]],
+  "startMs": 5,
+  "endMs": 15,
+  "gives": {
+    "values": [5.0, 10.0, 5.0],
+    "durationMs": 10,
+    "samples": 1
+  }
+}
+```
+
+Among the cases are one made-up phrase as a camera might give its lip
+opening, 69 pictures about 33 ms apart, and the loudness of the same
+phrase every 10 ms, both cut by the same two marks; and the camera's
+phrase with two pictures lost in a row, which is refused under the usual
+50 ms and cut when the longest gap is set to 120. The recordings are made
+up: none is a recording of a person.
+
+    python3 reference/reference_record_cut.py cases/record-cut-cases.json
+
+prints the file with every answer worked out again. `scripts/check_cases.py`
+works every case out a second time, from the words above and apart from
+the reference: every time and value is an exact fraction, the two samples
+around a time are found by walking along the recording, and a gap is
+looked for among the samples from the last one at or before the first
+mark to the first one at or after the second.
+
 ## Where this comes from
 
 The two papers that define the index were read as summaries only. The
@@ -350,8 +522,12 @@ Read as a summary:
   should give nearly the same; with the 30 pictures a second of a camera
   they may not, and nothing here has measured it.
 - **The limits.** 10000 points and a million are choices made here.
-- **The cut and the filter.** Both come before this rule and neither is
-  written.
+- **Where the marks are put.** By a person, at the fastest point of the
+  first and the last opening, or where the sound starts and ends; or by a
+  rule that finds one of these. Not written.
+- **The longest gap.** 50 ms is a choice made here, from the 10 times a
+  second the studies smooth at. Nothing has been measured with it.
+- **The filter.** It comes before the cut and is not written.
 - **Which signal.** The lower lip, the opening between the lips, the
   loudness of the voice: each needs its own rule for how it is taken, and
   its own evidence that it measures what the studies measured.

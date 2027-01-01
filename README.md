@@ -73,9 +73,11 @@ biofeedback/          reading a heart-rate sensor; a draft, nothing published fo
                       the check of a protocol file, the reading of a saved session,
                       the comparison of the measures with NeuroKit2, and the trials on made-up series
 speech/               how alike the repetitions of a phrase are; a draft, nothing published follows it yet
-  spec.md             the spatiotemporal index of a set of repetitions, with every choice of the calculation named
-  cases/              sets of repetitions, all made up, with the index each gives or why it is refused
-  reference/          the index in Python, written apart from any app
+  spec.md             the spatiotemporal index of a set of repetitions, with every choice of the calculation named,
+                      and the record that lies between two marks in a recording
+  cases/              sets of repetitions with the index each gives, and recordings with two marks
+                      and the record between them, or why each is refused; all made up
+  reference/          the index and the cut in Python, written apart from any app
 texts/                what every app says alike, in Markdown
 design/               the colours and sizes of the apps, each named by its role, their check, and the icons
 editor/               web pages that write and check a test file, one folder a test:

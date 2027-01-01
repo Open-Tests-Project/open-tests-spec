@@ -72,7 +72,11 @@ A folder that has cases/spatiotemporal-index-cases.json, sets of
 repetitions of one phrase with the index each gives or why it is refused,
 is checked in the same way: each is worked out again here from the rule in
 words, in fractions that are exact and with roots of forty digits, and
-once more with reference/reference_spatiotemporal_index.py.
+once more with reference/reference_spatiotemporal_index.py. And for
+cases/record-cut-cases.json, recordings with two marks and the record that
+lies between them or why it is refused: each is worked out again here, in
+fractions and another way, and once more with
+reference/reference_record_cut.py.
 
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
@@ -1833,6 +1837,169 @@ def check_spatiotemporal_index(folder):
     return wrong
 
 
+def check_record_cuts(folder):
+    """The record between two marks, when the folder has the cases."""
+    path = folder / "cases" / "record-cut-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_record_cut")
+    # Said here and not taken from the reference.
+    reasons = ("settings", "values", "longest-gap", "samples", "too-few-samples", "sample", "time", "value",
+               "order", "marks", "no-length", "outside", "gap")
+    a_day, a_million = 86400000, 1000000
+    near_enough = fractions.Fraction(1, 10 ** 9)
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/record-cut-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/record-cut-cases.json is not a file of recordings with two marks, "
+              "format \"open-tests/record-cut-cases\", version 1")
+        return 1
+
+    def a_number(value):
+        return type(value) is int or (type(value) is float and math.isfinite(value))
+
+    def between(value, least, most):
+        return a_number(value) and least <= value <= most
+
+    def refused_by_the_rule(settings, samples, start, end):
+        # The refusals of spec.md in the order the words give them.
+        if not isinstance(settings, dict) or sorted(settings) != ["longestGapMs", "values"]:
+            return "settings"
+        if type(settings["values"]) is not int or settings["values"] < 2 or settings["values"] > 10000:
+            return "values"
+        if not between(settings["longestGapMs"], 0, a_day) or settings["longestGapMs"] == 0:
+            return "longest-gap"
+        if not isinstance(samples, list):
+            return "samples"
+        if len(samples) <= 1:
+            return "too-few-samples"
+        for place, sample in enumerate(samples):
+            if not isinstance(sample, list) or len(sample) != 2:
+                return "sample"
+            if not between(sample[0], 0, a_day):
+                return "time"
+            if not between(sample[1], -a_million, a_million):
+                return "value"
+            if place and not samples[place - 1][0] < sample[0]:
+                return "order"
+        if not between(start, 0, a_day) or not between(end, 0, a_day):
+            return "marks"
+        if not start < end:
+            return "no-length"
+        if samples[0][0] > start or samples[-1][0] < end:
+            return "outside"
+        # A gap is looked for another way than the reference's: among the
+        # samples from the last one at or before the first mark to the first
+        # one at or after the second.
+        first = max(place for place, sample in enumerate(samples) if sample[0] <= start)
+        last = min(place for place, sample in enumerate(samples) if sample[0] >= end)
+        if any(samples[place + 1][0] - samples[place][0] > settings["longestGapMs"] for place in range(first, last)):
+            return "gap"
+        return None
+
+    def cut_by_the_rule(settings, samples, start, end):
+        # The rule of spec.md a second time and another way: every time and
+        # value is an exact fraction, the two samples around a time are found
+        # by walking along the recording, and a value is the two samples'
+        # values weighed by how near each is.
+        exact = [(fractions.Fraction(time), fractions.Fraction(value)) for time, value in samples]
+        start, end = fractions.Fraction(start), fractions.Fraction(end)
+        record, after = [], 1
+        for place in range(settings["values"]):
+            at = start + (end - start) * fractions.Fraction(place, settings["values"] - 1)
+            while exact[after][0] < at:
+                after += 1
+            (early, low), (late, high) = exact[after - 1], exact[after]
+            record.append((low * (late - at) + high * (at - early)) / (late - early))
+        return {"values": record, "durationMs": end - start,
+                "samples": len([time for time, _ in exact if not (time < start or time > end)])}
+
+    def near(written, found):
+        return a_number(written) and abs(fractions.Fraction(written) - found) <= near_enough
+
+    def apart(written, found):
+        # Where what is written is not what is found: the count exactly, a
+        # value and the duration to a thousand-millionth.
+        if not isinstance(written, dict) or set(written) != {"values", "durationMs", "samples"}:
+            return "it does not have the three answers"
+        if type(written["samples"]) is not int or written["samples"] != found["samples"]:
+            return f"samples is {json.dumps(written['samples'])}, worked out {found['samples']}"
+        if not isinstance(written["values"], list) or len(written["values"]) != len(found["values"]):
+            return f"there are not {len(found['values'])} values"
+        for place, (value, worked_out) in enumerate(zip(written["values"], found["values"])):
+            if not near(value, fractions.Fraction(worked_out)):
+                return f"value {place + 1} is {json.dumps(value)}, worked out {float(worked_out)}"
+        if not near(written["durationMs"], fractions.Fraction(found["durationMs"])):
+            return f"durationMs is {json.dumps(written['durationMs'])}, worked out {float(found['durationMs'])}"
+        return None
+
+    parts = {"name", "settings", "samples", "startMs", "endMs"}
+    wrong, names, refused, seen, usual, none_inside = 0, set(), 0, set(), 0, 0
+    for case in cases["cases"]:
+        faults = []
+        if not isinstance(case, dict) or not isinstance(case.get("name"), str):
+            wrong += 1
+            print(f"{folder.name}: a recording with two marks has no name")
+            continue
+        if case["name"] in names:
+            faults.append("two cases have this name")
+        names.add(case["name"])
+        if set(case) not in (parts | {"gives"}, parts | {"refused"}):
+            faults.append("a case has its name, its settings, its samples, its two marks "
+                          "and what they give or why they are refused")
+        else:
+            asked = (case["settings"], case["samples"], case["startMs"], case["endMs"])
+            reason = refused_by_the_rule(*asked)
+            by_reference = reference.refusal(*asked)
+            if by_reference != reason:
+                faults.append(f"the rule says {json.dumps(reason)} and the reference {json.dumps(by_reference)}")
+            elif reason:
+                refused += 1
+                seen.add(reason)
+                if case.get("refused") != reason:
+                    faults.append(f"it is refused as {json.dumps(reason)}, and the case says {json.dumps(case.get('refused'))}")
+            elif "gives" not in case:
+                faults.append("it is not refused")
+            else:
+                for who, answer in (("the rule", cut_by_the_rule(*asked)), ("the reference", reference.cut(*asked))):
+                    fault = apart(case["gives"], answer)
+                    if fault:
+                        faults.append(f"by {who} {fault}")
+                if not faults:
+                    usual += case["settings"] == {"values": 1000, "longestGapMs": 50}
+                    none_inside += case["gives"]["samples"] == 0
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: recording with two marks \"{case['name']}\": " + "; ".join(faults))
+
+    # Every reason has a case, and so have the usual settings and a record no sample lies in.
+    for reason in reasons:
+        if reason not in seen:
+            wrong += 1
+            print(f"{folder.name}: no recording with two marks is refused as \"{reason}\"")
+    if not usual:
+        wrong += 1
+        print(f"{folder.name}: no recording with two marks has the usual 1000 values and 50 ms")
+    if not none_inside:
+        wrong += 1
+        print(f"{folder.name}: no record lies between two samples with none inside it")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = json.dumps(cases, indent=1, ensure_ascii=False) + "\n" == text
+    except (KeyError, TypeError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/record-cut-cases.json is not as reference/reference_record_cut.py writes it")
+    print(f"{folder.name}: {len(cases['cases'])} recordings with two marks "
+          f"({len(cases['cases']) - refused} with a record, {refused} refused), {wrong} wrong")
+    return wrong
+
+
 def difference(expected, found, where=""):
     """The first place where two JSON values differ, or nothing."""
     if isinstance(expected, dict) and isinstance(found, dict):
@@ -2184,6 +2351,7 @@ def main():
             wrong += check_recording_measures(folder)
             wrong += check_beats_against_clock(folder)
             wrong += check_session_files(folder)
+            wrong += check_record_cuts(folder)
             wrong += check_spatiotemporal_index(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")
