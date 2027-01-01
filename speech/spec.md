@@ -5,7 +5,8 @@ day, each with a reference and cases: the spatiotemporal index of a set
 of records that are already cut, the record that lies between two marks
 in a recording, and the opening of the lips in one picture of a camera.
 The first two were changed the same day after a second reading found
-records they allowed and could not work out. Where the marks come from,
+records they allowed and could not work out, and all three once more so
+that a whole number is taken however it is written. Where the marks come from,
 how a signal is filtered, and how a microphone gives a signal are not
 written yet.
 Nothing that is published follows this yet, and no app measures it. The
@@ -164,9 +165,14 @@ records, the first first. The first fault that is found is the reason.
 | `flat-record` | all the values of a record are the same: it has no size to be brought to. Or, with the time first, the record keeps less than a thousandth of its height on its points |
 
 Inside one record its length is looked at first, then its values, then
-whether it is flat. A whole number is a number written without a fraction:
-10.0 is not one here, and neither is the text "10". `true` and `false` are
-not numbers.
+whether it is flat. A whole number is a number with no fraction, however
+it is written: `10.0` is the number 10 and is taken as it. `10.5` is not
+one, and neither is the text "10". `true` and `false` are not numbers.
+
+This is so because of what a file holds and a program reads. Many
+languages hold every number in one way and cannot tell `10.0` from `10`
+once the file is read; a rule that took the one and refused the other
+could not be followed in them.
 
 **A record can be flat only once it is stretched.** With the time first, a
 record is brought to size by what its points hold, and few points can
@@ -414,7 +420,9 @@ then the marks. The first fault that is found is the reason.
 | `too-close` | two samples that follow one another, with any of the record between them, are closer than a hundred-thousandth of the record's length |
 
 In one sample its time is looked at first, then its value, then whether it
-is later than the one before. `true` and `false` are not numbers.
+is later than the one before. `true` and `false` are not numbers. A whole
+number is a number with no fraction, however it is written, as in the
+rule above: `values` written `1000.0` is 1000.
 
 A gap counts only where the record is. Two samples far apart before the
 first mark or after the second are no concern of the record, nor are two
@@ -639,9 +647,9 @@ the reason.
 | `point` | a point is not three numbers, or one of them lies further from zero than 10 |
 | `no-size` | the two points of the face are less than one picture element apart |
 
-`true` and `false` are not numbers. A whole number is a number written
-without a fraction, as in the other two rules: a width of `1280.0` is not
-one here. The depth of a
+`true` and `false` are not numbers. A whole number is a number with no
+fraction, however it is written, as in the other two rules: a width of
+`1280.0` is 1280. The depth of a
 point is looked at also where the depth is left out: a point is three
 numbers.
 
@@ -897,8 +905,3 @@ Read as a summary:
 - **The name of this folder.** `speech/` holds three rules. It may come to
   hold a task, with its file formats, or the rules may move beside what
   uses them.
-- **A whole number written with a fraction of nothing.** All three rules
-  refuse `10.0` where a whole number is asked for, and the cases have it.
-  A language that holds every number in one way cannot tell `10.0` from
-  `10` once the file is read, and an implementation in it cannot refuse
-  the one and take the other. Whether the rules should take both is open.

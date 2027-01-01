@@ -32,8 +32,9 @@ KEPT = 1000         # a record keeps one part in this many of its height on its 
 
 
 def whole(value):
-    """Whether a value is a whole number; true and false are not numbers."""
-    return type(value) is int
+    """Whether a value is a whole number, however it is written: 10 and 10.0
+    are the same number. True and false are not numbers."""
+    return type(value) is int or (type(value) is float and value.is_integer())
 
 
 def refusal(settings, records):
@@ -68,7 +69,7 @@ def refusal(settings, records):
             # Stretched first, the record is sized by what its points hold:
             # they have to hold enough of it.
             steady = steadied(record)
-            if height(stretched(steady, settings["points"])) * KEPT < height(steady):
+            if height(stretched(steady, int(settings["points"]))) * KEPT < height(steady):
                 return "flat-record"
     return None
 
@@ -132,7 +133,7 @@ def sized(values, divisor):
 
 def index(settings, records):
     """What a set of records gives. It is to be called when nothing is refused."""
-    points, divisor = settings["points"], settings["divisor"]
+    points, divisor = int(settings["points"]), settings["divisor"]
     if settings["order"] == "time-first":
         # Steadied before the stretch as well: a point between two values is
         # worked out from their difference.
@@ -140,7 +141,7 @@ def index(settings, records):
     else:
         made = [stretched(sized(record, divisor), points) for record in records]
     # The points are counted from 1 here, as in the words of the rule.
-    places = range(settings["firstPoint"], points + 1, settings["step"])
+    places = range(int(settings["firstPoint"]), points + 1, int(settings["step"]))
     deviations = [spread([record[place - 1] for record in made], divisor) for place in places]
     return {"records": len(records), "deviations": deviations, "index": math.fsum(deviations)}
 

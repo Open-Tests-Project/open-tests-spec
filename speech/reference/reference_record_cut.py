@@ -31,6 +31,12 @@ FARTHEST = 1000000  # no value is further from zero than this
 CLOSEST = 100000    # two samples the record lies between are no closer than one part in this many of its length
 
 
+def whole(value):
+    """Whether a value is a whole number, however it is written: 10 and 10.0
+    are the same number. True and false are not numbers."""
+    return type(value) is int or (type(value) is float and value.is_integer())
+
+
 def number(value):
     """Whether a value is a number; true and false are not, nor is one too large to write."""
     return type(value) is int or (type(value) is float and math.isfinite(value))
@@ -57,7 +63,7 @@ def refusal(settings, samples, start, end):
     """Why the settings, the recording or the marks are refused, or None when they are not."""
     if not isinstance(settings, dict) or set(settings) != set(SETTINGS):
         return "settings"
-    if type(settings["values"]) is not int or not 2 <= settings["values"] <= MOST_VALUES:
+    if not whole(settings["values"]) or not 2 <= settings["values"] <= MOST_VALUES:
         return "values"
     if not number(settings["longestGapMs"]) or not 0 < settings["longestGapMs"] <= LATEST:
         return "longest-gap"
@@ -89,7 +95,7 @@ def refusal(settings, samples, start, end):
 
 def cut(settings, samples, start, end):
     """The record between two marks. It is to be called when nothing is refused."""
-    values = settings["values"]
+    values = int(settings["values"])
     times = [sample[0] for sample in samples]
     length = end - start
     # Every time is counted from the first mark. Late in a long recording

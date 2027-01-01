@@ -32,6 +32,12 @@ FURTHEST = 10     # no number of a point is further from zero than this
 SMALLEST = 1      # a measure of the face shorter than this, in picture elements, is none
 
 
+def whole(value):
+    """Whether a value is a whole number, however it is written: 10 and 10.0
+    are the same number. True and false are not numbers."""
+    return type(value) is int or (type(value) is float and value.is_integer())
+
+
 def a_point(value):
     """Whether a value is a point: three numbers; true and false are not numbers."""
     return (isinstance(value, list) and len(value) == 3
@@ -47,7 +53,7 @@ def refusal(settings, picture):
     if not isinstance(picture, dict) or set(picture) != set(PARTS):
         return "picture"
     for side in ("width", "height"):
-        if type(picture[side]) is not int or not 1 <= picture[side] <= LARGEST:
+        if not whole(picture[side]) or not 1 <= picture[side] <= LARGEST:
             return "size"
     for name in POINTS:
         if not a_point(picture[name]):

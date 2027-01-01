@@ -1674,7 +1674,9 @@ def check_spatiotemporal_index(folder):
         return 1
 
     def a_count(value, least, most):
-        return type(value) is int and least <= value <= most
+        # A whole number however it is written: as an exact fraction it has 1 under the line.
+        return (type(value) is int or (type(value) is float and math.isfinite(value)
+                                       and fractions.Fraction(value).denominator == 1)) and least <= value <= most
 
     def refused_by_the_rule(settings, records):
         # The refusals of spec.md in the order the words give them.
@@ -1706,7 +1708,9 @@ def check_spatiotemporal_index(folder):
         return None
 
     def on_points_exactly(record, points):
-        # A record stretched, as exact fractions.
+        # A record stretched, as exact fractions. The number of points is
+        # taken as the whole number it is, however it was written.
+        points = fractions.Fraction(points).numerator
         exact = [fractions.Fraction(value) for value in record]
         on_points = []
         for place in range(points):
@@ -1734,7 +1738,8 @@ def check_spatiotemporal_index(folder):
         # the records is taken from the differences between every two of them
         # and never from their mean. With the size first, a record is stretched
         # as it came and the mean and the spread it had before are used after.
-        points, count = settings["points"], len(records)
+        points, count = fractions.Fraction(settings["points"]).numerator, len(records)
+        first_point, step = (fractions.Fraction(settings[name]).numerator for name in ("firstPoint", "step"))
         less = 1 if settings["divisor"] == "one-less" else 0
         with decimal.localcontext() as context:
             context.prec = 40
@@ -1747,8 +1752,8 @@ def check_spatiotemporal_index(folder):
                 squares = sum(value * value for value in values) - total * total / len(values)
                 return total / len(values), in_digits(squares / (len(values) - less)).sqrt()
 
-            taken = [place for place in range(points) if place + 1 >= settings["firstPoint"]
-                     and (place + 1 - settings["firstPoint"]) % settings["step"] == 0]
+            taken = [place for place in range(points) if place + 1 >= first_point
+                     and (place + 1 - first_point) % step == 0]
             columns = []
             for record in records:
                 exact, on_points = on_points_exactly(record, points)
@@ -1788,6 +1793,7 @@ def check_spatiotemporal_index(folder):
         "the same records with the size first, which are not refused",
         "values that are large and close together",
         "values too small for their squares to be written",
+        "a number of points, a first point and a step written with a fraction of nothing, and taken",
     ), False)
     lost_with_time_first = []
     wrong, names, refused, seen, settled, nothing = 0, set(), 0, set(), set(), 0
@@ -1822,6 +1828,8 @@ def check_spatiotemporal_index(folder):
                 shown["values that are large and close together"] |= (
                     min(map(abs, every)) >= 100000 and max(every) - min(every) <= 0.001)
                 shown["values too small for their squares to be written"] |= 0 < max(map(abs, every)) <= 1e-200
+                shown["a number of points, a first point and a step written with a fraction of nothing, and taken"] |= all(
+                    type(case["settings"][name]) is float for name in ("points", "firstPoint", "step"))
                 for who, answer in (("the rule", index_by_the_rule(case["settings"], case["records"])),
                                     ("the reference", reference.index(case["settings"], case["records"]))):
                     fault = apart(case["gives"], answer)
@@ -1904,7 +1912,8 @@ def check_record_cuts(folder):
         # The refusals of spec.md in the order the words give them.
         if not isinstance(settings, dict) or sorted(settings) != ["longestGapMs", "values"]:
             return "settings"
-        if type(settings["values"]) is not int or settings["values"] < 2 or settings["values"] > 10000:
+        # A whole number however it is written: 5.0 is 5, and 5.5 is none.
+        if not a_number(settings["values"]) or settings["values"] % 1 != 0 or settings["values"] < 2 or settings["values"] > 10000:
             return "values"
         if not between(settings["longestGapMs"], 0, a_day) or settings["longestGapMs"] == 0:
             return "longest-gap"
@@ -1948,9 +1957,11 @@ def check_record_cuts(folder):
         # values weighed by how near each is.
         exact = [(fractions.Fraction(time), fractions.Fraction(value)) for time, value in samples]
         start, end = fractions.Fraction(start), fractions.Fraction(end)
+        # The number of values is taken as the whole number it is, however it was written.
+        values = fractions.Fraction(settings["values"]).numerator
         record, after = [], 1
-        for place in range(settings["values"]):
-            at = start + (end - start) * fractions.Fraction(place, settings["values"] - 1)
+        for place in range(values):
+            at = start + (end - start) * fractions.Fraction(place, values - 1)
             while exact[after][0] < at:
                 after += 1
             (early, low), (late, high) = exact[after - 1], exact[after]
@@ -1986,6 +1997,7 @@ def check_record_cuts(folder):
         "a record between two samples with none inside it",
         "a second mark on the last sample, with the last value that sample's own",
         "a record late in a day with values in the hundreds of thousands",
+        "a number of values written with a fraction of nothing, and taken",
     ), False)
     wrong, names, refused, seen = 0, set(), 0, set()
     for case in cases["cases"]:
@@ -2028,6 +2040,8 @@ def check_record_cuts(folder):
                         and last[1] != case["samples"][-2][1])
                     shown["a record late in a day with values in the hundreds of thousands"] |= (
                         case["startMs"] >= 43200000 and size >= 100000)
+                    shown["a number of values written with a fraction of nothing, and taken"] |= (
+                        type(case["settings"]["values"]) is float)
         if faults:
             wrong += 1
             print(f"{folder.name}: recording with two marks \"{case['name']}\": " + "; ".join(faults))
@@ -2081,8 +2095,9 @@ def check_lip_openings(folder):
         # How far apart two points are, in picture elements and squared, as an
         # exact fraction: no root is taken here.
         (x, y, z), (u, v, w) = ([fractions.Fraction(number) for number in picture[name]] for name in (one, other))
-        across, down = (x - u) * picture["width"], (y - v) * picture["height"]
-        deep = (z - w) * picture["width"] if settings["depth"] == "counted" else 0
+        width, height = fractions.Fraction(picture["width"]), fractions.Fraction(picture["height"])
+        across, down = (x - u) * width, (y - v) * height
+        deep = (z - w) * width if settings["depth"] == "counted" else 0
         return across ** 2 + down ** 2 + deep ** 2
 
     def refused_by_the_rule(settings, picture):
@@ -2093,9 +2108,10 @@ def check_lip_openings(folder):
             return "depth"
         if not isinstance(picture, dict) or sorted(picture) != ["height", "left", "lower", "right", "upper", "width"]:
             return "picture"
-        if type(picture["width"]) is not int or picture["width"] < 1 or picture["width"] > 100000:
+        # A whole number however it is written: 1280.0 is 1280.
+        if not a_number(picture["width"]) or picture["width"] != math.floor(picture["width"]) or picture["width"] < 1 or picture["width"] > 100000:
             return "size"
-        if type(picture["height"]) is not int or picture["height"] < 1 or picture["height"] > 100000:
+        if not a_number(picture["height"]) or picture["height"] != math.floor(picture["height"]) or picture["height"] < 1 or picture["height"] > 100000:
             return "size"
         for name in ("upper", "lower", "left", "right"):
             point = picture[name]
@@ -2137,6 +2153,7 @@ def check_lip_openings(folder):
         "an opening above 1",
         "a face that measures one picture element and no less",
         "a point outside the picture",
+        "a width and a height written with a fraction of nothing, and taken",
     ), False)
     # A picture's openings by the depth, to see that the setting is shown to move the answer.
     by_depth = {}
@@ -2178,6 +2195,8 @@ def check_lip_openings(folder):
                     shown["a face that measures one picture element and no less"] |= gives["face"] == 1
                     shown["a point outside the picture"] |= any(
                         not 0 <= number <= 1 for name in ("upper", "lower", "left", "right") for number in picture[name][:2])
+                    shown["a width and a height written with a fraction of nothing, and taken"] |= (
+                        type(picture["width"]) is float and type(picture["height"]) is float)
                     by_depth.setdefault(json.dumps(picture, sort_keys=True), {})[case["settings"]["depth"]] = gives["opening"]
                     sides.add("wider" if picture["width"] > picture["height"] else
                               "higher" if picture["width"] < picture["height"] else "square")

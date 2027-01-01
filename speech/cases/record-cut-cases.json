@@ -14224,9 +14224,117 @@
    "refused": "values"
   },
   {
-   "name": "A number of values that is not whole",
+   "name": "A number of values written as 5.0 is the number 5",
    "settings": {
     "values": 5.0,
+    "longestGapMs": 50
+   },
+   "samples": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     30,
+     4
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     50,
+     -2
+    ],
+    [
+     60,
+     -1
+    ],
+    [
+     70,
+     3
+    ]
+   ],
+   "startMs": 10,
+   "endMs": 50,
+   "gives": {
+    "values": [
+     2.0,
+     6.0,
+     4.0,
+     0.0,
+     -2.0
+    ],
+    "durationMs": 40,
+    "samples": 5
+   }
+  },
+  {
+   "name": "The same recording and marks with the number of values written as 5",
+   "settings": {
+    "values": 5,
+    "longestGapMs": 50
+   },
+   "samples": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     30,
+     4
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     50,
+     -2
+    ],
+    [
+     60,
+     -1
+    ],
+    [
+     70,
+     3
+    ]
+   ],
+   "startMs": 10,
+   "endMs": 50,
+   "gives": {
+    "values": [
+     2.0,
+     6.0,
+     4.0,
+     0.0,
+     -2.0
+    ],
+    "durationMs": 40,
+    "samples": 5
+   }
+  },
+  {
+   "name": "A number of values that is not whole, 5.5",
+   "settings": {
+    "values": 5.5,
     "longestGapMs": 50
    },
    "samples": [

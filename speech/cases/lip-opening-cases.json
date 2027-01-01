@@ -1250,6 +1250,76 @@
    }
   },
   {
+   "name": "A width and a height written as 1280.0 and 720.0 are the numbers 1280 and 720",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1280.0,
+    "height": 720.0,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.28125,
+    "lips": 71.99999999999999,
+    "face": 255.99999999999994
+   }
+  },
+  {
+   "name": "A width written as 1000.0 beside a height written as 1000",
+   "settings": {
+    "depth": "left-out"
+   },
+   "picture": {
+    "width": 1000.0,
+    "height": 1000,
+    "upper": [
+     0.5,
+     0.5,
+     0
+    ],
+    "lower": [
+     0.5,
+     0.6,
+     0
+    ],
+    "left": [
+     0.4,
+     0.4,
+     0
+    ],
+    "right": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "gives": {
+    "opening": 0.5,
+    "lips": 99.99999999999997,
+    "face": 199.99999999999994
+   }
+  },
+  {
    "name": "No settings at all",
    "settings": null,
    "picture": {
@@ -1822,12 +1892,12 @@
    "refused": "size"
   },
   {
-   "name": "The width is written with a fraction, 1000.0",
+   "name": "The width is not whole, 1000.5",
    "settings": {
     "depth": "left-out"
    },
    "picture": {
-    "width": 1000.0,
+    "width": 1000.5,
     "height": 1000,
     "upper": [
      0.5,
@@ -2039,13 +2109,13 @@
    "refused": "size"
   },
   {
-   "name": "The height is written with a fraction, 1000.0",
+   "name": "The height is not whole, 1000.5",
    "settings": {
     "depth": "left-out"
    },
    "picture": {
     "width": 1000,
-    "height": 1000.0,
+    "height": 1000.5,
     "upper": [
      0.5,
      0.5,

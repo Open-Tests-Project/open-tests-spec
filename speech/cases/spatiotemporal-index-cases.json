@@ -10714,7 +10714,7 @@
    "refused": "points"
   },
   {
-   "name": "A number of points that is not whole",
+   "name": "A number of points written as 10.0 is the number 10",
    "settings": {
     "points": 10.0,
     "firstPoint": 2,
@@ -10766,7 +10766,257 @@
      4
     ]
    ],
+   "gives": {
+    "records": 3,
+    "deviations": [
+     0.11217195914009043,
+     0.17125535775180215,
+     0.0819146991558794,
+     0.3613467420989217,
+     0.8622370399772411
+    ],
+    "index": 1.5889257981239349
+   }
+  },
+  {
+   "name": "A number of points, a first point and a step written as 10.0, 2.0 and 2.0 are the numbers 10, 2 and 2",
+   "settings": {
+    "points": 10.0,
+    "firstPoint": 2.0,
+    "step": 2.0,
+    "order": "time-first",
+    "divisor": "one-less"
+   },
+   "records": [
+    [
+     0,
+     3,
+     5,
+     3,
+     0,
+     -2,
+     -3,
+     -1,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     0,
+     2,
+     5,
+     4,
+     1,
+     -2,
+     -3,
+     -2,
+     0,
+     1,
+     3,
+     2,
+     0
+    ],
+    [
+     1,
+     3,
+     4,
+     3,
+     0,
+     -1,
+     -3,
+     -1,
+     1,
+     2,
+     4
+    ]
+   ],
+   "gives": {
+    "records": 3,
+    "deviations": [
+     0.11217195914009043,
+     0.17125535775180215,
+     0.0819146991558794,
+     0.3613467420989217,
+     0.8622370399772411
+    ],
+    "index": 1.5889257981239349
+   }
+  },
+  {
+   "name": "The same records and the same settings written as 10, 2 and 2",
+   "settings": {
+    "points": 10,
+    "firstPoint": 2,
+    "step": 2,
+    "order": "time-first",
+    "divisor": "one-less"
+   },
+   "records": [
+    [
+     0,
+     3,
+     5,
+     3,
+     0,
+     -2,
+     -3,
+     -1,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     0,
+     2,
+     5,
+     4,
+     1,
+     -2,
+     -3,
+     -2,
+     0,
+     1,
+     3,
+     2,
+     0
+    ],
+    [
+     1,
+     3,
+     4,
+     3,
+     0,
+     -1,
+     -3,
+     -1,
+     1,
+     2,
+     4
+    ]
+   ],
+   "gives": {
+    "records": 3,
+    "deviations": [
+     0.11217195914009043,
+     0.17125535775180215,
+     0.0819146991558794,
+     0.3613467420989217,
+     0.8622370399772411
+    ],
+    "index": 1.5889257981239349
+   }
+  },
+  {
+   "name": "A number of points that is not whole, 10.5",
+   "settings": {
+    "points": 10.5,
+    "firstPoint": 2,
+    "step": 2,
+    "order": "time-first",
+    "divisor": "one-less"
+   },
+   "records": [
+    [
+     0,
+     3,
+     5,
+     3,
+     0,
+     -2,
+     -3,
+     -1,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     0,
+     2,
+     5,
+     4,
+     1,
+     -2,
+     -3,
+     -2,
+     0,
+     1,
+     3,
+     2,
+     0
+    ],
+    [
+     1,
+     3,
+     4,
+     3,
+     0,
+     -1,
+     -3,
+     -1,
+     1,
+     2,
+     4
+    ]
+   ],
    "refused": "points"
+  },
+  {
+   "name": "A first point that is not whole, 2.5",
+   "settings": {
+    "points": 10,
+    "firstPoint": 2.5,
+    "step": 2,
+    "order": "time-first",
+    "divisor": "one-less"
+   },
+   "records": [
+    [
+     0,
+     3,
+     5,
+     3,
+     0,
+     -2,
+     -3,
+     -1,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     0,
+     2,
+     5,
+     4,
+     1,
+     -2,
+     -3,
+     -2,
+     0,
+     1,
+     3,
+     2,
+     0
+    ],
+    [
+     1,
+     3,
+     4,
+     3,
+     0,
+     -1,
+     -3,
+     -1,
+     1,
+     2,
+     4
+    ]
+   ],
+   "refused": "first-point"
   },
   {
    "name": "A number of points written as text",
