@@ -14,7 +14,9 @@ held against a second recording ("The second trial on a strap"), and what
 that one showed led to a sixth, decided the same day: an interval far from
 the pace around it is marked as well. The same day it was decided that no
 rule looks for a packet that was lost, and that one figure is kept beside
-a recording instead ("The beats against the clock").
+a recording instead ("The beats against the clock"). On 1 January 2027 all
+of it was held against a third recording, of breathing paced at six a
+minute ("The third trial on a strap").
 Nothing that is published follows them yet. The section "Not settled" at
 the end lists what can still change.
 
@@ -1315,6 +1317,72 @@ measures.
 trained person or a pacer may give. A lost connection, and a lost packet.
 Another person, another strap of the same kind, another kind of strap.
 
+## The third trial on a strap
+
+On 1 January 2027 the rules were held against a third recording of the
+same person and the same strap, the first with something to pace the
+breathing: a page in Chrome on a Mac that shows a circle growing for five
+seconds and shrinking for five, six breaths a minute with no pause, for
+five minutes, and keeps every packet of the strap with the time it
+arrived and the moment each breath in and out was first shown. Six
+minutes in one connection, sitting: a minute before the circle, and the
+five minutes of it. This recording is not in this repository either.
+
+It is the third recording of one person. The breathing itself was not
+measured: that the person followed the circle is known from the heart
+alone.
+
+**The packets.** 362 packets, and every one was read; each began with the
+byte `10`. A packet held one interval (313 packets) or two (49). Seven
+times a packet came a second late with the next right behind it.
+
+**The circle kept time.** Its 60 phases are in the log in their order,
+each first shown between 0.6 and 4.2 ms after it was due, and it was shown
+for 300.004 s. The page was never hidden and the screen was kept on.
+
+**The heart followed it, to the end.** Beats are placed here by adding up
+the intervals, the row set on the clock by the least any packet was
+behind. A wave of six a minute takes 69 percent of the scatter of the
+intervals over the five minutes, 63 in the first half and 78 in the
+second, and no other pace from 2.4 to 24 a minute takes more in either
+half. In the minute before the circle such a wave takes 4 percent. Within
+each of the 30 breaths the longest interval was longer than the shortest
+by 96 ms at least, 138 in the middle and 172 at most: from the slowest
+beat to the fastest 7.5, 10.9 and 12.8 beats a minute, 11.1 in the middle
+of the first half and 10.3 of the second. In the second trial, counted in
+the head, the rhythm was gone in the second half. The heart was slowest
+about a second after a breath in began, which the placing of the beats on
+the clock says to a second and no better.
+
+**No beat was marked.** None of the 411 beats of the recording, and of
+the 343 while the circle was shown none at any share from 5 percent up.
+The furthest any of those lay from the middle of its five neighbours was
+4.4 percent. From the middle of its 21 the furthest lay 13.1 percent,
+where the rule on the pace asks for more than 25, and 1.3 times the
+spread of its 91, where it asks for more than twice. A paced swing of
+about 10 beats a minute is left alone with room to spare.
+
+**The measures.** While the circle was shown, 343 beats: SDNN 52.6 ms,
+RMSSD 28.7 ms, pNN50 8.2 %, at 68.4 beats a minute. In the minute
+before, 63 beats: SDNN 26.4 ms, RMSSD 27.5 ms, pNN50 7.9 %, at 66.3. One
+minute against five of one person is a look and no more; what it shows is
+what a slow wave does to these measures: it goes into SDNN, and hardly
+into the two that are taken from one beat to the next.
+
+**The beats against the clock.** While the circle was shown the intervals
+add up to 299.17 s where the clock says 299.75 s, within what the figure
+moves of itself.
+
+**The implementations agree**: the reference in Python and the functions
+of the page give the same counts, the same measures and the same two
+times.
+
+**What this trial does not show.** A swing wider than about 10 beats a
+minute, which is where the rule on the pace is known to see less. A fault
+in slow breathing: none happened. Another person, another strap. Whether
+another pace, a longer breath out or a sound would do more or less: one
+pace was tried once.
+
 ## Where this comes from
 
 - The layout of the packet is that of the Bluetooth Heart Rate Service 1.0. The
@@ -1418,8 +1486,8 @@ Another person, another strap of the same kind, another kind of strap.
 - Whether five neighbours and 25 percent hold on recordings. They were
   decided on made-up series whose heart rate is a pure wave. Two
   recordings gave no reason to change either, one of them with five
-  minutes of slow breathing of a swing of about 8 beats a minute. They
-  are still to be tried on slow breathing with a wide swing, on more than
+  minutes of slow breathing of a swing of about 8 beats a minute, and
+  neither did a third, paced, of about 10. They are still to be tried on slow breathing with a wide swing, on more than
   one person, and on recordings in which every beat was checked against a
   heart tracing.
 - What to do about a beat placed a little early or late, and about a
@@ -1443,7 +1511,9 @@ Another person, another strap of the same kind, another kind of strap.
   intervals far from the pace around them marks the three of the second
   trial; whether it marks every such interval was not tried.
 - Whether 21, 91 and two spreads hold. They come from two recordings of
-  one person and from made-up series. The rule is to be tried on slow
+  one person and from made-up series; a third, paced at six a minute with
+  a swing of about 10 beats a minute, had no beat near a mark. The rule is
+  to be tried on slow
   breathing with a wide swing, where it marks a few real beats at the
   start and finds few short faults, and on more recordings of a strap off
   the skin.
@@ -1486,4 +1556,5 @@ Another person, another strap of the same kind, another kind of strap.
   was lost, and on made-up series for what one costs. A strap, a browser
   or a room in which the beats fall seconds behind the clock would bring
   the question back, and the figure is kept so that it shows. How far the
-  figure moves with nothing lost is known from those two recordings alone.
+  figure moves with nothing lost is known from those two recordings alone;
+  in a third the two times were 0.6 s apart over five minutes.
