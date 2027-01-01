@@ -68,6 +68,12 @@ session that is accepted are worked out again here from its packets,
 another way, and a session of sessions/ must name a protocol that is there,
 with its settings and the hash of its file.
 
+A folder that has cases/spatiotemporal-index-cases.json, sets of
+repetitions of one phrase with the index each gives or why it is refused,
+is checked in the same way: each is worked out again here from the rule in
+words, in fractions that are exact and with roots of forty digits, and
+once more with reference/reference_spatiotemporal_index.py.
+
 A folder may hold more than one schema, each for one "format" (a test file,
 a study file). A file is checked with the schema of its own "format", and
 with the first schema when it has none of them.
@@ -1644,6 +1650,188 @@ def check_beats_against_clock(folder):
     return wrong
 
 
+def check_spatiotemporal_index(folder):
+    """The spatiotemporal index of a set of records, when the folder has the cases."""
+    path = folder / "cases" / "spatiotemporal-index-cases.json"
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="utf-8")
+    cases = json.loads(text)
+    reference = reference_module(folder, "reference_spatiotemporal_index")
+    # Said here and not taken from the reference.
+    reasons = ("settings", "points", "first-point", "step", "order", "divisor", "records",
+               "too-few-records", "record", "short-record", "value", "flat-record")
+    near_enough = decimal.Decimal(1) / 10 ** 9
+    if (not isinstance(cases, dict) or cases.get("format") != "open-tests/spatiotemporal-index-cases"
+            or type(cases.get("formatVersion")) is not int or cases["formatVersion"] != 1
+            or not isinstance(cases.get("cases"), list)):
+        print(f"{folder.name}: cases/spatiotemporal-index-cases.json is not a file of sets of records, "
+              "format \"open-tests/spatiotemporal-index-cases\", version 1")
+        return 1
+
+    def a_count(value, least, most):
+        return type(value) is int and least <= value <= most
+
+    def refused_by_the_rule(settings, records):
+        # The refusals of spec.md in the order the words give them.
+        if not isinstance(settings, dict) or sorted(settings) != ["divisor", "firstPoint", "order", "points", "step"]:
+            return "settings"
+        if not a_count(settings["points"], 2, 10000):
+            return "points"
+        if not a_count(settings["firstPoint"], 1, settings["points"]):
+            return "first-point"
+        if not a_count(settings["step"], 1, settings["points"]):
+            return "step"
+        if settings["order"] != "time-first" and settings["order"] != "size-first":
+            return "order"
+        if settings["divisor"] != "one-less" and settings["divisor"] != "count":
+            return "divisor"
+        if not isinstance(records, list):
+            return "records"
+        if len(records) <= 1:
+            return "too-few-records"
+        for record in records:
+            if not isinstance(record, list):
+                return "record"
+            if len(record) <= 1:
+                return "short-record"
+            if any(type(value) not in (int, float) or value != value or abs(value) > 1000000 for value in record):
+                return "value"
+            if all(value == record[0] for value in record):
+                return "flat-record"
+        return None
+
+    def index_by_the_rule(settings, records):
+        # The rule of spec.md a second time and another way. The stretch, the
+        # mean and the sum of squares of a record are exact fractions, and the
+        # sum of squares is the squares added less the square of the sum, which
+        # fractions can afford. A root has forty digits. The deviation across
+        # the records is taken from the differences between every two of them
+        # and never from their mean. With the size first, a record is stretched
+        # as it came and the mean and the spread it had before are used after.
+        points, count = settings["points"], len(records)
+        less = 1 if settings["divisor"] == "one-less" else 0
+        with decimal.localcontext() as context:
+            context.prec = 40
+
+            def in_digits(fraction):
+                return decimal.Decimal(fraction.numerator) / decimal.Decimal(fraction.denominator)
+
+            def mean_and_spread(values):
+                total = sum(values)
+                squares = sum(value * value for value in values) - total * total / len(values)
+                return total / len(values), in_digits(squares / (len(values) - less)).sqrt()
+
+            taken = [place for place in range(points) if place + 1 >= settings["firstPoint"]
+                     and (place + 1 - settings["firstPoint"]) % settings["step"] == 0]
+            columns = []
+            for record in records:
+                exact = [fractions.Fraction(value) for value in record]
+                on_points = []
+                for place in range(points):
+                    along = fractions.Fraction(place * (len(exact) - 1), points - 1)
+                    before = along.numerator // along.denominator
+                    share = along - before
+                    on_points.append(exact[before] if share == 0
+                                     else exact[before] * (1 - share) + exact[before + 1] * share)
+                mean, own = mean_and_spread(on_points if settings["order"] == "time-first" else exact)
+                columns.append([in_digits(on_points[place] - mean) / own for place in taken])
+            deviations = []
+            for place in range(len(taken)):
+                apart_squared = sum((columns[one][place] - columns[other][place]) ** 2
+                                    for one in range(count) for other in range(one + 1, count))
+                deviations.append((apart_squared / (count * (count - less))).sqrt())
+            return {"records": count, "deviations": deviations, "index": sum(deviations)}
+
+    def near(written, found):
+        return type(written) in (int, float) and written == written and abs(decimal.Decimal(written) - found) <= near_enough
+
+    def apart(written, found):
+        # Where what is written is not what is found: the count exactly, a
+        # deviation and the index to a thousand-millionth.
+        if not isinstance(written, dict) or set(written) != {"records", "deviations", "index"}:
+            return "it does not have the three answers"
+        if type(written["records"]) is not int or written["records"] != found["records"]:
+            return f"records is {json.dumps(written['records'])}, worked out {found['records']}"
+        if not isinstance(written["deviations"], list) or len(written["deviations"]) != len(found["deviations"]):
+            return f"there are not {len(found['deviations'])} deviations"
+        for place, (value, worked_out) in enumerate(zip(written["deviations"], found["deviations"])):
+            if not near(value, decimal.Decimal(worked_out)):
+                return f"deviation {place + 1} is {json.dumps(value)}, worked out {float(worked_out)}"
+        if not near(written["index"], decimal.Decimal(found["index"])):
+            return f"index is {json.dumps(written['index'])}, worked out {float(found['index'])}"
+        return None
+
+    wrong, names, refused, seen, settled, nothing = 0, set(), 0, set(), set(), 0
+    for case in cases["cases"]:
+        faults = []
+        if not isinstance(case, dict) or not isinstance(case.get("name"), str):
+            wrong += 1
+            print(f"{folder.name}: a set of records has no name")
+            continue
+        if case["name"] in names:
+            faults.append("two cases have this name")
+        names.add(case["name"])
+        if set(case) not in ({"name", "settings", "records", "gives"}, {"name", "settings", "records", "refused"}):
+            faults.append("a case has its name, its settings, its records and what they give or why they are refused")
+        else:
+            reason = refused_by_the_rule(case["settings"], case["records"])
+            by_reference = reference.refusal(case["settings"], case["records"])
+            if by_reference != reason:
+                faults.append(f"the rule says {json.dumps(reason)} and the reference {json.dumps(by_reference)}")
+            elif reason:
+                refused += 1
+                seen.add(reason)
+                if case.get("refused") != reason:
+                    faults.append(f"it is refused as {json.dumps(reason)}, and the case says {json.dumps(case.get('refused'))}")
+            elif "gives" not in case:
+                faults.append("it is not refused")
+            else:
+                for who, answer in (("the rule", index_by_the_rule(case["settings"], case["records"])),
+                                    ("the reference", reference.index(case["settings"], case["records"]))):
+                    fault = apart(case["gives"], answer)
+                    if fault:
+                        faults.append(f"by {who} {fault}")
+                if not faults:
+                    settled.add((case["settings"]["order"], case["settings"]["divisor"]))
+                    settled.add(tuple(case["settings"][key] for key in ("points", "firstPoint", "step")))
+                    nothing += case["gives"]["index"] <= 1e-9
+        if faults:
+            wrong += 1
+            print(f"{folder.name}: set of records \"{case['name']}\": " + "; ".join(faults))
+
+    # Every reason has a case, and so has every way the settings can be turned.
+    for reason in reasons:
+        if reason not in seen:
+            wrong += 1
+            print(f"{folder.name}: no set of records is refused as \"{reason}\"")
+    for order in ("time-first", "size-first"):
+        for divisor in ("one-less", "count"):
+            if (order, divisor) not in settled:
+                wrong += 1
+                print(f"{folder.name}: no set of records has the order \"{order}\" with the divisor \"{divisor}\"")
+    if (1000, 20, 20) not in settled:
+        wrong += 1
+        print(f"{folder.name}: no set of records has the usual 1000 points, every twentieth from the twentieth")
+    if not nothing:
+        wrong += 1
+        print(f"{folder.name}: no set of records has records that do not differ")
+
+    # The file is the one the reference writes: nothing in it was put in by hand.
+    try:
+        cases["cases"] = [reference.answer(case) for case in cases["cases"]]
+        as_written = json.dumps(cases, indent=1, ensure_ascii=False) + "\n" == text
+    except (KeyError, TypeError):
+        as_written = False
+    if not as_written:
+        wrong += 1
+        print(f"{folder.name}: cases/spatiotemporal-index-cases.json is not as "
+              "reference/reference_spatiotemporal_index.py writes it")
+    print(f"{folder.name}: {len(cases['cases'])} sets of records "
+          f"({len(cases['cases']) - refused} with an index, {refused} refused), {wrong} wrong")
+    return wrong
+
+
 def difference(expected, found, where=""):
     """The first place where two JSON values differ, or nothing."""
     if isinstance(expected, dict) and isinstance(found, dict):
@@ -1995,6 +2183,7 @@ def main():
             wrong += check_recording_measures(folder)
             wrong += check_beats_against_clock(folder)
             wrong += check_session_files(folder)
+            wrong += check_spatiotemporal_index(folder)
     if not found:
         print("No test folder has both schema/ and cases/.")
         return 1
