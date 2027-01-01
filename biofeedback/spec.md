@@ -1171,7 +1171,8 @@ two figures as what lies between two places in it.
 
 ## The protocol file
 
-**A draft of 1 January 2027, and a first proposal: nothing follows it yet.**
+**A draft of 1 January 2027, and a first proposal.** The paced-breathing
+page of biofeedback-web runs its sessions from one.
 A protocol file says what a session is made of, so that two people who run
 the same file run the same session, and a saved session can say which file
 it was run from. It is a JSON file, as a test file is for the other tests
@@ -1210,11 +1211,20 @@ and a `label`, which say by their absence that there is none. A field the
 format does not name is allowed and ignored. A whole number may be written
 with a fraction of zero.
 
-`definitions/paced-breathing-six.json` is the pace decided on 30 December
-2026: one paced block of five minutes, five seconds in and five out,
-sitting. `examples/` has two more, written as examples: a rest before and
-after the paced block with a breath out longer than the breath in, and one
-short enough for its saved session to be read by eye.
+`definitions/paced-breathing-six.json` is the project's first protocol:
+the pace decided on 30 December 2026, a paced block of five minutes, five
+seconds in and five out, sitting, and, decided on 1 January 2027, **a rest
+of five minutes before it and one after it**. The rests are there so that
+the heart under the pace can be held against the same person's heart
+without it, in the same session and the same chair. Five minutes is the
+length the standard of 1996 asks of a short recording, and the three blocks
+are of one length so that their measures can be compared: SDNN grows with
+the length of what it is taken over. The version with the paced block alone was 0.1.0;
+this one is 0.2.0.
+
+`examples/` has three more, written as examples: a rest before and
+after the paced block with a breath out longer than the breath in, a paced
+block alone, and one short enough for its saved session to be read by eye.
 
 ### What is not in it yet
 
@@ -1248,7 +1258,8 @@ holds the cases to the schema and to the reference.
 
 ## The session file
 
-**A draft of 1 January 2027, and a first proposal: nothing writes it yet.**
+**A draft of 1 January 2027, and a first proposal.** The paced-breathing
+page of biofeedback-web writes one.
 A session file is one session of one person: which protocol was run, what
 the sensor sent, what the screen did, and what the rules above give for
 each block. Its shape is in `schema/biofeedback-session.schema.json`.
@@ -1265,7 +1276,7 @@ The session begins when its first block begins.
 | `startedAt`, `finishedAt` | When the first block began and the last one run ended: ISO 8601, UTC, with milliseconds |
 | `protocol` | The `id` and `version` of the protocol file, and the SHA-256 of its bytes |
 | `settings` | What the protocol file said, copied: `condition`, `bodyPosition`, `sessionsPrescribed`, `faults` and `blocks` |
-| `sensor` | What the sensor says of itself: `manufacturer`, `model`, `firmware`; each `null` when it was not asked or did not answer |
+| `sensor` | The `name` the sensor announces itself by, and what it says of itself: `manufacturer`, `model`, `firmware`; each `null` when the sensor gave none, was not asked or did not answer |
 | `environment` | What recorded the session: `app`, `appVersion`, and `userAgent`, what a browser says of itself |
 | `connections` | Each time the sensor was connected: its `number` from 1, when it was made and when it was lost (`null` when it held to the end), and the battery as the sensor said it then |
 | `packets` | Every packet that came while the session ran, in the order of arrival: when (`atMs`), by which `connection`, and its `bytes` as they came, each as two capital hexadecimal digits |
@@ -1324,13 +1335,28 @@ feedback, will be a part of its own beside `outcomes`, and not among
 them: what was shown is worked out as the beats come, over a window and
 with only the beats so far, and the outcomes with all of them.
 
+### The sensor's name, and where the file is kept
+
+Both were decided on 1 January 2027.
+
+**The file keeps the sensor's name** (`sensor.name`). A strap announces
+itself by a name that ends in its serial number, so the name says which
+strap was worn: a study with several straps can tell a strap that sends
+faults from a person whose heart gives them, and find the strap again.
+What it costs is that the file ties a participant code to a thing that can
+be found. A session file is therefore to be kept as the rest of what a
+study holds on a person is kept, and the name taken out of what is
+published; an app that writes the file says on its page that the name is
+in it.
+
+**The file is kept on the disk of the computer the session was run on.**
+The page hands it to the person at that computer as a file and keeps
+nothing; no server holds a session. A study moves its files as it moves
+the rest of its data. A server that keeps sessions would be another
+decision, with a study's ethics in it, and is not taken here.
+
 ### What is not in it
 
-- **The sensor's own name.** A strap announces itself by a name that ends
-  in its serial number. The draft leaves it out: with the participant
-  code, it would tie a person to a thing that can be found again. Whether
-  a study needs to know which strap was worn is the researcher's to say;
-  the field would be `sensor.name`.
 - **A mean heart rate.** No rule here gives one yet.
 - **When each beat happened**, and the breath at each beat. A beat is
   placed by adding the intervals up, and the row set on the clock by the
@@ -1338,9 +1364,6 @@ with only the beats so far, and the outcomes with all of them.
 - **Tables.** The other tests give three or two tables from their saved
   sessions. Which tables a session of this kind gives (sessions, blocks,
   beats, events) is not decided.
-- **Where the file is kept.** A page can hand it to the person at the
-  computer as a download and keep nothing; whether a server keeps it is a
-  decision with a study's ethics in it, and is not taken here.
 
 ### The cases
 
@@ -1350,11 +1373,11 @@ session in which nothing went wrong. In the other a packet came cut short,
 the strap missed a beat, the connection was lost for five seconds in the
 paced block, the page went out of sight, and the last block was stopped.
 
-`cases/session-file-cases.json` has 102 files made from the two, 75 to
+`cases/session-file-cases.json` has 105 files made from the two, 77 to
 refuse, with the code of what is wrong: connections, packets, blocks or
 phases out of order, blocks that are not the protocol's, settings that
 make no protocol, outcomes that are not what the packets give. Among the
-27 to accept are a packet that arrives as a block begins (the block's)
+28 to accept are a packet that arrives as a block begins (the block's)
 and one that arrives as it ends (not the block's), an empty packet, a
 block with breaths that were not drawn, and a session in which no packet
 came.
@@ -1765,11 +1788,14 @@ pace was tried once.
   the question back, and the figure is kept so that it shows. How far the
   figure moves with nothing lost is known from those two recordings alone;
   in a third the two times were 0.6 s apart over five minutes.
-- The two file formats are a first proposal. Nothing writes a session
-  file yet: the page of the trials writes a log of its own, one line for
-  each thing that happened, and shows one block. What a format cannot say
-  shows when something has to write it, and both can change until then
-  without a new version number.
+- The two file formats are a first proposal. One page writes a session
+  file, and writing it has changed the draft twice already (a phase that
+  was not drawn; the sensor's name). No session of a person has been saved
+  in it yet, and both can change until one has without a new version
+  number.
+- Whether five minutes is the right rest. It was taken from the length of
+  a short recording, not from a study of how long the heart takes to
+  settle after sitting down or after slow breathing.
 - Whether a block's packets are the right way to say which beats are a
   block's. The first packet of a block holds a beat or two from before
   it. Placing each beat on the clock and taking those that fall inside

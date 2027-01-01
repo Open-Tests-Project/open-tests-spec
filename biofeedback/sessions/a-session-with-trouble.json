@@ -44,6 +44,7 @@
   ]
  },
  "sensor": {
+  "name": "Strap One 00000000",
   "manufacturer": "Example Sensors",
   "model": "Strap One",
   "firmware": "1.0.0"

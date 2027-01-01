@@ -99,7 +99,7 @@
   },
   {
    "name": "The protocol as it is",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [],
    "schema": "accepts",
    "problems": []
@@ -120,7 +120,7 @@
   },
   {
    "name": "The format is missing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "remove": "/format"
@@ -135,7 +135,7 @@
   },
   {
    "name": "The version of the format is text",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/formatVersion",
@@ -151,7 +151,7 @@
   },
   {
    "name": "The version of the format written with a fraction of zero",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/formatVersion",
@@ -163,7 +163,7 @@
   },
   {
    "name": "A field the format does not name is ignored",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/room",
@@ -179,7 +179,7 @@
   },
   {
    "name": "The id is empty",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/id",
@@ -195,7 +195,7 @@
   },
   {
    "name": "The id is only spaces",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/id",
@@ -211,7 +211,7 @@
   },
   {
    "name": "The id is a number",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/id",
@@ -227,7 +227,7 @@
   },
   {
    "name": "The version is only spaces",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/version",
@@ -243,7 +243,7 @@
   },
   {
    "name": "The name is in no language",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/name",
@@ -259,7 +259,7 @@
   },
   {
    "name": "A name is only spaces",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/name/it",
@@ -276,7 +276,7 @@
   },
   {
    "name": "The name is text, not a name for each language",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/name",
@@ -292,7 +292,7 @@
   },
   {
    "name": "The licence is missing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "remove": "/license"
@@ -307,7 +307,7 @@
   },
   {
    "name": "The sources are one text, not a list",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/sources",
@@ -323,7 +323,7 @@
   },
   {
    "name": "No sources",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/sources",
@@ -335,7 +335,7 @@
   },
   {
    "name": "A condition version 1 does not have",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/condition",
@@ -352,7 +352,7 @@
   },
   {
    "name": "The condition is missing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "remove": "/condition"
@@ -367,7 +367,7 @@
   },
   {
    "name": "A body position the format does not name",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/bodyPosition",
@@ -384,7 +384,7 @@
   },
   {
    "name": "The body position is missing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "remove": "/bodyPosition"
@@ -399,7 +399,7 @@
   },
   {
    "name": "Each of the four body positions",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/bodyPosition",
@@ -411,7 +411,7 @@
   },
   {
    "name": "Standing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/bodyPosition",
@@ -508,7 +508,7 @@
   },
   {
    "name": "The numbers of the rules on faults are missing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "remove": "/faults"
@@ -523,7 +523,7 @@
   },
   {
    "name": "One number of the rules on faults is missing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "remove": "/faults/nearerThan"
@@ -538,7 +538,7 @@
   },
   {
    "name": "A share of nothing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults/share",
@@ -556,7 +556,7 @@
   },
   {
    "name": "A share of more than the whole",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults/share",
@@ -574,7 +574,7 @@
   },
   {
    "name": "The spreads as text",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults/spreads",
@@ -590,7 +590,7 @@
   },
   {
    "name": "No spread",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults/spreads",
@@ -608,7 +608,7 @@
   },
   {
    "name": "Marks are never close",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults/nearerThan",
@@ -626,7 +626,7 @@
   },
   {
    "name": "The largest numbers of the rules on faults",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults",
@@ -642,7 +642,7 @@
   },
   {
    "name": "Numbers of the rules on faults of a study's own",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults",
@@ -658,7 +658,7 @@
   },
   {
    "name": "No block",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/blocks",
@@ -674,7 +674,7 @@
   },
   {
    "name": "The blocks are missing",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "remove": "/blocks"
@@ -689,7 +689,7 @@
   },
   {
    "name": "A hundred blocks",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/blocks",
@@ -1202,7 +1202,7 @@
   },
   {
    "name": "A hundred blocks and one",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/blocks",
@@ -2304,7 +2304,7 @@
   },
   {
    "name": "A hundred and one spreads",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults/spreads",
@@ -2322,7 +2322,7 @@
   },
   {
    "name": "Marks are close when nearer than 1001",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/faults/nearerThan",
@@ -2356,7 +2356,7 @@
   },
   {
    "name": "A name is a number",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/name/it",
@@ -2372,7 +2372,7 @@
   },
   {
    "name": "A source is a number",
-   "base": "paced-breathing-six",
+   "base": "examples/paced-alone",
    "changes": [
     {
      "set": "/sources/0",

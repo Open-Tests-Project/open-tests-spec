@@ -274,10 +274,10 @@ what a session was answered with).
 - **Biofeedback for the web is connected**
   ([biofeedback-web](https://github.com/Open-Tests-Project/biofeedback-web),
   pages in the browser for a heart-rate strap, public since 1 January
-  2027): it takes `biofeedback/spec.md`, the seven files of cases of the
-  rules and the script at a recorded commit, and its own tests hold its
-  JavaScript to every case. It does not follow the protocol file and the
-  session file yet, which are a first proposal.
+  2027): it takes `biofeedback/spec.md`, the files of cases of the
+  rules and of the two formats, the first protocol and the script at a recorded commit, and its own tests hold its
+  JavaScript to every case. Its paced-breathing page runs a session from
+  the protocol file and saves it as a session file, both a first proposal.
 
 Checked: `trail-making/reference/reference_layout.py vectors` reproduces
 `trail-making/vectors/layout-vectors.json` exactly from here.

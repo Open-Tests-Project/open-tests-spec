@@ -111,7 +111,7 @@ def read(session):
     written_as(field(session, "startedAt"), MOMENT)
     written_as(field(session, "finishedAt"), MOMENT)
     written_as(field(field(session, "protocol"), "fileSHA256"), SHA256)
-    for name in ("manufacturer", "model", "firmware"):
+    for name in ("name", "manufacturer", "model", "firmware"):
         text_or_none(field(field(session, "sensor"), name))
     environment = field(session, "environment")
     need(of_kind(field(environment, "app"), str) != "" and of_kind(field(environment, "appVersion"), str) != "")

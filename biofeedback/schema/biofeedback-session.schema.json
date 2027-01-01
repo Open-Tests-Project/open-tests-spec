@@ -105,13 +105,21 @@
   },
   "sensor": {
    "type": "object",
-   "description": "What the sensor says of itself. Each is null when the sensor was not asked or did not answer.",
+   "description": "The name the sensor announces itself by, and what it says of itself. Each is null when the sensor gave none, was not asked or did not answer, and all are null when no sensor was connected.",
    "required": [
+    "name",
     "manufacturer",
     "model",
     "firmware"
    ],
    "properties": {
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The name the sensor announces itself by. On many straps it ends in the strap's serial number."
+    },
     "manufacturer": {
      "type": [
       "string",

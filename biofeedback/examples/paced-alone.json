@@ -1,0 +1,32 @@
+{
+ "format": "open-tests/biofeedback-protocol",
+ "formatVersion": 1,
+ "id": "example-paced-alone",
+ "version": "1",
+ "name": {
+  "en": "Example: five minutes paced, and nothing else"
+ },
+ "license": "MIT",
+ "sources": [
+  "Written as an example of the shortest kind of protocol: one paced block, with no rest before or after. It was the project's first protocol until 1 January 2027."
+ ],
+ "condition": "pacer-only",
+ "bodyPosition": "sitting",
+ "faults": {
+  "share": 25,
+  "spreads": 2,
+  "nearerThan": 7
+ },
+ "blocks": [
+  {
+   "id": "paced",
+   "kind": "paced",
+   "seconds": 300,
+   "pacer": {
+    "inMs": 5000,
+    "outMs": 5000,
+    "given": "sight"
+   }
+  }
+ ]
+}

@@ -457,6 +457,7 @@
     {
      "set": "/sensor",
      "to": {
+      "name": null,
       "manufacturer": null,
       "model": null,
       "firmware": null
@@ -465,6 +466,49 @@
    ],
    "schema": "accepts",
    "problems": []
+  },
+  {
+   "name": "The sensor gave no name",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sensor/name",
+     "to": null
+    }
+   ],
+   "schema": "accepts",
+   "problems": []
+  },
+  {
+   "name": "The sensor's name is missing",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "remove": "/sensor/name"
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
+  },
+  {
+   "name": "The sensor's name is a number",
+   "base": "a-short-session",
+   "changes": [
+    {
+     "set": "/sensor/name",
+     "to": 12345678
+    }
+   ],
+   "schema": "refuses",
+   "problems": [
+    {
+     "code": "unreadable"
+    }
+   ]
   },
   {
    "name": "The firmware is a number",
